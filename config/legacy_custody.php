@@ -23,10 +23,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Separate-Process Broker Entrypoint
+    | Separate-Process Broker Entrypoint & Trusted CLI PHP Executable
     |--------------------------------------------------------------------------
     */
     'broker_binary' => base_path('bin/legacy-custody-broker'),
+    'php_binary' => env('LEGACY_CUSTODY_PHP_BINARY', null),
 
     /*
     |--------------------------------------------------------------------------

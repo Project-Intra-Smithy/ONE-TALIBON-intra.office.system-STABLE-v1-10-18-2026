@@ -661,6 +661,72 @@ final class LegacyCustodyK3BrokerIsolationTest extends TestCase
         $this->assertStringContainsString('HMAC', (string) ($forgedResult['json']['message'] ?? ''));
     }
 
+    public function test_trusted_cli_php_executable_selection_and_hostile_config_fail_closed(): void
+    {
+        $originalConfigured = config('legacy_custody.php_binary');
+        $isWindows = DIRECTORY_SEPARATOR === '\\';
+        $nonPhpBinary = $isWindows ? 'C:\\Windows\\System32\\cmd.exe' : '/bin/sh';
+        $fakeNonCli = $this->sourceDir.DIRECTORY_SEPARATOR.($isWindows ? 'php-cgi.exe' : 'php-fpm');
+        file_put_contents($fakeNonCli, '#!/bin/sh');
+        if (! $isWindows) {
+            chmod($fakeNonCli, 0755);
+        }
+
+        try {
+            // Explicit operator-configured absolute CLI binary succeeds in a separate process.
+            config(['legacy_custody.php_binary' => PHP_BINARY]);
+            $client = $this->makeProcessClient();
+            $attestation = $client->attestRoot($this->namespaceId);
+            $this->assertSame('local_broker_v1', $attestation['backend_kind']);
+            $this->assertNotNull($client->lastBrokerPid());
+            $this->assertNotSame(getmypid(), $client->lastBrokerPid());
+
+            $hostileValues = [
+                'empty' => '',
+                'whitespace' => '   ',
+                'path_lookup' => $isWindows ? 'php.exe' : 'php',
+                'relative' => $isWindows ? '.\\php.exe' : './php',
+                'traversal' => rtrim(PHP_BINDIR, '/\\').DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.basename(PHP_BINDIR).DIRECTORY_SEPARATOR.($isWindows ? 'php.exe' : 'php'),
+                'nul_byte' => PHP_BINARY."\0",
+                'newline' => PHP_BINARY."\n",
+                'nonexistent' => $this->sourceDir.DIRECTORY_SEPARATOR.($isWindows ? 'missing-php.exe' : 'missing-php'),
+                'directory' => PHP_BINDIR,
+                'non_php_binary' => $nonPhpBinary,
+                'non_cli_php_name' => $fakeNonCli,
+            ];
+
+            foreach ($hostileValues as $label => $badPath) {
+                config(['legacy_custody.php_binary' => $badPath]);
+                try {
+                    $this->makeProcessClient()->attestRoot($this->namespaceId);
+                    $this->fail("Expected hostile php_binary config [{$label}] to fail closed.");
+                } catch (CustodyViolationException) {
+                    $this->addToAssertionCount(1);
+                }
+            }
+
+            // Invalid explicit constructor override must fail closed without falling back to config or PHP_BINARY.
+            config(['legacy_custody.php_binary' => PHP_BINARY]);
+            foreach (['', $isWindows ? 'php.exe' : 'php', $nonPhpBinary] as $badConstructorPath) {
+                $badClient = new ProcessStorageBrokerClient(
+                    brokerRoot: $this->brokerRoot,
+                    hmacKey: $this->hmacKey,
+                    brokerBinary: base_path('bin/legacy-custody-broker'),
+                    disallowedRoots: BrokerRootAttestation::collectApplicationDisallowedRoots(),
+                    phpBinary: $badConstructorPath,
+                );
+                try {
+                    $badClient->attestRoot($this->namespaceId);
+                    $this->fail("Expected invalid constructor phpBinary [{$badConstructorPath}] to fail closed.");
+                } catch (CustodyViolationException) {
+                    $this->addToAssertionCount(1);
+                }
+            }
+        } finally {
+            config(['legacy_custody.php_binary' => $originalConfigured]);
+        }
+    }
+
     private function makeProcessClient(): ProcessStorageBrokerClient
     {
         return new ProcessStorageBrokerClient(

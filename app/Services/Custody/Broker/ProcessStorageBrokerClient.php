@@ -148,7 +148,7 @@ final class ProcessStorageBrokerClient implements StorageBrokerClient
         $root = $this->resolveBrokerRoot();
         $hmacKey = $this->resolveHmacKey();
         $binary = $this->resolveBrokerBinary();
-        $php = $this->phpBinary ?? PHP_BINARY;
+        $php = $this->resolvePhpBinary();
 
         if (! is_file($binary)) {
             throw new CustodyViolationException("Isolated broker binary [{$binary}] does not exist.");
@@ -370,5 +370,64 @@ final class ProcessStorageBrokerClient implements StorageBrokerClient
         }
 
         return $value;
+    }
+
+    private function resolvePhpBinary(): string
+    {
+        if ($this->phpBinary !== null) {
+            return $this->validatePhpBinary($this->phpBinary);
+        }
+
+        $configured = function_exists('config') ? config('legacy_custody.php_binary') : null;
+        if ($configured !== null) {
+            if (! is_string($configured)) {
+                throw new CustodyViolationException('LEGACY_CUSTODY_PHP_BINARY must be a trusted absolute CLI PHP executable path.');
+            }
+
+            return $this->validatePhpBinary($configured);
+        }
+
+        // Apache mod_php leaves PHP_BINARY empty and FPM/CGI point to non-CLI SAPIs; derive from compile-time PHP_BINDIR.
+        $candidate = PHP_SAPI === 'cli' && PHP_BINARY !== ''
+            ? PHP_BINARY
+            : rtrim(PHP_BINDIR, '/\\').DIRECTORY_SEPARATOR.(DIRECTORY_SEPARATOR === '\\' ? 'php.exe' : 'php');
+
+        return $this->validatePhpBinary($candidate);
+    }
+
+    private function validatePhpBinary(string $candidate): string
+    {
+        if ($candidate === '' || trim($candidate) !== $candidate || preg_match('/[\x00-\x1f\x7f]/', $candidate) === 1) {
+            throw new CustodyViolationException('Trusted CLI PHP executable path is empty or contains invalid characters.');
+        }
+
+        $isWindows = DIRECTORY_SEPARATOR === '\\';
+        if ($isWindows) {
+            if (preg_match('/^[A-Za-z]:[\\\\\/]/', $candidate) !== 1) {
+                throw new CustodyViolationException('Trusted CLI PHP executable path must be an absolute local path.');
+            }
+            $segments = preg_split('/[\\\\\/]+/', substr($candidate, 2)) ?: [];
+        } else {
+            if (! str_starts_with($candidate, '/')) {
+                throw new CustodyViolationException('Trusted CLI PHP executable path must be an absolute path.');
+            }
+            $segments = explode('/', $candidate);
+        }
+
+        if (in_array('..', $segments, true) || in_array('.', $segments, true)) {
+            throw new CustodyViolationException('Trusted CLI PHP executable path must not contain traversal segments.');
+        }
+
+        $resolved = realpath($candidate);
+        if ($resolved === false || ! is_file($resolved) || (! $isWindows && ! is_executable($resolved))) {
+            throw new CustodyViolationException('Trusted CLI PHP executable does not exist or is not executable.');
+        }
+
+        $pattern = $isWindows ? '/^php(?:\d+(?:\.\d+)*)?\.exe$/i' : '/^php(?:\d+(?:\.\d+)*)?$/';
+        if (preg_match($pattern, basename($resolved)) !== 1) {
+            throw new CustodyViolationException('Configured executable is not a supported PHP CLI binary.');
+        }
+
+        return $resolved;
     }
 }
