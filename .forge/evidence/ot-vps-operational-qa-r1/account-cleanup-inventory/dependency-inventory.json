@@ -1,0 +1,1250 @@
+{
+  "preflight": {
+    "image_match": true,
+    "image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+    "app_healthy": true,
+    "app_key_preserved": true,
+    "migrations": 68,
+    "installations": 1,
+    "watermark_checkpoints": 1,
+    "health_issues": [],
+    "owner_ok": true,
+    "total_users": 21,
+    "active_users": 1,
+    "inactive_users": 20
+  },
+  "app_role_has_delete_on_users": true,
+  "users_triggers": [],
+  "fk_count_referencing_users": 77,
+  "nonowner_reference_summary": [
+    {
+      "table": "legacy_custody.operations",
+      "column": "actor_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 1,
+      "triggers": [
+        "n03_immutable",
+        "n03_reservation_complete"
+      ],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "legacy_custody.terminal_receipts",
+      "column": "actor_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 1,
+      "triggers": [
+        "n03_immutable",
+        "n03_command_complete"
+      ],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.audit_logs",
+      "column": "actor_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 292,
+      "triggers": [
+        "a_n03_public_guard",
+        "n03_public_complete",
+        "ops009_close_audit_integrity"
+      ],
+      "by_user_id": [
+        {
+          "uid": 2,
+          "cnt": 62
+        },
+        {
+          "uid": 3,
+          "cnt": 12
+        },
+        {
+          "uid": 4,
+          "cnt": 5
+        },
+        {
+          "uid": 5,
+          "cnt": 7
+        },
+        {
+          "uid": 6,
+          "cnt": 9
+        },
+        {
+          "uid": 7,
+          "cnt": 9
+        },
+        {
+          "uid": 8,
+          "cnt": 9
+        },
+        {
+          "uid": 9,
+          "cnt": 11
+        },
+        {
+          "uid": 11,
+          "cnt": 13
+        },
+        {
+          "uid": 12,
+          "cnt": 16
+        },
+        {
+          "uid": 13,
+          "cnt": 14
+        },
+        {
+          "uid": 14,
+          "cnt": 12
+        },
+        {
+          "uid": 15,
+          "cnt": 16
+        },
+        {
+          "uid": 22,
+          "cnt": 8
+        },
+        {
+          "uid": 23,
+          "cnt": 67
+        },
+        {
+          "uid": 24,
+          "cnt": 4
+        },
+        {
+          "uid": 25,
+          "cnt": 4
+        },
+        {
+          "uid": 26,
+          "cnt": 4
+        },
+        {
+          "uid": 27,
+          "cnt": 10
+        }
+      ]
+    },
+    {
+      "table": "public.calendar_events",
+      "column": "created_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 31,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 2
+        },
+        {
+          "uid": 22,
+          "cnt": 5
+        },
+        {
+          "uid": 23,
+          "cnt": 5
+        },
+        {
+          "uid": 24,
+          "cnt": 4
+        },
+        {
+          "uid": 25,
+          "cnt": 4
+        },
+        {
+          "uid": 26,
+          "cnt": 4
+        },
+        {
+          "uid": 27,
+          "cnt": 4
+        }
+      ]
+    },
+    {
+      "table": "public.correspondence_events",
+      "column": "actor_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 2,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 12,
+          "cnt": 2
+        }
+      ]
+    },
+    {
+      "table": "public.correspondence_records",
+      "column": "classified_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 1,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 12,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.correspondence_records",
+      "column": "registered_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 1,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 12,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.development_plans",
+      "column": "created_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 3,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.development_plans",
+      "column": "updated_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 3,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.document_links",
+      "column": "created_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 10,
+      "triggers": [
+        "kirion_plan_generic_link_guard_trigger",
+        "a_n03_public_guard",
+        "n03_public_link_complete"
+      ],
+      "by_user_id": [
+        {
+          "uid": 9,
+          "cnt": 2
+        },
+        {
+          "uid": 11,
+          "cnt": 2
+        },
+        {
+          "uid": 12,
+          "cnt": 4
+        },
+        {
+          "uid": 14,
+          "cnt": 2
+        }
+      ]
+    },
+    {
+      "table": "public.documents",
+      "column": "uploaded_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 5,
+      "triggers": [
+        "kirion_plan_document_guard_trigger",
+        "kirion_plan_stamp_origin_trigger",
+        "a_n03_public_guard",
+        "n03_public_complete"
+      ],
+      "by_user_id": [
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 2
+        },
+        {
+          "uid": 14,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.employees",
+      "column": "user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 20,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 2,
+          "cnt": 1
+        },
+        {
+          "uid": 3,
+          "cnt": 1
+        },
+        {
+          "uid": 4,
+          "cnt": 1
+        },
+        {
+          "uid": 5,
+          "cnt": 1
+        },
+        {
+          "uid": 6,
+          "cnt": 1
+        },
+        {
+          "uid": 7,
+          "cnt": 1
+        },
+        {
+          "uid": 8,
+          "cnt": 1
+        },
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 10,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 13,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 1
+        },
+        {
+          "uid": 15,
+          "cnt": 1
+        },
+        {
+          "uid": 22,
+          "cnt": 1
+        },
+        {
+          "uid": 23,
+          "cnt": 1
+        },
+        {
+          "uid": 24,
+          "cnt": 1
+        },
+        {
+          "uid": 25,
+          "cnt": 1
+        },
+        {
+          "uid": 26,
+          "cnt": 1
+        },
+        {
+          "uid": 27,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.memo_recipients",
+      "column": "user_id",
+      "on_delete": "CASCADE",
+      "nonowner_rows": 19,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 15,
+          "cnt": 1
+        },
+        {
+          "uid": 22,
+          "cnt": 3
+        },
+        {
+          "uid": 23,
+          "cnt": 3
+        },
+        {
+          "uid": 24,
+          "cnt": 3
+        },
+        {
+          "uid": 25,
+          "cnt": 3
+        },
+        {
+          "uid": 26,
+          "cnt": 3
+        },
+        {
+          "uid": 27,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.memoranda",
+      "column": "issued_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 4,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 15,
+          "cnt": 1
+        },
+        {
+          "uid": 27,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.planning_attachments",
+      "column": "uploaded_by_user_id",
+      "on_delete": "CASCADE",
+      "nonowner_rows": 3,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.planning_maps",
+      "column": "created_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 3,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.planning_maps",
+      "column": "updated_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 3,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 3
+        }
+      ]
+    },
+    {
+      "table": "public.platform_notifications",
+      "column": "user_id",
+      "on_delete": "CASCADE",
+      "nonowner_rows": 3,
+      "triggers": [
+        "ops009_origin_close_notice_guard"
+      ],
+      "by_user_id": [
+        {
+          "uid": 14,
+          "cnt": 1
+        },
+        {
+          "uid": 15,
+          "cnt": 1
+        },
+        {
+          "uid": 23,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.portal_presence_sessions",
+      "column": "user_id",
+      "on_delete": "CASCADE",
+      "nonowner_rows": 36,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 2,
+          "cnt": 9
+        },
+        {
+          "uid": 3,
+          "cnt": 2
+        },
+        {
+          "uid": 4,
+          "cnt": 1
+        },
+        {
+          "uid": 5,
+          "cnt": 2
+        },
+        {
+          "uid": 6,
+          "cnt": 3
+        },
+        {
+          "uid": 7,
+          "cnt": 3
+        },
+        {
+          "uid": 8,
+          "cnt": 3
+        },
+        {
+          "uid": 9,
+          "cnt": 3
+        },
+        {
+          "uid": 11,
+          "cnt": 2
+        },
+        {
+          "uid": 12,
+          "cnt": 3
+        },
+        {
+          "uid": 13,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 4
+        }
+      ]
+    },
+    {
+      "table": "public.ppa_records",
+      "column": "created_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 12,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 12
+        }
+      ]
+    },
+    {
+      "table": "public.ppa_records",
+      "column": "updated_by_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 12,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 23,
+          "cnt": 12
+        }
+      ]
+    },
+    {
+      "table": "public.staff_activation_invitations",
+      "column": "created_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 9,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 2,
+          "cnt": 9
+        }
+      ]
+    },
+    {
+      "table": "public.staff_activation_invitations",
+      "column": "user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 15,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 4,
+          "cnt": 1
+        },
+        {
+          "uid": 5,
+          "cnt": 1
+        },
+        {
+          "uid": 6,
+          "cnt": 1
+        },
+        {
+          "uid": 7,
+          "cnt": 1
+        },
+        {
+          "uid": 8,
+          "cnt": 1
+        },
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 10,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 13,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 3
+        },
+        {
+          "uid": 15,
+          "cnt": 2
+        }
+      ]
+    },
+    {
+      "table": "public.task_events",
+      "column": "actor_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 41,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 7,
+          "cnt": 3
+        },
+        {
+          "uid": 8,
+          "cnt": 3
+        },
+        {
+          "uid": 9,
+          "cnt": 3
+        },
+        {
+          "uid": 11,
+          "cnt": 3
+        },
+        {
+          "uid": 12,
+          "cnt": 3
+        },
+        {
+          "uid": 14,
+          "cnt": 5
+        },
+        {
+          "uid": 15,
+          "cnt": 3
+        },
+        {
+          "uid": 22,
+          "cnt": 6
+        },
+        {
+          "uid": 23,
+          "cnt": 3
+        },
+        {
+          "uid": 24,
+          "cnt": 2
+        },
+        {
+          "uid": 25,
+          "cnt": 3
+        },
+        {
+          "uid": 26,
+          "cnt": 2
+        },
+        {
+          "uid": 27,
+          "cnt": 2
+        }
+      ]
+    },
+    {
+      "table": "public.tasks",
+      "column": "created_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 15,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 7,
+          "cnt": 1
+        },
+        {
+          "uid": 8,
+          "cnt": 1
+        },
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 2
+        },
+        {
+          "uid": 15,
+          "cnt": 1
+        },
+        {
+          "uid": 22,
+          "cnt": 2
+        },
+        {
+          "uid": 23,
+          "cnt": 1
+        },
+        {
+          "uid": 24,
+          "cnt": 1
+        },
+        {
+          "uid": 25,
+          "cnt": 1
+        },
+        {
+          "uid": 26,
+          "cnt": 1
+        },
+        {
+          "uid": 27,
+          "cnt": 1
+        }
+      ]
+    },
+    {
+      "table": "public.transaction_events",
+      "column": "actor_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 107,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 2
+        },
+        {
+          "uid": 15,
+          "cnt": 3
+        },
+        {
+          "uid": 22,
+          "cnt": 17
+        },
+        {
+          "uid": 23,
+          "cnt": 18
+        },
+        {
+          "uid": 24,
+          "cnt": 16
+        },
+        {
+          "uid": 25,
+          "cnt": 16
+        },
+        {
+          "uid": 26,
+          "cnt": 16
+        },
+        {
+          "uid": 27,
+          "cnt": 16
+        }
+      ]
+    },
+    {
+      "table": "public.transactions",
+      "column": "assigned_to_user_id",
+      "on_delete": "SET NULL",
+      "nonowner_rows": 72,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 22,
+          "cnt": 16
+        },
+        {
+          "uid": 23,
+          "cnt": 8
+        },
+        {
+          "uid": 24,
+          "cnt": 16
+        },
+        {
+          "uid": 25,
+          "cnt": 8
+        },
+        {
+          "uid": 26,
+          "cnt": 16
+        },
+        {
+          "uid": 27,
+          "cnt": 8
+        }
+      ]
+    },
+    {
+      "table": "public.transactions",
+      "column": "created_by_user_id",
+      "on_delete": "RESTRICT",
+      "nonowner_rows": 102,
+      "triggers": [],
+      "by_user_id": [
+        {
+          "uid": 9,
+          "cnt": 1
+        },
+        {
+          "uid": 11,
+          "cnt": 1
+        },
+        {
+          "uid": 12,
+          "cnt": 1
+        },
+        {
+          "uid": 14,
+          "cnt": 2
+        },
+        {
+          "uid": 22,
+          "cnt": 17
+        },
+        {
+          "uid": 23,
+          "cnt": 16
+        },
+        {
+          "uid": 24,
+          "cnt": 16
+        },
+        {
+          "uid": 25,
+          "cnt": 16
+        },
+        {
+          "uid": 26,
+          "cnt": 16
+        },
+        {
+          "uid": 27,
+          "cnt": 16
+        }
+      ]
+    }
+  ],
+  "zero_ref_nonowner_users": [],
+  "blocked_nonowner_users_count": 20,
+  "blocked_nonowner_users": [
+    {
+      "id": 2,
+      "username": "qa_sysadmin_r1",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 62,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 9,
+        "public.staff_activation_invitations.created_by_user_id (RESTRICT)": 9
+      }
+    },
+    {
+      "id": 3,
+      "username": "qa_beta_head_r1",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 12,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 2
+      }
+    },
+    {
+      "id": 4,
+      "username": "qa.head.db958a",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 5,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 1,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 1
+      }
+    },
+    {
+      "id": 5,
+      "username": "qa.head.72f839",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 7,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 2,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 1
+      }
+    },
+    {
+      "id": 6,
+      "username": "qa.head.01f71a",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 9,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 3,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 7,
+      "username": "qa.head.5789af",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 9,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 3,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 8,
+      "username": "qa.head.1644d1",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 9,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 3,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 9,
+      "username": "qa.head.8afe7e",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 11,
+        "public.calendar_events.created_by_user_id (SET NULL)": 1,
+        "public.document_links.created_by_user_id (SET NULL)": 2,
+        "public.documents.uploaded_by_user_id (SET NULL)": 1,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 3,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 1,
+        "public.transactions.created_by_user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 10,
+      "username": "qa.head.e7ad65",
+      "status": "deactivated",
+      "refs": {
+        "public.employees.user_id (SET NULL)": 1,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1
+      }
+    },
+    {
+      "id": 11,
+      "username": "qa.head.7e9d5c",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 13,
+        "public.calendar_events.created_by_user_id (SET NULL)": 1,
+        "public.document_links.created_by_user_id (SET NULL)": 2,
+        "public.documents.uploaded_by_user_id (SET NULL)": 1,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 2,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 1,
+        "public.transactions.created_by_user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 12,
+      "username": "qa.head.526d14",
+      "status": "deactivated",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 16,
+        "public.calendar_events.created_by_user_id (SET NULL)": 1,
+        "public.correspondence_events.actor_user_id (RESTRICT)": 2,
+        "public.correspondence_records.classified_by_user_id (RESTRICT)": 1,
+        "public.correspondence_records.registered_by_user_id (RESTRICT)": 1,
+        "public.document_links.created_by_user_id (SET NULL)": 4,
+        "public.documents.uploaded_by_user_id (SET NULL)": 2,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 3,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 1,
+        "public.transactions.created_by_user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 3
+      }
+    },
+    {
+      "id": 13,
+      "username": "pepe",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 14,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 1,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 1,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 14,
+      "username": "qa-siris-r1-engineering",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 12,
+        "public.calendar_events.created_by_user_id (SET NULL)": 2,
+        "public.document_links.created_by_user_id (SET NULL)": 2,
+        "public.documents.uploaded_by_user_id (SET NULL)": 1,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.platform_notifications.user_id (CASCADE)": 1,
+        "public.portal_presence_sessions.user_id (CASCADE)": 4,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 5,
+        "public.tasks.created_by_user_id (RESTRICT)": 2,
+        "public.transaction_events.actor_user_id (RESTRICT)": 2,
+        "public.transactions.created_by_user_id (RESTRICT)": 2,
+        "public.audit_logs.entity_id (POLY)": 10
+      }
+    },
+    {
+      "id": 15,
+      "username": "qa-siris-r1-planning",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 16,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 1,
+        "public.memoranda.issued_by_user_id (RESTRICT)": 1,
+        "public.platform_notifications.user_id (CASCADE)": 1,
+        "public.staff_activation_invitations.user_id (RESTRICT)": 2,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 3,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 22,
+      "username": "qa_r1_eng",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 8,
+        "public.calendar_events.created_by_user_id (SET NULL)": 5,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 6,
+        "public.tasks.created_by_user_id (RESTRICT)": 2,
+        "public.transaction_events.actor_user_id (RESTRICT)": 17,
+        "public.transactions.assigned_to_user_id (SET NULL)": 16,
+        "public.transactions.created_by_user_id (RESTRICT)": 17,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 23,
+      "username": "qa_r1_planning",
+      "status": "suspended",
+      "refs": {
+        "legacy_custody.operations.actor_user_id (RESTRICT)": 1,
+        "legacy_custody.terminal_receipts.actor_user_id (RESTRICT)": 1,
+        "public.audit_logs.actor_user_id (SET NULL)": 67,
+        "public.calendar_events.created_by_user_id (SET NULL)": 5,
+        "public.development_plans.created_by_user_id (SET NULL)": 3,
+        "public.development_plans.updated_by_user_id (SET NULL)": 3,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.planning_attachments.uploaded_by_user_id (CASCADE)": 3,
+        "public.planning_maps.created_by_user_id (SET NULL)": 3,
+        "public.planning_maps.updated_by_user_id (SET NULL)": 3,
+        "public.platform_notifications.user_id (CASCADE)": 1,
+        "public.ppa_records.created_by_user_id (SET NULL)": 12,
+        "public.ppa_records.updated_by_user_id (SET NULL)": 12,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 18,
+        "public.transactions.assigned_to_user_id (SET NULL)": 8,
+        "public.transactions.created_by_user_id (RESTRICT)": 16,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 24,
+      "username": "qa_r1_budget",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 4,
+        "public.calendar_events.created_by_user_id (SET NULL)": 4,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 2,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 16,
+        "public.transactions.assigned_to_user_id (SET NULL)": 16,
+        "public.transactions.created_by_user_id (RESTRICT)": 16,
+        "public.audit_logs.entity_id (POLY)": 4
+      }
+    },
+    {
+      "id": 25,
+      "username": "qa_r1_hr",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 4,
+        "public.calendar_events.created_by_user_id (SET NULL)": 4,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 3,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 16,
+        "public.transactions.assigned_to_user_id (SET NULL)": 8,
+        "public.transactions.created_by_user_id (RESTRICT)": 16,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 26,
+      "username": "qa_r1_legislative",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 4,
+        "public.calendar_events.created_by_user_id (SET NULL)": 4,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 2,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 16,
+        "public.transactions.assigned_to_user_id (SET NULL)": 16,
+        "public.transactions.created_by_user_id (RESTRICT)": 16,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    },
+    {
+      "id": 27,
+      "username": "qa_r1_mayor",
+      "status": "suspended",
+      "refs": {
+        "public.audit_logs.actor_user_id (SET NULL)": 10,
+        "public.calendar_events.created_by_user_id (SET NULL)": 4,
+        "public.employees.user_id (SET NULL)": 1,
+        "public.memo_recipients.user_id (CASCADE)": 3,
+        "public.memoranda.issued_by_user_id (RESTRICT)": 3,
+        "public.task_events.actor_user_id (RESTRICT)": 2,
+        "public.tasks.created_by_user_id (RESTRICT)": 1,
+        "public.transaction_events.actor_user_id (RESTRICT)": 16,
+        "public.transactions.assigned_to_user_id (SET NULL)": 8,
+        "public.transactions.created_by_user_id (RESTRICT)": 16,
+        "public.audit_logs.entity_id (POLY)": 2
+      }
+    }
+  ]
+}
