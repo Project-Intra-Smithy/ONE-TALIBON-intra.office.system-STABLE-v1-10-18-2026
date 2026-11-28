@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "9ba21beb6dd2a60caf2b7b739082e8c11cacd63f30ef81f2c1179366071810e1",
+    "image_sha256": "9ba21beb6dd2a60caf2b7b739082e8c11cacd63f30ef81f2c1179366071810e1",
+    "path": "vendor/league/mime-type-detection/src/ExtensionToMimeTypeMap.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bcfa4f514812f695be2778ed6dfaab7a1fd6f1fb148c17f66dcfc8c732c6f684",
+    "image_sha256": "bcfa4f514812f695be2778ed6dfaab7a1fd6f1fb148c17f66dcfc8c732c6f684",
+    "path": "vendor/league/mime-type-detection/src/FinfoMimeTypeDetector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c1b71c1a1998f96c4f25d671915f7312e8c0e97ace566a979d85073e833fb6d6",
+    "image_sha256": "c1b71c1a1998f96c4f25d671915f7312e8c0e97ace566a979d85073e833fb6d6",
+    "path": "vendor/league/mime-type-detection/src/GeneratedExtensionToMimeTypeMap.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7a65a91f4a75229a77808d103fa16a84059bc125ce51e16bf0ae5134bd8630e",
+    "image_sha256": "f7a65a91f4a75229a77808d103fa16a84059bc125ce51e16bf0ae5134bd8630e",
+    "path": "vendor/league/mime-type-detection/src/MimeTypeDetector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8bd9a19eaffcaddd83956b545d85b8f9a4c81bdba246f3d614dc13432457019b",
+    "image_sha256": "8bd9a19eaffcaddd83956b545d85b8f9a4c81bdba246f3d614dc13432457019b",
+    "path": "vendor/league/mime-type-detection/src/OverridingExtensionToMimeTypeMap.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e65f9fbd19665237af1b16931075e8cb1475355c24ebc61c468d4ff04fa03183",
+    "image_sha256": "e65f9fbd19665237af1b16931075e8cb1475355c24ebc61c468d4ff04fa03183",
+    "path": "vendor/league/uri-interfaces/Contracts/AuthorityInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b11c35df96f4130af1b9f768086484669643c9cab82994f6ddc4183d4bb35315",
+    "image_sha256": "b11c35df96f4130af1b9f768086484669643c9cab82994f6ddc4183d4bb35315",
+    "path": "vendor/league/uri-interfaces/Contracts/Conditionable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9c05da875962679d5ce26f61bd67cfb77fe38d37c49696daf7c835e7d6e6839e",
+    "image_sha256": "9c05da875962679d5ce26f61bd67cfb77fe38d37c49696daf7c835e7d6e6839e",
+    "path": "vendor/league/uri-interfaces/Contracts/DataPathInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "af2d08e80c38c57ebec2bab379d7eb1cc78e9b7b7fda432a08636cb09c58464b",
+    "image_sha256": "af2d08e80c38c57ebec2bab379d7eb1cc78e9b7b7fda432a08636cb09c58464b",
+    "path": "vendor/league/uri-interfaces/Contracts/DomainHostInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "38957a1887659c11b0e6bb6c9b808c2cc31e18b6b9608f25aa414127dd139f77",
+    "image_sha256": "38957a1887659c11b0e6bb6c9b808c2cc31e18b6b9608f25aa414127dd139f77",
+    "path": "vendor/league/uri-interfaces/Contracts/FragmentDirective.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "381768478e118b8d7155f67e10ae38574cd0255f759955fc51e29bf8ade637c0",
+    "image_sha256": "381768478e118b8d7155f67e10ae38574cd0255f759955fc51e29bf8ade637c0",
+    "path": "vendor/league/uri-interfaces/Contracts/FragmentInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f4d4bd484ab3d99f56a434b011e59c4c23d8983a6aaab6fa4d8a5d315ef50c06",
+    "image_sha256": "f4d4bd484ab3d99f56a434b011e59c4c23d8983a6aaab6fa4d8a5d315ef50c06",
+    "path": "vendor/league/uri-interfaces/Contracts/HostInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a06aca25bd75fc313bcdafbd8cda18b2216489512fc71b2965d64b5fe483ad56",
+    "image_sha256": "a06aca25bd75fc313bcdafbd8cda18b2216489512fc71b2965d64b5fe483ad56",
+    "path": "vendor/league/uri-interfaces/Contracts/IpHostInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ae76ac457af4c7ae8e7007d0d475be1d87c1b3825f0ccb7ac7d0d2b28356572b",
+    "image_sha256": "ae76ac457af4c7ae8e7007d0d475be1d87c1b3825f0ccb7ac7d0d2b28356572b",
+    "path": "vendor/league/uri-interfaces/Contracts/PathInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d023bbc5d9d0941671315e860ee48ce8a5089535b7417d661352104d784a5205",
+    "image_sha256": "d023bbc5d9d0941671315e860ee48ce8a5089535b7417d661352104d784a5205",
+    "path": "vendor/league/uri-interfaces/Contracts/PortInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5edd3e7a03d324dfd196643aff983063d115769559f978e4d54534e51c3fda2d",
+    "image_sha256": "5edd3e7a03d324dfd196643aff983063d115769559f978e4d54534e51c3fda2d",
+    "path": "vendor/league/uri-interfaces/Contracts/QueryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3ceace4097b5f8b3a7530e6976c0e80dac54de5af435397d7c3cf8ca73b2674b",
+    "image_sha256": "3ceace4097b5f8b3a7530e6976c0e80dac54de5af435397d7c3cf8ca73b2674b",
+    "path": "vendor/league/uri-interfaces/Contracts/SegmentedPathInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9de439580b2a0e872b2ac503ae5406242fc9f52cd6ec4cde688af57af8163c1e",
+    "image_sha256": "9de439580b2a0e872b2ac503ae5406242fc9f52cd6ec4cde688af57af8163c1e",
+    "path": "vendor/league/uri-interfaces/Contracts/Transformable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f04fdc010ade46c1b638b48bccad06b1bd4d019132df9884070f78494ac99444",
+    "image_sha256": "f04fdc010ade46c1b638b48bccad06b1bd4d019132df9884070f78494ac99444",
+    "path": "vendor/league/uri-interfaces/Contracts/UriAccess.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ef88d4544392a80a285cb1e694d45e8f54d23c483c8a47265cd5f79dd8fb3e1",
+    "image_sha256": "6ef88d4544392a80a285cb1e694d45e8f54d23c483c8a47265cd5f79dd8fb3e1",
+    "path": "vendor/league/uri-interfaces/Contracts/UriComponentInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3aa12dbde56dd228d50aeb7d113d8f4a2e0940609b24007e6a749238e81e6f2d",
+    "image_sha256": "3aa12dbde56dd228d50aeb7d113d8f4a2e0940609b24007e6a749238e81e6f2d",
+    "path": "vendor/league/uri-interfaces/Contracts/UriException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "afcd88226fa785f026c10fd3e7eb88571c793a85141e8e49f972f4f0621098dc",
+    "image_sha256": "afcd88226fa785f026c10fd3e7eb88571c793a85141e8e49f972f4f0621098dc",
+    "path": "vendor/league/uri-interfaces/Contracts/UriInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "056cddeca28847f8e86176a9ef578b6a5c1c358cd7e3c78174bc4dd34a6263fb",
+    "image_sha256": "056cddeca28847f8e86176a9ef578b6a5c1c358cd7e3c78174bc4dd34a6263fb",
+    "path": "vendor/league/uri-interfaces/Contracts/UserInfoInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2c36a7b603a196bdfa91bb50cc17298301a4ef697a8957c0ce0f769398205812",
+    "image_sha256": "2c36a7b603a196bdfa91bb50cc17298301a4ef697a8957c0ce0f769398205812",
+    "path": "vendor/league/uri-interfaces/Encoder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3d0a97425b66a464f0f9a97d9fcffda96afecfbe90bccf2c22a7fbed109f4a1b",
+    "image_sha256": "3d0a97425b66a464f0f9a97d9fcffda96afecfbe90bccf2c22a7fbed109f4a1b",
+    "path": "vendor/league/uri-interfaces/Exceptions/ConversionFailed.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "014b9d2313236a829f6f1796ae3b96f548045e2ff4beb8e82ef54a967d3f01fb",
+    "image_sha256": "014b9d2313236a829f6f1796ae3b96f548045e2ff4beb8e82ef54a967d3f01fb",
+    "path": "vendor/league/uri-interfaces/Exceptions/MissingFeature.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0446eda84b50871c5d2001772fe47c523873d21ffd64f63be5af2d7f46e7c355",
+    "image_sha256": "0446eda84b50871c5d2001772fe47c523873d21ffd64f63be5af2d7f46e7c355",
+    "path": "vendor/league/uri-interfaces/Exceptions/OffsetOutOfBounds.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0de905c2fc763937ebb57b5ed517590f96cb059792336227f23dab0c7110a19d",
+    "image_sha256": "0de905c2fc763937ebb57b5ed517590f96cb059792336227f23dab0c7110a19d",
+    "path": "vendor/league/uri-interfaces/Exceptions/SyntaxError.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fc539d58a9dccb242c34979e913d75d27b2167b708260a3a01bc293ff89cd4ac",
+    "image_sha256": "fc539d58a9dccb242c34979e913d75d27b2167b708260a3a01bc293ff89cd4ac",
+    "path": "vendor/league/uri-interfaces/FeatureDetection.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c82fbfce97a7d13ec9bf90ce995a4ffbe89059e549a4f2767a266bdfcfbb8649",
+    "image_sha256": "c82fbfce97a7d13ec9bf90ce995a4ffbe89059e549a4f2767a266bdfcfbb8649",
+    "path": "vendor/league/uri-interfaces/HostFormat.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6990f03aa8c682eed80dde2b05d690af5bf46ea8514acf705b63854438d4a4f4",
+    "image_sha256": "6990f03aa8c682eed80dde2b05d690af5bf46ea8514acf705b63854438d4a4f4",
+    "path": "vendor/league/uri-interfaces/HostRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2237b27e3e6b597abc65f90a047be3ce0a83ef55139be0f7fbde3250ab87d45c",
+    "image_sha256": "2237b27e3e6b597abc65f90a047be3ce0a83ef55139be0f7fbde3250ab87d45c",
+    "path": "vendor/league/uri-interfaces/HostType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "990998d22b0c44f34423bd54ad2659c2941f875cc7c5b5ac41510d5122b7edfc",
+    "image_sha256": "990998d22b0c44f34423bd54ad2659c2941f875cc7c5b5ac41510d5122b7edfc",
+    "path": "vendor/league/uri-interfaces/IPv4/BCMathCalculator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2c5372f253acc5498a58c0321cd0e508ff9a5225369ce3f34ed96018b25c3b00",
+    "image_sha256": "2c5372f253acc5498a58c0321cd0e508ff9a5225369ce3f34ed96018b25c3b00",
+    "path": "vendor/league/uri-interfaces/IPv4/Calculator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "97bc35b1136ba81d51585888daf8e32df324a6ddb127aca5fb0ab7528a3193e0",
+    "image_sha256": "97bc35b1136ba81d51585888daf8e32df324a6ddb127aca5fb0ab7528a3193e0",
+    "path": "vendor/league/uri-interfaces/IPv4/Converter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7c865d7d745b06034f92771d9b931e38ad594f290622d1dab72fb9c7d928b9e1",
+    "image_sha256": "7c865d7d745b06034f92771d9b931e38ad594f290622d1dab72fb9c7d928b9e1",
+    "path": "vendor/league/uri-interfaces/IPv4/GMPCalculator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "47b751f517a685fa51e5c75c11b908534d8cf6a15477156050b484457c163d4d",
+    "image_sha256": "47b751f517a685fa51e5c75c11b908534d8cf6a15477156050b484457c163d4d",
+    "path": "vendor/league/uri-interfaces/IPv4/NativeCalculator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e6f7ef030587411d3a5c2b1c5b5cb1aec8c12039e36c3848d7592dc06b2477df",
+    "image_sha256": "e6f7ef030587411d3a5c2b1c5b5cb1aec8c12039e36c3848d7592dc06b2477df",
+    "path": "vendor/league/uri-interfaces/IPv6/Converter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7fc7475f991d9340e53effd81024f5c25842c0c54c3d26249be2d1336d533659",
+    "image_sha256": "7fc7475f991d9340e53effd81024f5c25842c0c54c3d26249be2d1336d533659",
+    "path": "vendor/league/uri-interfaces/Idna/Converter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b6f77b6c2e3be1b571354f7d184b7ad91048c4cd3e536d479681e6e06a2636b2",
+    "image_sha256": "b6f77b6c2e3be1b571354f7d184b7ad91048c4cd3e536d479681e6e06a2636b2",
+    "path": "vendor/league/uri-interfaces/Idna/Error.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eed5204b12452b67664d791704076a6b84cc39576d66f9ae7f1658f14418c728",
+    "image_sha256": "eed5204b12452b67664d791704076a6b84cc39576d66f9ae7f1658f14418c728",
+    "path": "vendor/league/uri-interfaces/Idna/Option.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2364bb79224d906cd005b214d7051ddc5f158cd72534f41a3789b0d51ead463a",
+    "image_sha256": "2364bb79224d906cd005b214d7051ddc5f158cd72534f41a3789b0d51ead463a",
+    "path": "vendor/league/uri-interfaces/Idna/Result.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6342761e441f33b79023d95e437a42222b20b5da61ec9513d7d04e939f3e25d1",
+    "image_sha256": "6342761e441f33b79023d95e437a42222b20b5da61ec9513d7d04e939f3e25d1",
+    "path": "vendor/league/uri-interfaces/KeyValuePair/Converter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bb7f984073bf5083be5cd56d144bf3508181409ee6a866b51538725a3dd8ce24",
+    "image_sha256": "bb7f984073bf5083be5cd56d144bf3508181409ee6a866b51538725a3dd8ce24",
+    "path": "vendor/league/uri-interfaces/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6f28442a9221830fbb22efcdb8597193a871d47bc9a14084593ec5eae33c179a",
+    "image_sha256": "6f28442a9221830fbb22efcdb8597193a871d47bc9a14084593ec5eae33c179a",
+    "path": "vendor/league/uri-interfaces/QueryComposeMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3578428146218ce4395d1a96cb11a43ba04692e24dde69269b9fffd351f0f7ec",
+    "image_sha256": "3578428146218ce4395d1a96cb11a43ba04692e24dde69269b9fffd351f0f7ec",
+    "path": "vendor/league/uri-interfaces/QueryExtractMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c47f0cdb8a3bfe5848feba20494f5a33f8a3ad394e3371d4d8288af77a18a7f",
+    "image_sha256": "5c47f0cdb8a3bfe5848feba20494f5a33f8a3ad394e3371d4d8288af77a18a7f",
+    "path": "vendor/league/uri-interfaces/QueryString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e19ec4bb5b3d244cc7a04052ec962a34e9202d01ed7aaa45b98a586d5c1cc366",
+    "image_sha256": "e19ec4bb5b3d244cc7a04052ec962a34e9202d01ed7aaa45b98a586d5c1cc366",
+    "path": "vendor/league/uri-interfaces/StringCoercionMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8d1d1fc357bb577cd96330a59f52f194ddf3e7969bd1d4f3f369ca5cc38b8253",
+    "image_sha256": "8d1d1fc357bb577cd96330a59f52f194ddf3e7969bd1d4f3f369ca5cc38b8253",
+    "path": "vendor/league/uri-interfaces/UriComparisonMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "634466e1f8d298052fbb28deb100d9a116738b1bb8086be729a4c8f3d5f89605",
+    "image_sha256": "634466e1f8d298052fbb28deb100d9a116738b1bb8086be729a4c8f3d5f89605",
+    "path": "vendor/league/uri-interfaces/UriString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d0bcef76e5c78c76e62d831a08eb4fdf0d3f00876ce705339d5ef716b982d4fa",
+    "image_sha256": "d0bcef76e5c78c76e62d831a08eb4fdf0d3f00876ce705339d5ef716b982d4fa",
+    "path": "vendor/league/uri-interfaces/UrnComparisonMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d5c32c087eba609da61d4600c685f5a1ee936933477960c0399da46e1c09ffc1",
+    "image_sha256": "d5c32c087eba609da61d4600c685f5a1ee936933477960c0399da46e1c09ffc1",
+    "path": "vendor/league/uri-interfaces/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "59d6296419fb4ceb7f0801fe80959525c9b593cbb5be7788c6fc3026ef98e0e6",
+    "image_sha256": "59d6296419fb4ceb7f0801fe80959525c9b593cbb5be7788c6fc3026ef98e0e6",
+    "path": "vendor/league/uri/BaseUri.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb1a6918896493f93c3b96fdfba6275155f86410582dd0f64d532d0a0a166d44",
+    "image_sha256": "fb1a6918896493f93c3b96fdfba6275155f86410582dd0f64d532d0a0a166d44",
+    "path": "vendor/league/uri/Builder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e403b964ae4b8dce3019c5a3bdd27c1f7acefc16b702029e6f4086b5e3c4e1f7",
+    "image_sha256": "e403b964ae4b8dce3019c5a3bdd27c1f7acefc16b702029e6f4086b5e3c4e1f7",
+    "path": "vendor/league/uri/Http.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cc61cea67969671bcd4e790804e22c0dca8205c4914909d4a841b728ef11ff0d",
+    "image_sha256": "cc61cea67969671bcd4e790804e22c0dca8205c4914909d4a841b728ef11ff0d",
+    "path": "vendor/league/uri/HttpFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bb7f984073bf5083be5cd56d144bf3508181409ee6a866b51538725a3dd8ce24",
+    "image_sha256": "bb7f984073bf5083be5cd56d144bf3508181409ee6a866b51538725a3dd8ce24",
+    "path": "vendor/league/uri/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f25f013d77eabcdcd5870ee3abe7e983fbc97593289b148550e1f4e62b3a61a7",
+    "image_sha256": "f25f013d77eabcdcd5870ee3abe7e983fbc97593289b148550e1f4e62b3a61a7",
+    "path": "vendor/league/uri/SchemeType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cec9579b220c92711a410930fa3243c692119b76622b9d9841584414b5723d10",
+    "image_sha256": "cec9579b220c92711a410930fa3243c692119b76622b9d9841584414b5723d10",
+    "path": "vendor/league/uri/Uri.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7489292a9c493e52cdd4adb603cbd525a832b03b76a1271e72c1291686621955",
+    "image_sha256": "7489292a9c493e52cdd4adb603cbd525a832b03b76a1271e72c1291686621955",
+    "path": "vendor/league/uri/UriInfo.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b7858771505e2245ff0e8cf268f1c0da821a20a11955f2678e61d18f6714abc2",
+    "image_sha256": "b7858771505e2245ff0e8cf268f1c0da821a20a11955f2678e61d18f6714abc2",
+    "path": "vendor/league/uri/UriResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "060fcf8b5b667233d851d06e68ca10e3cc2245cf98c278d7a5a7de02b4197135",
+    "image_sha256": "060fcf8b5b667233d851d06e68ca10e3cc2245cf98c278d7a5a7de02b4197135",
+    "path": "vendor/league/uri/UriScheme.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8a4f39a96623f679de947c5149c053138df1e5759910c1264b85e91bce714629",
+    "image_sha256": "8a4f39a96623f679de947c5149c053138df1e5759910c1264b85e91bce714629",
+    "path": "vendor/league/uri/UriTemplate.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef7ee4ffc4ddf50387efba734915987d4d8c26f26ff8225ff680ae3a34dbfaf6",
+    "image_sha256": "ef7ee4ffc4ddf50387efba734915987d4d8c26f26ff8225ff680ae3a34dbfaf6",
+    "path": "vendor/league/uri/UriTemplate/Expression.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "26789916e265876e5bae9713f41f9c2cb6a36578f31c7f555027083b3ea92364",
+    "image_sha256": "26789916e265876e5bae9713f41f9c2cb6a36578f31c7f555027083b3ea92364",
+    "path": "vendor/league/uri/UriTemplate/Operator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "59eed5a8383436559a4b66a8d8cb2cf132ee4fc9ac679f87bc343c838ab47d66",
+    "image_sha256": "59eed5a8383436559a4b66a8d8cb2cf132ee4fc9ac679f87bc343c838ab47d66",
+    "path": "vendor/league/uri/UriTemplate/Template.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "42debdc4e24cf03c7d1c3df882e655797a44e7d15d539291a08de33286b7b6cb",
+    "image_sha256": "42debdc4e24cf03c7d1c3df882e655797a44e7d15d539291a08de33286b7b6cb",
+    "path": "vendor/league/uri/UriTemplate/TemplateCanNotBeExpanded.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d1f23c6161daf77f0efd3e453af4a6cdfab16bdd8e1bc7029b0c07b3d7776e9e",
+    "image_sha256": "d1f23c6161daf77f0efd3e453af4a6cdfab16bdd8e1bc7029b0c07b3d7776e9e",
+    "path": "vendor/league/uri/UriTemplate/VarSpecifier.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "856154538c18d52dd94b749e15beee449103ab44f53caf229108889b28efc88b",
+    "image_sha256": "856154538c18d52dd94b749e15beee449103ab44f53caf229108889b28efc88b",
+    "path": "vendor/league/uri/UriTemplate/VariableBag.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b21c5289114d0db7021312bcb5c9e2fcbb7bf91ff5b97f278cdac74997a634c4",
+    "image_sha256": "b21c5289114d0db7021312bcb5c9e2fcbb7bf91ff5b97f278cdac74997a634c4",
+    "path": "vendor/league/uri/Urn.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c7aff068a3c4c2d9a3390d5f0d78047ff5c9d983623399b77ef8b678acd176cc",
+    "image_sha256": "c7aff068a3c4c2d9a3390d5f0d78047ff5c9d983623399b77ef8b678acd176cc",
+    "path": "vendor/league/uri/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c31fbae044bf58ffd1a2603753f844f799adcb34e79f08aea4ae7da058192b94",
+    "image_sha256": "c31fbae044bf58ffd1a2603753f844f799adcb34e79f08aea4ae7da058192b94",
+    "path": "vendor/monolog/monolog/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3a351f8f434ff941f4946afb534f7df1185523638b311c22901631d8882f70e1",
+    "image_sha256": "3a351f8f434ff941f4946afb534f7df1185523638b311c22901631d8882f70e1",
+    "path": "vendor/monolog/monolog/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0e009e7005609b61a812de8998542013d1b9a37f5736693ccfe4c9fc326ac897",
+    "image_sha256": "0e009e7005609b61a812de8998542013d1b9a37f5736693ccfe4c9fc326ac897",
+    "path": "vendor/monolog/monolog/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b6df971c180a65adb5ddfea6ac5900960809bd3c93696123396dcf48631ccab1",
+    "image_sha256": "b6df971c180a65adb5ddfea6ac5900960809bd3c93696123396dcf48631ccab1",
+    "path": "vendor/monolog/monolog/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "30ec7ef9ef9c84f5e091a81e3f5e59c24b7a2251152f5c37408ebd670be0e84e",
+    "image_sha256": "30ec7ef9ef9c84f5e091a81e3f5e59c24b7a2251152f5c37408ebd670be0e84e",
+    "path": "vendor/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7d7ec88956b15a6d6b6f3a222d17397583d89541df14b1b0d0ab82d4aa1fd2b9",
+    "image_sha256": "7d7ec88956b15a6d6b6f3a222d17397583d89541df14b1b0d0ab82d4aa1fd2b9",
+    "path": "vendor/monolog/monolog/src/Monolog/Attribute/WithMonologChannel.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "59a279e374404e8db38afca8548201d8047956c49e8ebebade6ab99d8a221414",
+    "image_sha256": "59a279e374404e8db38afca8548201d8047956c49e8ebebade6ab99d8a221414",
+    "path": "vendor/monolog/monolog/src/Monolog/DateTimeImmutable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "421b7ae9e65a688ddadfc08d2dfb510084f74cbe0056cf6b0abb599d487002b1",
+    "image_sha256": "421b7ae9e65a688ddadfc08d2dfb510084f74cbe0056cf6b0abb599d487002b1",
+    "path": "vendor/monolog/monolog/src/Monolog/ErrorHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "461679045cddc93856d4aa6170704fe66094e9d0aadc652eeff41d0a8dc9c340",
+    "image_sha256": "461679045cddc93856d4aa6170704fe66094e9d0aadc652eeff41d0a8dc9c340",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/ChromePHPFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "58c0df26770468233d17cc0d598b0533f0024f9591f7fc0121c582923afc1187",
+    "image_sha256": "58c0df26770468233d17cc0d598b0533f0024f9591f7fc0121c582923afc1187",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/ElasticaFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ee0849c88faf512c611ef0ccecdb015891cc817235b4404b1432607b0c1c679b",
+    "image_sha256": "ee0849c88faf512c611ef0ccecdb015891cc817235b4404b1432607b0c1c679b",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/ElasticsearchFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d89cbd496e793f5b572e536dc81ab6d4dbd592e4ef0331df10098e51d04558a6",
+    "image_sha256": "d89cbd496e793f5b572e536dc81ab6d4dbd592e4ef0331df10098e51d04558a6",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/FlowdockFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e5fe3b2257732c2bdd08a31cb1dbc21211600152c6ce802d14657e2df053f38b",
+    "image_sha256": "e5fe3b2257732c2bdd08a31cb1dbc21211600152c6ce802d14657e2df053f38b",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/FluentdFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3f44f06fa6ae27011f95728d04dcf9a73671aa752693d39f25a779a94d7c3b0",
+    "image_sha256": "c3f44f06fa6ae27011f95728d04dcf9a73671aa752693d39f25a779a94d7c3b0",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/FormatterInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0fb0d21186f23742c12770a8c77d5025e00f2401803a3ae349cf41a6d550732a",
+    "image_sha256": "0fb0d21186f23742c12770a8c77d5025e00f2401803a3ae349cf41a6d550732a",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/GelfMessageFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4e8fcccbe55a563976ff49040ba0f3b1332716cd5f279d178f774350421f0c8f",
+    "image_sha256": "4e8fcccbe55a563976ff49040ba0f3b1332716cd5f279d178f774350421f0c8f",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/GoogleCloudLoggingFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "490c01b91fb71c6a2531054be96f01395295c1a2d9cfcab55e06efef170bf1b4",
+    "image_sha256": "490c01b91fb71c6a2531054be96f01395295c1a2d9cfcab55e06efef170bf1b4",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/HtmlFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cbdc47613c47761f199efad4a948320c17316147673359f7771baf23b02adebe",
+    "image_sha256": "cbdc47613c47761f199efad4a948320c17316147673359f7771baf23b02adebe",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/JsonFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "090d4517489f412e246a82a99135c03e944c0cbc8ed1804b93c5ff126d0bbc98",
+    "image_sha256": "090d4517489f412e246a82a99135c03e944c0cbc8ed1804b93c5ff126d0bbc98",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/LineFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eb41c1b207a8096f02cfb3a8b44bf9502c5ab54ac3f6cad814256f88629cb1d7",
+    "image_sha256": "eb41c1b207a8096f02cfb3a8b44bf9502c5ab54ac3f6cad814256f88629cb1d7",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/LogglyFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bf95b325e95ee4322a19711863628cfaa05e84170b52d611469b5f75be30de41",
+    "image_sha256": "bf95b325e95ee4322a19711863628cfaa05e84170b52d611469b5f75be30de41",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/LogmaticFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "40c84cee9d935f9606e67e8e236458f16423dfb6b7cb2355f3cb4f0c4b060890",
+    "image_sha256": "40c84cee9d935f9606e67e8e236458f16423dfb6b7cb2355f3cb4f0c4b060890",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/LogstashFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "954476e61bec24fa1cea19031bf2cb8e14dd52fe9e6151bc66ed9d26f5a96226",
+    "image_sha256": "954476e61bec24fa1cea19031bf2cb8e14dd52fe9e6151bc66ed9d26f5a96226",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/MongoDBFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8ee7fe2794cbf1c6d71370734f946263ffdea008d03ce4c2998d6aaded4746b",
+    "image_sha256": "d8ee7fe2794cbf1c6d71370734f946263ffdea008d03ce4c2998d6aaded4746b",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/NormalizerFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "18e35896a12c177156d1ee0e8201c6390dd07bb4c445e915b5ffe26e823b1039",
+    "image_sha256": "18e35896a12c177156d1ee0e8201c6390dd07bb4c445e915b5ffe26e823b1039",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/ScalarFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a3c891bf01ed3f0aae3a0f954361cdb9754f8d230d9ff97c7dec70fe555c1856",
+    "image_sha256": "a3c891bf01ed3f0aae3a0f954361cdb9754f8d230d9ff97c7dec70fe555c1856",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/SyslogFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c83c6bf597c1cae34b14557725c2bcfdd5002d5da7e13dfe146edf0e0107940",
+    "image_sha256": "1c83c6bf597c1cae34b14557725c2bcfdd5002d5da7e13dfe146edf0e0107940",
+    "path": "vendor/monolog/monolog/src/Monolog/Formatter/WildfireFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8a77b7a1f529ca85c6540b10cb6865effc65d0485b3164b8669ae1aa6f149fa",
+    "image_sha256": "d8a77b7a1f529ca85c6540b10cb6865effc65d0485b3164b8669ae1aa6f149fa",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/AbstractHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b0315f8119ae7512878303942669086d1439264f4c89d6e8c3ecc7e9ee302b14",
+    "image_sha256": "b0315f8119ae7512878303942669086d1439264f4c89d6e8c3ecc7e9ee302b14",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/AbstractProcessingHandler.php"
+  }
+]

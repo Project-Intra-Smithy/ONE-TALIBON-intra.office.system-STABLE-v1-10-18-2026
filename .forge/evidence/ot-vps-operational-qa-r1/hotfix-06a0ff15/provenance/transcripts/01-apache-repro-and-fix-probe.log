@@ -1,0 +1,14 @@
+Created At: 2026-11-29T01:04:04+08:00
+Completed At: 2026-11-29T01:04:17+08:00
+Command exited with code 0.
+
+Command output:
+=== 1. REPRODUCE PR83 FAILURE UNDER REAL APACHE ===
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":19,"mode":"default","ok":false,"exception_class":"ValueError","message":"First element must contain a non-empty program name","file":"/var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php","line":178}
+=== 2. VERIFY FIX UNDER REAL APACHE (DEFAULT, EXPLICIT, HOSTILE) ===
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":19,"mode":"default","ok":true,"broker_pid":25,"separate_pid":true,"backend_kind":"local_broker_v1","stage_read_close_ok":true}
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":20,"mode":"explicit_valid","ok":true,"broker_pid":30,"separate_pid":true,"backend_kind":"local_broker_v1"}
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":21,"mode":"hostile_path","ok":false,"exception_class":"App\\Domain\\Custody\\Exceptions\\CustodyViolationException","message":"Trusted CLI PHP executable path must be an absolute path.","file":"/var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php","line":412}
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":22,"mode":"hostile_shell","ok":false,"exception_class":"App\\Domain\\Custody\\Exceptions\\CustodyViolationException","message":"Configured executable is not a supported PHP CLI binary.","file":"/var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php","line":428}
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":23,"mode":"hostile_empty","ok":false,"exception_class":"App\\Domain\\Custody\\Exceptions\\CustodyViolationException","message":"Trusted CLI PHP executable path is empty or contains invalid characters.","file":"/var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php","line":401}
+{"sapi":"apache2handler","php_binary":"","php_bindir":"/usr/local/bin","apache_pid":19,"mode":"hostile_missing","ok":false,"exception_class":"App\\Domain\\Custody\\Exceptions\\CustodyViolationException","message":"Trusted CLI PHP executable does not exist or is not executable.","file":"/var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php","line":423}

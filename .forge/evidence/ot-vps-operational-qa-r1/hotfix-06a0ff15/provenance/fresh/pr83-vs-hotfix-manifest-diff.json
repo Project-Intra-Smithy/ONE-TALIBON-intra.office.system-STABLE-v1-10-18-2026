@@ -1,0 +1,55 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "hotfix_sha256": "a3a785b048e2391c8dae3204c8c61cec91f2803da01bda90b631a414c1317f0e",
+      "path": "app/Services/Custody/Broker/ProcessStorageBrokerClient.php",
+      "pr83_sha256": "2a5cfb8d22c7127465309f2dc1c8c3c927aae273ed814a5fea4004a0c424a46a"
+    },
+    {
+      "hotfix_sha256": "7935135ce6de2f553530668259802fb6b93ed45cbf728a44d9d15d89c94e8ea6",
+      "path": "config/legacy_custody.php",
+      "pr83_sha256": "7b7b50a804486218ac342c0ebf6d2c799fc71f37a73742ea23779d04ff817acd"
+    }
+  ],
+  "generated_subtrees_unchanged": {
+    "bin/": {
+      "all_equal_to_pr83": true,
+      "file_count": 1
+    },
+    "bootstrap/cache/": {
+      "all_equal_to_pr83": true,
+      "file_count": 3
+    },
+    "database/": {
+      "all_equal_to_pr83": true,
+      "file_count": 360
+    },
+    "public/build/": {
+      "all_equal_to_pr83": true,
+      "file_count": 134
+    },
+    "resources/": {
+      "all_equal_to_pr83": true,
+      "file_count": 413
+    },
+    "routes/": {
+      "all_equal_to_pr83": true,
+      "file_count": 3
+    },
+    "vendor/": {
+      "all_equal_to_pr83": true,
+      "file_count": 6642
+    }
+  },
+  "hotfix_file_count": 7989,
+  "hotfix_manifest_sha256": "0d89e4ae421c4a9d38ba36e01f04c5113cf47e9bf4ba2f9281a1a17d871749fd",
+  "hotfix_source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "hotfix_tree_sha": "737203688062c1cee79630180102432bd3542a81",
+  "pr83_file_count": 7989,
+  "pr83_manifest_sha256": "a51604a649bc87dabb38279037e225965cc5bd6e828eecc4fc196646f5c196ea",
+  "pr83_source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "pr83_tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "removed": [],
+  "unchanged_count": 7987
+}

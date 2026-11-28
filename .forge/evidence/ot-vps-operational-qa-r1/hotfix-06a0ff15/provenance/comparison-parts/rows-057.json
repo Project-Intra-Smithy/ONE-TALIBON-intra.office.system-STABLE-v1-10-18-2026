@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "11bb40e091c24109f441bc91ae1482e15a34813322d608a37f40454e4b820335",
+    "image_sha256": "11bb40e091c24109f441bc91ae1482e15a34813322d608a37f40454e4b820335",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/HaltCompiler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ebaf402904b2024e952cb246913750420ca5877511eff842c0c03e876d6a2111",
+    "image_sha256": "ebaf402904b2024e952cb246913750420ca5877511eff842c0c03e876d6a2111",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/If_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7499d7e6db37e2ec9f63312caa848959d153a40fb8354c15cec591870d75112d",
+    "image_sha256": "7499d7e6db37e2ec9f63312caa848959d153a40fb8354c15cec591870d75112d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/InlineHTML.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3751f84488830fcde0e71f147608848e3af0dd516e99f62998477b66123f1b81",
+    "image_sha256": "3751f84488830fcde0e71f147608848e3af0dd516e99f62998477b66123f1b81",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Interface_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "596174c16909c9e927f0960d65e9432055030ab6e324956cc2617c115721a4ac",
+    "image_sha256": "596174c16909c9e927f0960d65e9432055030ab6e324956cc2617c115721a4ac",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Label.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3cc21128ba727be07a34d6162f0468779c2cebf85970b2c31d5a32a9c8b225d6",
+    "image_sha256": "3cc21128ba727be07a34d6162f0468779c2cebf85970b2c31d5a32a9c8b225d6",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Namespace_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef02362ba47499142f771a3a84098530b10e0d5fd54b8da91bccfe5ffa28cdab",
+    "image_sha256": "ef02362ba47499142f771a3a84098530b10e0d5fd54b8da91bccfe5ffa28cdab",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Nop.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bd4b14ce323cf849da58960b62eac02cd248f1f9ef697a56d538b9483ec7eef7",
+    "image_sha256": "bd4b14ce323cf849da58960b62eac02cd248f1f9ef697a56d538b9483ec7eef7",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Property.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "946edaaf1e7fad8d0785f0c4b6e72507c7814ec3c5fbdd085dca71efc4f07f8d",
+    "image_sha256": "946edaaf1e7fad8d0785f0c4b6e72507c7814ec3c5fbdd085dca71efc4f07f8d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/PropertyProperty.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "73c88eb938ce2625811f095b3e542f2561dcc4215aca08f05a3cbdfbdcaa0f3d",
+    "image_sha256": "73c88eb938ce2625811f095b3e542f2561dcc4215aca08f05a3cbdfbdcaa0f3d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Return_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2a75bdb30c6b2c39735bebc21246dd63748d5f88290d15c474c408a12b2810d7",
+    "image_sha256": "2a75bdb30c6b2c39735bebc21246dd63748d5f88290d15c474c408a12b2810d7",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/StaticVar.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "834ff72a03fb6ac625e5a9ce0d0b115adf3644fcd685ab6680940c42e7d2a6e9",
+    "image_sha256": "834ff72a03fb6ac625e5a9ce0d0b115adf3644fcd685ab6680940c42e7d2a6e9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Static_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "982e58185b852490d5ba41f9a70adbad4c2dffcca3c07aa493ea68b345d251f2",
+    "image_sha256": "982e58185b852490d5ba41f9a70adbad4c2dffcca3c07aa493ea68b345d251f2",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Switch_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "147ab388f8439479b974d025a876907b5203078c28c8e81dd489c092cfdd8026",
+    "image_sha256": "147ab388f8439479b974d025a876907b5203078c28c8e81dd489c092cfdd8026",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUse.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "899f0ad5964c440c3d193b2761e112c630330eea1e7aa4c32883395be709e161",
+    "image_sha256": "899f0ad5964c440c3d193b2761e112c630330eea1e7aa4c32883395be709e161",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "56a40c5aaac95414d22255e5537f94806ff76d7b544d11921f30d1ba8a529aee",
+    "image_sha256": "56a40c5aaac95414d22255e5537f94806ff76d7b544d11921f30d1ba8a529aee",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation/Alias.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "189b04dde1ac4e47fa13234313317e75cebefe038919f0c021091c5a9fca2012",
+    "image_sha256": "189b04dde1ac4e47fa13234313317e75cebefe038919f0c021091c5a9fca2012",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation/Precedence.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5d0493e222a965495178fe8a8b88b85b009d29c25b28db35a523b3e31582f10e",
+    "image_sha256": "5d0493e222a965495178fe8a8b88b85b009d29c25b28db35a523b3e31582f10e",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Trait_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c54e9b8053816abc5824e676d41b2efd25f42cecb831d70988c7e0cce82e3de",
+    "image_sha256": "1c54e9b8053816abc5824e676d41b2efd25f42cecb831d70988c7e0cce82e3de",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TryCatch.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3082ae0bf6a7e82382a2c54a228ee377e049c585c46cce64df7761a26b43c639",
+    "image_sha256": "3082ae0bf6a7e82382a2c54a228ee377e049c585c46cce64df7761a26b43c639",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Unset_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cd23831251aeb23a92dff4194a79a5b7bb1f2771631ef2592fea1397e6eb9fa2",
+    "image_sha256": "cd23831251aeb23a92dff4194a79a5b7bb1f2771631ef2592fea1397e6eb9fa2",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/UseUse.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b8306106f1eb953a3e855e544aa510cb0d4da4838ee0394cb723180f1de39385",
+    "image_sha256": "b8306106f1eb953a3e855e544aa510cb0d4da4838ee0394cb723180f1de39385",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/Use_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "327130124087aae779da331846da494a95e2fa2ed1cdb07bbbb8f9bcb5edcabf",
+    "image_sha256": "327130124087aae779da331846da494a95e2fa2ed1cdb07bbbb8f9bcb5edcabf",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/While_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5633a4821f1d92f373e76bb8b47d799bf14d91cc4e13117e09580e88ab58d045",
+    "image_sha256": "5633a4821f1d92f373e76bb8b47d799bf14d91cc4e13117e09580e88ab58d045",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/UnionType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5869d3e22bd2d8fa0b8399c91ee316f74ddfc2e91a7cdf5d8071a2ce6a6a4a16",
+    "image_sha256": "5869d3e22bd2d8fa0b8399c91ee316f74ddfc2e91a7cdf5d8071a2ce6a6a4a16",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/UseItem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2031fa31e4698d611701a553ef46cff711b82a650b997cf57e6df95cee0a6b3b",
+    "image_sha256": "2031fa31e4698d611701a553ef46cff711b82a650b997cf57e6df95cee0a6b3b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/VarLikeIdentifier.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "530d8cabb35f674fa12c812f1f879943e1658e944975c7a14abac3de1fd6be12",
+    "image_sha256": "530d8cabb35f674fa12c812f1f879943e1658e944975c7a14abac3de1fd6be12",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/VariadicPlaceholder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5a9bbcfb2e85eb01d566d3eaf831029b066ced2679d98adabe8c8776b3a86ae",
+    "image_sha256": "b5a9bbcfb2e85eb01d566d3eaf831029b066ced2679d98adabe8c8776b3a86ae",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeAbstract.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ac5c06e19b3e75e192a3a701a60ccd4dc57d739b65029765b4f5944088f19cae",
+    "image_sha256": "ac5c06e19b3e75e192a3a701a60ccd4dc57d739b65029765b4f5944088f19cae",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeDumper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d937e66449205c8aac94ebbb2a45b3208e052f634c85e1dff7a467160febadfd",
+    "image_sha256": "d937e66449205c8aac94ebbb2a45b3208e052f634c85e1dff7a467160febadfd",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeFinder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9fac77e8ea2f056fd662d9a819d7f857fece2a108af35937981c007713984736",
+    "image_sha256": "9fac77e8ea2f056fd662d9a819d7f857fece2a108af35937981c007713984736",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeTraverser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "26a6379d56fe546a707c92287ee15284a29d398ba4f6042af19fbae165acfb87",
+    "image_sha256": "26a6379d56fe546a707c92287ee15284a29d398ba4f6042af19fbae165acfb87",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeTraverserInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8e851a8442287afa9ad7dbcf644d75f45dab8280efdd9fed8f346cf42578847a",
+    "image_sha256": "8e851a8442287afa9ad7dbcf644d75f45dab8280efdd9fed8f346cf42578847a",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "018df93e22741603c5558acf363b37c30b55dc27c2703e5854b84a2e3a081ffd",
+    "image_sha256": "018df93e22741603c5558acf363b37c30b55dc27c2703e5854b84a2e3a081ffd",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CloningVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3ae3c2e1939e5e10c63a42c192169a6fd46485a2aa67c045b1dac24f002d2bfd",
+    "image_sha256": "3ae3c2e1939e5e10c63a42c192169a6fd46485a2aa67c045b1dac24f002d2bfd",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/CommentAnnotatingVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "60e7a2f53a7dc2931334de50218b6431e8a646d824fd629fe415241e46106e88",
+    "image_sha256": "60e7a2f53a7dc2931334de50218b6431e8a646d824fd629fe415241e46106e88",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FindingVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4df0cbf759e6822616278c2adec5afecba4771a8e6721f67a0902975105a2d4c",
+    "image_sha256": "4df0cbf759e6822616278c2adec5afecba4771a8e6721f67a0902975105a2d4c",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/FirstFindingVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "591e6e4d62294119deeed035dd08ac5c1f3bed95de5add728f55d907ad3548d5",
+    "image_sha256": "591e6e4d62294119deeed035dd08ac5c1f3bed95de5add728f55d907ad3548d5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NameResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "63720759ca7f378c83636627e7db24fb11795c0dd18ff49f91b0a19cedd156af",
+    "image_sha256": "63720759ca7f378c83636627e7db24fb11795c0dd18ff49f91b0a19cedd156af",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/NodeConnectingVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8661e95d4bdae96b7c0163fd27040e50f34232785198b6c3605a2ecd93aa517b",
+    "image_sha256": "8661e95d4bdae96b7c0163fd27040e50f34232785198b6c3605a2ecd93aa517b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitor/ParentConnectingVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eca428fcb22637ba5cdd172eecd2ec98bdc2267b259f1cef114cddf4594d5eb7",
+    "image_sha256": "eca428fcb22637ba5cdd172eecd2ec98bdc2267b259f1cef114cddf4594d5eb7",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NodeVisitorAbstract.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1bd7d9e6f51a9fe774e6024645df4ac14cac698f1fb3f1c97b47925a070890bb",
+    "image_sha256": "1bd7d9e6f51a9fe774e6024645df4ac14cac698f1fb3f1c97b47925a070890bb",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Parser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6fc95f0a0e51e85d8b83be0c668a86df1599da50f13237ec77c293e6304eafa9",
+    "image_sha256": "6fc95f0a0e51e85d8b83be0c668a86df1599da50f13237ec77c293e6304eafa9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Parser/Php7.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a5260342021e2d9079b56aa5313b77042a5f2e431b9edd49d0a5a7997dbae1b3",
+    "image_sha256": "a5260342021e2d9079b56aa5313b77042a5f2e431b9edd49d0a5a7997dbae1b3",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Parser/Php8.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5ab97806498a2f580e0e52f2251ff93fe884695654432408dec9679999d3b3df",
+    "image_sha256": "5ab97806498a2f580e0e52f2251ff93fe884695654432408dec9679999d3b3df",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ParserAbstract.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d2b3816a6707af2bb918f553170b2b480849a76b367b48a41b39635752d135b6",
+    "image_sha256": "d2b3816a6707af2bb918f553170b2b480849a76b367b48a41b39635752d135b6",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ParserFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "86d2acc2619dbbab0e62149b43f264ba9e804bbc520f02a53073d9960ec1c7f9",
+    "image_sha256": "86d2acc2619dbbab0e62149b43f264ba9e804bbc520f02a53073d9960ec1c7f9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/PhpVersion.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "95627ed06bb89660934498a2890033040af8b74e70a182ef59c315d07979aa57",
+    "image_sha256": "95627ed06bb89660934498a2890033040af8b74e70a182ef59c315d07979aa57",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/PrettyPrinter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "073b8be8748703300ba83a6ca89a179861bec894ce824df311834b7541b18c2d",
+    "image_sha256": "073b8be8748703300ba83a6ca89a179861bec894ce824df311834b7541b18c2d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/PrettyPrinter/Standard.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ecf86a1f2f67a959f1298a3529f64d726f06d00adb373732daee279f5658058",
+    "image_sha256": "6ecf86a1f2f67a959f1298a3529f64d726f06d00adb373732daee279f5658058",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/PrettyPrinterAbstract.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "674df1e06ae2be80f5e60df6cbdacb34ce362035664d033cf8bfa106121d6f59",
+    "image_sha256": "674df1e06ae2be80f5e60df6cbdacb34ce362035664d033cf8bfa106121d6f59",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Token.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74083e705700d25d140ea74b0cf3973c2198bfbdd94a5376a38f915dd4a2d59b",
+    "image_sha256": "74083e705700d25d140ea74b0cf3973c2198bfbdd94a5376a38f915dd4a2d59b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/compatibility_tokens.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "90c8b018f3de7647f2584e2ffd5e5d5d6e14771b3d1091ffb59096968a904f71",
+    "image_sha256": "90c8b018f3de7647f2584e2ffd5e5d5d6e14771b3d1091ffb59096968a904f71",
+    "path": "vendor/nunomaduro/termwind/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "92f8384843757a18e5406032b1f3c2405a3da88db3c74551b8ae3ab0f5d4b49f",
+    "image_sha256": "92f8384843757a18e5406032b1f3c2405a3da88db3c74551b8ae3ab0f5d4b49f",
+    "path": "vendor/nunomaduro/termwind/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "91c10c59b10f68f6e9daf88d6fb3f2238c0d5f3db54ec02d1c199be0286d7c06",
+    "image_sha256": "91c10c59b10f68f6e9daf88d6fb3f2238c0d5f3db54ec02d1c199be0286d7c06",
+    "path": "vendor/nunomaduro/termwind/playground.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "72f425348abc63c83a98dd2435f82ea45125b45e8cc35c6a6cb7afd2714f7de8",
+    "image_sha256": "72f425348abc63c83a98dd2435f82ea45125b45e8cc35c6a6cb7afd2714f7de8",
+    "path": "vendor/nunomaduro/termwind/src/Actions/StyleToMethod.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3cfdf70e3685cf8b785a4b9b2012d9d9e9e6c73b493968618fd2b22c0dbdb5f3",
+    "image_sha256": "3cfdf70e3685cf8b785a4b9b2012d9d9e9e6c73b493968618fd2b22c0dbdb5f3",
+    "path": "vendor/nunomaduro/termwind/src/Components/Anchor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a611ac8e76e4c982a340a5a01bcd5170c32de138383d6fe4308bb240f21fc6ba",
+    "image_sha256": "a611ac8e76e4c982a340a5a01bcd5170c32de138383d6fe4308bb240f21fc6ba",
+    "path": "vendor/nunomaduro/termwind/src/Components/BreakLine.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b2df60e7b9971acb58ccb01b0ea1892b726b19ea958c6d0ef1cc47291f813228",
+    "image_sha256": "b2df60e7b9971acb58ccb01b0ea1892b726b19ea958c6d0ef1cc47291f813228",
+    "path": "vendor/nunomaduro/termwind/src/Components/Dd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "56e19395e31e0fbbc7b597ff0cdde9c964828aafc6e9cc4e9a66ccdc74550318",
+    "image_sha256": "56e19395e31e0fbbc7b597ff0cdde9c964828aafc6e9cc4e9a66ccdc74550318",
+    "path": "vendor/nunomaduro/termwind/src/Components/Div.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d5e8ceb64fc371b3720b16748e156f3c47aff0d60fb08bf18f0318bf1102c83",
+    "image_sha256": "9d5e8ceb64fc371b3720b16748e156f3c47aff0d60fb08bf18f0318bf1102c83",
+    "path": "vendor/nunomaduro/termwind/src/Components/Dl.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "37a342facef057c3a7c820b49489c8d4394eb9b3e294d40ba03eceaf8d482af1",
+    "image_sha256": "37a342facef057c3a7c820b49489c8d4394eb9b3e294d40ba03eceaf8d482af1",
+    "path": "vendor/nunomaduro/termwind/src/Components/Dt.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9591f10df2101dd867a21b3994e4e11edacd649f953ab191022173797bb5a6f0",
+    "image_sha256": "9591f10df2101dd867a21b3994e4e11edacd649f953ab191022173797bb5a6f0",
+    "path": "vendor/nunomaduro/termwind/src/Components/Element.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "caffa7056625b98a025a5eb833617b33a4bde020edd1eecc97b04bf46d92bfcc",
+    "image_sha256": "caffa7056625b98a025a5eb833617b33a4bde020edd1eecc97b04bf46d92bfcc",
+    "path": "vendor/nunomaduro/termwind/src/Components/Hr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8b99626f3762c108f9408be3468ccb23d1f1847a3e567143dce64dea7ce03560",
+    "image_sha256": "8b99626f3762c108f9408be3468ccb23d1f1847a3e567143dce64dea7ce03560",
+    "path": "vendor/nunomaduro/termwind/src/Components/Li.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3547dc5635174b732290a9b3e8ddd8e66c13f60e9220ca4d45bbccc77351c87",
+    "image_sha256": "c3547dc5635174b732290a9b3e8ddd8e66c13f60e9220ca4d45bbccc77351c87",
+    "path": "vendor/nunomaduro/termwind/src/Components/Ol.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dbf2cef0ccbe81a323e8bf88fc4f87ede262df6e4d91007bb421e786db908a99",
+    "image_sha256": "dbf2cef0ccbe81a323e8bf88fc4f87ede262df6e4d91007bb421e786db908a99",
+    "path": "vendor/nunomaduro/termwind/src/Components/Paragraph.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "66451e9155242e6ddf36ef3b1068ef9c537fe9575884d17b8c9fff0660bdb6ba",
+    "image_sha256": "66451e9155242e6ddf36ef3b1068ef9c537fe9575884d17b8c9fff0660bdb6ba",
+    "path": "vendor/nunomaduro/termwind/src/Components/Raw.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f0a71b242d201622b6491549c595591a28ebec9869da36033e191c29ca828f09",
+    "image_sha256": "f0a71b242d201622b6491549c595591a28ebec9869da36033e191c29ca828f09",
+    "path": "vendor/nunomaduro/termwind/src/Components/Span.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c475a35d1c0b741e111eceec3bfef0e9ddebef612005010eb3cd8c274fdfd8db",
+    "image_sha256": "c475a35d1c0b741e111eceec3bfef0e9ddebef612005010eb3cd8c274fdfd8db",
+    "path": "vendor/nunomaduro/termwind/src/Components/Ul.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "41c11c2882b6e9d6f236cc5eba4815eb44d78335aaee207c58f7515144840b9b",
+    "image_sha256": "41c11c2882b6e9d6f236cc5eba4815eb44d78335aaee207c58f7515144840b9b",
+    "path": "vendor/nunomaduro/termwind/src/Enums/Color.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a66c4e3417063879929c74f1829fc1223bb3e98200d5a0d076a4bb64b0db67f3",
+    "image_sha256": "a66c4e3417063879929c74f1829fc1223bb3e98200d5a0d076a4bb64b0db67f3",
+    "path": "vendor/nunomaduro/termwind/src/Exceptions/ColorNotFound.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a4e8681f19e524cb2b14621c874e43f45506236439febdbf225f9ef041f1fcda",
+    "image_sha256": "a4e8681f19e524cb2b14621c874e43f45506236439febdbf225f9ef041f1fcda",
+    "path": "vendor/nunomaduro/termwind/src/Exceptions/InvalidChild.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7eca2ba92f587634bb11e996230c74383c0f5d3f23b92cadf80ae93af83dfa27",
+    "image_sha256": "7eca2ba92f587634bb11e996230c74383c0f5d3f23b92cadf80ae93af83dfa27",
+    "path": "vendor/nunomaduro/termwind/src/Exceptions/InvalidColor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8f3cdf836211d8d26c1496373129bdab9b340c127bfa9aceddfd1b7e02c392ee",
+    "image_sha256": "8f3cdf836211d8d26c1496373129bdab9b340c127bfa9aceddfd1b7e02c392ee",
+    "path": "vendor/nunomaduro/termwind/src/Exceptions/InvalidStyle.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "968d68fa723ca7b11218f6f1389cb3a65f53dcc1ecd28924dc662acd93fd2053",
+    "image_sha256": "968d68fa723ca7b11218f6f1389cb3a65f53dcc1ecd28924dc662acd93fd2053",
+    "path": "vendor/nunomaduro/termwind/src/Exceptions/StyleNotFound.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "211730f0c2316e6eed107a9523efcf48da5b3413431899947c7c22bfbc3b538f",
+    "image_sha256": "211730f0c2316e6eed107a9523efcf48da5b3413431899947c7c22bfbc3b538f",
+    "path": "vendor/nunomaduro/termwind/src/Functions.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "207a9964f57de689f6c73c5decd2c20d0f2fee4704ac5614c0f48d1b82ebcd5d",
+    "image_sha256": "207a9964f57de689f6c73c5decd2c20d0f2fee4704ac5614c0f48d1b82ebcd5d",
+    "path": "vendor/nunomaduro/termwind/src/Helpers/QuestionHelper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "39a97ce8b53b29dcd82e2ea10eced089ade72d5fb55712d62706b39e2426a6cb",
+    "image_sha256": "39a97ce8b53b29dcd82e2ea10eced089ade72d5fb55712d62706b39e2426a6cb",
+    "path": "vendor/nunomaduro/termwind/src/Html/CodeRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d0a925868873634e4aa0e935d5c12c3eaec5f7157e796ebaf610cb3aedb75f09",
+    "image_sha256": "d0a925868873634e4aa0e935d5c12c3eaec5f7157e796ebaf610cb3aedb75f09",
+    "path": "vendor/nunomaduro/termwind/src/Html/InheritStyles.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f48ca03ecb0ffb82e628ba2736141dd56bde630d771b8a8a91fbcddcf789859",
+    "image_sha256": "3f48ca03ecb0ffb82e628ba2736141dd56bde630d771b8a8a91fbcddcf789859",
+    "path": "vendor/nunomaduro/termwind/src/Html/PreRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "81943a54bdacdc2f8693dafda8e8ddbc2862786acc644cad6d68523ceab91d47",
+    "image_sha256": "81943a54bdacdc2f8693dafda8e8ddbc2862786acc644cad6d68523ceab91d47",
+    "path": "vendor/nunomaduro/termwind/src/Html/TableRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f1c9c4540cbb153981ebd633517efb3c820e0319a733053fb5a26dbd744ed3e4",
+    "image_sha256": "f1c9c4540cbb153981ebd633517efb3c820e0319a733053fb5a26dbd744ed3e4",
+    "path": "vendor/nunomaduro/termwind/src/HtmlRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4b657dbf3c95aa72e7bf9e81a92e40f6759837a466c8b447de710ccb0fbd3361",
+    "image_sha256": "4b657dbf3c95aa72e7bf9e81a92e40f6759837a466c8b447de710ccb0fbd3361",
+    "path": "vendor/nunomaduro/termwind/src/Laravel/TermwindServiceProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "300d87aecc3dc13eae9df1df9dac0cb5d28b609098523ff8cfb8f63535f07a91",
+    "image_sha256": "300d87aecc3dc13eae9df1df9dac0cb5d28b609098523ff8cfb8f63535f07a91",
+    "path": "vendor/nunomaduro/termwind/src/Question.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9a1d3b631599b8e167bd0faec36ccccafd2d9cc2c48b3c2d5da32c27f27f7261",
+    "image_sha256": "9a1d3b631599b8e167bd0faec36ccccafd2d9cc2c48b3c2d5da32c27f27f7261",
+    "path": "vendor/nunomaduro/termwind/src/Repositories/Styles.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2c512d25498dfe0cac99f90cc31b527797d5d6db5acbe2ca99235a2c54ed8122",
+    "image_sha256": "2c512d25498dfe0cac99f90cc31b527797d5d6db5acbe2ca99235a2c54ed8122",
+    "path": "vendor/nunomaduro/termwind/src/Terminal.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5e371b2f7948635963e665c73e0962e2a974f186d20b4600b3957c8b33e69f0a",
+    "image_sha256": "5e371b2f7948635963e665c73e0962e2a974f186d20b4600b3957c8b33e69f0a",
+    "path": "vendor/nunomaduro/termwind/src/Termwind.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5d7e6236763a76037804a4bbfa50eed9e8e900f4af7440ac18aa8db6ee2fc64a",
+    "image_sha256": "5d7e6236763a76037804a4bbfa50eed9e8e900f4af7440ac18aa8db6ee2fc64a",
+    "path": "vendor/nunomaduro/termwind/src/ValueObjects/Node.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "11d6fe4993ba33b03f2f64733f8065f3eaaa8088ba2b3709e52ea1d65c5e89de",
+    "image_sha256": "11d6fe4993ba33b03f2f64733f8065f3eaaa8088ba2b3709e52ea1d65c5e89de",
+    "path": "vendor/nunomaduro/termwind/src/ValueObjects/Style.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5ae012db05aa61a4b00763e28a7ff78d3042c33d7e6656f28ed4d7221cbced8a",
+    "image_sha256": "5ae012db05aa61a4b00763e28a7ff78d3042c33d7e6656f28ed4d7221cbced8a",
+    "path": "vendor/nunomaduro/termwind/src/ValueObjects/Styles.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d175ac2e6bc71c13117ea49cc2c3be95284690dc07cc7fc441c6538c280641fd",
+    "image_sha256": "d175ac2e6bc71c13117ea49cc2c3be95284690dc07cc7fc441c6538c280641fd",
+    "path": "vendor/paragonie/constant_time_encoding/LICENSE.txt"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "76f804fb8b5c0d114dab5fb8047da0593822283b6023882278b9e58fc3506803",
+    "image_sha256": "76f804fb8b5c0d114dab5fb8047da0593822283b6023882278b9e58fc3506803",
+    "path": "vendor/paragonie/constant_time_encoding/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fdd3047e3c8fabd57bb599be2c4f9c60231036a48b930d2ef36b89ce7dbb0df8",
+    "image_sha256": "fdd3047e3c8fabd57bb599be2c4f9c60231036a48b930d2ef36b89ce7dbb0df8",
+    "path": "vendor/paragonie/constant_time_encoding/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "be5e581e7772bb2708de934af8692b7611082748478bb294bcf35eb7bd6fba7b",
+    "image_sha256": "be5e581e7772bb2708de934af8692b7611082748478bb294bcf35eb7bd6fba7b",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base32.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "32efc37e4fc295fa6fd3b09500c929ced048dd008889247cda3888f69af26d35",
+    "image_sha256": "32efc37e4fc295fa6fd3b09500c929ced048dd008889247cda3888f69af26d35",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base32Hex.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b701e83d1996f5e437f67506a226ba8723370c915eaca11d651bfb15ac217eb6",
+    "image_sha256": "b701e83d1996f5e437f67506a226ba8723370c915eaca11d651bfb15ac217eb6",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base64.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cf15dd168d943f67966de03252300f43abceed3633e79db5308d61feaa36a961",
+    "image_sha256": "cf15dd168d943f67966de03252300f43abceed3633e79db5308d61feaa36a961",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base64DotSlash.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4dff84a34984e41c0a551e1527c9ad9d329434360c237c4076bb4aea67873261",
+    "image_sha256": "4dff84a34984e41c0a551e1527c9ad9d329434360c237c4076bb4aea67873261",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base64DotSlashOrdered.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3b09f50e324d12a18e619136c430d2b718c5822c99c3985262ae6343455a7632",
+    "image_sha256": "3b09f50e324d12a18e619136c430d2b718c5822c99c3985262ae6343455a7632",
+    "path": "vendor/paragonie/constant_time_encoding/src/Base64UrlSafe.php"
+  }
+]

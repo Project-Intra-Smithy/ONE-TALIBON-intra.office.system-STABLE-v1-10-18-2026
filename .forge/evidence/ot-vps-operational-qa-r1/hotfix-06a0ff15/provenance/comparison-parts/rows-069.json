@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "35a0fb1bdc52e7ec20f4974012d3480b5135408d219fe4048d9515ce60a3f3c3",
+    "image_sha256": "35a0fb1bdc52e7ec20f4974012d3480b5135408d219fe4048d9515ce60a3f3c3",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseHasCookie.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "88a2a8aa1b5fa78bc539c7fc737a7d6d72f7d0c3881e1f9f8667f3dfec631d28",
+    "image_sha256": "88a2a8aa1b5fa78bc539c7fc737a7d6d72f7d0c3881e1f9f8667f3dfec631d28",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseHasHeader.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "375675718b52a48cadf4113da40e5e276ba58232395053a87a6cf8648afc1659",
+    "image_sha256": "375675718b52a48cadf4113da40e5e276ba58232395053a87a6cf8648afc1659",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseHeaderLocationSame.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ffd9c86f6e8c3956f510530153058fe39fa8b147e777d9bec75be66b8bb03883",
+    "image_sha256": "ffd9c86f6e8c3956f510530153058fe39fa8b147e777d9bec75be66b8bb03883",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseHeaderSame.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f1611f928f6bc80f1c8c6443d30e8be09c6a9cf9726805da803504243195493a",
+    "image_sha256": "f1611f928f6bc80f1c8c6443d30e8be09c6a9cf9726805da803504243195493a",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseIsRedirected.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6bce983427ed130d8cddb11d943ed60f31e4758d7e019f6bcefc58f2ca0b024d",
+    "image_sha256": "6bce983427ed130d8cddb11d943ed60f31e4758d7e019f6bcefc58f2ca0b024d",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseIsSuccessful.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c49083b7971b500020dbb4ac902b90288f8a130be330d052a5467d46d5f133d0",
+    "image_sha256": "c49083b7971b500020dbb4ac902b90288f8a130be330d052a5467d46d5f133d0",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseIsUnprocessable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4062f87e8e10176717fa6a319e720aa5251267040c6a31c963444b8ca7076bc4",
+    "image_sha256": "4062f87e8e10176717fa6a319e720aa5251267040c6a31c963444b8ca7076bc4",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/ResponseStatusCodeSame.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d5072e26697cf5836ec9364af38fa33a257a9072d9845d099a0eadff1a0b1240",
+    "image_sha256": "d5072e26697cf5836ec9364af38fa33a257a9072d9845d099a0eadff1a0b1240",
+    "path": "vendor/symfony/http-foundation/Test/Constraint/SessionHasFlashMessage.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "34e17076fd2be19d1bc46704e270123f74a53c74a3827144a1a28c75c5a07952",
+    "image_sha256": "34e17076fd2be19d1bc46704e270123f74a53c74a3827144a1a28c75c5a07952",
+    "path": "vendor/symfony/http-foundation/UriSigner.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ec5934ac02887b25f8e2cc2aec21ccb750acc40d8b807c6c2c5bd40cac386021",
+    "image_sha256": "ec5934ac02887b25f8e2cc2aec21ccb750acc40d8b807c6c2c5bd40cac386021",
+    "path": "vendor/symfony/http-foundation/UrlHelper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "483c2c5b0827df87d45d0e3a0ad3c2261ed4a544123336926f8e01228170971d",
+    "image_sha256": "483c2c5b0827df87d45d0e3a0ad3c2261ed4a544123336926f8e01228170971d",
+    "path": "vendor/symfony/http-foundation/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4dc61a1a8ec07529bb2fc68c9c940d946e6a67c25f5e64872a39945f09c632c0",
+    "image_sha256": "4dc61a1a8ec07529bb2fc68c9c940d946e6a67c25f5e64872a39945f09c632c0",
+    "path": "vendor/symfony/http-kernel/Attribute/AsController.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "666f152f0e366b0d7146ed1b15e0c07bd7abfa6a05a345488e0a7da96107727b",
+    "image_sha256": "666f152f0e366b0d7146ed1b15e0c07bd7abfa6a05a345488e0a7da96107727b",
+    "path": "vendor/symfony/http-kernel/Attribute/AsTargetedValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b979153bbf061d3dd92b4dfc6bda857784f50e075a48671679f022f17c9242a9",
+    "image_sha256": "b979153bbf061d3dd92b4dfc6bda857784f50e075a48671679f022f17c9242a9",
+    "path": "vendor/symfony/http-kernel/Attribute/Cache.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cd197889f691fe597f6b12284f58a387e84718621f74e17b3d5bf71c5c809a66",
+    "image_sha256": "cd197889f691fe597f6b12284f58a387e84718621f74e17b3d5bf71c5c809a66",
+    "path": "vendor/symfony/http-kernel/Attribute/IsSignatureValid.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8daa3b7358cb2cab6e0f99b13d7bbc8382104ff4282be18c384744d2f6173dfe",
+    "image_sha256": "8daa3b7358cb2cab6e0f99b13d7bbc8382104ff4282be18c384744d2f6173dfe",
+    "path": "vendor/symfony/http-kernel/Attribute/MapDateTime.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "64b44e68a2429b9ec68fd9ef5ebf9a90ad21e0ef8fdab8e18b93765f874ac0c2",
+    "image_sha256": "64b44e68a2429b9ec68fd9ef5ebf9a90ad21e0ef8fdab8e18b93765f874ac0c2",
+    "path": "vendor/symfony/http-kernel/Attribute/MapQueryParameter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "68ca75c2c49bc0ffeb664da73a8fc5df1d801cb639eb6e1259a929c25d387b57",
+    "image_sha256": "68ca75c2c49bc0ffeb664da73a8fc5df1d801cb639eb6e1259a929c25d387b57",
+    "path": "vendor/symfony/http-kernel/Attribute/MapQueryString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "17c5fb899111ba436221321c109f6dca9636e91f47c8c19142a21f256828f083",
+    "image_sha256": "17c5fb899111ba436221321c109f6dca9636e91f47c8c19142a21f256828f083",
+    "path": "vendor/symfony/http-kernel/Attribute/MapRequestHeader.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "efc7d202ea149ad176130c572568fbf838e536bce32a30e9244a68f9bbf999e0",
+    "image_sha256": "efc7d202ea149ad176130c572568fbf838e536bce32a30e9244a68f9bbf999e0",
+    "path": "vendor/symfony/http-kernel/Attribute/MapRequestPayload.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "484455a8a8b4a45e8f6ec903563c32479e58d4a9a0cdfb29e04ed125147ad456",
+    "image_sha256": "484455a8a8b4a45e8f6ec903563c32479e58d4a9a0cdfb29e04ed125147ad456",
+    "path": "vendor/symfony/http-kernel/Attribute/MapUploadedFile.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aa64abfa1d4b160f682b998e8416409fad1a00f019f831347dd9523fc290684b",
+    "image_sha256": "aa64abfa1d4b160f682b998e8416409fad1a00f019f831347dd9523fc290684b",
+    "path": "vendor/symfony/http-kernel/Attribute/RateLimit.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "463c35783ba59a305c9dc56d38f6b76bcaef95be4054e69f9de6ab66a9bf72ab",
+    "image_sha256": "463c35783ba59a305c9dc56d38f6b76bcaef95be4054e69f9de6ab66a9bf72ab",
+    "path": "vendor/symfony/http-kernel/Attribute/Serialize.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e1cdd912421da04d7e5e2d4de3730aaaa6036cc57b3719757439ccb3256a11d",
+    "image_sha256": "6e1cdd912421da04d7e5e2d4de3730aaaa6036cc57b3719757439ccb3256a11d",
+    "path": "vendor/symfony/http-kernel/Attribute/ValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "874a64dabaafb51013262d78c5438cae351693950d7553521ef3d3220b1657c6",
+    "image_sha256": "874a64dabaafb51013262d78c5438cae351693950d7553521ef3d3220b1657c6",
+    "path": "vendor/symfony/http-kernel/Attribute/WithHttpStatus.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aaeaacfdaa27558dbb69bdf95a8dceba1805d1223d73ded27f8c42c8cea08c0f",
+    "image_sha256": "aaeaacfdaa27558dbb69bdf95a8dceba1805d1223d73ded27f8c42c8cea08c0f",
+    "path": "vendor/symfony/http-kernel/Attribute/WithLogLevel.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "23fd3c7d4810839c0a9ac5c844e80c12ec9d9028db50622d9c110aeee594bbc9",
+    "image_sha256": "23fd3c7d4810839c0a9ac5c844e80c12ec9d9028db50622d9c110aeee594bbc9",
+    "path": "vendor/symfony/http-kernel/Bundle/AbstractBundle.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "78733cd251f8f33ac3493c0894f8d2e6f7c6ec7236f1e13910c1fa18534ba861",
+    "image_sha256": "78733cd251f8f33ac3493c0894f8d2e6f7c6ec7236f1e13910c1fa18534ba861",
+    "path": "vendor/symfony/http-kernel/Bundle/Bundle.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3434c72bdb64a997231dd45e6b363e3ca0f5eb785855792d479a78cd00b2af6f",
+    "image_sha256": "3434c72bdb64a997231dd45e6b363e3ca0f5eb785855792d479a78cd00b2af6f",
+    "path": "vendor/symfony/http-kernel/Bundle/BundleAdapter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a0833899b7e2819fc1c00b263e988b55f33628cf2a48dc2b44ab6f6ac3fa4700",
+    "image_sha256": "a0833899b7e2819fc1c00b263e988b55f33628cf2a48dc2b44ab6f6ac3fa4700",
+    "path": "vendor/symfony/http-kernel/Bundle/BundleInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "581b2adb592ba5640b7412d2272f71798cce4dfdf19cf88d4eb456057ed4caa1",
+    "image_sha256": "581b2adb592ba5640b7412d2272f71798cce4dfdf19cf88d4eb456057ed4caa1",
+    "path": "vendor/symfony/http-kernel/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "55003cfde6d85cfd61dd5ce4a3d87bc13172d14ae5e37d9bc0a0b683bdd58301",
+    "image_sha256": "55003cfde6d85cfd61dd5ce4a3d87bc13172d14ae5e37d9bc0a0b683bdd58301",
+    "path": "vendor/symfony/http-kernel/CacheClearer/CacheClearerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b1c06da5bf89edee9fae7f3a801e05a9c22bb98074e135f816e5ae3d79504aaa",
+    "image_sha256": "b1c06da5bf89edee9fae7f3a801e05a9c22bb98074e135f816e5ae3d79504aaa",
+    "path": "vendor/symfony/http-kernel/CacheClearer/ChainCacheClearer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7880e78d650501f0c552265bf607118fc0264b14cc32b694235ea29901bb85c5",
+    "image_sha256": "7880e78d650501f0c552265bf607118fc0264b14cc32b694235ea29901bb85c5",
+    "path": "vendor/symfony/http-kernel/CacheClearer/Psr6CacheClearer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d6f8628438ccc7830ebb9bd4aa289b10091de5077ada7049110f8d61b82145a2",
+    "image_sha256": "d6f8628438ccc7830ebb9bd4aa289b10091de5077ada7049110f8d61b82145a2",
+    "path": "vendor/symfony/http-kernel/CacheWarmer/CacheWarmer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bb5507387afc1380196b73d55d03aa1bd395fd044bf4a8a73447eddc9b4209da",
+    "image_sha256": "bb5507387afc1380196b73d55d03aa1bd395fd044bf4a8a73447eddc9b4209da",
+    "path": "vendor/symfony/http-kernel/CacheWarmer/CacheWarmerAggregate.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "48f629a4dfa6ffb2e0f100c95b142944461f3663f00aea26c709c03e8bc0ce1f",
+    "image_sha256": "48f629a4dfa6ffb2e0f100c95b142944461f3663f00aea26c709c03e8bc0ce1f",
+    "path": "vendor/symfony/http-kernel/CacheWarmer/CacheWarmerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "681ca8a327881a362d23650fa7cad4030fac0adaa637ed95ba2276f6ed38df83",
+    "image_sha256": "681ca8a327881a362d23650fa7cad4030fac0adaa637ed95ba2276f6ed38df83",
+    "path": "vendor/symfony/http-kernel/CacheWarmer/WarmableInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d327eb8a76508b44af77257bd1d4ccbd7eb42705af9c62670605aee49e234579",
+    "image_sha256": "d327eb8a76508b44af77257bd1d4ccbd7eb42705af9c62670605aee49e234579",
+    "path": "vendor/symfony/http-kernel/Config/FileLocator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cc8513e6906ffa695dae092a0877cd25ca15aeecb7964facd97ffea8354d715d",
+    "image_sha256": "cc8513e6906ffa695dae092a0877cd25ca15aeecb7964facd97ffea8354d715d",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4ac830360535e4bfcd130e7942b932772b279ed4f72c7cdb984eaf1e44670d1f",
+    "image_sha256": "4ac830360535e4bfcd130e7942b932772b279ed4f72c7cdb984eaf1e44670d1f",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/BackedEnumValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "84dfa4315b2dd5675d2276db6de65281200ff57a66f5262d6dc4e89bdffd132d",
+    "image_sha256": "84dfa4315b2dd5675d2276db6de65281200ff57a66f5262d6dc4e89bdffd132d",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/DateTimeValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1753d04a9728935e85d1ac9d747b47a41c187217b134c9daa102bec7ce790f10",
+    "image_sha256": "1753d04a9728935e85d1ac9d747b47a41c187217b134c9daa102bec7ce790f10",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/DefaultValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "53607cde66739a44c0f80f59c5f41203e0b75ad2dc7770bcede0ebded7bb4067",
+    "image_sha256": "53607cde66739a44c0f80f59c5f41203e0b75ad2dc7770bcede0ebded7bb4067",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/NotTaggedControllerValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "33fe313b1f00cea26667393200692eda00b8c39ccb1db2fe0ebb1c7848531d36",
+    "image_sha256": "33fe313b1f00cea26667393200692eda00b8c39ccb1db2fe0ebb1c7848531d36",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/QueryParameterValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f0841a2912b7d38be215e270068d3082bf0b71a30f026a6836cf49654d1275d",
+    "image_sha256": "5f0841a2912b7d38be215e270068d3082bf0b71a30f026a6836cf49654d1275d",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestAttributeValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0f169c89426732fd9dcdacc0e00ae1fe4879d2d347c7f3b299c49d520b90cc63",
+    "image_sha256": "0f169c89426732fd9dcdacc0e00ae1fe4879d2d347c7f3b299c49d520b90cc63",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestHeaderValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5e8c461401534f6b7ecbc1733e1cdb0473a536ee7f0872fcb9dff83d1d2e292d",
+    "image_sha256": "5e8c461401534f6b7ecbc1733e1cdb0473a536ee7f0872fcb9dff83d1d2e292d",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestPayloadValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed7fd1535a134fa50370eb4eaf2d966f5b5e370935c1d3737c94399f7ed1b5fd",
+    "image_sha256": "ed7fd1535a134fa50370eb4eaf2d966f5b5e370935c1d3737c94399f7ed1b5fd",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8605abe331d0f5c30f3d09afcaaf9d5ff238a7ae82a21c7606e89f315561f91a",
+    "image_sha256": "8605abe331d0f5c30f3d09afcaaf9d5ff238a7ae82a21c7606e89f315561f91a",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/ServiceValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9789bb19ac91de4e8bf18bc2eb77ac2a358b0b098764766775c21fd1275bc4a5",
+    "image_sha256": "9789bb19ac91de4e8bf18bc2eb77ac2a358b0b098764766775c21fd1275bc4a5",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/SessionValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "27f55c591dc6a3371db972b2661916c14a0b163e6ce7442d3a92854e90096e2e",
+    "image_sha256": "27f55c591dc6a3371db972b2661916c14a0b163e6ce7442d3a92854e90096e2e",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/TraceableValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2989be32ef73af23e14e74397fce9d12d46c1bf9351b7ebc634cf76bba354dcf",
+    "image_sha256": "2989be32ef73af23e14e74397fce9d12d46c1bf9351b7ebc634cf76bba354dcf",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/UidValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8cf7591416511df06defab4b3839ca841e1c4885271b9ae28e15734d58cd168",
+    "image_sha256": "c8cf7591416511df06defab4b3839ca841e1c4885271b9ae28e15734d58cd168",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolver/VariadicValueResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b3edce557480e86d7d5f7d50b1550ff2e962a767c5ea0cf6a902e21e3562965f",
+    "image_sha256": "b3edce557480e86d7d5f7d50b1550ff2e962a767c5ea0cf6a902e21e3562965f",
+    "path": "vendor/symfony/http-kernel/Controller/ArgumentResolverInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "95075847783217d9921d145fba44b2468283f70d108f460e1fa69e23b832b3bc",
+    "image_sha256": "95075847783217d9921d145fba44b2468283f70d108f460e1fa69e23b832b3bc",
+    "path": "vendor/symfony/http-kernel/Controller/ContainerControllerResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "69a50ab59aa1e6cbab5aeeffd12dfd24325171234a17182e94032ba83d61ba85",
+    "image_sha256": "69a50ab59aa1e6cbab5aeeffd12dfd24325171234a17182e94032ba83d61ba85",
+    "path": "vendor/symfony/http-kernel/Controller/ControllerReference.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef2c7df4c7bb4198eb003d9484661081c3e6e3362934f05e8be6a19b13b07642",
+    "image_sha256": "ef2c7df4c7bb4198eb003d9484661081c3e6e3362934f05e8be6a19b13b07642",
+    "path": "vendor/symfony/http-kernel/Controller/ControllerResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ecf347b8807ee385bc7c0148622b3c627436aaf1fc730aa8e21752d01be480df",
+    "image_sha256": "ecf347b8807ee385bc7c0148622b3c627436aaf1fc730aa8e21752d01be480df",
+    "path": "vendor/symfony/http-kernel/Controller/ControllerResolverInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d46defc6738ae7828a08846efaf067a4641f51749af47eb413f8c8107e7fb4da",
+    "image_sha256": "d46defc6738ae7828a08846efaf067a4641f51749af47eb413f8c8107e7fb4da",
+    "path": "vendor/symfony/http-kernel/Controller/ErrorController.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3c3a5a8ff2ec905d076e33b5a1d35d5234171a37f85b814aad03748f7978a26",
+    "image_sha256": "c3c3a5a8ff2ec905d076e33b5a1d35d5234171a37f85b814aad03748f7978a26",
+    "path": "vendor/symfony/http-kernel/Controller/TraceableArgumentResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "79758a1208f384848323ae11d232c0e347e28391a08fa34a19c77d022429b209",
+    "image_sha256": "79758a1208f384848323ae11d232c0e347e28391a08fa34a19c77d022429b209",
+    "path": "vendor/symfony/http-kernel/Controller/TraceableControllerResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3987f8bf98f4303c08c8adb19326464888d675f9fee6dfe5d8fec0343622055f",
+    "image_sha256": "3987f8bf98f4303c08c8adb19326464888d675f9fee6dfe5d8fec0343622055f",
+    "path": "vendor/symfony/http-kernel/Controller/ValueResolverInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a55e3683bb464bd457a004eb3327fcf4764e3d205d16754bd49e679240ab2b80",
+    "image_sha256": "a55e3683bb464bd457a004eb3327fcf4764e3d205d16754bd49e679240ab2b80",
+    "path": "vendor/symfony/http-kernel/ControllerMetadata/ArgumentMetadata.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6feee7d592ded11314b051c99db67cab562d8e3c99f45f966ddf7c84586ace20",
+    "image_sha256": "6feee7d592ded11314b051c99db67cab562d8e3c99f45f966ddf7c84586ace20",
+    "path": "vendor/symfony/http-kernel/ControllerMetadata/ArgumentMetadataFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3b55975c928695c3ee3ecb8efbc65775f3255787b83caca93791448d32f34b7b",
+    "image_sha256": "3b55975c928695c3ee3ecb8efbc65775f3255787b83caca93791448d32f34b7b",
+    "path": "vendor/symfony/http-kernel/ControllerMetadata/ArgumentMetadataFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5a6c8ee25baa07bfd4c65a77e0f281901b143158697dc55698b7b90ce2bf0289",
+    "image_sha256": "5a6c8ee25baa07bfd4c65a77e0f281901b143158697dc55698b7b90ce2bf0289",
+    "path": "vendor/symfony/http-kernel/DataCollector/AjaxDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b6ab271e64eb1ce1c75767a41575c667e536ad4c6cf2a4b5adeaeb183d741770",
+    "image_sha256": "b6ab271e64eb1ce1c75767a41575c667e536ad4c6cf2a4b5adeaeb183d741770",
+    "path": "vendor/symfony/http-kernel/DataCollector/ConfigDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f28e9dc3d0ca91fb99687b1d32286ce1bf540f1e282ffd2303c81b9883db6aad",
+    "image_sha256": "f28e9dc3d0ca91fb99687b1d32286ce1bf540f1e282ffd2303c81b9883db6aad",
+    "path": "vendor/symfony/http-kernel/DataCollector/DataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "592888fe4cd9f41391559c20b2338ef4fe41e3ab1473e8afa9bd0f55ba458aae",
+    "image_sha256": "592888fe4cd9f41391559c20b2338ef4fe41e3ab1473e8afa9bd0f55ba458aae",
+    "path": "vendor/symfony/http-kernel/DataCollector/DataCollectorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "546d3a55e6219aec44d6b25ddb516bf536b8444db5c44ec2139037cdad263abd",
+    "image_sha256": "546d3a55e6219aec44d6b25ddb516bf536b8444db5c44ec2139037cdad263abd",
+    "path": "vendor/symfony/http-kernel/DataCollector/DumpDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "26ad33052e2549e44223d7becf089a6f233d3476f274ab7ef0faca53037846a1",
+    "image_sha256": "26ad33052e2549e44223d7becf089a6f233d3476f274ab7ef0faca53037846a1",
+    "path": "vendor/symfony/http-kernel/DataCollector/EventDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f3d36ca847b9da9c70c19760c0d95a852619859b907a7b5977af983aaf56937e",
+    "image_sha256": "f3d36ca847b9da9c70c19760c0d95a852619859b907a7b5977af983aaf56937e",
+    "path": "vendor/symfony/http-kernel/DataCollector/ExceptionDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d9de78e370cbffd69e3462ec91bce7183dd6be1142b2f1d1f3bde905efcce996",
+    "image_sha256": "d9de78e370cbffd69e3462ec91bce7183dd6be1142b2f1d1f3bde905efcce996",
+    "path": "vendor/symfony/http-kernel/DataCollector/LateDataCollectorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1827b8af319764d513f37c6d1755fbb5fd04f2c39e6ddd99daa92f19406eb122",
+    "image_sha256": "1827b8af319764d513f37c6d1755fbb5fd04f2c39e6ddd99daa92f19406eb122",
+    "path": "vendor/symfony/http-kernel/DataCollector/LoggerDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0014d81725751d1a061521092d01c53cd27cf350bada936fe6137df2ab662bae",
+    "image_sha256": "0014d81725751d1a061521092d01c53cd27cf350bada936fe6137df2ab662bae",
+    "path": "vendor/symfony/http-kernel/DataCollector/MemoryDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1fb60d3d4edb633fcd2d6576b17a01bd5c36ffc263ff6e380a78ac1b4babc346",
+    "image_sha256": "1fb60d3d4edb633fcd2d6576b17a01bd5c36ffc263ff6e380a78ac1b4babc346",
+    "path": "vendor/symfony/http-kernel/DataCollector/RequestDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d67c436cd0ef061334558eaeade9dd58ef085cb9965cdaa48b3a0be9494bb409",
+    "image_sha256": "d67c436cd0ef061334558eaeade9dd58ef085cb9965cdaa48b3a0be9494bb409",
+    "path": "vendor/symfony/http-kernel/DataCollector/RouterDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "593bd57c09c4225d6a23e349aa85473317a961f24da6a76b6fe5332a664797f5",
+    "image_sha256": "593bd57c09c4225d6a23e349aa85473317a961f24da6a76b6fe5332a664797f5",
+    "path": "vendor/symfony/http-kernel/DataCollector/TimeDataCollector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bc328fe94bcb57ef0848f1873129ff9bdf5087db82bdb6dedf82b5fb3599f5f4",
+    "image_sha256": "bc328fe94bcb57ef0848f1873129ff9bdf5087db82bdb6dedf82b5fb3599f5f4",
+    "path": "vendor/symfony/http-kernel/Debug/ErrorHandlerConfigurator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4bd3173054996e9e6004c3f3cb008fc102adcdad122807f529da7f53fbd080eb",
+    "image_sha256": "4bd3173054996e9e6004c3f3cb008fc102adcdad122807f529da7f53fbd080eb",
+    "path": "vendor/symfony/http-kernel/Debug/TraceableEventDispatcher.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4bdd7a71eaf01468a335c130f9e42f4c49df345ea6a152d498a83a28685fb101",
+    "image_sha256": "4bdd7a71eaf01468a335c130f9e42f4c49df345ea6a152d498a83a28685fb101",
+    "path": "vendor/symfony/http-kernel/Debug/VirtualRequestStack.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dc21fa9e970412f904537e9e25c7dda6d93ed6a233462376c4ce12ac6dd86939",
+    "image_sha256": "dc21fa9e970412f904537e9e25c7dda6d93ed6a233462376c4ce12ac6dd86939",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ConfigurableExtension.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "96a28cdd8703f1ecf0ffa16c13b04fd886c68b8bd1df17973a484c63c853691d",
+    "image_sha256": "96a28cdd8703f1ecf0ffa16c13b04fd886c68b8bd1df17973a484c63c853691d",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ControllerArgumentValueResolverPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3549c9d6c85493944fc1516b0e6fffb3f9d5da0d9aeb1ea5f47476ac04e1d141",
+    "image_sha256": "3549c9d6c85493944fc1516b0e6fffb3f9d5da0d9aeb1ea5f47476ac04e1d141",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ControllerAttributesListenerPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c940132cf222117bc16eb892e79394d08fe6ba77e3ec3e1f633eef99c77a6f97",
+    "image_sha256": "c940132cf222117bc16eb892e79394d08fe6ba77e3ec3e1f633eef99c77a6f97",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/Extension.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "882aceb463843b128382cadde58bd206c54d3324636487c4a79309830795bff7",
+    "image_sha256": "882aceb463843b128382cadde58bd206c54d3324636487c4a79309830795bff7",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/FragmentRendererPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d97c8b8f8e96ec4fc171a4ec0e94222d5609cbc3ade2d323b53a0882a4282e62",
+    "image_sha256": "d97c8b8f8e96ec4fc171a4ec0e94222d5609cbc3ade2d323b53a0882a4282e62",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/LazyLoadingFragmentHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "76e541c88b32e58b7cdceb0c6bd0f2c80c38dd110d488ba23a1857c5c2f912e1",
+    "image_sha256": "76e541c88b32e58b7cdceb0c6bd0f2c80c38dd110d488ba23a1857c5c2f912e1",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/LoggerPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ad2b868cfa658d58938a45548af3d8bf2a76f98ca2fc2d175f44036ea9cc385",
+    "image_sha256": "6ad2b868cfa658d58938a45548af3d8bf2a76f98ca2fc2d175f44036ea9cc385",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/MergeExtensionConfigurationPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9aa45f955f9424eff32a0feedd3c1085933541082919d5dabe868eb7c570bb53",
+    "image_sha256": "9aa45f955f9424eff32a0feedd3c1085933541082919d5dabe868eb7c570bb53",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/RegisterControllerArgumentLocatorsPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9845377bff7b047ad4dd61904c0817716a75e8c2605c88172fbf82a8fca299c6",
+    "image_sha256": "9845377bff7b047ad4dd61904c0817716a75e8c2605c88172fbf82a8fca299c6",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/RegisterLocaleAwareServicesPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bebc53b35921a83d836e2d1fd71e56d47d42c62d6161e741f94651a921e561bc",
+    "image_sha256": "bebc53b35921a83d836e2d1fd71e56d47d42c62d6161e741f94651a921e561bc",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/RemoveEmptyControllerArgumentLocatorsPass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f254e3446ab17a5e8ded7a9115982ee2c5c4477debbe40b25abd8007ae1117d7",
+    "image_sha256": "f254e3446ab17a5e8ded7a9115982ee2c5c4477debbe40b25abd8007ae1117d7",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ResettableServicePass.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c6d7fb4aa1c384044f98200c8a7c70756f42396bc3469ef71d7b867ba676c883",
+    "image_sha256": "c6d7fb4aa1c384044f98200c8a7c70756f42396bc3469ef71d7b867ba676c883",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ServicesResetter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d01b56cfd52e72f9fdb47c640108caad0cfece1f922c3e16b5dfb665cb1cd782",
+    "image_sha256": "d01b56cfd52e72f9fdb47c640108caad0cfece1f922c3e16b5dfb665cb1cd782",
+    "path": "vendor/symfony/http-kernel/DependencyInjection/ServicesResetterInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "37b95710444de29713b1df4e64ed9aa122a481591b1fa6f95866b55830966147",
+    "image_sha256": "37b95710444de29713b1df4e64ed9aa122a481591b1fa6f95866b55830966147",
+    "path": "vendor/symfony/http-kernel/Event/ControllerArgumentsEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1fe9948341c677f4eb77be84d705ba09eb35a6b34f77b4de8c87f931f464dbc8",
+    "image_sha256": "1fe9948341c677f4eb77be84d705ba09eb35a6b34f77b4de8c87f931f464dbc8",
+    "path": "vendor/symfony/http-kernel/Event/ControllerArgumentsMetadata.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "04fc5a3c967b560ae2baa851f539e5e75f7347cbec31b9d5d465a69bcefecdd6",
+    "image_sha256": "04fc5a3c967b560ae2baa851f539e5e75f7347cbec31b9d5d465a69bcefecdd6",
+    "path": "vendor/symfony/http-kernel/Event/ControllerAttributeEvent.php"
+  }
+]

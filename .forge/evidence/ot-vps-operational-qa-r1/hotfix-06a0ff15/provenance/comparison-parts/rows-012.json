@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "48be84d1cfcfec621ca90659a7d3fcd0aefb0fd0f03bcd2293111ffaff4e2ee7",
+    "image_sha256": "48be84d1cfcfec621ca90659a7d3fcd0aefb0fd0f03bcd2293111ffaff4e2ee7",
+    "path": "resources/js/components/ui/UiPanelHeader.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "62f9e5b428f0860e06780c7afb30350951e30d92dde3cd6457689f0bbcac5dcf",
+    "image_sha256": "62f9e5b428f0860e06780c7afb30350951e30d92dde3cd6457689f0bbcac5dcf",
+    "path": "resources/js/components/ui/UiScrollArea.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a6e9f51303566ad80ef89eba2562408cb82036d3ee289adee6f37aac5b454874",
+    "image_sha256": "a6e9f51303566ad80ef89eba2562408cb82036d3ee289adee6f37aac5b454874",
+    "path": "resources/js/components/ui/index.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8378e420386270bda41a585b35c5656f666c8ba72fb99eff6bb4a19f610b246f",
+    "image_sha256": "8378e420386270bda41a585b35c5656f666c8ba72fb99eff6bb4a19f610b246f",
+    "path": "resources/js/components/ui/ui-system.css"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bb28a71f0833daabc557370ebbac11d4ba3d5829a03ffaf08f94cea69258dff3",
+    "image_sha256": "bb28a71f0833daabc557370ebbac11d4ba3d5829a03ffaf08f94cea69258dff3",
+    "path": "resources/js/components/work-queue/StaffWorkloadTable.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a657fb57ae9597d32b8c4deffd3f6fcdd09213c1278e860c788010edc3ec0b27",
+    "image_sha256": "a657fb57ae9597d32b8c4deffd3f6fcdd09213c1278e860c788010edc3ec0b27",
+    "path": "resources/js/components/work-queue/WorkItemList.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1ffb2a09953179c286dffd488ce95770f8b4d4669633b0bfee6c01d78d5eff8f",
+    "image_sha256": "1ffb2a09953179c286dffd488ce95770f8b4d4669633b0bfee6c01d78d5eff8f",
+    "path": "resources/js/components/work-queue/WorkOverview.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4f8873a6b3209d9f9b468487f3d81c69f3fa018ea7d6e47cccd6ed4d68095114",
+    "image_sha256": "4f8873a6b3209d9f9b468487f3d81c69f3fa018ea7d6e47cccd6ed4d68095114",
+    "path": "resources/js/components/work-queue/WorkScopeTabs.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4e8ba803bbd8bdf668e08958bc5ac070375ff6dbe8b1cac50d6cfee424dfefdd",
+    "image_sha256": "4e8ba803bbd8bdf668e08958bc5ac070375ff6dbe8b1cac50d6cfee424dfefdd",
+    "path": "resources/js/components/work-queue/presentation.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "71e2f12d68c4e5b35cb71c4f52e8273c8cb9434c1ab1f3d82ecd5cd1dbeb9cb7",
+    "image_sha256": "71e2f12d68c4e5b35cb71c4f52e8273c8cb9434c1ab1f3d82ecd5cd1dbeb9cb7",
+    "path": "resources/js/components/work-queue/types.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a98d16907fe793f420c8bdf026fbb1b34e5687e9c57c7da345f3102296866a5e",
+    "image_sha256": "a98d16907fe793f420c8bdf026fbb1b34e5687e9c57c7da345f3102296866a5e",
+    "path": "resources/js/components/workflow/RelatedWorkPanel.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e75c7b8f4abc281f0ffa303f3d872e36e454178402552fe103f60cccc34fee65",
+    "image_sha256": "e75c7b8f4abc281f0ffa303f3d872e36e454178402552fe103f60cccc34fee65",
+    "path": "resources/js/data/municipal/accountingIntegrationData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aeb21ff831fd74bfcdf90ffcb840991258628ac8ced8488f51f52738b165a00d",
+    "image_sha256": "aeb21ff831fd74bfcdf90ffcb840991258628ac8ced8488f51f52738b165a00d",
+    "path": "resources/js/data/municipal/announcements.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "941e7edfa385cfdac4e7e63000f07cefd33f06b6966bcb690644918d5f81f8f6",
+    "image_sha256": "941e7edfa385cfdac4e7e63000f07cefd33f06b6966bcb690644918d5f81f8f6",
+    "path": "resources/js/data/municipal/assetPropertyData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a0b7b4201ab2e9ab8c5fb7053ab8b6f5ec7c4fbf76773feba0a7f0e450ef394e",
+    "image_sha256": "a0b7b4201ab2e9ab8c5fb7053ab8b6f5ec7c4fbf76773feba0a7f0e450ef394e",
+    "path": "resources/js/data/municipal/budgetMonitoringData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d35f7ff39a4285389e2c59acd8dce02659cd3502e2d6d9b28d14da757895b313",
+    "image_sha256": "d35f7ff39a4285389e2c59acd8dce02659cd3502e2d6d9b28d14da757895b313",
+    "path": "resources/js/data/municipal/buildingPermitData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c37e2a5a2af80bbc9d97a014ca8d7662a57247c9f3a6ac3ed97a7b1909ee0d55",
+    "image_sha256": "c37e2a5a2af80bbc9d97a014ca8d7662a57247c9f3a6ac3ed97a7b1909ee0d55",
+    "path": "resources/js/data/municipal/businessPermitData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a01e1d117774e5ced473909fcfcedf41b94ccf79119ab988df64b25491f9293c",
+    "image_sha256": "a01e1d117774e5ced473909fcfcedf41b94ccf79119ab988df64b25491f9293c",
+    "path": "resources/js/data/municipal/cbmsDashboardData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fbabe98db8af349daa43be1ce4471c5f5ff92da899ffd1759007112bcd8cc855",
+    "image_sha256": "fbabe98db8af349daa43be1ce4471c5f5ff92da899ffd1759007112bcd8cc855",
+    "path": "resources/js/data/municipal/citizenActionData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e7fadc6c17e14addb037908661a1318324db8fea5ffd6d0d92bdf9cf6e0965e1",
+    "image_sha256": "e7fadc6c17e14addb037908661a1318324db8fea5ffd6d0d92bdf9cf6e0965e1",
+    "path": "resources/js/data/municipal/dashboard.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c2714a4abf624191129493f3dcc1b7110f009b850f18367cc9cc89bccc76dd16",
+    "image_sha256": "c2714a4abf624191129493f3dcc1b7110f009b850f18367cc9cc89bccc76dd16",
+    "path": "resources/js/data/municipal/dashboardActivity.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1e42a470838887e6989f3bef503452533e4b45a57c5a77cdda7993a8b03bf9b4",
+    "image_sha256": "1e42a470838887e6989f3bef503452533e4b45a57c5a77cdda7993a8b03bf9b4",
+    "path": "resources/js/data/municipal/dashboardAnnouncements.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b12c8eef295d971b408208a72b003b9dedf90f708c88062a72d2161c7d1979a9",
+    "image_sha256": "b12c8eef295d971b408208a72b003b9dedf90f708c88062a72d2161c7d1979a9",
+    "path": "resources/js/data/municipal/dashboardCorrespondence.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f2ada22ab8de6c4fd7104c1fe35f2d3fa3b298c6fce0ae471d374f48b2586c5b",
+    "image_sha256": "f2ada22ab8de6c4fd7104c1fe35f2d3fa3b298c6fce0ae471d374f48b2586c5b",
+    "path": "resources/js/data/municipal/dashboardDeadlines.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef29738343d5c83cb9cb10897e8b609522202b2b765db8182c1632a03425380b",
+    "image_sha256": "ef29738343d5c83cb9cb10897e8b609522202b2b765db8182c1632a03425380b",
+    "path": "resources/js/data/municipal/dashboardDocuments.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0f0e349d081200f960fb765a3dbf32b34c43744c81b1f5e2eaa59f9fb557b025",
+    "image_sha256": "0f0e349d081200f960fb765a3dbf32b34c43744c81b1f5e2eaa59f9fb557b025",
+    "path": "resources/js/data/municipal/dashboardMeetings.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bef2df8fc2c1156bfdccdbc55f851332fc32f50615993ab363f4a542efcd3e00",
+    "image_sha256": "bef2df8fc2c1156bfdccdbc55f851332fc32f50615993ab363f4a542efcd3e00",
+    "path": "resources/js/data/municipal/dashboardPlanning.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1075f24cbf9f8e0af5cca6e04c1efe1a98d7b837caeb4ca6a9cffb959efaa097",
+    "image_sha256": "1075f24cbf9f8e0af5cca6e04c1efe1a98d7b837caeb4ca6a9cffb959efaa097",
+    "path": "resources/js/data/municipal/dashboardProjects.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c9358acbeda2741d6fa2b8b5c3ed4c63e2c253a499d9600912f1c8f38953c73a",
+    "image_sha256": "c9358acbeda2741d6fa2b8b5c3ed4c63e2c253a499d9600912f1c8f38953c73a",
+    "path": "resources/js/data/municipal/dashboardScope.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "af224e5a45cc806983bf862f03e92d534974d5ac806a0b7d8185b7ea55daba8d",
+    "image_sha256": "af224e5a45cc806983bf862f03e92d534974d5ac806a0b7d8185b7ea55daba8d",
+    "path": "resources/js/data/municipal/departments.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8e7970045005b4f5ba35236322f5c2819f194944dc9ef281ac2afe5490c3f07e",
+    "image_sha256": "8e7970045005b4f5ba35236322f5c2819f194944dc9ef281ac2afe5490c3f07e",
+    "path": "resources/js/data/municipal/destinationOverviewCatalog.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "68283a70ad212e2434345d55513cbbef21b2106631d5d2ba77f9dd26c832813f",
+    "image_sha256": "68283a70ad212e2434345d55513cbbef21b2106631d5d2ba77f9dd26c832813f",
+    "path": "resources/js/data/municipal/futureSystemPrototypeData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6882a4b566d0502234eeed1cba42491bfce37fcf2631d02369f69501d7e6a758",
+    "image_sha256": "6882a4b566d0502234eeed1cba42491bfce37fcf2631d02369f69501d7e6a758",
+    "path": "resources/js/data/municipal/gadAnalyticsData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4d709c6710ae12066fe5e66f3db0b0b7eed44833237c9984d9d0aee2e15b23e3",
+    "image_sha256": "4d709c6710ae12066fe5e66f3db0b0b7eed44833237c9984d9d0aee2e15b23e3",
+    "path": "resources/js/data/municipal/inventorySuppliesData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9430b0085456ac04a324ed0fae0e7d46f57edf5520ca68483227b62d5b287517",
+    "image_sha256": "9430b0085456ac04a324ed0fae0e7d46f57edf5520ca68483227b62d5b287517",
+    "path": "resources/js/data/municipal/legislative.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d4b9ea3d21269b2c00a2609c0c2833321cd8683928da7bda372907af3228c9ba",
+    "image_sha256": "d4b9ea3d21269b2c00a2609c0c2833321cd8683928da7bda372907af3228c9ba",
+    "path": "resources/js/data/municipal/localBodies.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "77ae79af78e93ca19729b8d80560b4a11ba9e60209575a1b13f4a3eb4529aac2",
+    "image_sha256": "77ae79af78e93ca19729b8d80560b4a11ba9e60209575a1b13f4a3eb4529aac2",
+    "path": "resources/js/data/municipal/meetings.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "19c4951728ad26989541ed5e2e0e69156410474d5d4bf5898baec7d07e9bd971",
+    "image_sha256": "19c4951728ad26989541ed5e2e0e69156410474d5d4bf5898baec7d07e9bd971",
+    "path": "resources/js/data/municipal/meetings.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b260b8e62a9fe5ac57e5163f21b434842bcbed0df9a4a70b32d0ca3b3d0a3b10",
+    "image_sha256": "b260b8e62a9fe5ac57e5163f21b434842bcbed0df9a4a70b32d0ca3b3d0a3b10",
+    "path": "resources/js/data/municipal/meetingsCalendar.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7ff70b250252b28284eab5165427e71941a7e14afbfc03a0d0a0210b201d09c",
+    "image_sha256": "f7ff70b250252b28284eab5165427e71941a7e14afbfc03a0d0a0210b201d09c",
+    "path": "resources/js/data/municipal/messages.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "71813f7d2e9257f7dd9ec6f92310af4da5683d8184cb8555d86ae50975f53463",
+    "image_sha256": "71813f7d2e9257f7dd9ec6f92310af4da5683d8184cb8555d86ae50975f53463",
+    "path": "resources/js/data/municipal/motorpoolFleetData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d675667b7ed0f6590cd13358f4eb5840621d801a27e6f4fcb6cd7bf3cc7e789d",
+    "image_sha256": "d675667b7ed0f6590cd13358f4eb5840621d801a27e6f4fcb6cd7bf3cc7e789d",
+    "path": "resources/js/data/municipal/plans.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9f58c69f305488601e239bc9a31268a6f95efd2e9822d9362b165cdd71625219",
+    "image_sha256": "9f58c69f305488601e239bc9a31268a6f95efd2e9822d9362b165cdd71625219",
+    "path": "resources/js/data/municipal/ppas.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "82d6d0d444daf92a22e8e81e89b99c3af30e643d82d92c664d866512a70cb946",
+    "image_sha256": "82d6d0d444daf92a22e8e81e89b99c3af30e643d82d92c664d866512a70cb946",
+    "path": "resources/js/data/municipal/ppas.types.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a4f1a419c2206259a5f85dfc55528eb226a3054f9b70c4370497e5214a0416a3",
+    "image_sha256": "a4f1a419c2206259a5f85dfc55528eb226a3054f9b70c4370497e5214a0416a3",
+    "path": "resources/js/data/municipal/projects.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5b07234d47190271b6fbfdac84a445553bf139a66459234c6aed24c3214536be",
+    "image_sha256": "5b07234d47190271b6fbfdac84a445553bf139a66459234c6aed24c3214536be",
+    "path": "resources/js/data/municipal/projects.types.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "02b0fd28554b2491e12bbe3cb4624641adfcf0a12dbe885f8c0340723255ce64",
+    "image_sha256": "02b0fd28554b2491e12bbe3cb4624641adfcf0a12dbe885f8c0340723255ce64",
+    "path": "resources/js/data/municipal/systems.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8006914f29cb0abb458b3d66a53ddc081ed40b8cf9c44937dd87bac0a981caf4",
+    "image_sha256": "8006914f29cb0abb458b3d66a53ddc081ed40b8cf9c44937dd87bac0a981caf4",
+    "path": "resources/js/data/municipal/trainingKnowledgeData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ac90d43b7284da488781124481030bdce74886dfd143a98f0325777a3a05583",
+    "image_sha256": "6ac90d43b7284da488781124481030bdce74886dfd143a98f0325777a3a05583",
+    "path": "resources/js/data/municipal/treasuryRevenueData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "873914eefcfce4f5db730ae7cb265de1b4d3e4929a37780a7ee410e38860cc31",
+    "image_sha256": "873914eefcfce4f5db730ae7cb265de1b4d3e4929a37780a7ee410e38860cc31",
+    "path": "resources/js/data/municipal/zoningClearanceData.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b1eb15fba9c1a068b85ce01e1d265c81f464fe49f5f9d798358a45f54453a28e",
+    "image_sha256": "b1eb15fba9c1a068b85ce01e1d265c81f464fe49f5f9d798358a45f54453a28e",
+    "path": "resources/js/hooks/messaging/useMessaging.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9c9d5c8b7cae3307f28c00c4e17735920619e8fa20b47e19afdb96eb8d1ccf27",
+    "image_sha256": "9c9d5c8b7cae3307f28c00c4e17735920619e8fa20b47e19afdb96eb8d1ccf27",
+    "path": "resources/js/hooks/useVisiblePolling.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8adec3964b0013dc019f860224dc04655828a46187d92c0ecae44d9bd6574ce6",
+    "image_sha256": "8adec3964b0013dc019f860224dc04655828a46187d92c0ecae44d9bd6574ce6",
+    "path": "resources/js/layouts/AppLayout.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f3385ef8ea5da687a3b8c9937d946d923540822d03d4ccf13499fd55dd3357c3",
+    "image_sha256": "f3385ef8ea5da687a3b8c9937d946d923540822d03d4ccf13499fd55dd3357c3",
+    "path": "resources/js/lib/format.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "222d05d98527de94c2470e7cf91d95688a2dcb63f9f2323f044589c587342898",
+    "image_sha256": "222d05d98527de94c2470e7cf91d95688a2dcb63f9f2323f044589c587342898",
+    "path": "resources/js/lib/i18n.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e3c5d92659d2d85622fd77a995e14268f8dc643d593b9a58cf6a05ba3021e82",
+    "image_sha256": "6e3c5d92659d2d85622fd77a995e14268f8dc643d593b9a58cf6a05ba3021e82",
+    "path": "resources/js/lib/office-logo-map.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b21c0ba71664fa3463dffbbe0b819741daba58c4e84a516dd7dc1f38b2950179",
+    "image_sha256": "b21c0ba71664fa3463dffbbe0b819741daba58c4e84a516dd7dc1f38b2950179",
+    "path": "resources/js/lib/planningMoney.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "40d2f72fbcddc9532220fb01c004455bc1955850b90093f74d40b2ee98e9c0b1",
+    "image_sha256": "40d2f72fbcddc9532220fb01c004455bc1955850b90093f74d40b2ee98e9c0b1",
+    "path": "resources/js/lib/userIdentity.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3a1f0d52e572e6ef589e0f7e40dcde1fc6cb561f43d33619e9a593c28dc8fdee",
+    "image_sha256": "3a1f0d52e572e6ef589e0f7e40dcde1fc6cb561f43d33619e9a593c28dc8fdee",
+    "path": "resources/js/navigation/navigationAccess.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "50db78b4394a952ea205e8d243a0a301b0a5c460beb1548de3c8ba4808eeb954",
+    "image_sha256": "50db78b4394a952ea205e8d243a0a301b0a5c460beb1548de3c8ba4808eeb954",
+    "path": "resources/js/navigation/navigationDestinations.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a3c91baf24af2d615cbdbbb28f4b42d68edb44c92d0dd6dc40d322cec3e9a2e3",
+    "image_sha256": "a3c91baf24af2d615cbdbbb28f4b42d68edb44c92d0dd6dc40d322cec3e9a2e3",
+    "path": "resources/js/navigation/navigationGroups.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b256eda4cdb6cde14b51b7027bc314d0ae6e7ac43027f31244810c87ac70a22d",
+    "image_sha256": "b256eda4cdb6cde14b51b7027bc314d0ae6e7ac43027f31244810c87ac70a22d",
+    "path": "resources/js/navigation/navigationIntegration.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8755193043ed0f7d323e622028f9de713868769a575cee649eb1efe4a2f6d82",
+    "image_sha256": "c8755193043ed0f7d323e622028f9de713868769a575cee649eb1efe4a2f6d82",
+    "path": "resources/js/navigation/navigationOrder.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "75a2adee2738e984a206caec995d585f60df5025cf62ccef5d8e67771cd72371",
+    "image_sha256": "75a2adee2738e984a206caec995d585f60df5025cf62ccef5d8e67771cd72371",
+    "path": "resources/js/navigation/navigationPaths.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8d6b54a480c09099c153559e9e3ba8a579e4858b82386c8d30633ebb282eed3f",
+    "image_sha256": "8d6b54a480c09099c153559e9e3ba8a579e4858b82386c8d30633ebb282eed3f",
+    "path": "resources/js/navigation/navigationRoutePlan.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "16b1f99fe3490cec5fb26e0c0ef171a314a5521961ee6a92b0e50b47196654ce",
+    "image_sha256": "16b1f99fe3490cec5fb26e0c0ef171a314a5521961ee6a92b0e50b47196654ce",
+    "path": "resources/js/navigation/navigationTypes.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d2b7d32a36c1111a5f3bb20285652979ad894727775c3d251e7055e170981475",
+    "image_sha256": "d2b7d32a36c1111a5f3bb20285652979ad894727775c3d251e7055e170981475",
+    "path": "resources/js/navigation/portalModuleCatalog.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "56787a0495858b98dc7a21a9224af44c3be15bd0b99fa321c339b80adfc64b56",
+    "image_sha256": "56787a0495858b98dc7a21a9224af44c3be15bd0b99fa321c339b80adfc64b56",
+    "path": "resources/js/navigation/portalNavigation.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c72919b3778524d3f92038cf3b5577e23154e98774c34daffb6244a4768d2066",
+    "image_sha256": "c72919b3778524d3f92038cf3b5577e23154e98774c34daffb6244a4768d2066",
+    "path": "resources/js/navigation/returnContext.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e1b3359ec1a8119613a96cb1cb469de1491b911063da0a3b259bb93920e368b2",
+    "image_sha256": "e1b3359ec1a8119613a96cb1cb469de1491b911063da0a3b259bb93920e368b2",
+    "path": "resources/js/navigation/stagedRoutes.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a13a88b0e239b73024c3063b8a146b861723f2f00b0c51b68545e90cdd63a82a",
+    "image_sha256": "a13a88b0e239b73024c3063b8a146b861723f2f00b0c51b68545e90cdd63a82a",
+    "path": "resources/js/notifications/notificationPresentationLedger.ts"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c8e26b89f2ec1f806aad505f3406180972d2b0a6d947ef4659c0881a5c05194",
+    "image_sha256": "5c8e26b89f2ec1f806aad505f3406180972d2b0a6d947ef4659c0881a5c05194",
+    "path": "resources/js/pages/Admin/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "db0d1934961e64c5bfef85b99f46023cb7614f867f69d51d4dcd63599579b043",
+    "image_sha256": "db0d1934961e64c5bfef85b99f46023cb7614f867f69d51d4dcd63599579b043",
+    "path": "resources/js/pages/Announcements/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5a4a8a83b348c2292f519ae5d98fb7bc796dcd98d0d84f2935931bf3410d45d0",
+    "image_sha256": "5a4a8a83b348c2292f519ae5d98fb7bc796dcd98d0d84f2935931bf3410d45d0",
+    "path": "resources/js/pages/Audit/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a778ee82d8745d74cfaed1445e639ffad2faf25354e0cb0dc00f8da8a76392b8",
+    "image_sha256": "a778ee82d8745d74cfaed1445e639ffad2faf25354e0cb0dc00f8da8a76392b8",
+    "path": "resources/js/pages/Auth/AccountSecurity.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da397e177311a480a8b027a4dfc0d95fe61e262837cc92d71682331769b0fa3f",
+    "image_sha256": "da397e177311a480a8b027a4dfc0d95fe61e262837cc92d71682331769b0fa3f",
+    "path": "resources/js/pages/Auth/ActivateAccount.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4ca5e685f0d8f901afd6f1f7a82731fa9d90a6708b9d90c67f343d4e6a6da558",
+    "image_sha256": "4ca5e685f0d8f901afd6f1f7a82731fa9d90a6708b9d90c67f343d4e6a6da558",
+    "path": "resources/js/pages/Auth/Login.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "98d74a9a91f947dc3d5128272db053f943a1154341118d2740569bf6cfddcaf9",
+    "image_sha256": "98d74a9a91f947dc3d5128272db053f943a1154341118d2740569bf6cfddcaf9",
+    "path": "resources/js/pages/Auth/MfaChallenge.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e2481184c88858ed07e9f94ff4ca20d084f109faa0ea7cd77198166a1bd8540d",
+    "image_sha256": "e2481184c88858ed07e9f94ff4ca20d084f109faa0ea7cd77198166a1bd8540d",
+    "path": "resources/js/pages/Auth/MfaEnrollment.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a9a665c2dfc513b403abeb3b6418e54f21b564c5f2dfa95fc8ad212126b34ca0",
+    "image_sha256": "a9a665c2dfc513b403abeb3b6418e54f21b564c5f2dfa95fc8ad212126b34ca0",
+    "path": "resources/js/pages/Auth/MfaRecoveryCodes.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "be52d344fc4bfa3805cfe60d86c228810a71064b3645080105e4b4e32fb3eef4",
+    "image_sha256": "be52d344fc4bfa3805cfe60d86c228810a71064b3645080105e4b4e32fb3eef4",
+    "path": "resources/js/pages/Auth/MfaSettings.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d6c9592f36a87ff890571e219bf64bbf5a071ef5711080e53781070f030f4009",
+    "image_sha256": "d6c9592f36a87ff890571e219bf64bbf5a071ef5711080e53781070f030f4009",
+    "path": "resources/js/pages/Auth/login.css"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aa2368a3c12369f5d4f726c475fc9d361079c7c8c42b42b5ef6038c24a2fcbe4",
+    "image_sha256": "aa2368a3c12369f5d4f726c475fc9d361079c7c8c42b42b5ef6038c24a2fcbe4",
+    "path": "resources/js/pages/Auth/mfa-challenge.css"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "60ef4bfeca968b878f3111dc92c3992216713e303dd475c2b5e0f474184db140",
+    "image_sha256": "60ef4bfeca968b878f3111dc92c3992216713e303dd475c2b5e0f474184db140",
+    "path": "resources/js/pages/Calendar/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ce9482dfe5206e0b7d6f59df5e4f01c4865d1f9e3ba3c2c1527d6b820f01e0c7",
+    "image_sha256": "ce9482dfe5206e0b7d6f59df5e4f01c4865d1f9e3ba3c2c1527d6b820f01e0c7",
+    "path": "resources/js/pages/Correspondence/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2b40c5e4586552a85ca6b5c6e580871774a97f1e6d9e40e9ba8e361d47744413",
+    "image_sha256": "2b40c5e4586552a85ca6b5c6e580871774a97f1e6d9e40e9ba8e361d47744413",
+    "path": "resources/js/pages/Correspondence/Show.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e2689911ab4924be1f27f4c33dad2ad04b8c9df820c7791faf47dce617d6c1f3",
+    "image_sha256": "e2689911ab4924be1f27f4c33dad2ad04b8c9df820c7791faf47dce617d6c1f3",
+    "path": "resources/js/pages/Dashboard.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e04362ec9a69ab3c47e2d187e746f033eb99ce2ffb354d9fe47bba725071c738",
+    "image_sha256": "e04362ec9a69ab3c47e2d187e746f033eb99ce2ffb354d9fe47bba725071c738",
+    "path": "resources/js/pages/Departments/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "016f8ee055508de3f9dfb1f42e4abc9184c4888a8b98c6b59c4827ae8b93a93a",
+    "image_sha256": "016f8ee055508de3f9dfb1f42e4abc9184c4888a8b98c6b59c4827ae8b93a93a",
+    "path": "resources/js/pages/Departments/Workspace.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "31f3d91ab72b02a5a3ad1b556e3dde895551b276ac4f079d1c2d3b1955e51d8c",
+    "image_sha256": "31f3d91ab72b02a5a3ad1b556e3dde895551b276ac4f079d1c2d3b1955e51d8c",
+    "path": "resources/js/pages/Documents/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6c8cd1d7e8211679d40250970996a97c8d84a2d9d8d3c33f47fa11d8e0cc2b21",
+    "image_sha256": "6c8cd1d7e8211679d40250970996a97c8d84a2d9d8d3c33f47fa11d8e0cc2b21",
+    "path": "resources/js/pages/Employees/DirectoryProfile.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "027e5f8411f7d4b405e2feecb55e1553df43debc70b3ab195e23b7c74ab939e0",
+    "image_sha256": "027e5f8411f7d4b405e2feecb55e1553df43debc70b3ab195e23b7c74ab939e0",
+    "path": "resources/js/pages/Employees/Index.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b98625042708cc4ab8eb279c1a182c3977685bdbff2284c03d83e484230f1ac4",
+    "image_sha256": "b98625042708cc4ab8eb279c1a182c3977685bdbff2284c03d83e484230f1ac4",
+    "path": "resources/js/pages/Employees/Show.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b661c5bd22b1a589f5cb9b2506dce22eac1c7b94b7710e109c0e52e022630bd4",
+    "image_sha256": "b661c5bd22b1a589f5cb9b2506dce22eac1c7b94b7710e109c0e52e022630bd4",
+    "path": "resources/js/pages/Errors/403.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e8cafe475617a7fe6a1175b985085544af8a2e850729400f68cf71b0d6378893",
+    "image_sha256": "e8cafe475617a7fe6a1175b985085544af8a2e850729400f68cf71b0d6378893",
+    "path": "resources/js/pages/Errors/Status.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ae74673234c3f1ff70c76eafd948f13946f5273d2e4e71c97c2e1eb3c98e8559",
+    "image_sha256": "ae74673234c3f1ff70c76eafd948f13946f5273d2e4e71c97c2e1eb3c98e8559",
+    "path": "resources/js/pages/Hris/Admin.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "452584acc58c12189302249b0b0d31473f601f76017e8044c644f619e481ffba",
+    "image_sha256": "452584acc58c12189302249b0b0d31473f601f76017e8044c644f619e481ffba",
+    "path": "resources/js/pages/Hris/Attendance.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bdf8ea9dcc1b834e1a7cb698184646815201d519b6fd0e7cfd19d5c633653881",
+    "image_sha256": "bdf8ea9dcc1b834e1a7cb698184646815201d519b6fd0e7cfd19d5c633653881",
+    "path": "resources/js/pages/Hris/Dashboard.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "69f6e418f7305554f0002b9d2059d3f29331da117e98201b9db592314e3f4b1c",
+    "image_sha256": "69f6e418f7305554f0002b9d2059d3f29331da117e98201b9db592314e3f4b1c",
+    "path": "resources/js/pages/Hris/Development.tsx"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0190a99504372be97e3a7159a34861264563f84ca7fdfb11139648a5e9ed6352",
+    "image_sha256": "0190a99504372be97e3a7159a34861264563f84ca7fdfb11139648a5e9ed6352",
+    "path": "resources/js/pages/Hris/Dtr.tsx"
+  }
+]

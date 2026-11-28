@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "4b2731bf9b05b76fee891b70667f3d9c1aa35391ea6677022ea1523ac96d3276",
+    "image_sha256": "4b2731bf9b05b76fee891b70667f3d9c1aa35391ea6677022ea1523ac96d3276",
+    "path": "vendor/egulias/email-validator/src/Parser/FoldingWhiteSpace.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d400306b11634b18dc089c4c8988559e1b81afdd2ce51088012034211883e734",
+    "image_sha256": "d400306b11634b18dc089c4c8988559e1b81afdd2ce51088012034211883e734",
+    "path": "vendor/egulias/email-validator/src/Parser/IDLeftPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c1be0430975ccbcbb2bcd7d22bd6ccaf6dd548468b84583bf1b6cc13b4dccfe6",
+    "image_sha256": "c1be0430975ccbcbb2bcd7d22bd6ccaf6dd548468b84583bf1b6cc13b4dccfe6",
+    "path": "vendor/egulias/email-validator/src/Parser/IDRightPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74835014d6c7471238ad2e1247183bbb2d6978b266a65b2add8ea6f0f78b788d",
+    "image_sha256": "74835014d6c7471238ad2e1247183bbb2d6978b266a65b2add8ea6f0f78b788d",
+    "path": "vendor/egulias/email-validator/src/Parser/LocalPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "287d0e24249299b1dcd12db6c16dd6e95e480d7630da3da85082c136a6b07b55",
+    "image_sha256": "287d0e24249299b1dcd12db6c16dd6e95e480d7630da3da85082c136a6b07b55",
+    "path": "vendor/egulias/email-validator/src/Parser/PartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "116682b79cfb8c268a080f6d91a289ff221ac0dea433c0e0e9a949a28c345329",
+    "image_sha256": "116682b79cfb8c268a080f6d91a289ff221ac0dea433c0e0e9a949a28c345329",
+    "path": "vendor/egulias/email-validator/src/Result/InvalidEmail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d77cd55d56e9b2a5efd2fac45bd1503f9a29dc7535195bb63d962b28fe2cd68",
+    "image_sha256": "9d77cd55d56e9b2a5efd2fac45bd1503f9a29dc7535195bb63d962b28fe2cd68",
+    "path": "vendor/egulias/email-validator/src/Result/MultipleErrors.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b7a03fe8d77edebaf55d5db9183036da24163d3a1864c5b4a6d5608b4f075a47",
+    "image_sha256": "b7a03fe8d77edebaf55d5db9183036da24163d3a1864c5b4a6d5608b4f075a47",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/AtextAfterCFWS.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9ee12a8c2671c72ce594188d7c58a403f3e6889523addbc3f67d26e9bc71a135",
+    "image_sha256": "9ee12a8c2671c72ce594188d7c58a403f3e6889523addbc3f67d26e9bc71a135",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CRLFAtTheEnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "25f408922edcda380b2ed2c7e32285ea3d112e3e49aa7a09a51967cd2ce06316",
+    "image_sha256": "25f408922edcda380b2ed2c7e32285ea3d112e3e49aa7a09a51967cd2ce06316",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CRLFX2.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dfc42a473993c2e86bde75cb77007c49227d876523d990fa75ed415d26a2bd1c",
+    "image_sha256": "dfc42a473993c2e86bde75cb77007c49227d876523d990fa75ed415d26a2bd1c",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CRNoLF.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e6dc5de8dc66b142a44ecb4623d7d624f0cc5a5df85ced39c175fc6fbe559ca5",
+    "image_sha256": "e6dc5de8dc66b142a44ecb4623d7d624f0cc5a5df85ced39c175fc6fbe559ca5",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CharNotAllowed.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "00d63bbe3bc10a9d7c797a391a83df47030e5808ca4d2912658b5ddee75d946e",
+    "image_sha256": "00d63bbe3bc10a9d7c797a391a83df47030e5808ca4d2912658b5ddee75d946e",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CommaInDomain.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1ab5313dcc288d311aa118f1960368be6dcac0d3a97e24ae47a0b78c0c463656",
+    "image_sha256": "1ab5313dcc288d311aa118f1960368be6dcac0d3a97e24ae47a0b78c0c463656",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/CommentsInIDRight.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d9fffb6f6ddde4fa373f7d408ce35074d5d90386d32e7c22b2838c49af135cd7",
+    "image_sha256": "d9fffb6f6ddde4fa373f7d408ce35074d5d90386d32e7c22b2838c49af135cd7",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ConsecutiveAt.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a186a145e649eeee9dade5d32bddfbb264d0afe0dc9c61c9a2c1e908cd367d1b",
+    "image_sha256": "a186a145e649eeee9dade5d32bddfbb264d0afe0dc9c61c9a2c1e908cd367d1b",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ConsecutiveDot.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4f4a58c9b5a791ee6cab7f0123992942502aad40b69017cf330993d03454a18c",
+    "image_sha256": "4f4a58c9b5a791ee6cab7f0123992942502aad40b69017cf330993d03454a18c",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DetailedReason.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f1aeb693b390fee9ae01cf4aedea39555d6ad6fc8bc8759e284cb3e99b70c630",
+    "image_sha256": "f1aeb693b390fee9ae01cf4aedea39555d6ad6fc8bc8759e284cb3e99b70c630",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DomainAcceptsNoMail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "44d21a8df5d09eb9dbeaa92c7a825dbee8e3be4480e5a144b683b36419f8f4cf",
+    "image_sha256": "44d21a8df5d09eb9dbeaa92c7a825dbee8e3be4480e5a144b683b36419f8f4cf",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DomainHyphened.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3cff9d266d813ae2ae74839eda7d499f6d7d6725337c30c1e0c1ccd9b8e1aef3",
+    "image_sha256": "3cff9d266d813ae2ae74839eda7d499f6d7d6725337c30c1e0c1ccd9b8e1aef3",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DomainTooLong.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4899ca8144f10978c3cb3120354927701430c2806d123c06bb0c22be5d64ba04",
+    "image_sha256": "4899ca8144f10978c3cb3120354927701430c2806d123c06bb0c22be5d64ba04",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DotAtEnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c42e638325f389706998a24e226949d29456c4a4fd7298b54db80341d9bc9dc",
+    "image_sha256": "1c42e638325f389706998a24e226949d29456c4a4fd7298b54db80341d9bc9dc",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/DotAtStart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "938256fea0fb863fab75518287221cf0ac6ad070de3daa6a307512327f91fd3e",
+    "image_sha256": "938256fea0fb863fab75518287221cf0ac6ad070de3daa6a307512327f91fd3e",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/EmptyReason.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "99c5c16c254199b9389a843e8dc9cb181581139f7aab03678dd4f222258a6a76",
+    "image_sha256": "99c5c16c254199b9389a843e8dc9cb181581139f7aab03678dd4f222258a6a76",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ExceptionFound.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8dc37ad8c13e6af00c14e2ca6f06ed05fe52a18dd06fd379324f0d3087f2794",
+    "image_sha256": "d8dc37ad8c13e6af00c14e2ca6f06ed05fe52a18dd06fd379324f0d3087f2794",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ExpectingATEXT.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c367a80455bef1ae874946d9bc99f606e92eb9e731a1258989dea24b39156a55",
+    "image_sha256": "c367a80455bef1ae874946d9bc99f606e92eb9e731a1258989dea24b39156a55",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ExpectingCTEXT.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5dfd710af651979734003cf4d8710791e52318cef28a7fb322943a648c0aa25",
+    "image_sha256": "b5dfd710af651979734003cf4d8710791e52318cef28a7fb322943a648c0aa25",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ExpectingDTEXT.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ffa612486c5d0ca94ef7477e81a2a8885e0f9877f36bb08f0b690b8c144da8b4",
+    "image_sha256": "ffa612486c5d0ca94ef7477e81a2a8885e0f9877f36bb08f0b690b8c144da8b4",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/ExpectingDomainLiteralClose.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8cf9681fc29077cc96929e2f1798ff3d299b91f2f0f2936cb8a433741276cefc",
+    "image_sha256": "8cf9681fc29077cc96929e2f1798ff3d299b91f2f0f2936cb8a433741276cefc",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/LabelTooLong.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "636dbe75d1bb099e3dab2cd45ef41ae6add0614c8c9e359738db1fe356302f36",
+    "image_sha256": "636dbe75d1bb099e3dab2cd45ef41ae6add0614c8c9e359738db1fe356302f36",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/LocalOrReservedDomain.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1985528e472cdf144146ef11dc8e724b644f33b8af3d3c447247634021f0693c",
+    "image_sha256": "1985528e472cdf144146ef11dc8e724b644f33b8af3d3c447247634021f0693c",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/NoDNSRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eabf2f7236302447a16dc814bf3fbf66118954c1ac8f2bcd76e69714d66e3d5e",
+    "image_sha256": "eabf2f7236302447a16dc814bf3fbf66118954c1ac8f2bcd76e69714d66e3d5e",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/NoDomainPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ca4765e51bb33dc28cdbb5d03d9b312040f61cb81a8f4fef9757c03c0d11190d",
+    "image_sha256": "ca4765e51bb33dc28cdbb5d03d9b312040f61cb81a8f4fef9757c03c0d11190d",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/NoLocalPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "49c490534ffa7d30dea80e29d00a908fccac9c0a4d9f40d7be03abf89dc25292",
+    "image_sha256": "49c490534ffa7d30dea80e29d00a908fccac9c0a4d9f40d7be03abf89dc25292",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/RFCWarnings.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "21156bc1a2b38cbfb5a2b6c1cf43eae57c08a1aa18213cf511a0a3fa4bed5105",
+    "image_sha256": "21156bc1a2b38cbfb5a2b6c1cf43eae57c08a1aa18213cf511a0a3fa4bed5105",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/Reason.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4847b8e2a2b25ec6acaac8a71df827b7c2182320548401a80ad57ec6e9fbc370",
+    "image_sha256": "4847b8e2a2b25ec6acaac8a71df827b7c2182320548401a80ad57ec6e9fbc370",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/SpoofEmail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8269f0803b27922033a844069b50de2ab22f826d8d182d4353d71b50df2190e",
+    "image_sha256": "c8269f0803b27922033a844069b50de2ab22f826d8d182d4353d71b50df2190e",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/UnOpenedComment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb022f767f92704eaec37fdda9d3825308d428828213af312afbb841727f905f",
+    "image_sha256": "fb022f767f92704eaec37fdda9d3825308d428828213af312afbb841727f905f",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/UnableToGetDNSRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f3b8d66d42dcc8543f7936826fabf3400711ab637e4da4711fc8f3487513047",
+    "image_sha256": "5f3b8d66d42dcc8543f7936826fabf3400711ab637e4da4711fc8f3487513047",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/UnclosedComment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3c9fb1750aceb66fa1cb5c3fdfd28c30fbef9269eed8f1e15b056b722c5e2540",
+    "image_sha256": "3c9fb1750aceb66fa1cb5c3fdfd28c30fbef9269eed8f1e15b056b722c5e2540",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/UnclosedQuotedString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "57fac831a43dcd7bced760f44e5a1cab491f682feed5ad179cd6c778847efbe9",
+    "image_sha256": "57fac831a43dcd7bced760f44e5a1cab491f682feed5ad179cd6c778847efbe9",
+    "path": "vendor/egulias/email-validator/src/Result/Reason/UnusualElements.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8dbe2819ec49cc249075533fccc77d694f229f7a2d36cfb668a40d77efdb7c6",
+    "image_sha256": "c8dbe2819ec49cc249075533fccc77d694f229f7a2d36cfb668a40d77efdb7c6",
+    "path": "vendor/egulias/email-validator/src/Result/Result.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "44d58275388ede30d97d1ff458bf6e8fdbeecf20e8e85527a8fdf5ecbd6579eb",
+    "image_sha256": "44d58275388ede30d97d1ff458bf6e8fdbeecf20e8e85527a8fdf5ecbd6579eb",
+    "path": "vendor/egulias/email-validator/src/Result/SpoofEmail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d22aecb2f7973c86e56c6e9a60ab20ecb0bf58bd7130b6eeca0fdebd0d9c41cc",
+    "image_sha256": "d22aecb2f7973c86e56c6e9a60ab20ecb0bf58bd7130b6eeca0fdebd0d9c41cc",
+    "path": "vendor/egulias/email-validator/src/Result/ValidEmail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "53ae12683f5f94225902d07d1a46dbb6b9056b2558afebcdba6026f2f67e60cc",
+    "image_sha256": "53ae12683f5f94225902d07d1a46dbb6b9056b2558afebcdba6026f2f67e60cc",
+    "path": "vendor/egulias/email-validator/src/Validation/DNSCheckValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bc0dea26d3e51698e9ea4d4f3a91d0f114fa20c81348aa06e32877304ad8a619",
+    "image_sha256": "bc0dea26d3e51698e9ea4d4f3a91d0f114fa20c81348aa06e32877304ad8a619",
+    "path": "vendor/egulias/email-validator/src/Validation/DNSGetRecordWrapper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6d5fe083f680ec2657a2202e7a3cee5f4ea4dc6065477a4c7ada39d76444a6dd",
+    "image_sha256": "6d5fe083f680ec2657a2202e7a3cee5f4ea4dc6065477a4c7ada39d76444a6dd",
+    "path": "vendor/egulias/email-validator/src/Validation/DNSRecords.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "92d92ef8258c0a50511be6f54b523588e19271f60c872447fbf38e5e28b122a0",
+    "image_sha256": "92d92ef8258c0a50511be6f54b523588e19271f60c872447fbf38e5e28b122a0",
+    "path": "vendor/egulias/email-validator/src/Validation/EmailValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cda69a61d81bbec3dad38db8f26440adbbc3475f6cd0b68fc53e4ecb6f690f6b",
+    "image_sha256": "cda69a61d81bbec3dad38db8f26440adbbc3475f6cd0b68fc53e4ecb6f690f6b",
+    "path": "vendor/egulias/email-validator/src/Validation/Exception/EmptyValidationList.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ae637f94de111c2ad0ca066b3587405457edde033bca864f49f6c3c4085a6028",
+    "image_sha256": "ae637f94de111c2ad0ca066b3587405457edde033bca864f49f6c3c4085a6028",
+    "path": "vendor/egulias/email-validator/src/Validation/Extra/SpoofCheckValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "357adbb0abf113048e004b8be9fe2a208f097404c9f52565a39cd5072cb9ddf0",
+    "image_sha256": "357adbb0abf113048e004b8be9fe2a208f097404c9f52565a39cd5072cb9ddf0",
+    "path": "vendor/egulias/email-validator/src/Validation/MessageIDValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8c9f2dec11d80adcb8e672913c71b9532464615d15b58c4edc7955246b79698f",
+    "image_sha256": "8c9f2dec11d80adcb8e672913c71b9532464615d15b58c4edc7955246b79698f",
+    "path": "vendor/egulias/email-validator/src/Validation/MultipleValidationWithAnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7587f16787427392776674e7457f3986e9aa4e216a548707663f9b4a2f38621",
+    "image_sha256": "f7587f16787427392776674e7457f3986e9aa4e216a548707663f9b4a2f38621",
+    "path": "vendor/egulias/email-validator/src/Validation/NoRFCWarningsValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f0744db01aeb4eed7ff300e54d63ef6bf451546d819e4fd3a9a80c4c94f6c951",
+    "image_sha256": "f0744db01aeb4eed7ff300e54d63ef6bf451546d819e4fd3a9a80c4c94f6c951",
+    "path": "vendor/egulias/email-validator/src/Validation/RFCValidation.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7e589814a136c570858c241cb138e8893c57638cde675510217d7ce30c7a3bf6",
+    "image_sha256": "7e589814a136c570858c241cb138e8893c57638cde675510217d7ce30c7a3bf6",
+    "path": "vendor/egulias/email-validator/src/Warning/AddressLiteral.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "527c1fc1f35c44d2a907a91710411a588fbfcdf41e55b5b69f30358b9a8cf564",
+    "image_sha256": "527c1fc1f35c44d2a907a91710411a588fbfcdf41e55b5b69f30358b9a8cf564",
+    "path": "vendor/egulias/email-validator/src/Warning/CFWSNearAt.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3134627847f5e8f611b4ee9569d23b59b3b75545d7aefb076a4a1feafc22f0df",
+    "image_sha256": "3134627847f5e8f611b4ee9569d23b59b3b75545d7aefb076a4a1feafc22f0df",
+    "path": "vendor/egulias/email-validator/src/Warning/CFWSWithFWS.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d04ad2c4f6ff01caf13ad4691f9e61b05f5a80b3ad0a1d942eaebe5c9a651eff",
+    "image_sha256": "d04ad2c4f6ff01caf13ad4691f9e61b05f5a80b3ad0a1d942eaebe5c9a651eff",
+    "path": "vendor/egulias/email-validator/src/Warning/Comment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed0c4de9b33b4b9f034f559cec66c93aba20ab439747ca323def86ed4290f0a3",
+    "image_sha256": "ed0c4de9b33b4b9f034f559cec66c93aba20ab439747ca323def86ed4290f0a3",
+    "path": "vendor/egulias/email-validator/src/Warning/DeprecatedComment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a96b6ddb40dcd7c6c6a4b2cb898afa77d6bfb6facbd078812a4fb6a0e8da380f",
+    "image_sha256": "a96b6ddb40dcd7c6c6a4b2cb898afa77d6bfb6facbd078812a4fb6a0e8da380f",
+    "path": "vendor/egulias/email-validator/src/Warning/DomainLiteral.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "10b3ed541c98e4195ee0a98cbd8d0819be2fda53795921fe5e8a9af76aecf18e",
+    "image_sha256": "10b3ed541c98e4195ee0a98cbd8d0819be2fda53795921fe5e8a9af76aecf18e",
+    "path": "vendor/egulias/email-validator/src/Warning/EmailTooLong.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "37184d27ae065abc62b60e0ee20b8eba919704e5b12071d7075a237f506ef3ba",
+    "image_sha256": "37184d27ae065abc62b60e0ee20b8eba919704e5b12071d7075a237f506ef3ba",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6BadChar.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "62fe6006804bb52718aa21f1da29d873a1298658a2a9364aa97b18f8651a462d",
+    "image_sha256": "62fe6006804bb52718aa21f1da29d873a1298658a2a9364aa97b18f8651a462d",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6ColonEnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6be3c6f3554fb5bf3dd0e100e1a98b2ed258846d58875416c2fd5dc0ec3ce558",
+    "image_sha256": "6be3c6f3554fb5bf3dd0e100e1a98b2ed258846d58875416c2fd5dc0ec3ce558",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6ColonStart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e8e39e11db44a87c4dfe909127ecb22d2e22f21a1bf23fb8cad99475c8715b79",
+    "image_sha256": "e8e39e11db44a87c4dfe909127ecb22d2e22f21a1bf23fb8cad99475c8715b79",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6Deprecated.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bbe5a0f0fadb0d2e1357e5114cf2ee15ee494ea844d9130d423adca5a42b35c5",
+    "image_sha256": "bbe5a0f0fadb0d2e1357e5114cf2ee15ee494ea844d9130d423adca5a42b35c5",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6DoubleColon.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "390ceabdf43ccd191a8b41dd9972520f1d0fd4781a40e01562da5b5249fdeb33",
+    "image_sha256": "390ceabdf43ccd191a8b41dd9972520f1d0fd4781a40e01562da5b5249fdeb33",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6GroupCount.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "81d43cf04fd26c28e19a5276033494fa7ac0d7bae11b283e4520875a4bea0bd0",
+    "image_sha256": "81d43cf04fd26c28e19a5276033494fa7ac0d7bae11b283e4520875a4bea0bd0",
+    "path": "vendor/egulias/email-validator/src/Warning/IPV6MaxGroups.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "08d9b9b3bce4bef1c1960012d922c4fbbd3dcd2a3eae4d15b27ff054b0580591",
+    "image_sha256": "08d9b9b3bce4bef1c1960012d922c4fbbd3dcd2a3eae4d15b27ff054b0580591",
+    "path": "vendor/egulias/email-validator/src/Warning/LocalTooLong.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "be11b6872ba5c89288fc35b7c2be90422bc1bcd22cbc262346d919b083c7914b",
+    "image_sha256": "be11b6872ba5c89288fc35b7c2be90422bc1bcd22cbc262346d919b083c7914b",
+    "path": "vendor/egulias/email-validator/src/Warning/NoDNSMXRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f8aeeb454441e9a6305ede675d50c823864ee24b681e00c932bc6008477ff655",
+    "image_sha256": "f8aeeb454441e9a6305ede675d50c823864ee24b681e00c932bc6008477ff655",
+    "path": "vendor/egulias/email-validator/src/Warning/ObsoleteDTEXT.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "41b2a411cf40e3376268fd01974cadbd42a8b6dcb3b0e81f78e4835fbb51ce38",
+    "image_sha256": "41b2a411cf40e3376268fd01974cadbd42a8b6dcb3b0e81f78e4835fbb51ce38",
+    "path": "vendor/egulias/email-validator/src/Warning/QuotedPart.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c1c643f094fd1a29c4f894d1219e82c2817801f31053ab1410ec3f1887437d4",
+    "image_sha256": "5c1c643f094fd1a29c4f894d1219e82c2817801f31053ab1410ec3f1887437d4",
+    "path": "vendor/egulias/email-validator/src/Warning/QuotedString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "91f7a65b99980e55c13265d7883ca118c027f425c25e9484ce1a1e176ee21612",
+    "image_sha256": "91f7a65b99980e55c13265d7883ca118c027f425c25e9484ce1a1e176ee21612",
+    "path": "vendor/egulias/email-validator/src/Warning/TLD.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "41e00b3178a9ec9bdb53b54f06df373ef4c989144a02a897a24a0630c4534541",
+    "image_sha256": "41e00b3178a9ec9bdb53b54f06df373ef4c989144a02a897a24a0630c4534541",
+    "path": "vendor/egulias/email-validator/src/Warning/Warning.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c584152649d495dcdf6ceb8ec2640cd5bcc63cbe331e540e7250d581beb7ead",
+    "image_sha256": "5c584152649d495dcdf6ceb8ec2640cd5bcc63cbe331e540e7250d581beb7ead",
+    "path": "vendor/fruitcake/php-cors/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8b9f4ac3dd095bb0e82f2569bc0dab79045240cc805d816eaec00592339f386e",
+    "image_sha256": "8b9f4ac3dd095bb0e82f2569bc0dab79045240cc805d816eaec00592339f386e",
+    "path": "vendor/fruitcake/php-cors/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e31dfcd11a3eba2ad12621157ff1b85e896ea6879381fd49b71cdf57f9954370",
+    "image_sha256": "e31dfcd11a3eba2ad12621157ff1b85e896ea6879381fd49b71cdf57f9954370",
+    "path": "vendor/fruitcake/php-cors/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6b55820c5b6835dab71bd5238dae0b7fde0686635594d4dcc47794f6b6af78fd",
+    "image_sha256": "6b55820c5b6835dab71bd5238dae0b7fde0686635594d4dcc47794f6b6af78fd",
+    "path": "vendor/fruitcake/php-cors/src/CorsService.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6f6e2949032a0ae5b85f8f32148935c31f1434e6cd85f0e560fea18ef135e34c",
+    "image_sha256": "6f6e2949032a0ae5b85f8f32148935c31f1434e6cd85f0e560fea18ef135e34c",
+    "path": "vendor/fruitcake/php-cors/src/Exceptions/InvalidOptionException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2ad762ec387e2e92c32420e871bebb4ea15d4ad878d20f1a9e67d48cbcf9c9b6",
+    "image_sha256": "2ad762ec387e2e92c32420e871bebb4ea15d4ad878d20f1a9e67d48cbcf9c9b6",
+    "path": "vendor/graham-campbell/result-type/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a8294965f08ec591671cf8f877bb115f13f778506a6d2ae4e8906fc3851d85c5",
+    "image_sha256": "a8294965f08ec591671cf8f877bb115f13f778506a6d2ae4e8906fc3851d85c5",
+    "path": "vendor/graham-campbell/result-type/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d267fa4fdb2dff9a852e84faeaa274f0648f6a3668c9970a684078e22479ecb",
+    "image_sha256": "9d267fa4fdb2dff9a852e84faeaa274f0648f6a3668c9970a684078e22479ecb",
+    "path": "vendor/graham-campbell/result-type/src/Error.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "af7524773b5cd92cd07e933b215a69a8aa1d15131f921befbaa2b1cff68307bf",
+    "image_sha256": "af7524773b5cd92cd07e933b215a69a8aa1d15131f921befbaa2b1cff68307bf",
+    "path": "vendor/graham-campbell/result-type/src/Result.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e9a81e5c17428d8081dd382a1a2b3af745f3ca3c974ea4d4f2ac7ac95531751",
+    "image_sha256": "6e9a81e5c17428d8081dd382a1a2b3af745f3ca3c974ea4d4f2ac7ac95531751",
+    "path": "vendor/graham-campbell/result-type/src/Success.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef8ba89693281ef0afa4970ce02b70c20c5e77c57b63de1d4a11c4d4447981fa",
+    "image_sha256": "ef8ba89693281ef0afa4970ce02b70c20c5e77c57b63de1d4a11c4d4447981fa",
+    "path": "vendor/guzzlehttp/guzzle/AGENTS.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e547671ed137287ccbe06a5e98dbec152f75240f6d97b6e850235402ed8b3598",
+    "image_sha256": "e547671ed137287ccbe06a5e98dbec152f75240f6d97b6e850235402ed8b3598",
+    "path": "vendor/guzzlehttp/guzzle/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "image_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "path": "vendor/guzzlehttp/guzzle/CLAUDE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1090e16630dfd10d5f79be2fb68c4f2f0b168cc34fae57eca7150f735078332d",
+    "image_sha256": "1090e16630dfd10d5f79be2fb68c4f2f0b168cc34fae57eca7150f735078332d",
+    "path": "vendor/guzzlehttp/guzzle/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "32aa3c59663e3c8b9b59e58f3326751f863a3101dd66fa4425a9bd221959615d",
+    "image_sha256": "32aa3c59663e3c8b9b59e58f3326751f863a3101dd66fa4425a9bd221959615d",
+    "path": "vendor/guzzlehttp/guzzle/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "92fdb07fdeead12ddaa1941bf4c738e7637dbe0619287304955639c984da9eec",
+    "image_sha256": "92fdb07fdeead12ddaa1941bf4c738e7637dbe0619287304955639c984da9eec",
+    "path": "vendor/guzzlehttp/guzzle/UPGRADING.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6cfa54df3f15a5bd6315752795b894deb211712e522b7773cdcae339d7133797",
+    "image_sha256": "6cfa54df3f15a5bd6315752795b894deb211712e522b7773cdcae339d7133797",
+    "path": "vendor/guzzlehttp/guzzle/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fe0a51ef8831c30af3c887f7933e6bf86807efcac636e50cc1f144f0d3d8a21c",
+    "image_sha256": "fe0a51ef8831c30af3c887f7933e6bf86807efcac636e50cc1f144f0d3d8a21c",
+    "path": "vendor/guzzlehttp/guzzle/src/Auth/DigestAuth.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aae48d6974e9c3c6f79c65ae12df40ff30afeb83b0942a9c8693639530338e27",
+    "image_sha256": "aae48d6974e9c3c6f79c65ae12df40ff30afeb83b0942a9c8693639530338e27",
+    "path": "vendor/guzzlehttp/guzzle/src/Auth/DigestChallenge.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "61daf42734964efb5eb5b1ff64f391d8b28fed91edec309736ec864011092a6e",
+    "image_sha256": "61daf42734964efb5eb5b1ff64f391d8b28fed91edec309736ec864011092a6e",
+    "path": "vendor/guzzlehttp/guzzle/src/AuthMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "495ffd4091a22dd70737b5a4e72aa6120b7470184fa40565855bded18e1133c2",
+    "image_sha256": "495ffd4091a22dd70737b5a4e72aa6120b7470184fa40565855bded18e1133c2",
+    "path": "vendor/guzzlehttp/guzzle/src/BodySummarizer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "716bee23d86dc03f2c5d372d3877c29eda55921954bde0deab8c611739c66425",
+    "image_sha256": "716bee23d86dc03f2c5d372d3877c29eda55921954bde0deab8c611739c66425",
+    "path": "vendor/guzzlehttp/guzzle/src/BodySummarizerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2a932e6b4d482db8a5a958596d88f536474e54cc048b2633ac04fc74a616fe11",
+    "image_sha256": "2a932e6b4d482db8a5a958596d88f536474e54cc048b2633ac04fc74a616fe11",
+    "path": "vendor/guzzlehttp/guzzle/src/Client.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "26191cd9c24689c87e418d30ac9a809e8f5a4f76c209c676b936edad2c31ece3",
+    "image_sha256": "26191cd9c24689c87e418d30ac9a809e8f5a4f76c209c676b936edad2c31ece3",
+    "path": "vendor/guzzlehttp/guzzle/src/ClientInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1981b41074fdae5069c14d14621b1639aec76fe3c85b6abbd7b9997008c17d2c",
+    "image_sha256": "1981b41074fdae5069c14d14621b1639aec76fe3c85b6abbd7b9997008c17d2c",
+    "path": "vendor/guzzlehttp/guzzle/src/ClientTrait.php"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "binary_witness_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--user",
+    "0",
+    "--security-opt",
+    "no-new-privileges:true",
+    "--entrypoint",
+    "/usr/bin/python3",
+    "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+    "-I",
+    "-S",
+    "-c",
+    "import hashlib,json,pathlib,subprocess\npaths=['/usr/local/bin/php','/usr/bin/python3.11','/usr/local/lib/libpq.so.5','/usr/local/etc/php/conf.d/one-talibon-runtime.ini','/var/www/html/public/build/manifest.json']\nout={\n 'hashes':{p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in paths},\n 'python_version':subprocess.check_output(['/usr/bin/python3','--version'],text=True).strip(),\n 'php_version':subprocess.check_output(['/usr/local/bin/php','-r','echo PHP_VERSION;'],text=True).strip(),\n 'ldd_php':subprocess.check_output(['ldd','/usr/local/bin/php'],text=True),\n 'os_packages':subprocess.check_output(['dpkg-query','-W'],text=True),\n 'extensions':json.loads(subprocess.check_output(['/usr/local/bin/php','-r','echo json_encode(get_loaded_extensions());'],text=True)),\n}\nprint(json.dumps(out,sort_keys=True))"
+  ],
+  "classification": "Fresh read-only checks of retained immutable artifacts, not recreated historical execution",
+  "collected_utc": "2026-11-28T18:46:47.144821+00:00"
+}

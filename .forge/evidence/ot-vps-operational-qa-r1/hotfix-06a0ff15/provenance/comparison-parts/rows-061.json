@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "ab14ae33bd61f1eef6e2c4f4e9029eee1b146f1316ff3dc90c90cb19fe899cd1",
+    "image_sha256": "ab14ae33bd61f1eef6e2c4f4e9029eee1b146f1316ff3dc90c90cb19fe899cd1",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/FileLink.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3cd89f46ce9e971e0fadd18358c255f3b3a3207c47bcba44f5999e8a028cd404",
+    "image_sha256": "3cd89f46ce9e971e0fadd18358c255f3b3a3207c47bcba44f5999e8a028cd404",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/FileLinkRead.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "48d9effe536ef4c458b07925817dd44c78b71508a43b8bae4289d82a8db5d69d",
+    "image_sha256": "48d9effe536ef4c458b07925817dd44c78b71508a43b8bae4289d82a8db5d69d",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/FileLinkReadWrite.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "87ac889f1066c044c542bf42d98115b3eb99e1d21f86187554d547ee4cd27637",
+    "image_sha256": "87ac889f1066c044c542bf42d98115b3eb99e1d21f86187554d547ee4cd27637",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/FileRead.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "71eda15062baec4cba0fbd0cfef41aa9927f958ffdbfce78c99dd8fd42bab4ed",
+    "image_sha256": "71eda15062baec4cba0fbd0cfef41aa9927f958ffdbfce78c99dd8fd42bab4ed",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/FileReadWrite.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "29bf9b6dfa38860dcc5c37fd91b2f7caaa0aa6515591451a24ad86f0e47cddee",
+    "image_sha256": "29bf9b6dfa38860dcc5c37fd91b2f7caaa0aa6515591451a24ad86f0e47cddee",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/IStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b2261d2cfc68344df00d6540c9732c1e4c60c5d52c3df9e15818d58912771311",
+    "image_sha256": "b2261d2cfc68344df00d6540c9732c1e4c60c5d52c3df9e15818d58912771311",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/IteratorFileSystem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c57b69aa0ec340e6d8abe24b353e085ab5ff89a9276d3e0fe415ba5b84845083",
+    "image_sha256": "c57b69aa0ec340e6d8abe24b353e085ab5ff89a9276d3e0fe415ba5b84845083",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/IteratorRecursiveDirectory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d6827f61c72d68609442a0a36aa466364cded1f0cebb5709a406ce19f55af875",
+    "image_sha256": "d6827f61c72d68609442a0a36aa466364cded1f0cebb5709a406ce19f55af875",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/IteratorSplFileInfo.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "861d3e247891d1d44ad0924673cb6901f828f63c7f819969e2ce972516a1b2a0",
+    "image_sha256": "861d3e247891d1d44ad0924673cb6901f828f63c7f819969e2ce972516a1b2a0",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Protocol.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "af05d42d2e10a6494dc659c0eeb16a6b9a8a340dd94d3f045b95d7b798ae8dbb",
+    "image_sha256": "af05d42d2e10a6494dc659c0eeb16a6b9a8a340dd94d3f045b95d7b798ae8dbb",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/ProtocolException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "549c9ed2905e6e90e418cdc14240328ebb850a416fdb39790ede33a09e78295b",
+    "image_sha256": "549c9ed2905e6e90e418cdc14240328ebb850a416fdb39790ede33a09e78295b",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/ProtocolNode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d9160993c4150eaadf7b86cd05032cc5d37acc0871b0208b2cca966c28d0489a",
+    "image_sha256": "d9160993c4150eaadf7b86cd05032cc5d37acc0871b0208b2cca966c28d0489a",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/ProtocolNodeLibrary.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dd40ac24e4b552ae183c2499bff625dd1c533c0da2970fd531a64311d89a4e76",
+    "image_sha256": "dd40ac24e4b552ae183c2499bff625dd1c533c0da2970fd531a64311d89a4e76",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/ProtocolWrapper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cd1cb7f0f4d22b04b440adfb0cb7270fb9e44d45fbf90783921039184cc8fb5d",
+    "image_sha256": "cd1cb7f0f4d22b04b440adfb0cb7270fb9e44d45fbf90783921039184cc8fb5d",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Readline.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8c2a2669ee37a4301999414510d144bfb51eb948b355014cd4621901a1efc2c",
+    "image_sha256": "d8c2a2669ee37a4301999414510d144bfb51eb948b355014cd4621901a1efc2c",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Stream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e70f49a5f82089898a12efe5cc6d58a380869fad60cf871b65968140f15b51c",
+    "image_sha256": "6e70f49a5f82089898a12efe5cc6d58a380869fad60cf871b65968140f15b51c",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamBufferable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1db67fc6eca63147ded6a37d29ec86b3b1f7196795308a5e312152a9f96844ea",
+    "image_sha256": "1db67fc6eca63147ded6a37d29ec86b3b1f7196795308a5e312152a9f96844ea",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamContext.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5d7492eaca247652e980f78c10450aaffcf3d191d68e3a9ff37c7796b67e3581",
+    "image_sha256": "5d7492eaca247652e980f78c10450aaffcf3d191d68e3a9ff37c7796b67e3581",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9611e222570c59d018ce23a083259ae3e7e933aeeae7da8a533d099ff1ccc662",
+    "image_sha256": "9611e222570c59d018ce23a083259ae3e7e933aeeae7da8a533d099ff1ccc662",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamIn.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "664ec93d0187dbb8c3213a196952671de207a20937ceb93e7ce5d405736c0b39",
+    "image_sha256": "664ec93d0187dbb8c3213a196952671de207a20937ceb93e7ce5d405736c0b39",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamLockable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2185598236ca824440aa46fc7c174e6f68c65af0c8f8b35c1f0b692b68f7da75",
+    "image_sha256": "2185598236ca824440aa46fc7c174e6f68c65af0c8f8b35c1f0b692b68f7da75",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamOut.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74494bd48b076c8569e3f129065c42c2f697e5d61ad73cde70fb5dbcfe56d0b5",
+    "image_sha256": "74494bd48b076c8569e3f129065c42c2f697e5d61ad73cde70fb5dbcfe56d0b5",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamPathable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4cd10661f0d84f564ab1e8a6d4bd309d3bff7856e0a4f1c808313b9466c2ca6c",
+    "image_sha256": "4cd10661f0d84f564ab1e8a6d4bd309d3bff7856e0a4f1c808313b9466c2ca6c",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamPointable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e15c71c04102c29900ab4a9035a42f9bbe2f0ce3d96a757f8f1998a3b8af5eda",
+    "image_sha256": "e15c71c04102c29900ab4a9035a42f9bbe2f0ce3d96a757f8f1998a3b8af5eda",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamStatable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "090ed1bdce4513c0a0e1a6f08eb3ea08bb21a98bcff5d0c176ec64504f167f10",
+    "image_sha256": "090ed1bdce4513c0a0e1a6f08eb3ea08bb21a98bcff5d0c176ec64504f167f10",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/StreamTouchable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7be2f38fc817a51ebb2ea9cae9d1201c0ab56b697b3d44e789301f671d4426f2",
+    "image_sha256": "7be2f38fc817a51ebb2ea9cae9d1201c0ab56b697b3d44e789301f671d4426f2",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Terminfo/77/windows-ansi"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "08bf18a02c262c1169ee97bb5734bf2af434da28b1cef1c671f6523a7fbea68a",
+    "image_sha256": "08bf18a02c262c1169ee97bb5734bf2af434da28b1cef1c671f6523a7fbea68a",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Terminfo/78/xterm"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8a467fe78fdb54a328bb387759c2ca4090f690752615519629150006883a450",
+    "image_sha256": "c8a467fe78fdb54a328bb387759c2ca4090f690752615519629150006883a450",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Terminfo/78/xterm-256color"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9eb52fd10e1f7e236f65f76853263955d696c037a99e68457c4ee05440775932",
+    "image_sha256": "9eb52fd10e1f7e236f65f76853263955d696c037a99e68457c4ee05440775932",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Ustring.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "29519f3ee1113eff2e91b0bdaabc4d7b8093cc88499f3c794f0fd95e871bbad7",
+    "image_sha256": "29519f3ee1113eff2e91b0bdaabc4d7b8093cc88499f3c794f0fd95e871bbad7",
+    "path": "vendor/psy/psysh/src/Readline/Hoa/Xcallable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "77b7806c32ebbd756036b7485339bcc7e730e1fe60c0c18d094c8293b05bfd7b",
+    "image_sha256": "77b7806c32ebbd756036b7485339bcc7e730e1fe60c0c18d094c8293b05bfd7b",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/AcceptSuggestionAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "12d07618edc01039f9c80ecec31cc8369a3be870a858ed341a26b684aaefa65f",
+    "image_sha256": "12d07618edc01039f9c80ecec31cc8369a3be870a858ed341a26b684aaefa65f",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/AcceptSuggestionWordAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7d6fff642d10fb2947c13e138315ffbec284e5c984bccc18a48821ba07515431",
+    "image_sha256": "7d6fff642d10fb2947c13e138315ffbec284e5c984bccc18a48821ba07515431",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ActionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5fe8fde124aa5d7d38ae14093edaa120ca81268bcd6487104002e37871ddf131",
+    "image_sha256": "5fe8fde124aa5d7d38ae14093edaa120ca81268bcd6487104002e37871ddf131",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ClearBufferAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e4622b60ead5204342b92179f020f2a04bde45219edb889dbfa2d6d6eb19d565",
+    "image_sha256": "e4622b60ead5204342b92179f020f2a04bde45219edb889dbfa2d6d6eb19d565",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ClearScreenAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2fe3d8fee4da5b7dc42f98651841746b91e9a249528ea2e83c7bedb72105fab6",
+    "image_sha256": "2fe3d8fee4da5b7dc42f98651841746b91e9a249528ea2e83c7bedb72105fab6",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/DedentLeadingIndentationAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b94927b6c7ea28a0493a87292c56cc2dddec4e88bbb2b7d679ca6374e56180c3",
+    "image_sha256": "b94927b6c7ea28a0493a87292c56cc2dddec4e88bbb2b7d679ca6374e56180c3",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/DeleteBackwardCharAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2132a104ca734b4823120c18cb3bb6f267cf86e4fed689c73ceb6ff3c5db0903",
+    "image_sha256": "2132a104ca734b4823120c18cb3bb6f267cf86e4fed689c73ceb6ff3c5db0903",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/DeleteBracketPairAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f737dbd0f2f24936e64f114d683e5dfc95bd1e42981bd5f2889d682a61d1da50",
+    "image_sha256": "f737dbd0f2f24936e64f114d683e5dfc95bd1e42981bd5f2889d682a61d1da50",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/DeleteForwardAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5680630549bd64777522d81110dd27a1105a687500a689306551d58428577c5",
+    "image_sha256": "b5680630549bd64777522d81110dd27a1105a687500a689306551d58428577c5",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ExitIfEmptyAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9a3b9d7f67d079e283936f7cab3a826ec0e0add30e876386588a02052760554b",
+    "image_sha256": "9a3b9d7f67d079e283936f7cab3a826ec0e0add30e876386588a02052760554b",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ExpandHistoryOnTabAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e4351b0c6793c742c780a488966b0d50ec82e6514a41b053e1e969b043795ae5",
+    "image_sha256": "e4351b0c6793c742c780a488966b0d50ec82e6514a41b053e1e969b043795ae5",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/FallbackAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a63542721aa627f3826428911d6b6f4cfc3137a07a89fc99f620747d83348d18",
+    "image_sha256": "a63542721aa627f3826428911d6b6f4cfc3137a07a89fc99f620747d83348d18",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/HistoryExpansionAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74cb4182b32873debb9cc06b4efb8cf34228048f29cd4fb1acded37b0e92a816",
+    "image_sha256": "74cb4182b32873debb9cc06b4efb8cf34228048f29cd4fb1acded37b0e92a816",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertCloseBracketAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "14b80c0566857034dd39545fedb588a0df128cdb02c7a62a8222f8f7d08164e1",
+    "image_sha256": "14b80c0566857034dd39545fedb588a0df128cdb02c7a62a8222f8f7d08164e1",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertIndentOnTabAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "554838d289a4dff521a80cca3304b1a4988b53f8a6da48eeeb20370f267cf6a7",
+    "image_sha256": "554838d289a4dff521a80cca3304b1a4988b53f8a6da48eeeb20370f267cf6a7",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertLineBreakAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a6751ad09fe34dac0141911a7d7622b165b883535f08a55a7bdba9726dd784c7",
+    "image_sha256": "a6751ad09fe34dac0141911a7d7622b165b883535f08a55a7bdba9726dd784c7",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertLineBreakOnIncompleteStatementAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cf2e0ddb362240c75ac220299e0d6810e2f0ea673029245210874be115c4b90e",
+    "image_sha256": "cf2e0ddb362240c75ac220299e0d6810e2f0ea673029245210874be115c4b90e",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertLineBreakOnUnclosedBracketsAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ac7e10f661f08bc903a4f4c6817ecbfdfac88de63fe2cd0eeed97fd1d416b123",
+    "image_sha256": "ac7e10f661f08bc903a4f4c6817ecbfdfac88de63fe2cd0eeed97fd1d416b123",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertOpenBracketAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b1aae0cc78e38d4a515698c0541097c45bb2ea859aaace53f1c687c6beffe7cb",
+    "image_sha256": "b1aae0cc78e38d4a515698c0541097c45bb2ea859aaace53f1c687c6beffe7cb",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/InsertQuoteAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c556d058e0da3e5f7d6edbdc709c7c60e852b58967788b8fe510a221bc9bc5f9",
+    "image_sha256": "c556d058e0da3e5f7d6edbdc709c7c60e852b58967788b8fe510a221bc9bc5f9",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/KillLineAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a644a2c0c8658ca8275ad57aa438b654e5c63fed4e011093dc79c6f25d676517",
+    "image_sha256": "a644a2c0c8658ca8275ad57aa438b654e5c63fed4e011093dc79c6f25d676517",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/KillTokenAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c4d168cdfa1861e057095b39a8f01d1f091b0c9eaec64d57bf68a46cebff9a01",
+    "image_sha256": "c4d168cdfa1861e057095b39a8f01d1f091b0c9eaec64d57bf68a46cebff9a01",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/KillWholeLineAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6989bf76e1066ebee3874035235c636073abf22a74f821c281b89512d833c3d6",
+    "image_sha256": "6989bf76e1066ebee3874035235c636073abf22a74f821c281b89512d833c3d6",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/KillWordAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "938d90867790839a702ef92bd9c1f1692d3e8f97038a306b54c37f5d31a2a0a0",
+    "image_sha256": "938d90867790839a702ef92bd9c1f1692d3e8f97038a306b54c37f5d31a2a0a0",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveLeftAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "92d4ba4a594519f427ef6a29ede7992245dc806730b81a953690727a178cbc81",
+    "image_sha256": "92d4ba4a594519f427ef6a29ede7992245dc806730b81a953690727a178cbc81",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveRightAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "77a566dd76eded2e8d97a688157fda27d4c34c7ad5b61a6dfeee4114013f150e",
+    "image_sha256": "77a566dd76eded2e8d97a688157fda27d4c34c7ad5b61a6dfeee4114013f150e",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveToEndAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f2f64c5325e4b7b755f126ff45c80296532f6e6f29573c8a148475c5adcdd02",
+    "image_sha256": "3f2f64c5325e4b7b755f126ff45c80296532f6e6f29573c8a148475c5adcdd02",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveToStartAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "52ccad619e815a9bd4ddcc217ba365c9352cc17aa1509a29f1e1320f2c867d8e",
+    "image_sha256": "52ccad619e815a9bd4ddcc217ba365c9352cc17aa1509a29f1e1320f2c867d8e",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveTokenLeftAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "345b7868f2e1eb5fa586697f2601887fe0b0b96ab2e6d401aa3bd4526acf5b60",
+    "image_sha256": "345b7868f2e1eb5fa586697f2601887fe0b0b96ab2e6d401aa3bd4526acf5b60",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveTokenRightAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b0bbf5c7686eb310e6705ce5828991745d884fd3205344c996e99e0fc70e9c5",
+    "image_sha256": "0b0bbf5c7686eb310e6705ce5828991745d884fd3205344c996e99e0fc70e9c5",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveWordLeftAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "65baf7b325fa37e3c1d7dab0af61d05d9059590cf46e30bf05844025dd5a47ee",
+    "image_sha256": "65baf7b325fa37e3c1d7dab0af61d05d9059590cf46e30bf05844025dd5a47ee",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/MoveWordRightAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7be017576c7e42455e119b96b8b8ae13739a7e51e5feedafa75e8de230fd289",
+    "image_sha256": "f7be017576c7e42455e119b96b8b8ae13739a7e51e5feedafa75e8de230fd289",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/NextHistoryAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b219cf54d2e4468047a2bced75d13284ad8994ccc7611e75c50e239438472c09",
+    "image_sha256": "b219cf54d2e4468047a2bced75d13284ad8994ccc7611e75c50e239438472c09",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/PreviousHistoryAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4239db90d7e2fddc96af85c1669150c4a40b9c80d5d3d1f2c79a121b492e5e6b",
+    "image_sha256": "4239db90d7e2fddc96af85c1669150c4a40b9c80d5d3d1f2c79a121b492e5e6b",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/RejectSyntaxErrorAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "23463f107463637ecc1168e6809dbf979c95ee671344fb3aec0a921f1d935587",
+    "image_sha256": "23463f107463637ecc1168e6809dbf979c95ee671344fb3aec0a921f1d935587",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/ReverseSearchAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d89d2329f000996d67f9e0817982f7a87e2637f21625e1322e4c7dc801b1dba6",
+    "image_sha256": "d89d2329f000996d67f9e0817982f7a87e2637f21625e1322e4c7dc801b1dba6",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/SelfInsertAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0cd18e43a31582aac3135e27e9aa08a53f78c0cd382f3ff6566e20c015125fd4",
+    "image_sha256": "0cd18e43a31582aac3135e27e9aa08a53f78c0cd382f3ff6566e20c015125fd4",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/SubmitLineAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e9d1100951906537b91a92a57d948370cdb384a46dfb002fd0b1e3044badb9c",
+    "image_sha256": "6e9d1100951906537b91a92a57d948370cdb384a46dfb002fd0b1e3044badb9c",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Actions/TabAction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cffe9a10219d6af5492633acd49cdf6829780edb830bd149d2db6de7891bb8c1",
+    "image_sha256": "cffe9a10219d6af5492633acd49cdf6829780edb830bd149d2db6de7891bb8c1",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/ArgumentExtractorVisitor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7619831abbde9021f219ad5b5b5f448277070eaf190d3303b53cf5f103560bd1",
+    "image_sha256": "7619831abbde9021f219ad5b5b5f448277070eaf190d3303b53cf5f103560bd1",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/BracketPair.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d2df05f7f4ae9cda99f06304dbdad83f1e6099fe6e7865f83f2953729241cf02",
+    "image_sha256": "d2df05f7f4ae9cda99f06304dbdad83f1e6099fe6e7865f83f2953729241cf02",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/CommandHighlighter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c00896340547930403efce9c60afb1419e9272d3bf21ef0fee0a61fa137ca9f",
+    "image_sha256": "1c00896340547930403efce9c60afb1419e9272d3bf21ef0fee0a61fa137ca9f",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/CurrentWord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d9246ecd0bdf02098b8b37c11504b18df35744522525351d177b7559416a516a",
+    "image_sha256": "d9246ecd0bdf02098b8b37c11504b18df35744522525351d177b7559416a516a",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/DebugLog.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b3ebe0b2e27898bc8b5e8fa470b5585231790668b3f922ba99efe7282c569c70",
+    "image_sha256": "b3ebe0b2e27898bc8b5e8fa470b5585231790668b3f922ba99efe7282c569c70",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Helper/TokenHelper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8c46b59541716bd4f08b131d3fc66473010fa43b2fa1739f0f535cb224dc2e3b",
+    "image_sha256": "8c46b59541716bd4f08b131d3fc66473010fa43b2fa1739f0f535cb224dc2e3b",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/HistorySearch.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f8457956124e0eb07ff3edf59d4101912e3044f4118a7414db2ad55adb5e4491",
+    "image_sha256": "f8457956124e0eb07ff3edf59d4101912e3044f4118a7414db2ad55adb5e4491",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/Buffer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "087c367c65a3bd8af48b85d97798461b75b4201babab9b3d3ffdf2ee01d68817",
+    "image_sha256": "087c367c65a3bd8af48b85d97798461b75b4201babab9b3d3ffdf2ee01d68817",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/ClosureKeyBindings.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bef83e18324c07a5b26636a2ccb4c0b6afa8af3e7cfb50b2d48602e1e739adf3",
+    "image_sha256": "bef83e18324c07a5b26636a2ccb4c0b6afa8af3e7cfb50b2d48602e1e739adf3",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/History.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "35f4cb175d4fc41097a569888aed7b5eb44307cd9dc9227f378bd8adceb5f368",
+    "image_sha256": "35f4cb175d4fc41097a569888aed7b5eb44307cd9dc9227f378bd8adceb5f368",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/IndentationPolicy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bf06128f8fb240d8c988868a002278f427678784005f7cea28a51e7ab6bdca7b",
+    "image_sha256": "bf06128f8fb240d8c988868a002278f427678784005f7cea28a51e7ab6bdca7b",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/InputQueue.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "35447d61000f4d058ac162f358d05a1885aeaeb05173cd917b0d70d85cfcd094",
+    "image_sha256": "35447d61000f4d058ac162f358d05a1885aeaeb05173cd917b0d70d85cfcd094",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/Key.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3da00c48bd9903aa4a56114400ce6427c129b67acfeeac6926504e5a36c21f7f",
+    "image_sha256": "3da00c48bd9903aa4a56114400ce6427c129b67acfeeac6926504e5a36c21f7f",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/KeyBindings.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "04d6c214df0c40eb31a47c48247585f32a06fe5cf2f07aa5d90ceca62702c293",
+    "image_sha256": "04d6c214df0c40eb31a47c48247585f32a06fe5cf2f07aa5d90ceca62702c293",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/StatementCompletenessPolicy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "590dbe8ef58bde9798c8e0481a0387f28d56266fb68606b773ff20cd69ad67cf",
+    "image_sha256": "590dbe8ef58bde9798c8e0481a0387f28d56266fb68606b773ff20cd69ad67cf",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/StdinReader.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4105f18d8ffcdff635de841d8702d27000f1e09aa55f59fbeb5d5a50c79226c2",
+    "image_sha256": "4105f18d8ffcdff635de841d8702d27000f1e09aa55f59fbeb5d5a50c79226c2",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/TokenNavigationPolicy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bf096ff2215447b31820b3706563518e498c90becc2cb94498f6961d73951c15",
+    "image_sha256": "bf096ff2215447b31820b3706563518e498c90becc2cb94498f6961d73951c15",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/VisualNavigationPolicy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c49e2fc9b9aa211ec0d06adde8d5f9ab2110d17fab560fa5f335b0af7313a9be",
+    "image_sha256": "c49e2fc9b9aa211ec0d06adde8d5f9ab2110d17fab560fa5f335b0af7313a9be",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Input/WordNavigationPolicy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3ce1e0190a3da86059dfffbbb3547cd94b0706241c8e445cab85d189439b771e",
+    "image_sha256": "3ce1e0190a3da86059dfffbbb3547cd94b0706241c8e445cab85d189439b771e",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/InteractiveSession.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ee57d5d28974f1d4cf5b30cd3a27bc4312e232e8093a069772d5bedd5c91840f",
+    "image_sha256": "ee57d5d28974f1d4cf5b30cd3a27bc4312e232e8093a069772d5bedd5c91840f",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Layout/DisplayString.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "22adaceae492b83fb06b9c45c7a0b4c049f6447a56e61774df49de62b8e131e4",
+    "image_sha256": "22adaceae492b83fb06b9c45c7a0b4c049f6447a56e61774df49de62b8e131e4",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Layout/SoftWrapCalculator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "121128148f8d220c4838926e7f0c64bf6648e24b77732643dbd417fec5dfc238",
+    "image_sha256": "121128148f8d220c4838926e7f0c64bf6648e24b77732643dbd417fec5dfc238",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Pager.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5553fe69a0ff1b822edcac8d6a9083fc77a21951cdbeab956dee07b9f9994e1",
+    "image_sha256": "b5553fe69a0ff1b822edcac8d6a9083fc77a21951cdbeab956dee07b9f9994e1",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Readline.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aab86f555a1fa19415b14f7af942a5b8016e047059f871a26161a5c24f64208c",
+    "image_sha256": "aab86f555a1fa19415b14f7af942a5b8016e047059f871a26161a5c24f64208c",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/ReadlineMode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "01883aed7b12a2126f4a917966f185de85fa86b9655709a375a0cac4f87fa056",
+    "image_sha256": "01883aed7b12a2126f4a917966f185de85fa86b9655709a375a0cac4f87fa056",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Renderer/Area.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f70a242dc7ba3b71c66604e440345a823ef0162b2f674b09fe3524a8bf6df22",
+    "image_sha256": "3f70a242dc7ba3b71c66604e440345a823ef0162b2f674b09fe3524a8bf6df22",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Renderer/CompletionMenuWidget.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a68dcb2bb52ac1613b2eeeb357f794f5e599d77eb5e90cf84d885c1e523b56e1",
+    "image_sha256": "a68dcb2bb52ac1613b2eeeb357f794f5e599d77eb5e90cf84d885c1e523b56e1",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Renderer/Frame.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9b5cffa736898b431385e2cdae0dbf8f6ff79ff6ce0fc0576af3009b70b85b85",
+    "image_sha256": "9b5cffa736898b431385e2cdae0dbf8f6ff79ff6ce0fc0576af3009b70b85b85",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Renderer/FrameRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef7317fd8495174c5a2dafbf5982fc7669b411da065cce57984e605995da2cba",
+    "image_sha256": "ef7317fd8495174c5a2dafbf5982fc7669b411da065cce57984e605995da2cba",
+    "path": "vendor/psy/psysh/src/Readline/Interactive/Renderer/HistorySearchOverlayWidget.php"
+  }
+]

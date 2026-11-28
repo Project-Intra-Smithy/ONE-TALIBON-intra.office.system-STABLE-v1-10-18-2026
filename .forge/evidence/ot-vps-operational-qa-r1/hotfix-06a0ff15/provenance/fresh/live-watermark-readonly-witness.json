@@ -1,0 +1,36 @@
+{
+  "anchor_matches_recomputed": true,
+  "authority_fence_epoch": 2,
+  "authority_fence_shared_read_passed": true,
+  "canonical_anchor_inputs": {
+    "backend_kind": "local_broker_v1",
+    "epoch": 1,
+    "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41",
+    "provider_identity": "local_broker_v1:1e14e81f258a81ed75c065628a4870cb8b134e16d01cc51314bee17a6a38dbd2",
+    "root_claim": "/srv/one-talibon-custody/broker",
+    "terminal_receipts": [
+      {
+        "fence_no": 2,
+        "operation_id": "a0467675-5676-4f01-a695-22252ee12277",
+        "outcome": "ABORTED",
+        "receipt_uuid": "698b9df1-0ce9-4381-a0ca-798736a946b5"
+      }
+    ]
+  },
+  "command_results_total": 0,
+  "db_checkpoint": {
+    "actor_user_id": 1,
+    "checkpoint_seq": 1,
+    "event_kind": "EPOCH_ADVANCE",
+    "recorded_at": "2026-11-29 02:29:27.840183+08",
+    "state_anchor_digest": "a87554995b02f629e7e9b97c1e7891d5316c9cac6f2e037e2aa33b3a84d6b146"
+  },
+  "epoch": 1,
+  "fresh_readonly_check": true,
+  "generations_total": 0,
+  "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41",
+  "recomputed_anchor_sha256": "a87554995b02f629e7e9b97c1e7891d5316c9cac6f2e037e2aa33b3a84d6b146",
+  "registry_v1_documents_total": 0,
+  "verify_against_database_passed": true,
+  "watermark_checkpoints_total": 1
+}

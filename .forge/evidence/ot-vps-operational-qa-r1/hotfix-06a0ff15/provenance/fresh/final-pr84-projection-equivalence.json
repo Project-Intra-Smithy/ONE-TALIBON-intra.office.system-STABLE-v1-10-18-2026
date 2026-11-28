@@ -1,0 +1,138 @@
+{
+  "all_archived_runtime_roots_identical": true,
+  "build_package_archive_roots_compared": [
+    {
+      "equal": true,
+      "final_pr84_git_oid": "ff384f6cafd28250efbbd4500046682d6aee258f",
+      "hotfix_git_oid": "ff384f6cafd28250efbbd4500046682d6aee258f",
+      "path": "app"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "e0294a9e908b39de1bc2c9d7e177ec5fc1d39a32",
+      "hotfix_git_oid": "e0294a9e908b39de1bc2c9d7e177ec5fc1d39a32",
+      "path": "bootstrap"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "4244ab1adff2d56930a106526f92ff26c1b1dbb6",
+      "hotfix_git_oid": "4244ab1adff2d56930a106526f92ff26c1b1dbb6",
+      "path": "config"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "a5739c724c1424e4138db411a4e7ae4c944b25f2",
+      "hotfix_git_oid": "a5739c724c1424e4138db411a4e7ae4c944b25f2",
+      "path": "database"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "e74757ac4fddf9c87236a517af3f048001435f02",
+      "hotfix_git_oid": "e74757ac4fddf9c87236a517af3f048001435f02",
+      "path": "routes"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "190d69392dd48e45ce5ae950c48a69a5f96bc833",
+      "hotfix_git_oid": "190d69392dd48e45ce5ae950c48a69a5f96bc833",
+      "path": "resources"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "93b5515f2cd69072c5dd1ce85ba52f98377b6770",
+      "hotfix_git_oid": "93b5515f2cd69072c5dd1ce85ba52f98377b6770",
+      "path": "public"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "410ebc51f452538e805b24340ee59c6284e59b28",
+      "hotfix_git_oid": "410ebc51f452538e805b24340ee59c6284e59b28",
+      "path": "bin"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "3b0ad56102a54c8365fdf57331b34b264df2f0fd",
+      "hotfix_git_oid": "3b0ad56102a54c8365fdf57331b34b264df2f0fd",
+      "path": "artisan"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "b8d3b4c706a70b52ca7a97cb17a56847054e2c27",
+      "hotfix_git_oid": "b8d3b4c706a70b52ca7a97cb17a56847054e2c27",
+      "path": "composer.json"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "3d7c20641a75d61336f412c837081705bb5fe8dc",
+      "hotfix_git_oid": "3d7c20641a75d61336f412c837081705bb5fe8dc",
+      "path": "composer.lock"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "99a1220d07a5fd4385e73f5ca07b9a7fcdb7824e",
+      "hotfix_git_oid": "99a1220d07a5fd4385e73f5ca07b9a7fcdb7824e",
+      "path": "package.json"
+    },
+    {
+      "equal": true,
+      "final_pr84_git_oid": "d70e5207ed069ad3cb8627315162d60301863021",
+      "hotfix_git_oid": "d70e5207ed069ad3cb8627315162d60301863021",
+      "path": "package-lock.json"
+    }
+  ],
+  "build_package_script_identical": true,
+  "classification": "Fresh read-only Git object-tree and manifest continuity proof",
+  "deployed_hotfix_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "deployed_hotfix_tree": "737203688062c1cee79630180102432bd3542a81",
+  "final_pr84_sha": "230e8241576b74e3340c5a155199ba77a4daba61",
+  "final_pr84_tree": "8066a08afaab9a6f562a486d85c89a1acbe793a6",
+  "generated_subtrees_pr83_to_hotfix_continuity": {
+    "bin/": {
+      "all_equal_to_pr83": true,
+      "file_count": 1
+    },
+    "bootstrap/cache/": {
+      "all_equal_to_pr83": true,
+      "file_count": 3
+    },
+    "database/": {
+      "all_equal_to_pr83": true,
+      "file_count": 360
+    },
+    "public/build/": {
+      "all_equal_to_pr83": true,
+      "file_count": 134
+    },
+    "resources/": {
+      "all_equal_to_pr83": true,
+      "file_count": 413
+    },
+    "routes/": {
+      "all_equal_to_pr83": true,
+      "file_count": 3
+    },
+    "vendor/": {
+      "all_equal_to_pr83": true,
+      "file_count": 6642
+    }
+  },
+  "git_trees_identical": false,
+  "launcher_git_oid_final": "73662c1f9b44d52d083699d7a60756f3a9300c92",
+  "launcher_git_oid_hotfix": "73662c1f9b44d52d083699d7a60756f3a9300c92",
+  "launcher_identical": true,
+  "manifest_metadata_note": "package-manifest.json embeds source_sha and tree_sha; therefore a manifest built at 230e8241 would have a distinct metadata SHA-256 even though every archived runtime file is identical.",
+  "post_hotfix_git_diff": [
+    {
+      "path": ".github/workflows/functional-completion-pg16.yml",
+      "status": "M"
+    },
+    {
+      "path": ".github/workflows/tcds-phase-a-presentation.yml",
+      "status": "M"
+    },
+    {
+      "path": "scripts/ci/verify-persistent-successor.py",
+      "status": "M"
+    }
+  ]
+}
