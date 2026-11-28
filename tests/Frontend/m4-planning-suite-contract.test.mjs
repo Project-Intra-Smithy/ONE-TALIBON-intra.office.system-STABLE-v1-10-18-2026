@@ -37,17 +37,17 @@ test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with 
     assert.doesNotMatch(mapsPage, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.doesNotMatch(referenceMap, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.match(referenceMap, /\/maps\/talibon-basemap\.geojson/);
-    assert.match(referenceMap, /PPDO-Bohol GIS Unit/);
+    assert.match(referenceMap, /OpenStreetMap contributors \(ODbL 1\.0\)/);
 
     const basemap = JSON.parse(read('public/maps/talibon-basemap.geojson'));
     assert.equal(basemap.type, 'FeatureCollection');
+    assert.match(basemap.metadata?.license ?? '', /ODbL/i);
     assert.match(basemap.metadata?.disclaimer ?? '', /indicative/i);
-    assert.equal(basemap.features.filter((f) => f.properties?.layer === 'talibon_barangay').length, 25);
     assert.equal(basemap.features.filter((f) => f.properties?.layer === 'talibon_boundary').length, 1);
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'road'));
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'river'));
-    assert.ok(basemap.features.some((f) => f.properties?.layer === 'reef'));
-    assert.ok(existsSync(new URL('../../public/maps/ppdo-bohol-talibon-base-map.jpg', import.meta.url)));
+    assert.ok(basemap.features.some((f) => f.properties?.layer === 'place_label'));
+    assert.equal(existsSync(new URL('../../public/maps/ppdo-bohol-talibon-base-map.jpg', import.meta.url)), false);
 });
 
 test('HELD boundaries: Messages and unverified Correspondence mutations remain fail-closed in routes/web.php', () => {

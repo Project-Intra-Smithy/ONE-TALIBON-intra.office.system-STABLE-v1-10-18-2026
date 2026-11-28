@@ -115,7 +115,7 @@ export default function InteractiveReferenceMap({
     selectedPinId,
     onSelectPin,
     renderOverlays,
-    disclosure = 'Indicative PPDO-Bohol basemap & reference coordinates only. Boundaries are not official cadastral surveys.',
+    disclosure = 'Indicative OpenStreetMap (ODbL 1.0) basemap & reference coordinates only. Boundaries are not official cadastral surveys.',
     pickMode = false,
     pickedCoords = null,
     onPickCoords,
@@ -190,7 +190,7 @@ export default function InteractiveReferenceMap({
         labelPane.style.zIndex = '250';
         labelPane.style.pointerEvents = 'none';
 
-        map.attributionControl.addAttribution('PPDO-Bohol GIS Unit · NAMRIA 1:50k · GADM (Indicative)');
+        map.attributionControl.addAttribution('© OpenStreetMap contributors (ODbL 1.0) · Indicative');
         basemapLayerRef.current = L.layerGroup().addTo(map);
         basemapLabelsRef.current = L.layerGroup().addTo(map);
         overlaysLayerRef.current = L.layerGroup().addTo(map);
@@ -224,7 +224,7 @@ export default function InteractiveReferenceMap({
 
         const useNightPalette = isDarkTheme && mapTone === 'night';
         const palette = getBasemapPalette(useNightPalette);
-        const layerOrder = ['neighbor_land', 'reef', 'talibon_barangay', 'talibon_boundary', 'river', 'road'];
+        const layerOrder = ['neighbor_land', 'reef', 'talibon_boundary', 'talibon_barangay', 'river', 'road'];
 
         for (const layerName of layerOrder) {
             const subset = basemapData.features.filter((f) => f.properties?.layer === layerName);
@@ -264,7 +264,8 @@ export default function InteractiveReferenceMap({
                         }
                         if (layerName === 'talibon_boundary') {
                             return {
-                                fill: false,
+                                fillColor: palette.barangayFill,
+                                fillOpacity: 0.92,
                                 color: palette.municipalStroke,
                                 weight: 2,
                                 opacity: 0.9,
@@ -313,8 +314,15 @@ export default function InteractiveReferenceMap({
                             html: `<div style="text-align:center;font-family:var(--font-sans);font-size:${isTalibon ? '11px' : '10px'};font-weight:${isTalibon ? '800' : '600'};letter-spacing:0.04em;text-transform:uppercase;color:${isTalibon ? palette.hallColor : palette.labelColor};text-shadow:${useNightPalette ? '0 1px 3px rgba(0,0,0,0.9)' : '0 1px 2px rgba(255,255,255,0.95)'};white-space:nowrap;">${isTalibon ? '★ ' : ''}${safeName}</div>`,
                         }),
                     }).addTo(labelsGroup);
-                } else if (props.layer === 'talibon_barangay' && zoom >= 12 && Array.isArray(props.label_pt)) {
-                    const [lng, lat] = props.label_pt;
+                } else if (
+                    zoom >= 12 &&
+                    ((props.layer === 'talibon_barangay' && Array.isArray(props.label_pt)) ||
+                        (props.layer === 'place_label' && f.geometry.type === 'Point'))
+                ) {
+                    const [lng, lat] =
+                        props.layer === 'place_label' && f.geometry.type === 'Point'
+                            ? f.geometry.coordinates
+                            : (props.label_pt as [number, number]);
                     const safeName = (props.name ?? '').replace(/[<>&"']/g, '');
                     L.marker([lat, lng], {
                         pane: 'basemapLabelPane',
