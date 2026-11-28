@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "76aef017355a0e1eec20ab6f892940660dc15c76e8a499c4df47ec01876ac050",
+    "image_sha256": "76aef017355a0e1eec20ab6f892940660dc15c76e8a499c4df47ec01876ac050",
+    "path": "vendor/guzzlehttp/guzzle/src/Cookie/CookieJar.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "219f0a1fe1e413cfbe73496982ff21ba0af94f60698151a126835c59213ea48b",
+    "image_sha256": "219f0a1fe1e413cfbe73496982ff21ba0af94f60698151a126835c59213ea48b",
+    "path": "vendor/guzzlehttp/guzzle/src/Cookie/CookieJarInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5d4d478c2c9b86ae835767c41bcbd621a75334ae88cf6938e3a4fcafb16d82c3",
+    "image_sha256": "5d4d478c2c9b86ae835767c41bcbd621a75334ae88cf6938e3a4fcafb16d82c3",
+    "path": "vendor/guzzlehttp/guzzle/src/Cookie/FileCookieJar.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "de7093168ee70155a1264219eca6e75acadf76090ddfaaf4483e6092efe7ba4d",
+    "image_sha256": "de7093168ee70155a1264219eca6e75acadf76090ddfaaf4483e6092efe7ba4d",
+    "path": "vendor/guzzlehttp/guzzle/src/Cookie/SessionCookieJar.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a93674303858b8ff014d258be8a5a472be3840865253aafca93c11aa6e792c52",
+    "image_sha256": "a93674303858b8ff014d258be8a5a472be3840865253aafca93c11aa6e792c52",
+    "path": "vendor/guzzlehttp/guzzle/src/Cookie/SetCookie.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8fd6faa3617dbc62798a4d8b14bd778a35addc49c7753b2886635ebbcaa095d3",
+    "image_sha256": "8fd6faa3617dbc62798a4d8b14bd778a35addc49c7753b2886635ebbcaa095d3",
+    "path": "vendor/guzzlehttp/guzzle/src/Env.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ecebeda8b665c0b881a078873d9fa50548f8529b6249d51944ddc0c3df4a2fd9",
+    "image_sha256": "ecebeda8b665c0b881a078873d9fa50548f8529b6249d51944ddc0c3df4a2fd9",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/BadResponseException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "34b126b2843a631da3c43b9c7ace42f6c9ea8873574108bc9be867508c21a646",
+    "image_sha256": "34b126b2843a631da3c43b9c7ace42f6c9ea8873574108bc9be867508c21a646",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ClientException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f5d33771356427a99313d7908bd8cbe8e97d8ba61499defd1764887815581b41",
+    "image_sha256": "f5d33771356427a99313d7908bd8cbe8e97d8ba61499defd1764887815581b41",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ConnectException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "39964e70a062005376ac28713f14c672a9f6ede6968b242775ba93dbfebdb5d8",
+    "image_sha256": "39964e70a062005376ac28713f14c672a9f6ede6968b242775ba93dbfebdb5d8",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ConnectTimeoutException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e326501b9de55253ecdd113d86ab1c8dd19cf8bb8cf255a092493c2f94cccf6e",
+    "image_sha256": "e326501b9de55253ecdd113d86ab1c8dd19cf8bb8cf255a092493c2f94cccf6e",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/GuzzleException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b2b0da3a6e3e79f14b4af48c30a4e85612633b81408e08b603364e746ea7662c",
+    "image_sha256": "b2b0da3a6e3e79f14b4af48c30a4e85612633b81408e08b603364e746ea7662c",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/HandlerClosedException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "22c8d72c030afe8f1ba7b71eecc00d1da035ee43f4b722835289c7a8d91eb4f0",
+    "image_sha256": "22c8d72c030afe8f1ba7b71eecc00d1da035ee43f4b722835289c7a8d91eb4f0",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/InvalidArgumentException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2d416e58feeb3f9d07409a667d930de94805bc0acc2bc90f37bb7b7b9d60f953",
+    "image_sha256": "2d416e58feeb3f9d07409a667d930de94805bc0acc2bc90f37bb7b7b9d60f953",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/NetworkException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a60c0ab323ec61b195fade6e53fe10ebbb87532ae8c694647a5b1a9cd96dd19c",
+    "image_sha256": "a60c0ab323ec61b195fade6e53fe10ebbb87532ae8c694647a5b1a9cd96dd19c",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/NetworkTimeoutException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4bb4ec7e7efcfb1a8fdc6044f0ea9e7f81f8928addb6147c23ceffb441e02a1b",
+    "image_sha256": "4bb4ec7e7efcfb1a8fdc6044f0ea9e7f81f8928addb6147c23ceffb441e02a1b",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/RequestException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f9c21e3ef500444234c2052646bf5c44667415959d902b317ea55949729fbd00",
+    "image_sha256": "f9c21e3ef500444234c2052646bf5c44667415959d902b317ea55949729fbd00",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ResponseException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2a5cf816366582c564524d8fd87564725e6913787fe0d18c7248d5b796dfb577",
+    "image_sha256": "2a5cf816366582c564524d8fd87564725e6913787fe0d18c7248d5b796dfb577",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ResponseTimeoutException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "88d11490ce2a4885465dc6578095028541ed24c51ce82c34f6eddb8df94b1550",
+    "image_sha256": "88d11490ce2a4885465dc6578095028541ed24c51ce82c34f6eddb8df94b1550",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ResponseTransferException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f00eef195d663ff0ed54d456a6afcb178f8fafe60ba193f2fd9435504477c89",
+    "image_sha256": "5f00eef195d663ff0ed54d456a6afcb178f8fafe60ba193f2fd9435504477c89",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/ServerException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "875cb71611d784ddc7c17ee77fe6bf08ec8c826516161198ae694b86dc16aa3f",
+    "image_sha256": "875cb71611d784ddc7c17ee77fe6bf08ec8c826516161198ae694b86dc16aa3f",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/TooManyRedirectsException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d622572880f2dadc82e88315474cfa8517c0e16085766dc57628f98a93e0173d",
+    "image_sha256": "d622572880f2dadc82e88315474cfa8517c0e16085766dc57628f98a93e0173d",
+    "path": "vendor/guzzlehttp/guzzle/src/Exception/TransferException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2974a093a0ed335c86ceaf6816d223bbe2b63684ace21258bdec0469576095b7",
+    "image_sha256": "2974a093a0ed335c86ceaf6816d223bbe2b63684ace21258bdec0469576095b7",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/Clock.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ad650d81964da28071b6d31f6b5feffe11f8bf0338b36bc4bd12133b2c6481bc",
+    "image_sha256": "ad650d81964da28071b6d31f6b5feffe11f8bf0338b36bc4bd12133b2c6481bc",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cfe1c8de20867dff93cb8c81345606e2f884ad42ef6a1c5d73f4a67e53175de6",
+    "image_sha256": "cfe1c8de20867dff93cb8c81345606e2f884ad42ef6a1c5d73f4a67e53175de6",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2ecc6543de08787212366d5fbbb207590addb0332507c43ac90fbe28bcfcd755",
+    "image_sha256": "2ecc6543de08787212366d5fbbb207590addb0332507c43ac90fbe28bcfcd755",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a8bf7284533a10c938594317408cb1ff1500460bf6cf2a6b4b936ab53e37e1f7",
+    "image_sha256": "a8bf7284533a10c938594317408cb1ff1500460bf6cf2a6b4b936ab53e37e1f7",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2dc65329905fec7f367cf6a698e1244b7815b7e8cc086cc74718d049fc3ac9fe",
+    "image_sha256": "2dc65329905fec7f367cf6a698e1244b7815b7e8cc086cc74718d049fc3ac9fe",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlShareHandleState.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b8274f1c15d4cfcab7372dc3f089a32e3c022894120c7610c01b3875ebbf30a8",
+    "image_sha256": "b8274f1c15d4cfcab7372dc3f089a32e3c022894120c7610c01b3875ebbf30a8",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/CurlVersion.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fcfab94b5737e301edd037301eeb4ec6ba982a298117d6e649e4c9075d7cedaa",
+    "image_sha256": "fcfab94b5737e301edd037301eeb4ec6ba982a298117d6e649e4c9075d7cedaa",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/DeadlineSourceStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "64573fff12fa701840ac83e5eda0fc917dc6c1b59cf7906f39daaf91cfe62fb2",
+    "image_sha256": "64573fff12fa701840ac83e5eda0fc917dc6c1b59cf7906f39daaf91cfe62fb2",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/EasyHandle.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "09a46fe2fe856edfd6f0226e55a6e0fd4e0af9179db54e6094808316fad7b71e",
+    "image_sha256": "09a46fe2fe856edfd6f0226e55a6e0fd4e0af9179db54e6094808316fad7b71e",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/EncodedBodyStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "50fd84a5761aaed33d9a92b9670ea6a5854e7f46f6708bedf56ce7ba06dffc32",
+    "image_sha256": "50fd84a5761aaed33d9a92b9670ea6a5854e7f46f6708bedf56ce7ba06dffc32",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/HeaderProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "011918c917e3da4bb52e5f965826fc3312a750b9b42a47a3967c301957cc668b",
+    "image_sha256": "011918c917e3da4bb52e5f965826fc3312a750b9b42a47a3967c301957cc668b",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/HostValidator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "db14e8727355f2e9bf577c8144d78e5f60c7f2a026e3fb2f59c22e172578b13f",
+    "image_sha256": "db14e8727355f2e9bf577c8144d78e5f60c7f2a026e3fb2f59c22e172578b13f",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/MockHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0f0e03194c64470c436129f8cbe0c2390179434e3c8eabed302477a6b1ff281a",
+    "image_sha256": "0f0e03194c64470c436129f8cbe0c2390179434e3c8eabed302477a6b1ff281a",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/Proxy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3e6daf1767691e8a5aadb595642407cd051c794841d66ebcfd29d79183a87e55",
+    "image_sha256": "3e6daf1767691e8a5aadb595642407cd051c794841d66ebcfd29d79183a87e55",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/ProxyEnv.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c2220a6a8f7b0186d1855836fb9d18814b7ab77daafde66229f043277743f2b",
+    "image_sha256": "5c2220a6a8f7b0186d1855836fb9d18814b7ab77daafde66229f043277743f2b",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/RequestFraming.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "be950dfa8fc730e59f3021e77cb856c6ef3881b495a963aaff2fe9dc43d05e28",
+    "image_sha256": "be950dfa8fc730e59f3021e77cb856c6ef3881b495a963aaff2fe9dc43d05e28",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/StreamHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "18f85b75cbeb722287ac594ab4d5535ec77bc42fdcd767d0456aa5aef32b3eb1",
+    "image_sha256": "18f85b75cbeb722287ac594ab4d5535ec77bc42fdcd767d0456aa5aef32b3eb1",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/Timeout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2bcb6e3de1f5ce720f89a849d92852dc2e8d7647f2155c8024251a1a4b057f20",
+    "image_sha256": "2bcb6e3de1f5ce720f89a849d92852dc2e8d7647f2155c8024251a1a4b057f20",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/TlsVersion.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a304b2c080e4e3013da142c0e49d6c70999c27ad6902d1fb37a7e01224c1546b",
+    "image_sha256": "a304b2c080e4e3013da142c0e49d6c70999c27ad6902d1fb37a7e01224c1546b",
+    "path": "vendor/guzzlehttp/guzzle/src/Handler/TransferByteCounter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b6f5bd4dd66a234b7dd8eea2ddbbb6a77e175f04b22ad13ca2df1998536bb1d",
+    "image_sha256": "0b6f5bd4dd66a234b7dd8eea2ddbbb6a77e175f04b22ad13ca2df1998536bb1d",
+    "path": "vendor/guzzlehttp/guzzle/src/HandlerStack.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ea3219b230de183ca2b7dda48be9023fa45678bdd5fc61568245e73da0a8a700",
+    "image_sha256": "ea3219b230de183ca2b7dda48be9023fa45678bdd5fc61568245e73da0a8a700",
+    "path": "vendor/guzzlehttp/guzzle/src/HostIdentity.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dbb558b377563f45a9b60eb33cf0f4a9bb9388d957d7390ad9b87d631418a24a",
+    "image_sha256": "dbb558b377563f45a9b60eb33cf0f4a9bb9388d957d7390ad9b87d631418a24a",
+    "path": "vendor/guzzlehttp/guzzle/src/Idn.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "29d698ff42aa3cdfb23cb4f4d18dfb8014cc4b9ac90c75d6ed76c7069a3bacf3",
+    "image_sha256": "29d698ff42aa3cdfb23cb4f4d18dfb8014cc4b9ac90c75d6ed76c7069a3bacf3",
+    "path": "vendor/guzzlehttp/guzzle/src/MessageFormatter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "670499d1978a03a50396290dfe4f686f3a6ae9dbce07b38ea5efd2d8aeb93b9d",
+    "image_sha256": "670499d1978a03a50396290dfe4f686f3a6ae9dbce07b38ea5efd2d8aeb93b9d",
+    "path": "vendor/guzzlehttp/guzzle/src/MessageFormatterInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2584855bbcbb2bd4b66046c3889132dd0f85e0f31afdfc93c89df68c32b0d6e3",
+    "image_sha256": "2584855bbcbb2bd4b66046c3889132dd0f85e0f31afdfc93c89df68c32b0d6e3",
+    "path": "vendor/guzzlehttp/guzzle/src/Middleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "157f15964ff0e8038cfb1433927a527d92df41084253f51137ebd39677d934cc",
+    "image_sha256": "157f15964ff0e8038cfb1433927a527d92df41084253f51137ebd39677d934cc",
+    "path": "vendor/guzzlehttp/guzzle/src/Multiplexing.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "450a2fa264525436e2eccf543601df2cf6a05cdeb7aabc87fdbb8e2f436d842c",
+    "image_sha256": "450a2fa264525436e2eccf543601df2cf6a05cdeb7aabc87fdbb8e2f436d842c",
+    "path": "vendor/guzzlehttp/guzzle/src/NonSerializableTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "82bdc351d21081a7deb09e6b7e9afaed84b846b4350f76d411df2f9673f8ec00",
+    "image_sha256": "82bdc351d21081a7deb09e6b7e9afaed84b846b4350f76d411df2f9673f8ec00",
+    "path": "vendor/guzzlehttp/guzzle/src/Pool.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e617f3dee45d76a6bd925ba1757bba92b0757940bd9809108755f5e07e67d7b2",
+    "image_sha256": "e617f3dee45d76a6bd925ba1757bba92b0757940bd9809108755f5e07e67d7b2",
+    "path": "vendor/guzzlehttp/guzzle/src/PrepareBodyMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fbc5e7261cbda9e83a82a8a37ba6a27142b09c8d4761c8b51bf003a343cc7a9b",
+    "image_sha256": "fbc5e7261cbda9e83a82a8a37ba6a27142b09c8d4761c8b51bf003a343cc7a9b",
+    "path": "vendor/guzzlehttp/guzzle/src/ProxyOptions.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f803884ad5a746373d94dafb7ae85b5b430e013cd2f10cda8f7e28994118f39f",
+    "image_sha256": "f803884ad5a746373d94dafb7ae85b5b430e013cd2f10cda8f7e28994118f39f",
+    "path": "vendor/guzzlehttp/guzzle/src/ProxySelection.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "67c58864426921639817d8080a2bd2263ea9dae6ca8c051f0e28d131ac68f1ea",
+    "image_sha256": "67c58864426921639817d8080a2bd2263ea9dae6ca8c051f0e28d131ac68f1ea",
+    "path": "vendor/guzzlehttp/guzzle/src/RedirectMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7e07494a3cb89032ddfba5f024404807b06a18f8d0f8dda0a3d673517e2f1255",
+    "image_sha256": "7e07494a3cb89032ddfba5f024404807b06a18f8d0f8dda0a3d673517e2f1255",
+    "path": "vendor/guzzlehttp/guzzle/src/RequestOptions.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3b749e05175c4c42cf568db08c606a5822307ea50ef2e198bc3956a5f926c99",
+    "image_sha256": "c3b749e05175c4c42cf568db08c606a5822307ea50ef2e198bc3956a5f926c99",
+    "path": "vendor/guzzlehttp/guzzle/src/RetryMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "acca6bf88b5eccb9a53d4a4c524adce8f8392b16b6d3287ece7d24228dc42289",
+    "image_sha256": "acca6bf88b5eccb9a53d4a4c524adce8f8392b16b6d3287ece7d24228dc42289",
+    "path": "vendor/guzzlehttp/guzzle/src/TransferStats.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9f8d792c24528bcd298a9857bfafe3c0fe396f7ed1c1ee3343beb5d92729ad8c",
+    "image_sha256": "9f8d792c24528bcd298a9857bfafe3c0fe396f7ed1c1ee3343beb5d92729ad8c",
+    "path": "vendor/guzzlehttp/guzzle/src/TransportSharing.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d6ae8c437e34f0e956d16fff34b6d0e66985b0ee9ed1974eb92435192da3e45b",
+    "image_sha256": "d6ae8c437e34f0e956d16fff34b6d0e66985b0ee9ed1974eb92435192da3e45b",
+    "path": "vendor/guzzlehttp/guzzle/src/Utils.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e82525ce7070e2cfcec656470d9e914e9756f90af0ec0d4fabf8e5b03089af33",
+    "image_sha256": "e82525ce7070e2cfcec656470d9e914e9756f90af0ec0d4fabf8e5b03089af33",
+    "path": "vendor/guzzlehttp/promises/AGENTS.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8eb9686cb08ea820e32e1533101a6ee060ac4d7e677835ced7a2d9e72b5e57e",
+    "image_sha256": "d8eb9686cb08ea820e32e1533101a6ee060ac4d7e677835ced7a2d9e72b5e57e",
+    "path": "vendor/guzzlehttp/promises/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "image_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "path": "vendor/guzzlehttp/promises/CLAUDE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "098313b3908e2a799731aa3816386fe33af0bef21dbe6acc75e7c98958ec89ed",
+    "image_sha256": "098313b3908e2a799731aa3816386fe33af0bef21dbe6acc75e7c98958ec89ed",
+    "path": "vendor/guzzlehttp/promises/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "beeb2af47c9439cbcf0f9521d3de03a07556ebcf78e205b2da23b6ee87b05058",
+    "image_sha256": "beeb2af47c9439cbcf0f9521d3de03a07556ebcf78e205b2da23b6ee87b05058",
+    "path": "vendor/guzzlehttp/promises/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "acf74e3723410700ec7925d8d9f3406a05e3a9fc5315c256796fbcaccbc60666",
+    "image_sha256": "acf74e3723410700ec7925d8d9f3406a05e3a9fc5315c256796fbcaccbc60666",
+    "path": "vendor/guzzlehttp/promises/UPGRADING.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "071f34feeaf0d4e6baf27c52f3952e9054c8fca03680c17d9ef7b8ddc20ba779",
+    "image_sha256": "071f34feeaf0d4e6baf27c52f3952e9054c8fca03680c17d9ef7b8ddc20ba779",
+    "path": "vendor/guzzlehttp/promises/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1667a44370d30fb648fe3e083a85de5fa234ce0c44c442c2820a729ac27b7488",
+    "image_sha256": "1667a44370d30fb648fe3e083a85de5fa234ce0c44c442c2820a729ac27b7488",
+    "path": "vendor/guzzlehttp/promises/docs/implementation-notes.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ebcb6a1b4be3264987bca93ac6bd381451b9938bcdb0748c47b6d44b9116e25d",
+    "image_sha256": "ebcb6a1b4be3264987bca93ac6bd381451b9938bcdb0748c47b6d44b9116e25d",
+    "path": "vendor/guzzlehttp/promises/docs/promise-api.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e96634711710703333fb5c9182430cc9a10a5bae5fdc29996cdcfc8d2b509ef2",
+    "image_sha256": "e96634711710703333fb5c9182430cc9a10a5bae5fdc29996cdcfc8d2b509ef2",
+    "path": "vendor/guzzlehttp/promises/docs/promise-interoperability.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "363c36715d9831ad5b986ea54f66f5a1efa3de2bcfd5643e8360256f2b573113",
+    "image_sha256": "363c36715d9831ad5b986ea54f66f5a1efa3de2bcfd5643e8360256f2b573113",
+    "path": "vendor/guzzlehttp/promises/docs/promise-quick-start.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c0ce339c3b78055074a0b3426ba9a45651842efa6db2beeb79ddedae39cf7105",
+    "image_sha256": "c0ce339c3b78055074a0b3426ba9a45651842efa6db2beeb79ddedae39cf7105",
+    "path": "vendor/guzzlehttp/promises/src/AggregateException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a28acd9a1d5a30184910be946de2bfd3453ddb6ac2a2aa89c6d3d3e03da368be",
+    "image_sha256": "a28acd9a1d5a30184910be946de2bfd3453ddb6ac2a2aa89c6d3d3e03da368be",
+    "path": "vendor/guzzlehttp/promises/src/CancellationException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5c88b81ddc5e73359065b012abffe55d70cf616453b234e79b114ea7dc8f5296",
+    "image_sha256": "5c88b81ddc5e73359065b012abffe55d70cf616453b234e79b114ea7dc8f5296",
+    "path": "vendor/guzzlehttp/promises/src/Coroutine.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7f4d1021b8187d3bec406112ac7bfa59748836ace8b106dababd8900344cf8bd",
+    "image_sha256": "7f4d1021b8187d3bec406112ac7bfa59748836ace8b106dababd8900344cf8bd",
+    "path": "vendor/guzzlehttp/promises/src/Create.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "19b64dc5afb390d01fdd28601da8a5e9c0cee58b0527ae3000a6fe500239d74c",
+    "image_sha256": "19b64dc5afb390d01fdd28601da8a5e9c0cee58b0527ae3000a6fe500239d74c",
+    "path": "vendor/guzzlehttp/promises/src/Each.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0dc119643f50554b26dc2db793127a5d49dce653abf8aaf197251a3e1dec0223",
+    "image_sha256": "0dc119643f50554b26dc2db793127a5d49dce653abf8aaf197251a3e1dec0223",
+    "path": "vendor/guzzlehttp/promises/src/EachPromise.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c79394e67899d5f84b8fda97e6e4d4ee2764d53bd992d1b93cd16d03dba781d6",
+    "image_sha256": "c79394e67899d5f84b8fda97e6e4d4ee2764d53bd992d1b93cd16d03dba781d6",
+    "path": "vendor/guzzlehttp/promises/src/FulfilledPromise.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0f9483ba9a398d95e79a3f4274f38612315ff4d0c0cb20c04068b3a372817041",
+    "image_sha256": "0f9483ba9a398d95e79a3f4274f38612315ff4d0c0cb20c04068b3a372817041",
+    "path": "vendor/guzzlehttp/promises/src/Is.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fd67cef8ad7e3ec6a1cccb96655ead1b65816004a51e7e1b228f181bbad14253",
+    "image_sha256": "fd67cef8ad7e3ec6a1cccb96655ead1b65816004a51e7e1b228f181bbad14253",
+    "path": "vendor/guzzlehttp/promises/src/NonSerializableTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "691f3904422413cb44ae27556331e921d085be564a655e79fbc8b575f297f626",
+    "image_sha256": "691f3904422413cb44ae27556331e921d085be564a655e79fbc8b575f297f626",
+    "path": "vendor/guzzlehttp/promises/src/Promise.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4c7f1b1c9a29ba1c8183970593bfbbc6192106d2167c094d4064dd3033fec6f7",
+    "image_sha256": "4c7f1b1c9a29ba1c8183970593bfbbc6192106d2167c094d4064dd3033fec6f7",
+    "path": "vendor/guzzlehttp/promises/src/PromiseInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed348c17bd93442bebb15ff54e2f37e4b26c00d8c61e544742e7f5a8494258dd",
+    "image_sha256": "ed348c17bd93442bebb15ff54e2f37e4b26c00d8c61e544742e7f5a8494258dd",
+    "path": "vendor/guzzlehttp/promises/src/PromisorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "70708990b82fd8c69d665b93dd8d3379476f89177acdbca2884eaed3c90ca629",
+    "image_sha256": "70708990b82fd8c69d665b93dd8d3379476f89177acdbca2884eaed3c90ca629",
+    "path": "vendor/guzzlehttp/promises/src/RejectedPromise.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4c29a1567b11d345b7bc7ad181b9bf34f12d05f5fa9f4a4e6388fea6f7217415",
+    "image_sha256": "4c29a1567b11d345b7bc7ad181b9bf34f12d05f5fa9f4a4e6388fea6f7217415",
+    "path": "vendor/guzzlehttp/promises/src/RejectionException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d31bc351927e811304f983e27f13d8910e1cbaa511bde5255999db5f5fad69eb",
+    "image_sha256": "d31bc351927e811304f983e27f13d8910e1cbaa511bde5255999db5f5fad69eb",
+    "path": "vendor/guzzlehttp/promises/src/TaskQueue.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e806cf0279f3032b865682bbdfcee2c18ed1d7bc56333019f6a49ec64ae45178",
+    "image_sha256": "e806cf0279f3032b865682bbdfcee2c18ed1d7bc56333019f6a49ec64ae45178",
+    "path": "vendor/guzzlehttp/promises/src/TaskQueueInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "166a0949b6201d1a7a2d010bd7f1162e5ad71975bfdf949860ff56c73ee868b1",
+    "image_sha256": "166a0949b6201d1a7a2d010bd7f1162e5ad71975bfdf949860ff56c73ee868b1",
+    "path": "vendor/guzzlehttp/promises/src/Utils.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "20c59a4c39aefcf43eaaa8aaea6546c3d1786af64ca64f8021020b23f4a8fb1a",
+    "image_sha256": "20c59a4c39aefcf43eaaa8aaea6546c3d1786af64ca64f8021020b23f4a8fb1a",
+    "path": "vendor/guzzlehttp/psr7/AGENTS.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2cb2c8eab84d56953d2afbc18815c1eec1cd98be963a38739a2e4ab213847e86",
+    "image_sha256": "2cb2c8eab84d56953d2afbc18815c1eec1cd98be963a38739a2e4ab213847e86",
+    "path": "vendor/guzzlehttp/psr7/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "image_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "path": "vendor/guzzlehttp/psr7/CLAUDE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "709437fdecfeb9f22f71d0c144eb4d11938b99a7665f650e6f49fb9dcbfcce84",
+    "image_sha256": "709437fdecfeb9f22f71d0c144eb4d11938b99a7665f650e6f49fb9dcbfcce84",
+    "path": "vendor/guzzlehttp/psr7/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b7cc732d2d1180db4baf4b521fb6756d1ab293ad5c2dc9e599a09ef4ccac3804",
+    "image_sha256": "b7cc732d2d1180db4baf4b521fb6756d1ab293ad5c2dc9e599a09ef4ccac3804",
+    "path": "vendor/guzzlehttp/psr7/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8455bf6521c6200cdff5536d2d9d8e05c4a1a2ef0fdcfbbb01db085637943ca",
+    "image_sha256": "d8455bf6521c6200cdff5536d2d9d8e05c4a1a2ef0fdcfbbb01db085637943ca",
+    "path": "vendor/guzzlehttp/psr7/UPGRADING.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9215dd1296c7796a8ebecbccdba46b912c24c5e84484b3e168e871666b92cfd1",
+    "image_sha256": "9215dd1296c7796a8ebecbccdba46b912c24c5e84484b3e168e871666b92cfd1",
+    "path": "vendor/guzzlehttp/psr7/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9826d388af0cdd4f0aca4a7011e09f507c56ef4cea31145e6df11b97a8280f5d",
+    "image_sha256": "9826d388af0cdd4f0aca4a7011e09f507c56ef4cea31145e6df11b97a8280f5d",
+    "path": "vendor/guzzlehttp/psr7/docs/diagnostic-values.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fc0b41844ac431c5ab2afe838b7bd2f8415e753e9a053a88228bb7ea66549dea",
+    "image_sha256": "fc0b41844ac431c5ab2afe838b7bd2f8415e753e9a053a88228bb7ea66549dea",
+    "path": "vendor/guzzlehttp/psr7/docs/header-and-query-helpers.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "20054df349bcda4652cf1b841b18b212ae48c6e66f392cedabad1a18bc468780",
+    "image_sha256": "20054df349bcda4652cf1b841b18b212ae48c6e66f392cedabad1a18bc468780",
+    "path": "vendor/guzzlehttp/psr7/docs/message-helpers.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fd417a886b64fe487ec22717b8793c84bdf4fbb97b7e635e637c217d6f00dd8e",
+    "image_sha256": "fd417a886b64fe487ec22717b8793c84bdf4fbb97b7e635e637c217d6f00dd8e",
+    "path": "vendor/guzzlehttp/psr7/docs/psr-17-factories.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f2ef52adfafdae2371f23711cf6d75ae84a1b798fdb9c9e92339e969be7c8e64",
+    "image_sha256": "f2ef52adfafdae2371f23711cf6d75ae84a1b798fdb9c9e92339e969be7c8e64",
+    "path": "vendor/guzzlehttp/psr7/docs/psr-7-messages.md"
+  }
+]

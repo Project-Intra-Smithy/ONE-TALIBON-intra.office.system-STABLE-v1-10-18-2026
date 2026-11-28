@@ -1,0 +1,103 @@
+{
+  "build_image_pins": [
+    "composer@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365",
+    "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "sha256:c3b1a3ea74f104ee7cb83d287fbf82773898fa0b65ed4946a92dd72ca3b9b062"
+  ],
+  "classification": "Executor attestation assembled now from retained contemporaneous transcripts, recorded orchestration scripts, immutable package/image bytes, and fresh read-only checks; not a CI signature or independent acceptance",
+  "contemporaneous_transcript_files": {
+    "linux-build-final.log": "567322966c99170326b1885555a56ba29cd4e4c8f0fa7fae15a50e8e960ecaa4",
+    "linux-build-ready.log": "b08363342a6fbed41f06bb7bf59cb4238c8c5feb15f46a4ce66da9afaf08173b",
+    "linux-build.log": "bc4c0c02fdadaef6473bfb21818980467e933561911bfff1292fed55208f5911",
+    "runtime-build-final.log": "e281ca6b9eb3c1dbb88b6aaa873555f511c152f6907024555c3cdd78ca390fd8",
+    "runtime-build-ready.log": "cf345d422ce08274a38c126c03d96005774d5e890cde6221cee0616e7b8a300f",
+    "runtime-build.log": "96fee83b3376913ee209b883f3431117acb19bb63833a0c508ef160c2fd953f6"
+  },
+  "file_count": 7989,
+  "historical_image_role": "c3b1a3ea... was the pre-existing deployed PHP8.4.28 app image used only as PHP/extension executor for locked Composer install in /src; bind-mount of clean new source replaces workdir; Composer PHAR mounted separately. It is NOT the production runtime FROM base or the new source projection.",
+  "limitations": [
+    "No shell xtrace transcript existed; exact argv is supported by retained orchestration scripts and tool-call custody, not claimed as xtrace.",
+    "Initial OS apt selection was repository-current, not recipe-version-pinned. Actual final installed packages, image digest, history and raw build output are published; byte-identical future rebuild is not asserted.",
+    "Historical verify-only stdout was captured by the original orchestration and reduced to summary. Fresh read-only same-byte verification command/stdout/stderr/exit are now supplied, not fabricated as original output."
+  ],
+  "locks": {
+    "composer.lock": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+    "package-lock.json": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39"
+  },
+  "manifest_sha256": "a51604a649bc87dabb38279037e225965cc5bd6e828eecc4fc196646f5c196ea",
+  "no_dev_installed": true,
+  "production_image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+  "recorded_build_command_source": "scripts/build-linux.sh",
+  "recorded_runtime_build_command_source": "scripts/build-runtime.sh",
+  "retained_files": {
+    "Dockerfile": {
+      "sha256": "62237f7bd545f5ee3f34b8e2c94a79e5c0f9dec48af6ea6229f5e1440cd7c9b0",
+      "size": 1457
+    },
+    "build-image-pins.txt": {
+      "sha256": "68747468c3c1373bdb4102893bb7dc29ef076cc975c8d52d2521143f6542a03a",
+      "size": 230
+    },
+    "composer-installed.json": {
+      "sha256": "7e78c050b79bbb5be449c1072dc9fc769629d2c41e9cde050286e91be271df50",
+      "size": 241822
+    },
+    "composer.lock": {
+      "sha256": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+      "size": 307056
+    },
+    "frontend-manifest.json": {
+      "sha256": "d5ea58086953f6e9dee07cafc65fc7dddb1cdd5e7ca48c52278a260394217c0e",
+      "size": 45941
+    },
+    "linux-build-receipt.json": {
+      "sha256": "491c3682924b4cb34bdc68709fa8483e53550f33236dd6b0fbbbb0be0369421f",
+      "size": 312
+    },
+    "package-lock.json": {
+      "sha256": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39",
+      "size": 80575
+    },
+    "package-manifest.json": {
+      "sha256": "a51604a649bc87dabb38279037e225965cc5bd6e828eecc4fc196646f5c196ea",
+      "size": 1026627
+    },
+    "provision.ini": {
+      "sha256": "b2fa05e186b1eed1ea71918454ddcddecf7d85cf8eb8dd90a691c86f4ccaf16b",
+      "size": 389
+    },
+    "release-ready.json": {
+      "sha256": "16f4a6be9ce8747c387637a71f495a32ceb862463df61e0b6fd1e2ceba877c6b",
+      "size": 1187
+    },
+    "runtime-binary-pins.txt": {
+      "sha256": "07ae6301ea99a07214830cc1d763e3f79951022be75f2cab0fafbf8488671896",
+      "size": 379
+    },
+    "runtime-os-packages.txt": {
+      "sha256": "30105ef910fb6539dedb61313dbf4ce3b0d67e6de880fde6d811215ac26ec6c7",
+      "size": 5553
+    },
+    "runtime.ini": {
+      "sha256": "d57572ae7c46ca1d5684780ce4c9f11cef9c4e0b5931bd2087576c07415cf96d",
+      "size": 282
+    },
+    "verified-install.py": {
+      "sha256": "800849047fe4ea4cd5cf26f1308fe7aa42046642dba1ad82d6b081a724e1bef1",
+      "size": 16193
+    }
+  },
+  "source_readonly_current": {
+    "head": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+    "lock_sha256": {
+      "composer.json": "51541352bd85e92601007aec8762f16efd09f302ee7d2e29031ec78621f33a29",
+      "composer.lock": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+      "package-lock.json": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39",
+      "package.json": "7f86a798ad099dc569aa1ce0dc585b5a55fe9c2cf75c900cc66ef56b3edc1683"
+    },
+    "tracked_status": "",
+    "tree": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d"
+  },
+  "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d"
+}

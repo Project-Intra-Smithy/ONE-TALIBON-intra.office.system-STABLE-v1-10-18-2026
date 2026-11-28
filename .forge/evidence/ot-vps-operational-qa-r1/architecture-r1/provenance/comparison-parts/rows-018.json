@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "411c0975051d7d98f3b5d0100061ed0a4dea716748d71f927ecdbd5cc63b3310",
+    "image_sha256": "411c0975051d7d98f3b5d0100061ed0a4dea716748d71f927ecdbd5cc63b3310",
+    "path": "vendor/inertiajs/inertia-laravel/src/Middleware/EncryptHistory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "82144e83745b10ff2676b3e8ec2c1e33f35de56edd98b317afc330058a92ca34",
+    "image_sha256": "82144e83745b10ff2676b3e8ec2c1e33f35de56edd98b317afc330058a92ca34",
+    "path": "vendor/inertiajs/inertia-laravel/src/Middleware/EnsureGetOnRedirect.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e2e6fd8616d24c93f2ca4ed54ecc9595a8d2890496a0b007b66b8575e421cfb9",
+    "image_sha256": "e2e6fd8616d24c93f2ca4ed54ecc9595a8d2890496a0b007b66b8575e421cfb9",
+    "path": "vendor/inertiajs/inertia-laravel/src/OnceProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6c6553178aab1cd8eb41abebe3b8a148d4c253db271772eba5bc29d803703680",
+    "image_sha256": "6c6553178aab1cd8eb41abebe3b8a148d4c253db271772eba5bc29d803703680",
+    "path": "vendor/inertiajs/inertia-laravel/src/Onceable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "db167b7cb049ea6d9fcf6727cf87c38be8499dd38ad7b72b3596ec3f4c2a2cb2",
+    "image_sha256": "db167b7cb049ea6d9fcf6727cf87c38be8499dd38ad7b72b3596ec3f4c2a2cb2",
+    "path": "vendor/inertiajs/inertia-laravel/src/OptionalProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "63080e6338bb1ad8f0dae430b457885d3de00be37190a16f0028dea3b2ac2285",
+    "image_sha256": "63080e6338bb1ad8f0dae430b457885d3de00be37190a16f0028dea3b2ac2285",
+    "path": "vendor/inertiajs/inertia-laravel/src/PropertyContext.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1974b0b8f16665e089aa82387c6db26efa8ee5badaf76efe800a78b595f8dec6",
+    "image_sha256": "1974b0b8f16665e089aa82387c6db26efa8ee5badaf76efe800a78b595f8dec6",
+    "path": "vendor/inertiajs/inertia-laravel/src/PropsResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "32bba290e89d5ac8db2ae6deae33ac1643cd0c9637a4e6483687179f6a51651f",
+    "image_sha256": "32bba290e89d5ac8db2ae6deae33ac1643cd0c9637a4e6483687179f6a51651f",
+    "path": "vendor/inertiajs/inertia-laravel/src/ProvidesInertiaProperties.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "60134d04d31da04e7571901e864fb1041483ee29e769675ac266c21c42618006",
+    "image_sha256": "60134d04d31da04e7571901e864fb1041483ee29e769675ac266c21c42618006",
+    "path": "vendor/inertiajs/inertia-laravel/src/ProvidesInertiaProperty.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "caa65b71e11791c784370004dba0fb8aa9615eddb2fe20a1950413a1c496195a",
+    "image_sha256": "caa65b71e11791c784370004dba0fb8aa9615eddb2fe20a1950413a1c496195a",
+    "path": "vendor/inertiajs/inertia-laravel/src/ProvidesScrollMetadata.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dee7e05d3be418fb2c96baf91926b43e81f9494378fd29acb1fcd36dd54fa02e",
+    "image_sha256": "dee7e05d3be418fb2c96baf91926b43e81f9494378fd29acb1fcd36dd54fa02e",
+    "path": "vendor/inertiajs/inertia-laravel/src/RenderContext.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c19694698ef4bbe093087983890bfb16b587d9f41a812aa38cb4420a044e5a09",
+    "image_sha256": "c19694698ef4bbe093087983890bfb16b587d9f41a812aa38cb4420a044e5a09",
+    "path": "vendor/inertiajs/inertia-laravel/src/Rescuable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "91498cbef8d66a0494651fc143ec5aa7f9288149aa138ad9e6cf8a6be16c9c40",
+    "image_sha256": "91498cbef8d66a0494651fc143ec5aa7f9288149aa138ad9e6cf8a6be16c9c40",
+    "path": "vendor/inertiajs/inertia-laravel/src/ResolvesCallables.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6b902ccdeaa62a5c3aeff91a7c844ae59d608dc604bd897cd4c82ef210863cd3",
+    "image_sha256": "6b902ccdeaa62a5c3aeff91a7c844ae59d608dc604bd897cd4c82ef210863cd3",
+    "path": "vendor/inertiajs/inertia-laravel/src/ResolvesOnce.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b9f75052682a49161e90de67150c6e918c59e17c9b5eecdf42ae8d828a7b234",
+    "image_sha256": "0b9f75052682a49161e90de67150c6e918c59e17c9b5eecdf42ae8d828a7b234",
+    "path": "vendor/inertiajs/inertia-laravel/src/Response.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bdd184e5f6eb8a58dab41fc44cee4c8c6e569726844db7532f31b62358674b47",
+    "image_sha256": "bdd184e5f6eb8a58dab41fc44cee4c8c6e569726844db7532f31b62358674b47",
+    "path": "vendor/inertiajs/inertia-laravel/src/ResponseFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c959b7143ec4130a9e3ecf0988169d266765fdfbffe384beddf33c7b075e68d7",
+    "image_sha256": "c959b7143ec4130a9e3ecf0988169d266765fdfbffe384beddf33c7b075e68d7",
+    "path": "vendor/inertiajs/inertia-laravel/src/ScrollMetadata.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d285f8f8319e094c4d70f3f7fd561f96bdf58fa1a92e121107b57274481b5e81",
+    "image_sha256": "d285f8f8319e094c4d70f3f7fd561f96bdf58fa1a92e121107b57274481b5e81",
+    "path": "vendor/inertiajs/inertia-laravel/src/ScrollProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0dd8e3ed4351f526bfbe6fd1f13d410e048f04464f2739760492fe53b8d0b531",
+    "image_sha256": "0dd8e3ed4351f526bfbe6fd1f13d410e048f04464f2739760492fe53b8d0b531",
+    "path": "vendor/inertiajs/inertia-laravel/src/ServiceProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5a5ff575a5038c0ccac006b1471d01aa053497645072e105f8e3c50e0d42e9ad",
+    "image_sha256": "5a5ff575a5038c0ccac006b1471d01aa053497645072e105f8e3c50e0d42e9ad",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/BundleDetector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e68252afd6ec3fc4ce5136526d1f4186eb93aa02ed202dbf674e2b565b87b2d1",
+    "image_sha256": "e68252afd6ec3fc4ce5136526d1f4186eb93aa02ed202dbf674e2b565b87b2d1",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/DisablesSsr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2531f0eec46a6f168d62a5f534d466e2694266641177e2e7f956a7e7ffab5657",
+    "image_sha256": "2531f0eec46a6f168d62a5f534d466e2694266641177e2e7f956a7e7ffab5657",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/ExcludesSsrPaths.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9aab5b682bc3913db8e23360544c6c661045e5deeedc483f04c8f3378f022fec",
+    "image_sha256": "9aab5b682bc3913db8e23360544c6c661045e5deeedc483f04c8f3378f022fec",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/Gateway.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "04696778815b54f1ac8d1ca393c9632c403688afdac216c5226accdf138a31f1",
+    "image_sha256": "04696778815b54f1ac8d1ca393c9632c403688afdac216c5226accdf138a31f1",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/HasHealthCheck.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7ec9c3c90d1a1ba0335a448e9b72beadc1a0a8edd61486e75735f3d023b46e4c",
+    "image_sha256": "7ec9c3c90d1a1ba0335a448e9b72beadc1a0a8edd61486e75735f3d023b46e4c",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/HttpGateway.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "00d10096db8ee48122e3be5f29a2b11bd55fd9ee8a73a44ce8595159e8aa5ba4",
+    "image_sha256": "00d10096db8ee48122e3be5f29a2b11bd55fd9ee8a73a44ce8595159e8aa5ba4",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/Response.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2ee97f87e7aeab083680e87184193cb049a05e701517be1021a1908bb3f6848d",
+    "image_sha256": "2ee97f87e7aeab083680e87184193cb049a05e701517be1021a1908bb3f6848d",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/SsrErrorType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "83b9174c4d394c3cea76c35a1cc04f85ea72c9d62cf46424a325bbf180a45371",
+    "image_sha256": "83b9174c4d394c3cea76c35a1cc04f85ea72c9d62cf46424a325bbf180a45371",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/SsrException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a2200c748957819c4782ef32bc90de2ddb9cc60bb416ce5226ca642cfd3ab0c2",
+    "image_sha256": "a2200c748957819c4782ef32bc90de2ddb9cc60bb416ce5226ca642cfd3ab0c2",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/SsrRenderFailed.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a8dd3d887bbe42c42fd91d6da5887168cce4f24f801ff844673e26646cdb041b",
+    "image_sha256": "a8dd3d887bbe42c42fd91d6da5887168cce4f24f801ff844673e26646cdb041b",
+    "path": "vendor/inertiajs/inertia-laravel/src/Ssr/SsrState.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2e253f658bb43c050362717e45a3ca0bfb53e8ecacbb58b9fd4a0713a8270c55",
+    "image_sha256": "2e253f658bb43c050362717e45a3ca0bfb53e8ecacbb58b9fd4a0713a8270c55",
+    "path": "vendor/inertiajs/inertia-laravel/src/Support/Header.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "58e98804a06e4d2af31634b509d080a23743fce466981435b559a935f9642823",
+    "image_sha256": "58e98804a06e4d2af31634b509d080a23743fce466981435b559a935f9642823",
+    "path": "vendor/inertiajs/inertia-laravel/src/Support/SessionKey.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "156cfb18a121a224ba3c5aa45e2067c0fff352ac2c848cc6934f65af4c5f73e2",
+    "image_sha256": "156cfb18a121a224ba3c5aa45e2067c0fff352ac2c848cc6934f65af4c5f73e2",
+    "path": "vendor/inertiajs/inertia-laravel/src/Testing/AssertableInertia.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "65dd4c2aed9c44cf80e377492de965128fbce46158b7451dba911cd1e9c7d8e8",
+    "image_sha256": "65dd4c2aed9c44cf80e377492de965128fbce46158b7451dba911cd1e9c7d8e8",
+    "path": "vendor/inertiajs/inertia-laravel/src/Testing/ReloadRequest.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "878824c067b3b131bf6327bb6c71508c8b3418b554ad19682a49d74758adf30b",
+    "image_sha256": "878824c067b3b131bf6327bb6c71508c8b3418b554ad19682a49d74758adf30b",
+    "path": "vendor/inertiajs/inertia-laravel/src/Testing/TestResponseMacros.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d5a8c3a178b80326cc616a800fccee2c3775433ab640db1c13b84dda624b4d6",
+    "image_sha256": "9d5a8c3a178b80326cc616a800fccee2c3775433ab640db1c13b84dda624b4d6",
+    "path": "vendor/inertiajs/inertia-laravel/src/View/Components/App.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "43057bef44374bb3c084f9b615873be426ebbf47ef56b3c530b154c56e80b9cd",
+    "image_sha256": "43057bef44374bb3c084f9b615873be426ebbf47ef56b3c530b154c56e80b9cd",
+    "path": "vendor/inertiajs/inertia-laravel/src/View/Components/Head.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "97231e56a9005ac1beeb1fef5040c02140560dee4ea0cee4566f802def948738",
+    "image_sha256": "97231e56a9005ac1beeb1fef5040c02140560dee4ea0cee4566f802def948738",
+    "path": "vendor/inertiajs/inertia-laravel/stubs/middleware.stub"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a586348f16cf09f6aba6f24c65ab7b437b54fdc4594f257e4fa94c47918662ae",
+    "image_sha256": "a586348f16cf09f6aba6f24c65ab7b437b54fdc4594f257e4fa94c47918662ae",
+    "path": "vendor/laravel/framework/.agents/resume"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f6593801c0c26aa406370c940d4f8704cf06e07424015cc78cd0a7c341140fb",
+    "image_sha256": "5f6593801c0c26aa406370c940d4f8704cf06e07424015cc78cd0a7c341140fb",
+    "path": "vendor/laravel/framework/.agents/setup"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e3b356016e64a3de706bcb1ba9f1a089cde1620f5f9a01abcd427c510b217811",
+    "image_sha256": "e3b356016e64a3de706bcb1ba9f1a089cde1620f5f9a01abcd427c510b217811",
+    "path": "vendor/laravel/framework/.amp/services.yaml"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7",
+    "image_sha256": "7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7",
+    "path": "vendor/laravel/framework/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2c7a26aa44accd837ec517b5ead09bbd6ce2f62d9625fec9c4da80120de6aeeb",
+    "image_sha256": "2c7a26aa44accd837ec517b5ead09bbd6ce2f62d9625fec9c4da80120de6aeeb",
+    "path": "vendor/laravel/framework/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "425e6401875981434f0df8d078c913a99729a213ae0fbf245f7a25f46323de3c",
+    "image_sha256": "425e6401875981434f0df8d078c913a99729a213ae0fbf245f7a25f46323de3c",
+    "path": "vendor/laravel/framework/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8863128d674a2c067542d6d83b9f0a899a8ad1c5f84a60e5cc9ca5e37654935",
+    "image_sha256": "c8863128d674a2c067542d6d83b9f0a899a8ad1c5f84a60e5cc9ca5e37654935",
+    "path": "vendor/laravel/framework/config-stubs/app.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "df694794e9300706a078285b35876e449439c4bf056a60e70b57af0a0716b164",
+    "image_sha256": "df694794e9300706a078285b35876e449439c4bf056a60e70b57af0a0716b164",
+    "path": "vendor/laravel/framework/config/app.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "50f8a6fabf848d20ea42a21e01066dd8a75bd822c8251a45f8939616432424dc",
+    "image_sha256": "50f8a6fabf848d20ea42a21e01066dd8a75bd822c8251a45f8939616432424dc",
+    "path": "vendor/laravel/framework/config/auth.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7fc5825a61ebb136840dd8177de317ec1ac0156a0f274559940c7a19d2b75430",
+    "image_sha256": "7fc5825a61ebb136840dd8177de317ec1ac0156a0f274559940c7a19d2b75430",
+    "path": "vendor/laravel/framework/config/broadcasting.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "589a197ae7354d860382299116d2634858af0476da00abde9ee43f5508be98a1",
+    "image_sha256": "589a197ae7354d860382299116d2634858af0476da00abde9ee43f5508be98a1",
+    "path": "vendor/laravel/framework/config/cache.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d309f22da4050ad10b57e236894b2d82818f7f208cb187b4b21b167840e8bba4",
+    "image_sha256": "d309f22da4050ad10b57e236894b2d82818f7f208cb187b4b21b167840e8bba4",
+    "path": "vendor/laravel/framework/config/concurrency.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7a1b9af42b73b20126219eca484ea7eb02c25a5d179eab1ac00251779d808c49",
+    "image_sha256": "7a1b9af42b73b20126219eca484ea7eb02c25a5d179eab1ac00251779d808c49",
+    "path": "vendor/laravel/framework/config/cors.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ade43605299fcfec71075be934293bf8ec8e2f249f76ffc58d1f842a0477f12",
+    "image_sha256": "6ade43605299fcfec71075be934293bf8ec8e2f249f76ffc58d1f842a0477f12",
+    "path": "vendor/laravel/framework/config/database.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "63941e30b5da48a81598aa2d8afb4d3742a0b7b18e3f81e95ebd64aa515c326d",
+    "image_sha256": "63941e30b5da48a81598aa2d8afb4d3742a0b7b18e3f81e95ebd64aa515c326d",
+    "path": "vendor/laravel/framework/config/filesystems.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b312cab36f2ae3a78f3cd72e9318736d6874592e17339161d7393d04ba87398e",
+    "image_sha256": "b312cab36f2ae3a78f3cd72e9318736d6874592e17339161d7393d04ba87398e",
+    "path": "vendor/laravel/framework/config/hashing.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "749d0426dac0522614783701549ca1676db7fadaca307868907aca4fcf4cadf4",
+    "image_sha256": "749d0426dac0522614783701549ca1676db7fadaca307868907aca4fcf4cadf4",
+    "path": "vendor/laravel/framework/config/images.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "17b9633e45397b7c8e03dc7036e9a7984908c77f07adb41aa74b0b7fe3c6f881",
+    "image_sha256": "17b9633e45397b7c8e03dc7036e9a7984908c77f07adb41aa74b0b7fe3c6f881",
+    "path": "vendor/laravel/framework/config/logging.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "85d95bb3e8d4ad368af19054bfaf66f9dd467b6fee88107e4549dd0893c79f30",
+    "image_sha256": "85d95bb3e8d4ad368af19054bfaf66f9dd467b6fee88107e4549dd0893c79f30",
+    "path": "vendor/laravel/framework/config/mail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a756bbecaebde5cf96c4f9cdafdf1bc16331ba4d5ad641191bab500c58343239",
+    "image_sha256": "a756bbecaebde5cf96c4f9cdafdf1bc16331ba4d5ad641191bab500c58343239",
+    "path": "vendor/laravel/framework/config/queue.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4edcfb0bcee9523fc1173ca11cb193313af3d073e9a86c547ba08f927cf942d2",
+    "image_sha256": "4edcfb0bcee9523fc1173ca11cb193313af3d073e9a86c547ba08f927cf942d2",
+    "path": "vendor/laravel/framework/config/services.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "12ec2d64eaffa4a9378a7f0d49f4ffd117f798b6b60a6efd3be067e4b01f1f95",
+    "image_sha256": "12ec2d64eaffa4a9378a7f0d49f4ffd117f798b6b60a6efd3be067e4b01f1f95",
+    "path": "vendor/laravel/framework/config/session.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "31296429fea0b7bc8392bdf63c5a664524c84634cdcd8d54c51d73d762c4b2ef",
+    "image_sha256": "31296429fea0b7bc8392bdf63c5a664524c84634cdcd8d54c51d73d762c4b2ef",
+    "path": "vendor/laravel/framework/config/view.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f6e5d5d5ce5c02970e730965e8b747e78a5d7a4364db61bab5aec44a73a85f60",
+    "image_sha256": "f6e5d5d5ce5c02970e730965e8b747e78a5d7a4364db61bab5aec44a73a85f60",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Access/AuthorizationException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3bacb4c48564ded837c9589e03a0f38c3cbcf3657887aa97be83a515fd92ff2e",
+    "image_sha256": "3bacb4c48564ded837c9589e03a0f38c3cbcf3657887aa97be83a515fd92ff2e",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Access/Events/GateEvaluated.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5e3fde80482ba0142c684355e3b17292da7b58a8303a1e1bfd0c6446aa6ec571",
+    "image_sha256": "5e3fde80482ba0142c684355e3b17292da7b58a8303a1e1bfd0c6446aa6ec571",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Access/Gate.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1679ad4c0214015d43a3c19643aca874230da67f732f99a09925965ff1019e7c",
+    "image_sha256": "1679ad4c0214015d43a3c19643aca874230da67f732f99a09925965ff1019e7c",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Access/HandlesAuthorization.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d9dd2ec757621a82f51e022eb126dffd2082703959662e1a00b56166083fef13",
+    "image_sha256": "d9dd2ec757621a82f51e022eb126dffd2082703959662e1a00b56166083fef13",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Access/Response.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "66f504b016664634717e02bb2d8622161e141cecf10aa9aeabe2fa921d03c7d0",
+    "image_sha256": "66f504b016664634717e02bb2d8622161e141cecf10aa9aeabe2fa921d03c7d0",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/AuthManager.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9eef160064a9e461fc00fee0ee19a4f925617921b0fb4fbaf57465664c89e8ac",
+    "image_sha256": "9eef160064a9e461fc00fee0ee19a4f925617921b0fb4fbaf57465664c89e8ac",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/AuthServiceProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ea5d79fc50832f0c7e415ae43182d882748a127dec8ad261480b3b6b2c53ad7a",
+    "image_sha256": "ea5d79fc50832f0c7e415ae43182d882748a127dec8ad261480b3b6b2c53ad7a",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Authenticatable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8a81c838a2473bc442daaba9797f8bb13fc93c4f867d3b08dc74951450914dcb",
+    "image_sha256": "8a81c838a2473bc442daaba9797f8bb13fc93c4f867d3b08dc74951450914dcb",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/AuthenticationException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bbfac1da8d0c819c7aa512b3401d8e587c4431b4872ff25549cd6aeed81d8524",
+    "image_sha256": "bbfac1da8d0c819c7aa512b3401d8e587c4431b4872ff25549cd6aeed81d8524",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Console/ClearResetsCommand.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b8d8f5ccbf96185c11e16f6f6a5e312e8c580922067aafd58507912350d3b770",
+    "image_sha256": "b8d8f5ccbf96185c11e16f6f6a5e312e8c580922067aafd58507912350d3b770",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Console/stubs/make/views/layouts/app.stub"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1b7f7a1bf26126093d55d26f385663fd567c9292f8c25a80de78dc84c0a22ff0",
+    "image_sha256": "1b7f7a1bf26126093d55d26f385663fd567c9292f8c25a80de78dc84c0a22ff0",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/CreatesUserProviders.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4f5a0b9422a836db166dc3465326de1ac833674b9b9f8881793a2464710b3040",
+    "image_sha256": "4f5a0b9422a836db166dc3465326de1ac833674b9b9f8881793a2464710b3040",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/DatabaseUserProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6c7268a984f2a4de0290cd69e4ca1d43e76a874c88b96c591dcd3134d9e2fc2c",
+    "image_sha256": "6c7268a984f2a4de0290cd69e4ca1d43e76a874c88b96c591dcd3134d9e2fc2c",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/EloquentUserProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2c12538aa8ee4d27d9f077c8cea346aa8f58661f6f1b896a4b7227cbf583ac53",
+    "image_sha256": "2c12538aa8ee4d27d9f077c8cea346aa8f58661f6f1b896a4b7227cbf583ac53",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Attempting.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "915e8e97e8d2d324c9311d2155b7bf5c5770a0df22d5973496be06ea2b9b95e8",
+    "image_sha256": "915e8e97e8d2d324c9311d2155b7bf5c5770a0df22d5973496be06ea2b9b95e8",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Authenticated.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cfda5df6ac169825113b24fb62cf69eb7a140909817e3973876038228a2af573",
+    "image_sha256": "cfda5df6ac169825113b24fb62cf69eb7a140909817e3973876038228a2af573",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/CurrentDeviceLogout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2a7dd6d6ea1b9da88297fe6757a1aad1d501b14e9ae738241cf093a0deff02ad",
+    "image_sha256": "2a7dd6d6ea1b9da88297fe6757a1aad1d501b14e9ae738241cf093a0deff02ad",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Failed.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9276a4cf3283876d70ebee7b230ab0c54098f0da11a77eed62ccb27c39ea7562",
+    "image_sha256": "9276a4cf3283876d70ebee7b230ab0c54098f0da11a77eed62ccb27c39ea7562",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Lockout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "80da50ff8a6cf0160bb614b00f1bf9bb6ed68ca17306f1c187a82e2b14e25a63",
+    "image_sha256": "80da50ff8a6cf0160bb614b00f1bf9bb6ed68ca17306f1c187a82e2b14e25a63",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Login.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "69295e27b61fe8549fbe7f11f522ade41c4ea6b8b601e01af6cd20fc671a49db",
+    "image_sha256": "69295e27b61fe8549fbe7f11f522ade41c4ea6b8b601e01af6cd20fc671a49db",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Logout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "360deb0d124ee0a48c7abc30dab27f5be650b81d88116375c1a7887ce82ca2f8",
+    "image_sha256": "360deb0d124ee0a48c7abc30dab27f5be650b81d88116375c1a7887ce82ca2f8",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/OtherDeviceLogout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4f9133a9b61d5af540f1d7bfac0dbc6790ee015d0a368534df215fb4e93ba247",
+    "image_sha256": "4f9133a9b61d5af540f1d7bfac0dbc6790ee015d0a368534df215fb4e93ba247",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/PasswordReset.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dd4816da8d1d42695c23a2e399dff9ce8537ef57e1a5612b0faa7f9bd3396bc3",
+    "image_sha256": "dd4816da8d1d42695c23a2e399dff9ce8537ef57e1a5612b0faa7f9bd3396bc3",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/PasswordResetLinkSent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c024989d096f415230081bbdd77820dbeb1be72f9e310ea4aa50aecb996fc5b5",
+    "image_sha256": "c024989d096f415230081bbdd77820dbeb1be72f9e310ea4aa50aecb996fc5b5",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Registered.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "73924347fa7abbf265233ee7d2c04ae71da10d253d192ff113c308cfd7d9f7dc",
+    "image_sha256": "73924347fa7abbf265233ee7d2c04ae71da10d253d192ff113c308cfd7d9f7dc",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Validated.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0f01bc16d96a4c787e63dee96f81097d13e6809ee5154dcdb45782a37ffd8df3",
+    "image_sha256": "0f01bc16d96a4c787e63dee96f81097d13e6809ee5154dcdb45782a37ffd8df3",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Events/Verified.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8d7504b245f11ef94928d26560788e2b89a808a64917f563c233a9c3bec4e81",
+    "image_sha256": "d8d7504b245f11ef94928d26560788e2b89a808a64917f563c233a9c3bec4e81",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/GenericUser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "449dc7fdef866e571d65ce9847c69a6686b059865ae763ef9970e0e7b128a063",
+    "image_sha256": "449dc7fdef866e571d65ce9847c69a6686b059865ae763ef9970e0e7b128a063",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/GuardHelpers.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7",
+    "image_sha256": "7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "476267aee7165ee6f440a17cbd78c518ad450407a12975055641cd36216b90e8",
+    "image_sha256": "476267aee7165ee6f440a17cbd78c518ad450407a12975055641cd36216b90e8",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Listeners/SendEmailVerificationNotification.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8880d6b7bcfa1ff93f93c86fd514cbc4243c7218b74f1cec662e0ccfc9d71e87",
+    "image_sha256": "8880d6b7bcfa1ff93f93c86fd514cbc4243c7218b74f1cec662e0ccfc9d71e87",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c887b01d37c05720b3f046e63b73ac4225b4b7b2bdb196f64edbcc5ec734698e",
+    "image_sha256": "c887b01d37c05720b3f046e63b73ac4225b4b7b2bdb196f64edbcc5ec734698e",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/AuthenticateWithBasicAuth.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "36be2919c2da9c203f9e08561918726a10eb7730b59e67bb6fbab64e1ca986d0",
+    "image_sha256": "36be2919c2da9c203f9e08561918726a10eb7730b59e67bb6fbab64e1ca986d0",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authorize.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f70c5420cff478617b924f09909fa97ef5098f27762a2ff7136ea33a67fd328",
+    "image_sha256": "3f70c5420cff478617b924f09909fa97ef5098f27762a2ff7136ea33a67fd328",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/EnsureEmailIsVerified.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7ec327dc78cd067f86a0bdb3ee4c5af1c00d7ab14aeb2a2fabdef41169f2b4df",
+    "image_sha256": "7ec327dc78cd067f86a0bdb3ee4c5af1c00d7ab14aeb2a2fabdef41169f2b4df",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/RedirectIfAuthenticated.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ac1e629eb2fd19cd2ad7df140074621b0001c9d4a5e497ad2a6e34c2c60bae63",
+    "image_sha256": "ac1e629eb2fd19cd2ad7df140074621b0001c9d4a5e497ad2a6e34c2c60bae63",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Middleware/RequirePassword.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4a80ac1802a6f8da8d3ef13318caa9aece348cbc5f15519edb815751c00d5a6b",
+    "image_sha256": "4a80ac1802a6f8da8d3ef13318caa9aece348cbc5f15519edb815751c00d5a6b",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/MustVerifyEmail.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a17fa3645035bb2b01e8caf9e396b4b6e41e58f04b1580d0d376208c7b2f9292",
+    "image_sha256": "a17fa3645035bb2b01e8caf9e396b4b6e41e58f04b1580d0d376208c7b2f9292",
+    "path": "vendor/laravel/framework/src/Illuminate/Auth/Notifications/ResetPassword.php"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "6cdfd35550455872f3bec9bfc45c84a75ef389d7bfa2a9096ffb824a65d9e75d",
+    "image_sha256": "6cdfd35550455872f3bec9bfc45c84a75ef389d7bfa2a9096ffb824a65d9e75d",
+    "path": "vendor/laravel/tinker/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "512babf13af5fe36c79252c17fc9b4a70f7b92ff226d2a9327177c78fb567947",
+    "image_sha256": "512babf13af5fe36c79252c17fc9b4a70f7b92ff226d2a9327177c78fb567947",
+    "path": "vendor/laravel/tinker/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bfdc2982f11b4c1606dc156bb096a93c5e9c466e78d101d516f9ea2e74ee0353",
+    "image_sha256": "bfdc2982f11b4c1606dc156bb096a93c5e9c466e78d101d516f9ea2e74ee0353",
+    "path": "vendor/laravel/tinker/config/tinker.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "df87be47f782ec61b07a23e6f8f6a5fec0e75ba45e20be932622b4255088d1d5",
+    "image_sha256": "df87be47f782ec61b07a23e6f8f6a5fec0e75ba45e20be932622b4255088d1d5",
+    "path": "vendor/laravel/tinker/src/ClassAliasAutoloader.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8cd964e0ccfebf13e1161f5087052be25e62e58e8b901ddabbfcc4c156cf4562",
+    "image_sha256": "8cd964e0ccfebf13e1161f5087052be25e62e58e8b901ddabbfcc4c156cf4562",
+    "path": "vendor/laravel/tinker/src/Console/TinkerCommand.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f5896f76d4722be918b0045b9b2da84a4fbd701e2e6ec5f1e10979537dbeb962",
+    "image_sha256": "f5896f76d4722be918b0045b9b2da84a4fbd701e2e6ec5f1e10979537dbeb962",
+    "path": "vendor/laravel/tinker/src/TinkerCaster.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8698b9e95c8b783dd82bb9fdf9c02c91816be38fa9bc532dc8cea8e9358e1261",
+    "image_sha256": "8698b9e95c8b783dd82bb9fdf9c02c91816be38fa9bc532dc8cea8e9358e1261",
+    "path": "vendor/laravel/tinker/src/TinkerServiceProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "030ffcf8593333ece829b9e7b6ec1b046e61fed7d5dea3f3d165060193e2e87f",
+    "image_sha256": "030ffcf8593333ece829b9e7b6ec1b046e61fed7d5dea3f3d165060193e2e87f",
+    "path": "vendor/league/commonmark/.phpstorm.meta.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ea490cc2c742e3eedf243b6c38a3b43762f33f514a7a83bda51dc13b1c2e30f1",
+    "image_sha256": "ea490cc2c742e3eedf243b6c38a3b43762f33f514a7a83bda51dc13b1c2e30f1",
+    "path": "vendor/league/commonmark/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "80043e4e2ba13ff485810363631657baae7e2a2a02ef62b463bf1661134ac56c",
+    "image_sha256": "80043e4e2ba13ff485810363631657baae7e2a2a02ef62b463bf1661134ac56c",
+    "path": "vendor/league/commonmark/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "708974a3e8685acbefbe3aedab23ff65129363e91c56c4518f6fd807b641ed8c",
+    "image_sha256": "708974a3e8685acbefbe3aedab23ff65129363e91c56c4518f6fd807b641ed8c",
+    "path": "vendor/league/commonmark/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0657314c05ad44c02d55f0da6da9d5bdb6f1c005487dfb4813042f2175bb1a62",
+    "image_sha256": "0657314c05ad44c02d55f0da6da9d5bdb6f1c005487dfb4813042f2175bb1a62",
+    "path": "vendor/league/commonmark/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b664e60c0590a541abd80baa22a888bb383bbe0a1b96e57fcde3136571f61087",
+    "image_sha256": "b664e60c0590a541abd80baa22a888bb383bbe0a1b96e57fcde3136571f61087",
+    "path": "vendor/league/commonmark/src/CommonMarkConverter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fa4e1dd747db441a7abe7a2c5462c39773a94ae89eac21806c6c889b0a94400f",
+    "image_sha256": "fa4e1dd747db441a7abe7a2c5462c39773a94ae89eac21806c6c889b0a94400f",
+    "path": "vendor/league/commonmark/src/ConverterInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a627358d0f0f120080c8bb084848fd05445eba199df64132d353ec64625f22e5",
+    "image_sha256": "a627358d0f0f120080c8bb084848fd05445eba199df64132d353ec64625f22e5",
+    "path": "vendor/league/commonmark/src/Delimiter/Bracket.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "875c689304a431e9b3272ec8325244bd9f60fe6b6a1bb0b3c6972b7202d464c9",
+    "image_sha256": "875c689304a431e9b3272ec8325244bd9f60fe6b6a1bb0b3c6972b7202d464c9",
+    "path": "vendor/league/commonmark/src/Delimiter/Delimiter.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "00b8c82b3e45582ef82d5f781b724acb6ca4d226d360ba780ea69288189f6644",
+    "image_sha256": "00b8c82b3e45582ef82d5f781b724acb6ca4d226d360ba780ea69288189f6644",
+    "path": "vendor/league/commonmark/src/Delimiter/DelimiterInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "143eec8b47d7e4a38f3e03aa24df71ca297f6d70dc92826d9063f4fe833ad9f3",
+    "image_sha256": "143eec8b47d7e4a38f3e03aa24df71ca297f6d70dc92826d9063f4fe833ad9f3",
+    "path": "vendor/league/commonmark/src/Delimiter/DelimiterParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7338edc63711356d07c950988ff6b30bb94b6587b16814f6b4a0906c041e8072",
+    "image_sha256": "7338edc63711356d07c950988ff6b30bb94b6587b16814f6b4a0906c041e8072",
+    "path": "vendor/league/commonmark/src/Delimiter/DelimiterStack.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d7fee30f80b90a8014e9a0dfb8b236e4edc90091b06b69dbcf4d46250a0dd29b",
+    "image_sha256": "d7fee30f80b90a8014e9a0dfb8b236e4edc90091b06b69dbcf4d46250a0dd29b",
+    "path": "vendor/league/commonmark/src/Delimiter/Processor/CacheableDelimiterProcessorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5aa5908986a691ab7cd07c2cc97bfbb183d08df87b80a2e74e752ffa18599b49",
+    "image_sha256": "5aa5908986a691ab7cd07c2cc97bfbb183d08df87b80a2e74e752ffa18599b49",
+    "path": "vendor/league/commonmark/src/Delimiter/Processor/DelimiterProcessorCollection.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b3bce13d2bd3ea354f16fc3724dbeeb4a86b150823a8922ccf4055bf37e2673",
+    "image_sha256": "0b3bce13d2bd3ea354f16fc3724dbeeb4a86b150823a8922ccf4055bf37e2673",
+    "path": "vendor/league/commonmark/src/Delimiter/Processor/DelimiterProcessorCollectionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f2017dc17f91129f3311c14246638150444fac4dea018e88b4b4aa2d9d9f8afb",
+    "image_sha256": "f2017dc17f91129f3311c14246638150444fac4dea018e88b4b4aa2d9d9f8afb",
+    "path": "vendor/league/commonmark/src/Delimiter/Processor/DelimiterProcessorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "019a67a029f707fb2144bd9b3b538db702f8a82871093d76a8a9db1a0ff7e675",
+    "image_sha256": "019a67a029f707fb2144bd9b3b538db702f8a82871093d76a8a9db1a0ff7e675",
+    "path": "vendor/league/commonmark/src/Delimiter/Processor/StaggeredDelimiterProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a22864350b62567444e393f553582741fa8b4dbf9749f46cb042bb20bd680b98",
+    "image_sha256": "a22864350b62567444e393f553582741fa8b4dbf9749f46cb042bb20bd680b98",
+    "path": "vendor/league/commonmark/src/Environment/Environment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2b73458ca2dba707230882b517735e289fc539848687aa848347f85d029ab189",
+    "image_sha256": "2b73458ca2dba707230882b517735e289fc539848687aa848347f85d029ab189",
+    "path": "vendor/league/commonmark/src/Environment/EnvironmentAwareInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dc5927e971c30afead7e8e3d30ce8d5a54d18b71adba3c1fa79c1a85db9a393e",
+    "image_sha256": "dc5927e971c30afead7e8e3d30ce8d5a54d18b71adba3c1fa79c1a85db9a393e",
+    "path": "vendor/league/commonmark/src/Environment/EnvironmentBuilderInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "346048eef13b597c97c3df05ab6476879f867f54cfb4b745a9f6023093278c53",
+    "image_sha256": "346048eef13b597c97c3df05ab6476879f867f54cfb4b745a9f6023093278c53",
+    "path": "vendor/league/commonmark/src/Environment/EnvironmentInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e46c3b243224e091fc6826380d0c082729dbcf6003ca15bb4056902817ea3208",
+    "image_sha256": "e46c3b243224e091fc6826380d0c082729dbcf6003ca15bb4056902817ea3208",
+    "path": "vendor/league/commonmark/src/Event/AbstractEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d41734b47bbed6662ab11bf143f370081c55874ad31d350da892476d35e71536",
+    "image_sha256": "d41734b47bbed6662ab11bf143f370081c55874ad31d350da892476d35e71536",
+    "path": "vendor/league/commonmark/src/Event/DocumentParsedEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "98ef574414b99a43cb3dabb1ec50f3edcdca24b6b7717f00333d4d0af4fa0820",
+    "image_sha256": "98ef574414b99a43cb3dabb1ec50f3edcdca24b6b7717f00333d4d0af4fa0820",
+    "path": "vendor/league/commonmark/src/Event/DocumentPreParsedEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "24c9e26a86bff28eb5639794a8776a341ac97978854324b5a237582ab895c75b",
+    "image_sha256": "24c9e26a86bff28eb5639794a8776a341ac97978854324b5a237582ab895c75b",
+    "path": "vendor/league/commonmark/src/Event/DocumentPreRenderEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "27f50e791f058d4406e49dba5e3c2167a62ab69cd50bc75a4df4381eaade1036",
+    "image_sha256": "27f50e791f058d4406e49dba5e3c2167a62ab69cd50bc75a4df4381eaade1036",
+    "path": "vendor/league/commonmark/src/Event/DocumentRenderedEvent.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "28e8ada0ce18b278a1302a577cfd5bc2515415965cf2dc9a822e0c0c7a3c062b",
+    "image_sha256": "28e8ada0ce18b278a1302a577cfd5bc2515415965cf2dc9a822e0c0c7a3c062b",
+    "path": "vendor/league/commonmark/src/Event/ListenerData.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b9588b9695442f7d74afe2a123bdebdba5a0ce484a9c50c59af554081cdbd28a",
+    "image_sha256": "b9588b9695442f7d74afe2a123bdebdba5a0ce484a9c50c59af554081cdbd28a",
+    "path": "vendor/league/commonmark/src/Exception/AlreadyInitializedException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "14624a4d5560f52f875c6a502f42611b397bea48541b725425ec03ac3dc4fc4d",
+    "image_sha256": "14624a4d5560f52f875c6a502f42611b397bea48541b725425ec03ac3dc4fc4d",
+    "path": "vendor/league/commonmark/src/Exception/CommonMarkException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "819c06d0de43f76a75f217e5986fca208608eb2351ff3b3e0530b8b25335f50e",
+    "image_sha256": "819c06d0de43f76a75f217e5986fca208608eb2351ff3b3e0530b8b25335f50e",
+    "path": "vendor/league/commonmark/src/Exception/IOException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "450ab12093f57038c352374a1c760bfddbeca9180829cb008998129ba3dfad05",
+    "image_sha256": "450ab12093f57038c352374a1c760bfddbeca9180829cb008998129ba3dfad05",
+    "path": "vendor/league/commonmark/src/Exception/InvalidArgumentException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fa6f9931b624485cd6e00322dc2273945fd4a6d0cd25669ab57e24848520f429",
+    "image_sha256": "fa6f9931b624485cd6e00322dc2273945fd4a6d0cd25669ab57e24848520f429",
+    "path": "vendor/league/commonmark/src/Exception/LogicException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "01633dc5c9999e7b7eeed18f8100336752b0cc1d01002143e942e99040daac84",
+    "image_sha256": "01633dc5c9999e7b7eeed18f8100336752b0cc1d01002143e942e99040daac84",
+    "path": "vendor/league/commonmark/src/Exception/MissingDependencyException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ae6629fb68268f8dfceac8ac886e4f6d05fa87ddd659f9b6dda11263b75ae187",
+    "image_sha256": "ae6629fb68268f8dfceac8ac886e4f6d05fa87ddd659f9b6dda11263b75ae187",
+    "path": "vendor/league/commonmark/src/Exception/UnexpectedEncodingException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cee97fca19149669a33118d20277d24fd86cf874b3fc85d23cdde091c0167f01",
+    "image_sha256": "cee97fca19149669a33118d20277d24fd86cf874b3fc85d23cdde091c0167f01",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/AttributesExtension.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "845b8d738e2ba24f6b3d1f47ff9a4f643efb34da4beebb7150f00f2113aa8009",
+    "image_sha256": "845b8d738e2ba24f6b3d1f47ff9a4f643efb34da4beebb7150f00f2113aa8009",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Event/AttributesListener.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "231d09e779e4ad5f4230759eb4d8caaa96b9647ce2ffe954e0f615a675659dc5",
+    "image_sha256": "231d09e779e4ad5f4230759eb4d8caaa96b9647ce2ffe954e0f615a675659dc5",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Node/Attributes.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f1a903c0e003e3ed17b6a5385b8fd877cd908806defbdfe41db226f46adfe236",
+    "image_sha256": "f1a903c0e003e3ed17b6a5385b8fd877cd908806defbdfe41db226f46adfe236",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Node/AttributesInline.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef005a96bf8a740690f0f9567529078658dbefcfd63d5551b75eed5d4fa5de12",
+    "image_sha256": "ef005a96bf8a740690f0f9567529078658dbefcfd63d5551b75eed5d4fa5de12",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Parser/AttributesBlockContinueParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c14d9ddc56e95cb1a9489241952c5896e56d798391cfea890e146fa74d0a5d3b",
+    "image_sha256": "c14d9ddc56e95cb1a9489241952c5896e56d798391cfea890e146fa74d0a5d3b",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Parser/AttributesBlockStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bb6c0bb1f7b5a656278f8a060a0751ace58d35ed2e556e61a42234387fcf4efd",
+    "image_sha256": "bb6c0bb1f7b5a656278f8a060a0751ace58d35ed2e556e61a42234387fcf4efd",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Parser/AttributesInlineParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4b5a8750d33398d11a6479c502bcf9acba536479adf944a7caccb273a38a30be",
+    "image_sha256": "4b5a8750d33398d11a6479c502bcf9acba536479adf944a7caccb273a38a30be",
+    "path": "vendor/league/commonmark/src/Extension/Attributes/Util/AttributesHelper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ec8c2112db593416c3d7d0c4046a0e6d30421d88a835f86421f57097661441d3",
+    "image_sha256": "ec8c2112db593416c3d7d0c4046a0e6d30421d88a835f86421f57097661441d3",
+    "path": "vendor/league/commonmark/src/Extension/Autolink/AutolinkExtension.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6d953d8e8910a594553581d0848e9ba0b388e129ae81eec15150283977b204b7",
+    "image_sha256": "6d953d8e8910a594553581d0848e9ba0b388e129ae81eec15150283977b204b7",
+    "path": "vendor/league/commonmark/src/Extension/Autolink/EmailAutolinkParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8fa4b5676eb94ebd767753b342a10cb4029e7881c08539f48e9ffe8e16648bf3",
+    "image_sha256": "8fa4b5676eb94ebd767753b342a10cb4029e7881c08539f48e9ffe8e16648bf3",
+    "path": "vendor/league/commonmark/src/Extension/Autolink/UrlAutolinkParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d0fe235580c203614c7633d539d2c4699e313972422abcd5cc4a0fddd428967b",
+    "image_sha256": "d0fe235580c203614c7633d539d2c4699e313972422abcd5cc4a0fddd428967b",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/CommonMarkCoreExtension.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d34c68ddea2e762cedcf802eca81138567634ae3d4f6cbe914eb23bb864777e1",
+    "image_sha256": "d34c68ddea2e762cedcf802eca81138567634ae3d4f6cbe914eb23bb864777e1",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Delimiter/Processor/EmphasisDelimiterProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3a61559b79cf2f4cbe6245fd58492243ed30f0f0de56c27ba45a0cb57516863f",
+    "image_sha256": "3a61559b79cf2f4cbe6245fd58492243ed30f0f0de56c27ba45a0cb57516863f",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/BlockQuote.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "167e5d5ff0eb2b8ccd04b832c6b16c7ba507246b56a96b29b59c6f39de933b7a",
+    "image_sha256": "167e5d5ff0eb2b8ccd04b832c6b16c7ba507246b56a96b29b59c6f39de933b7a",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/FencedCode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d1e11d04289534e1a0fa7b7989a1a03d4cb7ff71c64e2dc430c3cc19fb1aa57",
+    "image_sha256": "9d1e11d04289534e1a0fa7b7989a1a03d4cb7ff71c64e2dc430c3cc19fb1aa57",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/Heading.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b67e872de8ad33f847ac5076df0a895a7d5e65e3336f97b0a3f3bfa8120fa9e9",
+    "image_sha256": "b67e872de8ad33f847ac5076df0a895a7d5e65e3336f97b0a3f3bfa8120fa9e9",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/HtmlBlock.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fc246e723457bed534052a01b8726ba7a52590512ba1be66eb8fedcc45916043",
+    "image_sha256": "fc246e723457bed534052a01b8726ba7a52590512ba1be66eb8fedcc45916043",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/IndentedCode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "72612f394585d6d7a7fe75e5e5d9745fb6bf490d8e4fd7419da2a1f2030a6334",
+    "image_sha256": "72612f394585d6d7a7fe75e5e5d9745fb6bf490d8e4fd7419da2a1f2030a6334",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/ListBlock.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b4af864c7076cb69a563146702590711f4cce7d577a65b6d4c5f14b0c9680b2e",
+    "image_sha256": "b4af864c7076cb69a563146702590711f4cce7d577a65b6d4c5f14b0c9680b2e",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/ListData.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "46ca1d7abedf0fcea5c359449da3894c4d6c230cad92645656ddd00c960629d1",
+    "image_sha256": "46ca1d7abedf0fcea5c359449da3894c4d6c230cad92645656ddd00c960629d1",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/ListItem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "664127a7207d5e7d0693067e47cd8bb20952677fc41beea4aeab47094845032c",
+    "image_sha256": "664127a7207d5e7d0693067e47cd8bb20952677fc41beea4aeab47094845032c",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Block/ThematicBreak.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74b04b45cce48e8791e07c587fc7091671658616bc69db2d291e7eefd80f27c1",
+    "image_sha256": "74b04b45cce48e8791e07c587fc7091671658616bc69db2d291e7eefd80f27c1",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/AbstractWebResource.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a6053319866e5596df379cc1ee34444002018a939a0e6a0e4c8eeedbcaf45e49",
+    "image_sha256": "a6053319866e5596df379cc1ee34444002018a939a0e6a0e4c8eeedbcaf45e49",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/Code.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ba4122b2dec8b4e8b374dbc1829bd990ee170b7e031ba90b17ff31f53b3cf1cb",
+    "image_sha256": "ba4122b2dec8b4e8b374dbc1829bd990ee170b7e031ba90b17ff31f53b3cf1cb",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/Emphasis.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "87c9a81e456f959349b6eb29a5677a988bc5fb99eda85c86ad6119139e5fbce9",
+    "image_sha256": "87c9a81e456f959349b6eb29a5677a988bc5fb99eda85c86ad6119139e5fbce9",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/HtmlInline.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4582c860d44bbade7817d3e935fc83747b4dff1f0ee5aa87964353e3146b4b40",
+    "image_sha256": "4582c860d44bbade7817d3e935fc83747b4dff1f0ee5aa87964353e3146b4b40",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/Image.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "672a3f26e09a3c9bfe24c0b5c85a4ffc905f4081fc7247d9d433d0492e91b838",
+    "image_sha256": "672a3f26e09a3c9bfe24c0b5c85a4ffc905f4081fc7247d9d433d0492e91b838",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/Link.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2e10e0a4ef908e923f5a3d4e092907b80f84679ed530fd454905ea68801aca4e",
+    "image_sha256": "2e10e0a4ef908e923f5a3d4e092907b80f84679ed530fd454905ea68801aca4e",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Node/Inline/Strong.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "225e7c4fb215a5c5e44bac009ac18cb0d0c13f78548fccaf911555f208cb0e4f",
+    "image_sha256": "225e7c4fb215a5c5e44bac009ac18cb0d0c13f78548fccaf911555f208cb0e4f",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/BlockQuoteParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e2ac00d6d5a6e463e7b3b96b5746d37dbf15a80b334b43079371f97607101410",
+    "image_sha256": "e2ac00d6d5a6e463e7b3b96b5746d37dbf15a80b334b43079371f97607101410",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/BlockQuoteStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "51ac146e8e6e2d43f4dce0faa05a016db8bbdebcdf7c03bbe55d2c6c1e12d1be",
+    "image_sha256": "51ac146e8e6e2d43f4dce0faa05a016db8bbdebcdf7c03bbe55d2c6c1e12d1be",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/FencedCodeParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bfde4b4a540b720a51c06e28cdfeb51d4a6d47041bbbfc30acb0acc918090a79",
+    "image_sha256": "bfde4b4a540b720a51c06e28cdfeb51d4a6d47041bbbfc30acb0acc918090a79",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/FencedCodeStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "373cd4043ac53fb21662db9b286eb9a41a195362f3d1772434c73e0babc4682c",
+    "image_sha256": "373cd4043ac53fb21662db9b286eb9a41a195362f3d1772434c73e0babc4682c",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/HeadingParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "989f02294abb845901f62e14078e76428e6362f24ddb102f749765832588f941",
+    "image_sha256": "989f02294abb845901f62e14078e76428e6362f24ddb102f749765832588f941",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/HeadingStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cc2a54010904f1c5aaeb0661514ee4ad465b01c1b5b5e4c145c32d92ae3697bc",
+    "image_sha256": "cc2a54010904f1c5aaeb0661514ee4ad465b01c1b5b5e4c145c32d92ae3697bc",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/HtmlBlockParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed652e87569ca9b50182b6e4bf8f1d51e551f0fbaf4682ab6fc10d0f564e07fb",
+    "image_sha256": "ed652e87569ca9b50182b6e4bf8f1d51e551f0fbaf4682ab6fc10d0f564e07fb",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/HtmlBlockStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1d53a39b909288a26b7e83ef7af6832436c0061db027f4b6636f724b5153bab5",
+    "image_sha256": "1d53a39b909288a26b7e83ef7af6832436c0061db027f4b6636f724b5153bab5",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/IndentedCodeParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "80008781add8fd8617d127150ba4afe34ae018fa9ac6ab1ecc066e9a6e886f46",
+    "image_sha256": "80008781add8fd8617d127150ba4afe34ae018fa9ac6ab1ecc066e9a6e886f46",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/IndentedCodeStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "77f34deb86dc716f835019135215b406ecbb950aa459678043bc6cd9b8731985",
+    "image_sha256": "77f34deb86dc716f835019135215b406ecbb950aa459678043bc6cd9b8731985",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ListBlockParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e4f76bb3546c0dd53f071ba0fcf971d56c51a647d2f4c1bdd24dedcdfd751e5",
+    "image_sha256": "6e4f76bb3546c0dd53f071ba0fcf971d56c51a647d2f4c1bdd24dedcdfd751e5",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ListBlockStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7729b8b7d15b5cd7f17055ace9493f697502cbf0a91d4740c4b7e8348f3b5c1",
+    "image_sha256": "f7729b8b7d15b5cd7f17055ace9493f697502cbf0a91d4740c4b7e8348f3b5c1",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ListItemParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0003579c404e71df0b7547fb8efb55ee6709b0d6d4aad0a9736fd20a31c8f0b3",
+    "image_sha256": "0003579c404e71df0b7547fb8efb55ee6709b0d6d4aad0a9736fd20a31c8f0b3",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ThematicBreakParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5cb2b5c20435160af4f2ecbed4144f1404702db6df0d5cd5f04866c9fbcadbac",
+    "image_sha256": "5cb2b5c20435160af4f2ecbed4144f1404702db6df0d5cd5f04866c9fbcadbac",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ThematicBreakStartParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "716f342ec3b647e304c684fb23a679744c3f43baeedab9b1f7c3c3e48bf1e11a",
+    "image_sha256": "716f342ec3b647e304c684fb23a679744c3f43baeedab9b1f7c3c3e48bf1e11a",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/AutolinkParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "619d12f0821052e59bbda9326c42c56b2b604f7a9050837afac784ddc7aa333a",
+    "image_sha256": "619d12f0821052e59bbda9326c42c56b2b604f7a9050837afac784ddc7aa333a",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/BacktickParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fc24ab9a786f349502379ca3a9fd32848842fe21b9b51d7c7fb0ba66363da495",
+    "image_sha256": "fc24ab9a786f349502379ca3a9fd32848842fe21b9b51d7c7fb0ba66363da495",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/BangParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6ea6bd81b572a28c62c550fe3f25e6928b64b19369246657af1d224c43845ccc",
+    "image_sha256": "6ea6bd81b572a28c62c550fe3f25e6928b64b19369246657af1d224c43845ccc",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/CloseBracketParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3bafbf088d419ab4ce1327d77893e46e4af39280efaabe1e4808fc879724020f",
+    "image_sha256": "3bafbf088d419ab4ce1327d77893e46e4af39280efaabe1e4808fc879724020f",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/EntityParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7af0968c75d52d161f710d7f6674c7bf32e7349e9bb3b9f133195adefe31f245",
+    "image_sha256": "7af0968c75d52d161f710d7f6674c7bf32e7349e9bb3b9f133195adefe31f245",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/EscapableParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9fb9b9652b9ba43b7bf5fda27ba85ca9fc2678f8ef287dea2dc7d65947d5cc5d",
+    "image_sha256": "9fb9b9652b9ba43b7bf5fda27ba85ca9fc2678f8ef287dea2dc7d65947d5cc5d",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/HtmlInlineParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ce7fd38b72ce6fe57ee8382327a422a69c9d5d39fe1952892729ae34f37ec298",
+    "image_sha256": "ce7fd38b72ce6fe57ee8382327a422a69c9d5d39fe1952892729ae34f37ec298",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/OpenBracketParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f80267f00c5a5b8a8439db7bd6695cecf4afef179c3896326257cc808f8320f2",
+    "image_sha256": "f80267f00c5a5b8a8439db7bd6695cecf4afef179c3896326257cc808f8320f2",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/BlockQuoteRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3557f902d478ee3343996965059e32362b4a25f97bffafab5114d7449cab1f51",
+    "image_sha256": "3557f902d478ee3343996965059e32362b4a25f97bffafab5114d7449cab1f51",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/FencedCodeRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "85fd42a73e9d21c0bf7e16c212f5b2d8f236cb164acf1fdacce2f8971452e09d",
+    "image_sha256": "85fd42a73e9d21c0bf7e16c212f5b2d8f236cb164acf1fdacce2f8971452e09d",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/HeadingRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "877cc6aa9841e1dc9cd89e37af0d910653f59f4dfbe0b9cd1d42980d35737aa6",
+    "image_sha256": "877cc6aa9841e1dc9cd89e37af0d910653f59f4dfbe0b9cd1d42980d35737aa6",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/HtmlBlockRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7475dee4a5ad781691b4b207c949c9a3592a77afd0551cc3f585e39815fa4515",
+    "image_sha256": "7475dee4a5ad781691b4b207c949c9a3592a77afd0551cc3f585e39815fa4515",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/IndentedCodeRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f9e8c6089c5de8eb4005f497e8c754783de29dfa7c005ed203196091d524831b",
+    "image_sha256": "f9e8c6089c5de8eb4005f497e8c754783de29dfa7c005ed203196091d524831b",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/ListBlockRenderer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b4e1e3208961bde0759f7c7b975e601163289bff27069b1112e69464b02eb9d5",
+    "image_sha256": "b4e1e3208961bde0759f7c7b975e601163289bff27069b1112e69464b02eb9d5",
+    "path": "vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/ListItemRenderer.php"
+  }
+]

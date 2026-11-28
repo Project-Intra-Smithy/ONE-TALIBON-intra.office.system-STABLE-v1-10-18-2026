@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "3945cb5fc3be4026ec9f4e43253b95dda29d4d9add804e9e95dd797dc340c052",
+    "image_sha256": "3945cb5fc3be4026ec9f4e43253b95dda29d4d9add804e9e95dd797dc340c052",
+    "path": "vendor/guzzlehttp/psr7/docs/stream-helpers.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "006026f1332cd958bdb8bee40aa69f8f3cfe90091f236dde35160ca1df00cf04",
+    "image_sha256": "006026f1332cd958bdb8bee40aa69f8f3cfe90091f236dde35160ca1df00cf04",
+    "path": "vendor/guzzlehttp/psr7/docs/streams-and-decorators.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6df862b67f2ebd0d02b98bc9e13f4cba33ea8a5b9f664ab9309f09a7bfb6c9a0",
+    "image_sha256": "6df862b67f2ebd0d02b98bc9e13f4cba33ea8a5b9f664ab9309f09a7bfb6c9a0",
+    "path": "vendor/guzzlehttp/psr7/docs/uri-and-mime-helpers.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "94452da02ec58665f1108d38837f4022a7e44850dac230f6ab23b46f4e5ca23a",
+    "image_sha256": "94452da02ec58665f1108d38837f4022a7e44850dac230f6ab23b46f4e5ca23a",
+    "path": "vendor/guzzlehttp/psr7/docs/uri-helpers.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "072a5ef0a85d901603499ec7835a94a685c7649ee831f870762ebf1c3747ce5b",
+    "image_sha256": "072a5ef0a85d901603499ec7835a94a685c7649ee831f870762ebf1c3747ce5b",
+    "path": "vendor/guzzlehttp/psr7/src/AppendStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "72cbc5eab59b94f4b5fc33333b5f752bca6d2a353f44b8cfb0211737eab026d2",
+    "image_sha256": "72cbc5eab59b94f4b5fc33333b5f752bca6d2a353f44b8cfb0211737eab026d2",
+    "path": "vendor/guzzlehttp/psr7/src/BufferStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "80c179bd0c911ae86514f7ba95c6f30a39b787b8a5a2a8eff8703f8f9b47cb74",
+    "image_sha256": "80c179bd0c911ae86514f7ba95c6f30a39b787b8a5a2a8eff8703f8f9b47cb74",
+    "path": "vendor/guzzlehttp/psr7/src/CachingStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "caf4e96b0cf0f11f4f838fa3d0d80b14489f8acc9d4d6e5a94b6e260a5c9d834",
+    "image_sha256": "caf4e96b0cf0f11f4f838fa3d0d80b14489f8acc9d4d6e5a94b6e260a5c9d834",
+    "path": "vendor/guzzlehttp/psr7/src/DiagnosticValue.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3fff3847ef85d19c858273b3a83497a3632075cbe950245f7321541c9db92bcb",
+    "image_sha256": "3fff3847ef85d19c858273b3a83497a3632075cbe950245f7321541c9db92bcb",
+    "path": "vendor/guzzlehttp/psr7/src/DroppingStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "68bbfb1b1044c21b8ab0fda0bda047c342287d592e8f3f5252fab30ff92a852a",
+    "image_sha256": "68bbfb1b1044c21b8ab0fda0bda047c342287d592e8f3f5252fab30ff92a852a",
+    "path": "vendor/guzzlehttp/psr7/src/Exception/MalformedUriException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1790256eabc2fe150fab3e0d36e9341d7437781d5828ab41fb27507e0b2efe70",
+    "image_sha256": "1790256eabc2fe150fab3e0d36e9341d7437781d5828ab41fb27507e0b2efe70",
+    "path": "vendor/guzzlehttp/psr7/src/Exception/TimeoutException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8a3dd8dd2f626da50f437f8cafc435fe71dfd09a21fba5c64a947e20b48650c",
+    "image_sha256": "d8a3dd8dd2f626da50f437f8cafc435fe71dfd09a21fba5c64a947e20b48650c",
+    "path": "vendor/guzzlehttp/psr7/src/FnStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a1af742e6093d994b4e70cec2f0a8a42ead43dc46f99cfdd4c39ea93e9dbf72f",
+    "image_sha256": "a1af742e6093d994b4e70cec2f0a8a42ead43dc46f99cfdd4c39ea93e9dbf72f",
+    "path": "vendor/guzzlehttp/psr7/src/Header.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "743943ac5276f4fbfbf29bc1575639d7309bf3e29b1314f68d570f32a862db19",
+    "image_sha256": "743943ac5276f4fbfbf29bc1575639d7309bf3e29b1314f68d570f32a862db19",
+    "path": "vendor/guzzlehttp/psr7/src/HttpFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d1515fe724168510c92f857178008b678d5954c97a19d0e871df0770ecb5f3fb",
+    "image_sha256": "d1515fe724168510c92f857178008b678d5954c97a19d0e871df0770ecb5f3fb",
+    "path": "vendor/guzzlehttp/psr7/src/InflateStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da7bf375d4821b04bd6c472604b83661021789753b7a2ab823a8e9df48404432",
+    "image_sha256": "da7bf375d4821b04bd6c472604b83661021789753b7a2ab823a8e9df48404432",
+    "path": "vendor/guzzlehttp/psr7/src/Integers.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8756c23178f42cd3c407337cb57360362c5b4ff82cec3e4a4fc8000bd8f39f58",
+    "image_sha256": "8756c23178f42cd3c407337cb57360362c5b4ff82cec3e4a4fc8000bd8f39f58",
+    "path": "vendor/guzzlehttp/psr7/src/LazyOpenStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "19a7159a1ab47c5377da00cfb0bdd2b9262d8d1f485d48a894a2c212cc8b0234",
+    "image_sha256": "19a7159a1ab47c5377da00cfb0bdd2b9262d8d1f485d48a894a2c212cc8b0234",
+    "path": "vendor/guzzlehttp/psr7/src/LimitStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a7e9641eb18252a84f50d0dec3f2de5052f6a09cc1d574a716189cd0be5153e2",
+    "image_sha256": "a7e9641eb18252a84f50d0dec3f2de5052f6a09cc1d574a716189cd0be5153e2",
+    "path": "vendor/guzzlehttp/psr7/src/Message.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "402cdb815129f0b21e411d3c78cc949c692aa1f5b72d15109cfb16b05844b528",
+    "image_sha256": "402cdb815129f0b21e411d3c78cc949c692aa1f5b72d15109cfb16b05844b528",
+    "path": "vendor/guzzlehttp/psr7/src/MessageParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e20a5f5b1f5fccbf6e5dc213db9393f5467ba8533ff163234814b1c8294a56b4",
+    "image_sha256": "e20a5f5b1f5fccbf6e5dc213db9393f5467ba8533ff163234814b1c8294a56b4",
+    "path": "vendor/guzzlehttp/psr7/src/MessageTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "39f7dbfefc68cecaa9c47b75f64c593d2321eac361046eb9e6b3de9a34826c78",
+    "image_sha256": "39f7dbfefc68cecaa9c47b75f64c593d2321eac361046eb9e6b3de9a34826c78",
+    "path": "vendor/guzzlehttp/psr7/src/MimeType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8af24d8559be5bfcfb5b72c8beacd2fef66d90bcd2e610d98e04afff419eb8d1",
+    "image_sha256": "8af24d8559be5bfcfb5b72c8beacd2fef66d90bcd2e610d98e04afff419eb8d1",
+    "path": "vendor/guzzlehttp/psr7/src/MultipartStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "557af2f92aa00131c3673131ce17c8c4445030d5214623bc72f2ad70b2ac6d47",
+    "image_sha256": "557af2f92aa00131c3673131ce17c8c4445030d5214623bc72f2ad70b2ac6d47",
+    "path": "vendor/guzzlehttp/psr7/src/NoSeekStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "55a122db28d68adf0af7b25a2ae08c0ca1cd72b38588dad14db0a981abaa9053",
+    "image_sha256": "55a122db28d68adf0af7b25a2ae08c0ca1cd72b38588dad14db0a981abaa9053",
+    "path": "vendor/guzzlehttp/psr7/src/NonSerializableStreamTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "df6609ebbb3d0f4066b9670dd9cf85e4f9a2613350c74c797f18b8e183fd969d",
+    "image_sha256": "df6609ebbb3d0f4066b9670dd9cf85e4f9a2613350c74c797f18b8e183fd969d",
+    "path": "vendor/guzzlehttp/psr7/src/PumpStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5469cc4bb6c25303fc7280d9c2cab8df32ff6019d398d8edd9972f60283ade1a",
+    "image_sha256": "5469cc4bb6c25303fc7280d9c2cab8df32ff6019d398d8edd9972f60283ade1a",
+    "path": "vendor/guzzlehttp/psr7/src/Query.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1cb9be9531fd27daca69850ecc86bf96070aad551d7e0fd6e752ffd2fa82bf70",
+    "image_sha256": "1cb9be9531fd27daca69850ecc86bf96070aad551d7e0fd6e752ffd2fa82bf70",
+    "path": "vendor/guzzlehttp/psr7/src/Request.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ff469d7d182b9ac805b9b09f64b8884c508f64542dde3b5963e22fe91766cbed",
+    "image_sha256": "ff469d7d182b9ac805b9b09f64b8884c508f64542dde3b5963e22fe91766cbed",
+    "path": "vendor/guzzlehttp/psr7/src/Response.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "68d39f36b469609c5359ecd6e46d86c93611ded138da7e9a5de4c0eb0ac36288",
+    "image_sha256": "68d39f36b469609c5359ecd6e46d86c93611ded138da7e9a5de4c0eb0ac36288",
+    "path": "vendor/guzzlehttp/psr7/src/Rfc3986.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "05d2c0934a9a1b764f318a6aad7d5118c5fcdcaeaf5f25a74a1d972465d0ee2c",
+    "image_sha256": "05d2c0934a9a1b764f318a6aad7d5118c5fcdcaeaf5f25a74a1d972465d0ee2c",
+    "path": "vendor/guzzlehttp/psr7/src/Rfc9110.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fa6f27cd565a53d081801874c8a9b83791dbea77db788f4b858b708eadbd0216",
+    "image_sha256": "fa6f27cd565a53d081801874c8a9b83791dbea77db788f4b858b708eadbd0216",
+    "path": "vendor/guzzlehttp/psr7/src/Rfc9112.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "69993462c4cf84a42180e7329827547cb607fa07be6eeded4d02b9db9b13dc67",
+    "image_sha256": "69993462c4cf84a42180e7329827547cb607fa07be6eeded4d02b9db9b13dc67",
+    "path": "vendor/guzzlehttp/psr7/src/ServerRequest.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bf4ab55ef9a4e4f313acc63fe832cd50b34f2546959f4ed158380ff9db5c47be",
+    "image_sha256": "bf4ab55ef9a4e4f313acc63fe832cd50b34f2546959f4ed158380ff9db5c47be",
+    "path": "vendor/guzzlehttp/psr7/src/ServerRequestGlobalsFactory.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3c5c1cce8213bbc15d0b5013b61310645b999e1691cb31f7f8f52bfebf3180c5",
+    "image_sha256": "3c5c1cce8213bbc15d0b5013b61310645b999e1691cb31f7f8f52bfebf3180c5",
+    "path": "vendor/guzzlehttp/psr7/src/Stream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "151adf4f3ca71dae6014913415e0092ed89425f2cbabb725605db77837719ffd",
+    "image_sha256": "151adf4f3ca71dae6014913415e0092ed89425f2cbabb725605db77837719ffd",
+    "path": "vendor/guzzlehttp/psr7/src/StreamDecoratorTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "de2977b6c8424a693bda7e5e88a0cd6da24cbddedb1e35541601b99bd09973a9",
+    "image_sha256": "de2977b6c8424a693bda7e5e88a0cd6da24cbddedb1e35541601b99bd09973a9",
+    "path": "vendor/guzzlehttp/psr7/src/StreamTimeout.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f450392a433d671d115f4a4c5016ef5637b4743a117a6802f55135953cbd30e",
+    "image_sha256": "3f450392a433d671d115f4a4c5016ef5637b4743a117a6802f55135953cbd30e",
+    "path": "vendor/guzzlehttp/psr7/src/StreamWrapper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4fd2e77e6485ff7c171f7be29ffb979bcdd071c473231234cb56ddcc69bee8a1",
+    "image_sha256": "4fd2e77e6485ff7c171f7be29ffb979bcdd071c473231234cb56ddcc69bee8a1",
+    "path": "vendor/guzzlehttp/psr7/src/UploadedFile.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1327dd0a4082b5ad1788aa49ddda66fda88746b8dc9d0ad656853543059681ce",
+    "image_sha256": "1327dd0a4082b5ad1788aa49ddda66fda88746b8dc9d0ad656853543059681ce",
+    "path": "vendor/guzzlehttp/psr7/src/UploadedFileNormalizer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "af09af458a213a81d4a16cb787f266f94b5a65ba118ca5ecfff9991242015dcb",
+    "image_sha256": "af09af458a213a81d4a16cb787f266f94b5a65ba118ca5ecfff9991242015dcb",
+    "path": "vendor/guzzlehttp/psr7/src/Uri.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "525784b29ae5863df3832b8085d665af336ec153fef9fae3123c56d8726b7b0c",
+    "image_sha256": "525784b29ae5863df3832b8085d665af336ec153fef9fae3123c56d8726b7b0c",
+    "path": "vendor/guzzlehttp/psr7/src/UriComparator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "769d5f31abee87027f7001fb865e3cb30e107fecbe622de99c93cf3cdd8cdfe5",
+    "image_sha256": "769d5f31abee87027f7001fb865e3cb30e107fecbe622de99c93cf3cdd8cdfe5",
+    "path": "vendor/guzzlehttp/psr7/src/UriNormalizer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6a6946e8a56e10305816e3376aadcf0f758a19962450f072b4a6ff4075788601",
+    "image_sha256": "6a6946e8a56e10305816e3376aadcf0f758a19962450f072b4a6ff4075788601",
+    "path": "vendor/guzzlehttp/psr7/src/UriParser.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "08144584bc776a651a2937161fadca094e5f37f2749b86022eabafa9bd0cb574",
+    "image_sha256": "08144584bc776a651a2937161fadca094e5f37f2749b86022eabafa9bd0cb574",
+    "path": "vendor/guzzlehttp/psr7/src/UriResolver.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1d51357c01a1ef9ab17256ab9e8ee9e2f6df2905617adc48073b02a28345c4b0",
+    "image_sha256": "1d51357c01a1ef9ab17256ab9e8ee9e2f6df2905617adc48073b02a28345c4b0",
+    "path": "vendor/guzzlehttp/psr7/src/Utils.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bee6341245d5cee7757f0e708009d7d846ceb4714d9f84e12a5d017d0b7b38d8",
+    "image_sha256": "bee6341245d5cee7757f0e708009d7d846ceb4714d9f84e12a5d017d0b7b38d8",
+    "path": "vendor/guzzlehttp/uri-template/AGENTS.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b040b6be57ab09a4216d46dae81e9c071c2ae96bedf1897898fd62e8b722e744",
+    "image_sha256": "b040b6be57ab09a4216d46dae81e9c071c2ae96bedf1897898fd62e8b722e744",
+    "path": "vendor/guzzlehttp/uri-template/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "image_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "path": "vendor/guzzlehttp/uri-template/CLAUDE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4265292d1f8887f445cec60fb0d97698603d335ad1bb9b3f988f2a0555c063ae",
+    "image_sha256": "4265292d1f8887f445cec60fb0d97698603d335ad1bb9b3f988f2a0555c063ae",
+    "path": "vendor/guzzlehttp/uri-template/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6528696a0534068e9922504f9c231e37c0ec0bcb85816a38f49fc18d9df33798",
+    "image_sha256": "6528696a0534068e9922504f9c231e37c0ec0bcb85816a38f49fc18d9df33798",
+    "path": "vendor/guzzlehttp/uri-template/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "08e22a80248763fa1ea65faab14263d7d73cef400166ed83d2d04823d75ae1a2",
+    "image_sha256": "08e22a80248763fa1ea65faab14263d7d73cef400166ed83d2d04823d75ae1a2",
+    "path": "vendor/guzzlehttp/uri-template/UPGRADING.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "82ff0b859525b4820cdfad1a3ba28f8ae4961a868ecd6f05fe0072f9379d37bc",
+    "image_sha256": "82ff0b859525b4820cdfad1a3ba28f8ae4961a868ecd6f05fe0072f9379d37bc",
+    "path": "vendor/guzzlehttp/uri-template/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3116691986b6ef829dc62b46d72081d0b6b0d531f2a6afd0aa7985b041cca848",
+    "image_sha256": "3116691986b6ef829dc62b46d72081d0b6b0d531f2a6afd0aa7985b041cca848",
+    "path": "vendor/guzzlehttp/uri-template/docs/input-contract.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2fe8e34f8af620642e1bbe8ffbc460ef5656fcc5367f324bc7b3b09c3a6ab69c",
+    "image_sha256": "2fe8e34f8af620642e1bbe8ffbc460ef5656fcc5367f324bc7b3b09c3a6ab69c",
+    "path": "vendor/guzzlehttp/uri-template/docs/uri-template-usage.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "050b3d4c3cf00c9c9bde3ca293c5f709441f06e8803b9a3fff3036793658d405",
+    "image_sha256": "050b3d4c3cf00c9c9bde3ca293c5f709441f06e8803b9a3fff3036793658d405",
+    "path": "vendor/guzzlehttp/uri-template/src/UriTemplate.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "17e3b9936480e5244d88a27da590e87282379e37b8c9e1599f4fe98360a252c2",
+    "image_sha256": "17e3b9936480e5244d88a27da590e87282379e37b8c9e1599f4fe98360a252c2",
+    "path": "vendor/inertiajs/inertia-laravel/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "811d71a28b253c356f39c8b879e0220912f150e0131ec6f9a59387dd7ccc384b",
+    "image_sha256": "811d71a28b253c356f39c8b879e0220912f150e0131ec6f9a59387dd7ccc384b",
+    "path": "vendor/inertiajs/inertia-laravel/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b3ff2f5e1b29a849fce8f31b0e1e46215f9970b464e8b546c49e3fcee7783b72",
+    "image_sha256": "b3ff2f5e1b29a849fce8f31b0e1e46215f9970b464e8b546c49e3fcee7783b72",
+    "path": "vendor/inertiajs/inertia-laravel/config/inertia.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c8c89ae1924be565d7b42b7416581bd8cd89c523026bdc51da9d5874cd252d20",
+    "image_sha256": "c8c89ae1924be565d7b42b7416581bd8cd89c523026bdc51da9d5874cd252d20",
+    "path": "vendor/inertiajs/inertia-laravel/helpers.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6d3f758d0d41ed2bafd0cddb6cf65f6e935544e2f51bcfce8f676078bc77041d",
+    "image_sha256": "6d3f758d0d41ed2bafd0cddb6cf65f6e935544e2f51bcfce8f676078bc77041d",
+    "path": "vendor/inertiajs/inertia-laravel/pint.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "225648ca674a542ba85b0405b576859a8d44ad782f73e90740907fcf58c24337",
+    "image_sha256": "225648ca674a542ba85b0405b576859a8d44ad782f73e90740907fcf58c24337",
+    "path": "vendor/inertiajs/inertia-laravel/resources/boost/guidelines/core.blade.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b5c761dc17b99c22d2018acbb2d8855496f06c8e5f42b286b406a5fc52644a1",
+    "image_sha256": "0b5c761dc17b99c22d2018acbb2d8855496f06c8e5f42b286b406a5fc52644a1",
+    "path": "vendor/inertiajs/inertia-laravel/src/AlwaysProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c0a750c94f32d337f9bd1a79e2b81e10744fa832aeeb5b28aac4882a532f6a1b",
+    "image_sha256": "c0a750c94f32d337f9bd1a79e2b81e10744fa832aeeb5b28aac4882a532f6a1b",
+    "path": "vendor/inertiajs/inertia-laravel/src/Commands/CheckSsr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c19d863505d489ba2a7f971495c94c63ad0eae975ea25b7788fa446dea1ee81a",
+    "image_sha256": "c19d863505d489ba2a7f971495c94c63ad0eae975ea25b7788fa446dea1ee81a",
+    "path": "vendor/inertiajs/inertia-laravel/src/Commands/CreateMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f24d9986ac30b653384881cc546fae6e8da206d6a8b847afcbb4f88335ad881f",
+    "image_sha256": "f24d9986ac30b653384881cc546fae6e8da206d6a8b847afcbb4f88335ad881f",
+    "path": "vendor/inertiajs/inertia-laravel/src/Commands/StartSsr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3af13e8d8a6d64ef592315eeaf378649617c8c71895beadaa9bd46cedb60e236",
+    "image_sha256": "3af13e8d8a6d64ef592315eeaf378649617c8c71895beadaa9bd46cedb60e236",
+    "path": "vendor/inertiajs/inertia-laravel/src/Commands/StopSsr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0592574fa5efa579f22f2969cf5b544a603a56f185ce5d9b4a3b00a3c7547115",
+    "image_sha256": "0592574fa5efa579f22f2969cf5b544a603a56f185ce5d9b4a3b00a3c7547115",
+    "path": "vendor/inertiajs/inertia-laravel/src/ComponentNotFoundException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "99f6bfb69a4d696791785959bb1805a9130f7b376516914328872857a1373d41",
+    "image_sha256": "99f6bfb69a4d696791785959bb1805a9130f7b376516914328872857a1373d41",
+    "path": "vendor/inertiajs/inertia-laravel/src/Controller.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "59ea455fef370f00a43d19d3f9ac7a2e9b5b48982e17951ad86e337cfd717ba6",
+    "image_sha256": "59ea455fef370f00a43d19d3f9ac7a2e9b5b48982e17951ad86e337cfd717ba6",
+    "path": "vendor/inertiajs/inertia-laravel/src/DeferProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0964999d9eda6472080fb4ebf762c53492571a8fed95cda094134dc83a17e2bf",
+    "image_sha256": "0964999d9eda6472080fb4ebf762c53492571a8fed95cda094134dc83a17e2bf",
+    "path": "vendor/inertiajs/inertia-laravel/src/Deferrable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8861935f9d1ed234f29affea6112de183f385441d3c702c7e74e2d1e7c23be69",
+    "image_sha256": "8861935f9d1ed234f29affea6112de183f385441d3c702c7e74e2d1e7c23be69",
+    "path": "vendor/inertiajs/inertia-laravel/src/DefersProps.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aaa3eb2b2417ad04cdf9e9c11376288e22026b19f721a97e37bd9c0118ee1bc6",
+    "image_sha256": "aaa3eb2b2417ad04cdf9e9c11376288e22026b19f721a97e37bd9c0118ee1bc6",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Collector.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "81228f870438c2c924de3c9fd7aa00f6c08103187b358ab60c55c7ff07f23d5a",
+    "image_sha256": "81228f870438c2c924de3c9fd7aa00f6c08103187b358ab60c55c7ff07f23d5a",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Data/IncomingEntry.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "58e8e23abd1e4af774df4a1c2dd8f38d06f0faac4c879f37edc59cbba8c36d24",
+    "image_sha256": "58e8e23abd1e4af774df4a1c2dd8f38d06f0faac4c879f37edc59cbba8c36d24",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Data/PropType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "94e6f3f3189c3e71142d7c871934fd1bff74e732b55cf169b5e02d0b2781f45e",
+    "image_sha256": "94e6f3f3189c3e71142d7c871934fd1bff74e732b55cf169b5e02d0b2781f45e",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Data/RequestType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed6262c6b0cd3148a5362b4a4245a029b5afdf4eaf06cf2bb58d9df5b1361ec7",
+    "image_sha256": "ed6262c6b0cd3148a5362b4a4245a029b5afdf4eaf06cf2bb58d9df5b1361ec7",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/DevTools.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d1dd20039efc0558fba3b366f6062171f134b3dfde2326198bc57ea34c238bc4",
+    "image_sha256": "d1dd20039efc0558fba3b366f6062171f134b3dfde2326198bc57ea34c238bc4",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/DevToolsHeader.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "90ad7489bc952be89e107eee5baae4bd608276f0be57074982c8ad27be50456a",
+    "image_sha256": "90ad7489bc952be89e107eee5baae4bd608276f0be57074982c8ad27be50456a",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/DevToolsServiceProvider.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4514056bd4009ed7d8cd46db591bbc330374f331d134d46edfb3ea8e8e1535db",
+    "image_sha256": "4514056bd4009ed7d8cd46db591bbc330374f331d134d46edfb3ea8e8e1535db",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/EntriesRepository.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "400f9000a285d443c957cbed9a1a99cced34a7732b1c59e7cf089df6a73c9eb0",
+    "image_sha256": "400f9000a285d443c957cbed9a1a99cced34a7732b1c59e7cf089df6a73c9eb0",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/EntryStore.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "066dbd8374a5d24d48a54aa05fb4ebdf1b4dc23c4833e6944ebd82037a984737",
+    "image_sha256": "066dbd8374a5d24d48a54aa05fb4ebdf1b4dc23c4833e6944ebd82037a984737",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Http/Authorize.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b26d694a580c0c639446b64d8a155a4248047e5157db45090213616c481648d4",
+    "image_sha256": "b26d694a580c0c639446b64d8a155a4248047e5157db45090213616c481648d4",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Http/EntriesController.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5853e8ff2d0ccd4dfb47c5b61637617f7bf795884d21c768396197000c54ece3",
+    "image_sha256": "5853e8ff2d0ccd4dfb47c5b61637617f7bf795884d21c768396197000c54ece3",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Http/PreserveFlashData.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "750939023af2d08ff5642dd8cf2d672e13cb5780c655bfdeb86180da2bebaf75",
+    "image_sha256": "750939023af2d08ff5642dd8cf2d672e13cb5780c655bfdeb86180da2bebaf75",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/Http/PreventPreviousUrlTracking.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1d1d10e8d016ee87543ec8ce268e2f6f589f988ddca16c65510a6d71e8ac3472",
+    "image_sha256": "1d1d10e8d016ee87543ec8ce268e2f6f589f988ddca16c65510a6d71e8ac3472",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/IncomingEntryBuilder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a9b409a1bc45328cf38ba4f49f0cfe3e11cc1e984953c51823523029d3592c97",
+    "image_sha256": "a9b409a1bc45328cf38ba4f49f0cfe3e11cc1e984953c51823523029d3592c97",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/PropClassifier.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb8d021be4f5fdc41970528ad68b5772841474cd4922515fb2ab692788c8ed78",
+    "image_sha256": "fb8d021be4f5fdc41970528ad68b5772841474cd4922515fb2ab692788c8ed78",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/RedactsSensitiveData.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6f26c8090ca7b644d93c61c71493951da53626d6fea6b52ec0eafa0eedf26024",
+    "image_sha256": "6f26c8090ca7b644d93c61c71493951da53626d6fea6b52ec0eafa0eedf26024",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/RequestAttribute.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5455b78c962b7c1750015cff6511aa740e0b0628e904b55f6970279249fc349",
+    "image_sha256": "b5455b78c962b7c1750015cff6511aa740e0b0628e904b55f6970279249fc349",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/RequestRecorder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "749f7da93054d6bda148b31b83f82ce4b0ad83557216ff59876582d9ec41a7be",
+    "image_sha256": "749f7da93054d6bda148b31b83f82ce4b0ad83557216ff59876582d9ec41a7be",
+    "path": "vendor/inertiajs/inertia-laravel/src/DevTools/SourceLocator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b03f9ffb6a753aab17604313f644ebbbea05fa3d3c592adb3f8eae10d4274196",
+    "image_sha256": "b03f9ffb6a753aab17604313f644ebbbea05fa3d3c592adb3f8eae10d4274196",
+    "path": "vendor/inertiajs/inertia-laravel/src/Directive.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "66eddecde4391cb6c7d6313b07716b9c3a366f1d2c05943f6e1115f638b0b3f9",
+    "image_sha256": "66eddecde4391cb6c7d6313b07716b9c3a366f1d2c05943f6e1115f638b0b3f9",
+    "path": "vendor/inertiajs/inertia-laravel/src/EncryptHistoryMiddleware.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bdd9d27ae7cf4c510c4f66fffd0f738a68ba365e497e15b3f1a9d4a888290fa7",
+    "image_sha256": "bdd9d27ae7cf4c510c4f66fffd0f738a68ba365e497e15b3f1a9d4a888290fa7",
+    "path": "vendor/inertiajs/inertia-laravel/src/ExceptionResponse.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "358e1c8d8d4d773a2951e3374fbeed3f3d809087e9dff34dfd755370040a19f1",
+    "image_sha256": "358e1c8d8d4d773a2951e3374fbeed3f3d809087e9dff34dfd755370040a19f1",
+    "path": "vendor/inertiajs/inertia-laravel/src/IgnoreFirstLoad.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d00fe215b11c57b33b73b0515585753f671ef54c491ce93f15d7d9f1f6f8b831",
+    "image_sha256": "d00fe215b11c57b33b73b0515585753f671ef54c491ce93f15d7d9f1f6f8b831",
+    "path": "vendor/inertiajs/inertia-laravel/src/Inertia.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "959a8c6f61ebe7e900ae6c98b6e61e517c1c2c22d3c611d4bb25f49dbd373a16",
+    "image_sha256": "959a8c6f61ebe7e900ae6c98b6e61e517c1c2c22d3c611d4bb25f49dbd373a16",
+    "path": "vendor/inertiajs/inertia-laravel/src/MergeProp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dcfb4a5edce347217268aad3531c8fb9290d3fa71a8236fdf37e64e4c555f2ba",
+    "image_sha256": "dcfb4a5edce347217268aad3531c8fb9290d3fa71a8236fdf37e64e4c555f2ba",
+    "path": "vendor/inertiajs/inertia-laravel/src/Mergeable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1f10a5a35c90c3f4f7873cee4d92758b4a38472f5647abb1600ee49f981107f6",
+    "image_sha256": "1f10a5a35c90c3f4f7873cee4d92758b4a38472f5647abb1600ee49f981107f6",
+    "path": "vendor/inertiajs/inertia-laravel/src/MergesProps.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da356d835eccb5ce36475d7ff6ec9a9ff80ba865d459baf77608ebf80f4660c9",
+    "image_sha256": "da356d835eccb5ce36475d7ff6ec9a9ff80ba865d459baf77608ebf80f4660c9",
+    "path": "vendor/inertiajs/inertia-laravel/src/Middleware.php"
+  }
+]

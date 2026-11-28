@@ -1,0 +1,5 @@
+# Original bytes are evidence. Preserve CRLF/progress output and raw mid-token slices.
+retained/* -text -diff
+transcripts/* -text -diff
+transcripts/parts/*.txt -text -diff
+manifest-parts/*.txt -text -diff

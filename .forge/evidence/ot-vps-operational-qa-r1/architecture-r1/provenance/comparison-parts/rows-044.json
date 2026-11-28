@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "1d3f69c885ba356b1ae73e1aedbea24cfda06dfde6ba1f1bc94fe951f3f1a754",
+    "image_sha256": "1d3f69c885ba356b1ae73e1aedbea24cfda06dfde6ba1f1bc94fe951f3f1a754",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/AbstractSyslogHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bd059fa7165a8f889df2a34dca91fa33a1cbf21d5ec8a46c62e93672478cc5f3",
+    "image_sha256": "bd059fa7165a8f889df2a34dca91fa33a1cbf21d5ec8a46c62e93672478cc5f3",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/AmqpHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dd39c4817b8c6dc634a56de66b65e5c37c27a5a06e926a70c03c12ca7a8c8105",
+    "image_sha256": "dd39c4817b8c6dc634a56de66b65e5c37c27a5a06e926a70c03c12ca7a8c8105",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/BrowserConsoleHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2f0316fd92390cf65e413af357072f3653743b3923add8243938f5e2db5a3772",
+    "image_sha256": "2f0316fd92390cf65e413af357072f3653743b3923add8243938f5e2db5a3772",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/BufferHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f4c92b4b357a6b332cebc20f66e8cc0c8534c7aae9a54c10e9daf67095d50194",
+    "image_sha256": "f4c92b4b357a6b332cebc20f66e8cc0c8534c7aae9a54c10e9daf67095d50194",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ChromePHPHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "83714f3c42b91ad63ac41cdcae9490eb252b145668a366411c5e9dd22208e011",
+    "image_sha256": "83714f3c42b91ad63ac41cdcae9490eb252b145668a366411c5e9dd22208e011",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/CouchDBHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4328b8ae23c51dda69e5b963c4a5b16df3a5b6fe353e52cbc5cdb0f8a8f34696",
+    "image_sha256": "4328b8ae23c51dda69e5b963c4a5b16df3a5b6fe353e52cbc5cdb0f8a8f34696",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/CubeHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "48386bccc6fe95dc2fc88db9842f558f220c064b22d102a78b0c39f5c0230b40",
+    "image_sha256": "48386bccc6fe95dc2fc88db9842f558f220c064b22d102a78b0c39f5c0230b40",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/Curl/Util.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c12789fc3dbb55b313917c623821cc6b57609cc9cd472131952a79846ccf7df9",
+    "image_sha256": "c12789fc3dbb55b313917c623821cc6b57609cc9cd472131952a79846ccf7df9",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/DeduplicationHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "280780ffaed0977da6091fba26a023262777eddfffb1e6a02693c5a88d68a019",
+    "image_sha256": "280780ffaed0977da6091fba26a023262777eddfffb1e6a02693c5a88d68a019",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/DoctrineCouchDBHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5ac2f191fcaea9560037b51990ce2317350d09d46f38be95034931100ee18947",
+    "image_sha256": "5ac2f191fcaea9560037b51990ce2317350d09d46f38be95034931100ee18947",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/DynamoDbHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b922e00a5aca8612612c620eb9d9bbd04c87722eb8e09d58d881c57ec598e8da",
+    "image_sha256": "b922e00a5aca8612612c620eb9d9bbd04c87722eb8e09d58d881c57ec598e8da",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ElasticaHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d65bf48d17152631b45642ed016ac4bccf1a0c1076cad4b00785c2f11d2daff4",
+    "image_sha256": "d65bf48d17152631b45642ed016ac4bccf1a0c1076cad4b00785c2f11d2daff4",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ElasticsearchHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "34f30834f6b0f7a29214739bc38f9cee21919970124af5c586b18d5f376b6acc",
+    "image_sha256": "34f30834f6b0f7a29214739bc38f9cee21919970124af5c586b18d5f376b6acc",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ErrorLogHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ce0cac331d87f167ffc1945b94bd2980706b7ea2dbb20297a1061d1a9767c3da",
+    "image_sha256": "ce0cac331d87f167ffc1945b94bd2980706b7ea2dbb20297a1061d1a9767c3da",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FallbackGroupHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ee962ad4220a46ff9916575978c4a1923be6cd09217d965112ee23d71db185bc",
+    "image_sha256": "ee962ad4220a46ff9916575978c4a1923be6cd09217d965112ee23d71db185bc",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FilterHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d81cb1f7ea0e799e9eb012a86c5d9da564ca2efb25697779b444b6738328eb5e",
+    "image_sha256": "d81cb1f7ea0e799e9eb012a86c5d9da564ca2efb25697779b444b6738328eb5e",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FingersCrossed/ActivationStrategyInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1435bb95b2721eaa4c8926117f2810fd17b4a8cbe284b86f4a32dd0ced40f62b",
+    "image_sha256": "1435bb95b2721eaa4c8926117f2810fd17b4a8cbe284b86f4a32dd0ced40f62b",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FingersCrossed/ChannelLevelActivationStrategy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c4472c040e816bbe3be8c2c3bd8fd2f1076f39d8d7bf157d98a32945b3242e41",
+    "image_sha256": "c4472c040e816bbe3be8c2c3bd8fd2f1076f39d8d7bf157d98a32945b3242e41",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FingersCrossed/ErrorLevelActivationStrategy.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4ae206acb6cc4630b8a1464fcfcde7dcd4c56ce15d6e17b45912248fdcb77bce",
+    "image_sha256": "4ae206acb6cc4630b8a1464fcfcde7dcd4c56ce15d6e17b45912248fdcb77bce",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FingersCrossedHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bac72261b2a93855142f4dd6347766beb6b89ae35a87e1c721d0e498ed702f3b",
+    "image_sha256": "bac72261b2a93855142f4dd6347766beb6b89ae35a87e1c721d0e498ed702f3b",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FirePHPHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ee49bc383aefd4c4ee0a09e4aa64539a1d05249f9ac8f5947285542d922fd7b1",
+    "image_sha256": "ee49bc383aefd4c4ee0a09e4aa64539a1d05249f9ac8f5947285542d922fd7b1",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FleepHookHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1f957c1d60a6be43a0e9d1cf0091dd32020e2e6872ceb684a5541873342718fc",
+    "image_sha256": "1f957c1d60a6be43a0e9d1cf0091dd32020e2e6872ceb684a5541873342718fc",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FlowdockHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da34546947008fafb237f41c194d70b907f52c3e0ed049631f380346498bf3c4",
+    "image_sha256": "da34546947008fafb237f41c194d70b907f52c3e0ed049631f380346498bf3c4",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FormattableHandlerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c7278ec8ab7f72435747d4a8d64ddb6b61067edfa4a9e2d9e2324f71edbba75a",
+    "image_sha256": "c7278ec8ab7f72435747d4a8d64ddb6b61067edfa4a9e2d9e2324f71edbba75a",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/FormattableHandlerTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9ac603f0282e01c79518f88b2ba52245a6468fc01886f3f8815b51c4cb7ce0cc",
+    "image_sha256": "9ac603f0282e01c79518f88b2ba52245a6468fc01886f3f8815b51c4cb7ce0cc",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/GelfHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "92939f1497458997a28592c1e86e94ff7b0ae50564309fa8edd89db9788a09e8",
+    "image_sha256": "92939f1497458997a28592c1e86e94ff7b0ae50564309fa8edd89db9788a09e8",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/GroupHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d8fed948377a07a44f11c548751fc942f2eeb9e352d98a6457750dc1d5b0a8dc",
+    "image_sha256": "d8fed948377a07a44f11c548751fc942f2eeb9e352d98a6457750dc1d5b0a8dc",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/Handler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5b0f770ce764d50d871d805da2683ccfca39e64e70e56be3518648873318eeec",
+    "image_sha256": "5b0f770ce764d50d871d805da2683ccfca39e64e70e56be3518648873318eeec",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/HandlerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f3f570d902b5c3da0fb06b287df640764f5475e27aa5949897c7d3659c4f2e2e",
+    "image_sha256": "f3f570d902b5c3da0fb06b287df640764f5475e27aa5949897c7d3659c4f2e2e",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/HandlerWrapper.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2a0037ae9c34bf756d30812189ad3bdb84be54049cd1aee3cf8cbf1ecd4480a3",
+    "image_sha256": "2a0037ae9c34bf756d30812189ad3bdb84be54049cd1aee3cf8cbf1ecd4480a3",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/IFTTTHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4e7ab6956fe6fa00b4c5adf8b973f9138ef9c1e87900030fe69577eca4573d89",
+    "image_sha256": "4e7ab6956fe6fa00b4c5adf8b973f9138ef9c1e87900030fe69577eca4573d89",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/InsightOpsHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dab2ab36249acaf1cf62a88c1b02f833310fcce5b2cbe57244949125782ec259",
+    "image_sha256": "dab2ab36249acaf1cf62a88c1b02f833310fcce5b2cbe57244949125782ec259",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/LogEntriesHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "18291245f82f1b37c00017d592e0ef79e8a60de11cca7ecd32182832b376ff13",
+    "image_sha256": "18291245f82f1b37c00017d592e0ef79e8a60de11cca7ecd32182832b376ff13",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/LogglyHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb4cc34a644d9f6075a67236a703970abf8fcb51812aa48d5067a80e28740b91",
+    "image_sha256": "fb4cc34a644d9f6075a67236a703970abf8fcb51812aa48d5067a80e28740b91",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/LogmaticHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "175982c1551b55828fd948f501636fbce2ebf8751041c3929e3732478e6476a3",
+    "image_sha256": "175982c1551b55828fd948f501636fbce2ebf8751041c3929e3732478e6476a3",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/MailHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "49ed52af420dfd7571edcc24e654ab8ddc8fab060f67dfc10a164ec3ef9b57c7",
+    "image_sha256": "49ed52af420dfd7571edcc24e654ab8ddc8fab060f67dfc10a164ec3ef9b57c7",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/MandrillHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6cbad21da41457d71384fab2b0491f4608515d9cd565ed40a83df5f02c1f75f4",
+    "image_sha256": "6cbad21da41457d71384fab2b0491f4608515d9cd565ed40a83df5f02c1f75f4",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/MissingExtensionException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b3fa4cf7bd6519cce78c718b92dfb0086e9a0d843f8eee2de6ba6c594dcf2650",
+    "image_sha256": "b3fa4cf7bd6519cce78c718b92dfb0086e9a0d843f8eee2de6ba6c594dcf2650",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/MongoDBHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bc3fe1dfb95e7bb9843a90a6a3c34b71046638a7dbe7addd4b151c134ee18157",
+    "image_sha256": "bc3fe1dfb95e7bb9843a90a6a3c34b71046638a7dbe7addd4b151c134ee18157",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/NativeMailerHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "12026d01e146b0524222d81b5bc2323e01115825bd1d5d72de8b9e77439f7f48",
+    "image_sha256": "12026d01e146b0524222d81b5bc2323e01115825bd1d5d72de8b9e77439f7f48",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/NewRelicHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9cac11e9a77d02c59cb9d10d98d86c37503973ddb9c1be30f89194a5d1a00a49",
+    "image_sha256": "9cac11e9a77d02c59cb9d10d98d86c37503973ddb9c1be30f89194a5d1a00a49",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/NoopHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1a9a267a4a060c5001a3c6cf9d8592fc7f80be2deff753c14207fc91f91eb4f3",
+    "image_sha256": "1a9a267a4a060c5001a3c6cf9d8592fc7f80be2deff753c14207fc91f91eb4f3",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/NullHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "466117a395f43f30b89e367d126292e002867a0eda6f195235dfa34ce9a873c3",
+    "image_sha256": "466117a395f43f30b89e367d126292e002867a0eda6f195235dfa34ce9a873c3",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/OverflowHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3707699164e339ed70cb9c3f76bef1b08b04d7036d6b3bde073e987e646e8f9",
+    "image_sha256": "c3707699164e339ed70cb9c3f76bef1b08b04d7036d6b3bde073e987e646e8f9",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/PHPConsoleHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "263f832c958990f9bc9303d3e1ecfa1b07d0ad743a93fa9a77acbbb61a373e27",
+    "image_sha256": "263f832c958990f9bc9303d3e1ecfa1b07d0ad743a93fa9a77acbbb61a373e27",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ProcessHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2f951faf55182850873e0c302277ab8b75b943db4d9b17f778b3791feb535643",
+    "image_sha256": "2f951faf55182850873e0c302277ab8b75b943db4d9b17f778b3791feb535643",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ProcessableHandlerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7de97be3b653016783c1885af79cc790822652ce25d350e30d83f5b71ba8665c",
+    "image_sha256": "7de97be3b653016783c1885af79cc790822652ce25d350e30d83f5b71ba8665c",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ProcessableHandlerTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6896619e19f82e397096ed8c0de90c46958b7f17f38c5168b21e69b120059648",
+    "image_sha256": "6896619e19f82e397096ed8c0de90c46958b7f17f38c5168b21e69b120059648",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/PsrHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "72403bb1f4f6b412c10231b81bc0ab8a85f280ed2f3b9fd267e7a1a6ccc13a61",
+    "image_sha256": "72403bb1f4f6b412c10231b81bc0ab8a85f280ed2f3b9fd267e7a1a6ccc13a61",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/PushoverHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e09b41fb5b24ad81051ce0629d0edacde130b54b82aa40621c94a28f059238b8",
+    "image_sha256": "e09b41fb5b24ad81051ce0629d0edacde130b54b82aa40621c94a28f059238b8",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/RedisHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "733f109c734803ab8e6987402a13fc7e26e7fb6455d0911525ba90fd37164e9d",
+    "image_sha256": "733f109c734803ab8e6987402a13fc7e26e7fb6455d0911525ba90fd37164e9d",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/RedisPubSubHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d5fe5a984fef52259648d9b92fd7ff055e5776dcad94758f41ca496f7f9e21e9",
+    "image_sha256": "d5fe5a984fef52259648d9b92fd7ff055e5776dcad94758f41ca496f7f9e21e9",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/RollbarHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dc07c8cb8e36547ab42111aed36474acaa361f16fceab058e8a07694fb937209",
+    "image_sha256": "dc07c8cb8e36547ab42111aed36474acaa361f16fceab058e8a07694fb937209",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/RotatingFileHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cd82b9f8f391057830bbd66f79e8c915bae80d7011916f24ed884d78205051d8",
+    "image_sha256": "cd82b9f8f391057830bbd66f79e8c915bae80d7011916f24ed884d78205051d8",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SamplingHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "04c2060ead6352648568f4a0f2e4935a6affe9dc7a12af218bba41aa1c3cbdef",
+    "image_sha256": "04c2060ead6352648568f4a0f2e4935a6affe9dc7a12af218bba41aa1c3cbdef",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SendGridHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ceb5d24d459f6f7f1aa1731893634568421dd104df947f2f5e74bec4ae475a78",
+    "image_sha256": "ceb5d24d459f6f7f1aa1731893634568421dd104df947f2f5e74bec4ae475a78",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/Slack/SlackRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5e4ce5b16465f3fc3e1fb1d33519ffe09b7e9c73b881f62010fbcd7f40dcb764",
+    "image_sha256": "5e4ce5b16465f3fc3e1fb1d33519ffe09b7e9c73b881f62010fbcd7f40dcb764",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SlackHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "531ef871e788c26a5315658999833069cfc10840d83166a664fc298419ec7527",
+    "image_sha256": "531ef871e788c26a5315658999833069cfc10840d83166a664fc298419ec7527",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SlackWebhookHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1f2581422eb64d523b2cf0476d3ebb064c82da6f30c3ee6b2440b3a1409ed011",
+    "image_sha256": "1f2581422eb64d523b2cf0476d3ebb064c82da6f30c3ee6b2440b3a1409ed011",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SocketHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5af231e98664ef11969140212dabe7cd6657da9b67d057161fa9bb4b4c2e5d7d",
+    "image_sha256": "5af231e98664ef11969140212dabe7cd6657da9b67d057161fa9bb4b4c2e5d7d",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SqsHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0aa5f1f07c90a6808ee2b033f3a5d21c3639ee795580b52b2954984d4e8fee03",
+    "image_sha256": "0aa5f1f07c90a6808ee2b033f3a5d21c3639ee795580b52b2954984d4e8fee03",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/StreamHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "07c85f2c8f9ce8cc3dc4a6de840200a54f32736d62d23bc4a0b98f7406ae16ed",
+    "image_sha256": "07c85f2c8f9ce8cc3dc4a6de840200a54f32736d62d23bc4a0b98f7406ae16ed",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SymfonyMailerHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "828003d23dc1f5bce273d0989d9e138728511c94631e1fbb9fc4f4dc5f3df204",
+    "image_sha256": "828003d23dc1f5bce273d0989d9e138728511c94631e1fbb9fc4f4dc5f3df204",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SyslogHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "99fffbeba783f84430d15409022f6af85b7950fad7d034ce3c73c9a8e06300da",
+    "image_sha256": "99fffbeba783f84430d15409022f6af85b7950fad7d034ce3c73c9a8e06300da",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SyslogUdp/UdpSocket.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "577d7733061ff27dff04988cd0efce07b8165264e780b470468596e9d6e50989",
+    "image_sha256": "577d7733061ff27dff04988cd0efce07b8165264e780b470468596e9d6e50989",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/SyslogUdpHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f5e95a78444d4593845c10d9d081e09e954bf5f565e7cb4d327ee59018d713e",
+    "image_sha256": "5f5e95a78444d4593845c10d9d081e09e954bf5f565e7cb4d327ee59018d713e",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/TelegramBotHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b47e559f28d280921f8407007a990d538aea28f12ac8ac042c0eff60164dc313",
+    "image_sha256": "b47e559f28d280921f8407007a990d538aea28f12ac8ac042c0eff60164dc313",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/TestHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "60ca14bb1e155764482d99bcd909d9162c9d4299b76ecd5577ece44f311ad23f",
+    "image_sha256": "60ca14bb1e155764482d99bcd909d9162c9d4299b76ecd5577ece44f311ad23f",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/WebRequestRecognizerTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "74969296e046f733b0bf2cf3eed559bb898607f63ed40d43510f60e11e0ea6b7",
+    "image_sha256": "74969296e046f733b0bf2cf3eed559bb898607f63ed40d43510f60e11e0ea6b7",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/WhatFailureGroupHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2f5706754a33530a85a224b1f974e1e70801bf11675bac1865dd8313067761b9",
+    "image_sha256": "2f5706754a33530a85a224b1f974e1e70801bf11675bac1865dd8313067761b9",
+    "path": "vendor/monolog/monolog/src/Monolog/Handler/ZendMonitorHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "10ef69c94ac474e47e7910aaa668c783b7a51c46651a0c0daaa1c3dd0f264eb1",
+    "image_sha256": "10ef69c94ac474e47e7910aaa668c783b7a51c46651a0c0daaa1c3dd0f264eb1",
+    "path": "vendor/monolog/monolog/src/Monolog/JsonSerializableDateTimeImmutable.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a8c1b1235dae0025d18971b1b357727419aab3591e83139caa3d74eaf123928f",
+    "image_sha256": "a8c1b1235dae0025d18971b1b357727419aab3591e83139caa3d74eaf123928f",
+    "path": "vendor/monolog/monolog/src/Monolog/Level.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "033537f4768ed1791c4eea0ef9c6c03f8346b2ea24059e50e85392a6636790e8",
+    "image_sha256": "033537f4768ed1791c4eea0ef9c6c03f8346b2ea24059e50e85392a6636790e8",
+    "path": "vendor/monolog/monolog/src/Monolog/LogRecord.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fe7a0a0a924ff3b2174c8b7b8decdf6691fb3daea0994b2b60a7218a93acdfaf",
+    "image_sha256": "fe7a0a0a924ff3b2174c8b7b8decdf6691fb3daea0994b2b60a7218a93acdfaf",
+    "path": "vendor/monolog/monolog/src/Monolog/Logger.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "31d9ec44cc80c7be34f38e77c89f784625b8b6ab454cd852de2e2a783410f24b",
+    "image_sha256": "31d9ec44cc80c7be34f38e77c89f784625b8b6ab454cd852de2e2a783410f24b",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/ClosureContextProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2d64e9ea4bbaefc3838a459080667fcd3a8c90f284fcfc996e6c103091dc1883",
+    "image_sha256": "2d64e9ea4bbaefc3838a459080667fcd3a8c90f284fcfc996e6c103091dc1883",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/GitProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f71edaa35ce1e7c48b0aa88d6c8c994ee3a80513f3c60271a7a20a40a5af1691",
+    "image_sha256": "f71edaa35ce1e7c48b0aa88d6c8c994ee3a80513f3c60271a7a20a40a5af1691",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/HostnameProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e6abb7cd2ee5f885d111f5b436feaa2891470da6e0a72cbbb1836c79bf41a85f",
+    "image_sha256": "e6abb7cd2ee5f885d111f5b436feaa2891470da6e0a72cbbb1836c79bf41a85f",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/IntrospectionProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "436a0c0836430b05fef0d692da2843804e27cb60bc2ccba2cd79a8a03a0238c7",
+    "image_sha256": "436a0c0836430b05fef0d692da2843804e27cb60bc2ccba2cd79a8a03a0238c7",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/LoadAverageProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bde7180cabfde59aa0d9faaa9ee805dcde6d47a9e522c13097c5a4cfe27785a7",
+    "image_sha256": "bde7180cabfde59aa0d9faaa9ee805dcde6d47a9e522c13097c5a4cfe27785a7",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/MemoryPeakUsageProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d0489d1bac5304439e68c5e18060dd4a6ef7ae82d4e0e1076c34ffbc883b2eb1",
+    "image_sha256": "d0489d1bac5304439e68c5e18060dd4a6ef7ae82d4e0e1076c34ffbc883b2eb1",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/MemoryProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6fd512425072408b1ef59fd71204faca8118755a259ff0a54644c2f5d69d8a22",
+    "image_sha256": "6fd512425072408b1ef59fd71204faca8118755a259ff0a54644c2f5d69d8a22",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/MemoryUsageProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "75c2efffcbfe7a1e07964757d854137a8a4edae480b07b78fea90fde904fb03f",
+    "image_sha256": "75c2efffcbfe7a1e07964757d854137a8a4edae480b07b78fea90fde904fb03f",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/MercurialProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7c8ccc3afa7d1c28442b449c9e9bbfc4b2a3cccaafcd71c338b58cca3efd70c8",
+    "image_sha256": "7c8ccc3afa7d1c28442b449c9e9bbfc4b2a3cccaafcd71c338b58cca3efd70c8",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/ProcessIdProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d0677f42c12ff384b545d6358473f7505ab4d3f59617f7d3a4aca1a615732f35",
+    "image_sha256": "d0677f42c12ff384b545d6358473f7505ab4d3f59617f7d3a4aca1a615732f35",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/ProcessorInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "37c76ccc6b142c1262b9812679d16a29672924e351a031aca7d9df2cf6fb72de",
+    "image_sha256": "37c76ccc6b142c1262b9812679d16a29672924e351a031aca7d9df2cf6fb72de",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/PsrLogMessageProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "bed8addb465d007ed403c74a148bb82e1f04416251576a494137600aaef47ae7",
+    "image_sha256": "bed8addb465d007ed403c74a148bb82e1f04416251576a494137600aaef47ae7",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/TagProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0ea99abc6ea435c9f5082c7c097e81ab318b3aa2ae7f1669446b2918ebec6087",
+    "image_sha256": "0ea99abc6ea435c9f5082c7c097e81ab318b3aa2ae7f1669446b2918ebec6087",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/UidProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "04134cd76ce4204c92817eba73e194caa9b7f032cda1040b65464587a9ee1a44",
+    "image_sha256": "04134cd76ce4204c92817eba73e194caa9b7f032cda1040b65464587a9ee1a44",
+    "path": "vendor/monolog/monolog/src/Monolog/Processor/WebProcessor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "280edfb3c7fdb30b56a91fa4597cc12c7f2c4aa6e6bd5c5f4ce6f5048bac451a",
+    "image_sha256": "280edfb3c7fdb30b56a91fa4597cc12c7f2c4aa6e6bd5c5f4ce6f5048bac451a",
+    "path": "vendor/monolog/monolog/src/Monolog/Registry.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3101f006af65878ce8fd24ea6d0706e4f7c6b046690ac2f19e42b45bdc902974",
+    "image_sha256": "3101f006af65878ce8fd24ea6d0706e4f7c6b046690ac2f19e42b45bdc902974",
+    "path": "vendor/monolog/monolog/src/Monolog/ResettableInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed097894188b05bbb61cc7c991e451e20a1997a7129c9167ee383adbc59460c8",
+    "image_sha256": "ed097894188b05bbb61cc7c991e451e20a1997a7129c9167ee383adbc59460c8",
+    "path": "vendor/monolog/monolog/src/Monolog/SignalHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5dd94dcf726e0221f454290d0d408caf2b124279e5a5b5f9833faa77e4d52400",
+    "image_sha256": "5dd94dcf726e0221f454290d0d408caf2b124279e5a5b5f9833faa77e4d52400",
+    "path": "vendor/monolog/monolog/src/Monolog/Test/MonologTestCase.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ed0759bd02f989b97f5ae8880f4f3c9ada613055f92e067545874618ed4f1c93",
+    "image_sha256": "ed0759bd02f989b97f5ae8880f4f3c9ada613055f92e067545874618ed4f1c93",
+    "path": "vendor/monolog/monolog/src/Monolog/Test/TestCase.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d5ede483ccc3060cb487a765d9934cdafbacd7bf7238f61e1bd28c81987b2685",
+    "image_sha256": "d5ede483ccc3060cb487a765d9934cdafbacd7bf7238f61e1bd28c81987b2685",
+    "path": "vendor/monolog/monolog/src/Monolog/Utils.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "24cd4af93e86c1681e454c3a536c98f4e01103967078a41fdc17f9e04ab1e592",
+    "image_sha256": "24cd4af93e86c1681e454c3a536c98f4e01103967078a41fdc17f9e04ab1e592",
+    "path": "vendor/nesbot/carbon/.phpstorm.meta.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "57a20d90f47d71dbfbb681c33f909bdc9e3ba2b82eeb187be1ed19a4910a23c5",
+    "image_sha256": "57a20d90f47d71dbfbb681c33f909bdc9e3ba2b82eeb187be1ed19a4910a23c5",
+    "path": "vendor/nesbot/carbon/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2f2a3f7d21b6d22be0996f0bfc40886ce91246b81d76620ed7b47d628d1cf0ef",
+    "image_sha256": "2f2a3f7d21b6d22be0996f0bfc40886ce91246b81d76620ed7b47d628d1cf0ef",
+    "path": "vendor/nesbot/carbon/SECURITY.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b8979464895482cf9b8634ccfa966744175ceb6ec2cc76a75169b4914d44b4c1",
+    "image_sha256": "b8979464895482cf9b8634ccfa966744175ceb6ec2cc76a75169b4914d44b4c1",
+    "path": "vendor/nesbot/carbon/bin/carbon"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "path": "app/Console/Commands/BootstrapFirstAdminCommand.php",
+    "git_archive_sha256": "bb1c342e3fe656c0470eccab42fed95f371a08f71a3518051fc31faf95c30f49",
+    "package_sha256": "bb1c342e3fe656c0470eccab42fed95f371a08f71a3518051fc31faf95c30f49",
+    "equal": true
+  },
+  {
+    "path": "app/Console/Commands/InstallPersistent.php",
+    "git_archive_sha256": "73d5765fa9c6df44fa7fad24723f3ae742e3b7e887e0eb92538f02e69154550b",
+    "package_sha256": "73d5765fa9c6df44fa7fad24723f3ae742e3b7e887e0eb92538f02e69154550b",
+    "equal": true
+  },
+  {
+    "path": "app/Console/Commands/IntegrationClientCreateCommand.php",
+    "git_archive_sha256": "ccbf7a6b6e0d1217f26836c8aeff99349cedac087da4e0d0b57332bc6cb15982",
+    "package_sha256": "ccbf7a6b6e0d1217f26836c8aeff99349cedac087da4e0d0b57332bc6cb15982",
+    "equal": true
+  },
+  {
+    "path": "app/Console/Commands/IntegrationCredentialIssueCommand.php",
+    "git_archive_sha256": "4dd93a7dcb95d36fa1a3c794ee02548899952fb6ca8848bcc8720f153ed5e165",
+    "package_sha256": "4dd93a7dcb95d36fa1a3c794ee02548899952fb6ca8848bcc8720f153ed5e165",
+    "equal": true
+  },
+  {
+    "path": "app/Console/Commands/IntegrationCredentialRevokeCommand.php",
+    "git_archive_sha256": "bade038709347d33201fa57d579e8fed919085ae5aa5c8e9b0d0a15d027400f4",
+    "package_sha256": "bade038709347d33201fa57d579e8fed919085ae5aa5c8e9b0d0a15d027400f4",
+    "equal": true
+  },
+  {
+    "path": "app/Deployment/CredentialBoundary.php",
+    "git_archive_sha256": "5f20478858894c1814682ce473bc4891c0634ff3884e071e571327c8491ee840",
+    "package_sha256": "5f20478858894c1814682ce473bc4891c0634ff3884e071e571327c8491ee840",
+    "equal": true
+  },
+  {
+    "path": "app/Deployment/PersistentInstaller.php",
+    "git_archive_sha256": "60be1196bdefad89dea7ef39d4f49d031f2cb4ad3f946a59573c36d185387692",
+    "package_sha256": "60be1196bdefad89dea7ef39d4f49d031f2cb4ad3f946a59573c36d185387692",
+    "equal": true
+  },
+  {
+    "path": "app/Deployment/PersistentSecurity.php",
+    "git_archive_sha256": "ce3922235370bf7726c1f69f67816330cfa9e3a60c2cb86160cc783728badce9",
+    "package_sha256": "ce3922235370bf7726c1f69f67816330cfa9e3a60c2cb86160cc783728badce9",
+    "equal": true
+  },
+  {
+    "path": "app/Deployment/SecurityCatalog.php",
+    "git_archive_sha256": "b6651ee3402f9bf6273266bf4bf6ef5dab0ae2294e95a02075c3e1532b12c821",
+    "package_sha256": "b6651ee3402f9bf6273266bf4bf6ef5dab0ae2294e95a02075c3e1532b12c821",
+    "equal": true
+  },
+  {
+    "path": "app/Deployment/SupportedPg16.php",
+    "git_archive_sha256": "58d9a08c12ba6abf6478413259313108c6cf3e31b666ad61600aa6b3e2915970",
+    "package_sha256": "58d9a08c12ba6abf6478413259313108c6cf3e31b666ad61600aa6b3e2915970",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Authorization/AuthorizationContext.php",
+    "git_archive_sha256": "da0156cefa397d4dca6cd90f27e76ef4ed541676edda83cfa51214a9144831f7",
+    "package_sha256": "da0156cefa397d4dca6cd90f27e76ef4ed541676edda83cfa51214a9144831f7",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Authorization/CapabilitySet.php",
+    "git_archive_sha256": "b6622373c0c7ed11b4729c5d8d924b1888fbbc89de4ac3c2274063168e23dfbb",
+    "package_sha256": "b6622373c0c7ed11b4729c5d8d924b1888fbbc89de4ac3c2274063168e23dfbb",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Correspondence/CorrespondenceClassification.php",
+    "git_archive_sha256": "3db86e32449807c17f79b380334f5f1367d0ae3273588b82080a5de95149857b",
+    "package_sha256": "3db86e32449807c17f79b380334f5f1367d0ae3273588b82080a5de95149857b",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Correspondence/CorrespondenceLifecycleState.php",
+    "git_archive_sha256": "d82772438739eb7ae0111639b420df1e5aa21c1085f6c5f76396d735d42bbe7f",
+    "package_sha256": "d82772438739eb7ae0111639b420df1e5aa21c1085f6c5f76396d735d42bbe7f",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/BrokerCloseAck.php",
+    "git_archive_sha256": "407f3de2ca1f6677abad286208d15cebf2d67e04fe8c0c4956ec39736a542f34",
+    "package_sha256": "407f3de2ca1f6677abad286208d15cebf2d67e04fe8c0c4956ec39736a542f34",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/BrokerDisposeReceipt.php",
+    "git_archive_sha256": "a57f96b3d0bafaaa36c5680a2889c0d8efc9a5cd3c7d7e200006ef1cee404aaf",
+    "package_sha256": "a57f96b3d0bafaaa36c5680a2889c0d8efc9a5cd3c7d7e200006ef1cee404aaf",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/BrokerReadObject.php",
+    "git_archive_sha256": "2bd4869fa0c30b529b4715c191f32fb62837693ca48fad58d84b87ddb3bf59c6",
+    "package_sha256": "2bd4869fa0c30b529b4715c191f32fb62837693ca48fad58d84b87ddb3bf59c6",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/CommandOutcome.php",
+    "git_archive_sha256": "09a81e5dd2f988c01b0a4caa73e447ca2e1aaffbbae93751ee5fda10eb458a7f",
+    "package_sha256": "09a81e5dd2f988c01b0a4caa73e447ca2e1aaffbbae93751ee5fda10eb458a7f",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyFenceClosedException.php",
+    "git_archive_sha256": "c9c8a4ca131c1b1618acc21f883963e0b76af4d4f8a6bf428da0353f97480b82",
+    "package_sha256": "c9c8a4ca131c1b1618acc21f883963e0b76af4d4f8a6bf428da0353f97480b82",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyIdempotencyMismatchException.php",
+    "git_archive_sha256": "7e65308dc1af04219ce0205970028f6db64e12c24d8a7e1c2782734af7c3bb08",
+    "package_sha256": "7e65308dc1af04219ce0205970028f6db64e12c24d8a7e1c2782734af7c3bb08",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyOperationAbortedException.php",
+    "git_archive_sha256": "34b5eea0d7ca0961e5214a5b83a0df61a2301ef7d82332d5cdbde212b6f25406",
+    "package_sha256": "34b5eea0d7ca0961e5214a5b83a0df61a2301ef7d82332d5cdbde212b6f25406",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyOperationPendingException.php",
+    "git_archive_sha256": "89eae515cd1a31b0253b978a57908e7b97fea5bac8430379be3fcfc84095600f",
+    "package_sha256": "89eae515cd1a31b0253b978a57908e7b97fea5bac8430379be3fcfc84095600f",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyOperationUncertainException.php",
+    "git_archive_sha256": "bc822a3d9a24249f89c13db7e9f16249e07a52a53670c49164f3581a06a53a64",
+    "package_sha256": "bc822a3d9a24249f89c13db7e9f16249e07a52a53670c49164f3581a06a53a64",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/Exceptions/CustodyViolationException.php",
+    "git_archive_sha256": "79fa004ed6d9531f3b816132ab7a44e3037b50483fe9bfaadaf2fd23532747cd",
+    "package_sha256": "79fa004ed6d9531f3b816132ab7a44e3037b50483fe9bfaadaf2fd23532747cd",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/ProducedSourceEvent.php",
+    "git_archive_sha256": "14cd62b9199fdf214d7fd32d7556e96f0c08c97bfd0512b07b4318beb185ccda",
+    "package_sha256": "14cd62b9199fdf214d7fd32d7556e96f0c08c97bfd0512b07b4318beb185ccda",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/StagingReceipt.php",
+    "git_archive_sha256": "ffd778e8556962fc9db69954895db154e582c79feaba94f1d0c5d54015a00a9a",
+    "package_sha256": "ffd778e8556962fc9db69954895db154e582c79feaba94f1d0c5d54015a00a9a",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Custody/VerifiedCommandActor.php",
+    "git_archive_sha256": "64fd3775b1beae77efaba65a0de5065de6588444c61589c204a0fb19ed2bda4d",
+    "package_sha256": "64fd3775b1beae77efaba65a0de5065de6588444c61589c204a0fb19ed2bda4d",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Identity/ConfirmedMfaEnrollment.php",
+    "git_archive_sha256": "a0d8bedca6933c875e426eb2f87298e6e690d72264478a83de16c62ddaeebac4",
+    "package_sha256": "a0d8bedca6933c875e426eb2f87298e6e690d72264478a83de16c62ddaeebac4",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Identity/PrivilegedRolePolicy.php",
+    "git_archive_sha256": "8b96350a0ca71a9d5c7e38a80110d5362c71ed69ff367be05f6a3568bbf3c44b",
+    "package_sha256": "8b96350a0ca71a9d5c7e38a80110d5362c71ed69ff367be05f6a3568bbf3c44b",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Identity/VerifiedMunicipalActor.php",
+    "git_archive_sha256": "95995d203a8408432972ceec14e907738834ed5668cdc0a1f0fa16c55e306fd8",
+    "package_sha256": "95995d203a8408432972ceec14e907738834ed5668cdc0a1f0fa16c55e306fd8",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationAuthenticationException.php",
+    "git_archive_sha256": "d91131fe2168c198cd5d5429bb9d0b98de675e42f89cbafcc336fdc9bbf1028f",
+    "package_sha256": "d91131fe2168c198cd5d5429bb9d0b98de675e42f89cbafcc336fdc9bbf1028f",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationAuthenticationFailure.php",
+    "git_archive_sha256": "f020a27eb58e7cc115b0acace94495b8aae79e4079173c8c7c2ba00a4c1579b2",
+    "package_sha256": "f020a27eb58e7cc115b0acace94495b8aae79e4079173c8c7c2ba00a4c1579b2",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationClientContext.php",
+    "git_archive_sha256": "f1c71f62d3d2404e0d1379d961e5589393d91ac17611bb57b746433935b689fc",
+    "package_sha256": "f1c71f62d3d2404e0d1379d961e5589393d91ac17611bb57b746433935b689fc",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationErrorCode.php",
+    "git_archive_sha256": "f296918da2b65e7b1114a26eeb31f6aebf691847ac2f3f2ca3dbbbf053bfc385",
+    "package_sha256": "f296918da2b65e7b1114a26eeb31f6aebf691847ac2f3f2ca3dbbbf053bfc385",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationIdempotencyDecision.php",
+    "git_archive_sha256": "5519794f5ed745c771d27af9fb22d9d69dfc85833cf5503f0c43547ba41add01",
+    "package_sha256": "5519794f5ed745c771d27af9fb22d9d69dfc85833cf5503f0c43547ba41add01",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationIdempotencyDecisionType.php",
+    "git_archive_sha256": "0b48e4e394f7c25812040e9c97427103449f542933ba69cff250f29e6500070b",
+    "package_sha256": "0b48e4e394f7c25812040e9c97427103449f542933ba69cff250f29e6500070b",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationIdempotencyExecutionRejected.php",
+    "git_archive_sha256": "650b7888389130eb57b1fe60fd5899adda254eb18266711e5dca9eb87227535c",
+    "package_sha256": "650b7888389130eb57b1fe60fd5899adda254eb18266711e5dca9eb87227535c",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationIdempotencyStatus.php",
+    "git_archive_sha256": "7e45e8adeb0f8b020a5196910307c61817e7551a7de90d69aac4c7cd8958d60b",
+    "package_sha256": "7e45e8adeb0f8b020a5196910307c61817e7551a7de90d69aac4c7cd8958d60b",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationOperation.php",
+    "git_archive_sha256": "1de22136a3e41e02f4d7b110e7dc04490609484edd2bd045ff858a9531ddcb09",
+    "package_sha256": "1de22136a3e41e02f4d7b110e7dc04490609484edd2bd045ff858a9531ddcb09",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationRequestAttributes.php",
+    "git_archive_sha256": "0c4fc36feba2e89d80dc42cbf4813ad03bef77e9952540db21aa8250e5515954",
+    "package_sha256": "0c4fc36feba2e89d80dc42cbf4813ad03bef77e9952540db21aa8250e5515954",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IntegrationScope.php",
+    "git_archive_sha256": "17e6455c7ec05ecd7920502029a72ca592789917161194926dac48abb9ae2107",
+    "package_sha256": "17e6455c7ec05ecd7920502029a72ca592789917161194926dac48abb9ae2107",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Integration/IssuedIntegrationCredential.php",
+    "git_archive_sha256": "bcc7a2d24b541d3b6ac48c881678298932357c265757cb9c3c292e21756a9045",
+    "package_sha256": "bcc7a2d24b541d3b6ac48c881678298932357c265757cb9c3c292e21756a9045",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Outbox/OutboxMessageStatus.php",
+    "git_archive_sha256": "d2ea68ccd2cfe3ab65790c1cbaf40dd138ebaedac24a7b9681058f4499a08e2e",
+    "package_sha256": "d2ea68ccd2cfe3ab65790c1cbaf40dd138ebaedac24a7b9681058f4499a08e2e",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Tasks/TaskCoreAccess.php",
+    "git_archive_sha256": "e5a5643576cff7cb4ba7bf89b5d6696bf44998220f2e829ea6d777fadc6fa7ac",
+    "package_sha256": "e5a5643576cff7cb4ba7bf89b5d6696bf44998220f2e829ea6d777fadc6fa7ac",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Tasks/TaskCoreService.php",
+    "git_archive_sha256": "ecbc3a63cfad55355ff1e5654eb8100e7c59aeeb2a0d6b47a7b99c9702e5291d",
+    "package_sha256": "ecbc3a63cfad55355ff1e5654eb8100e7c59aeeb2a0d6b47a7b99c9702e5291d",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Tasks/TaskLifecycleState.php",
+    "git_archive_sha256": "7aafd80d693c866248b2fa05bd81436646f73f826279d38ef9d7c6059c7ae88c",
+    "package_sha256": "7aafd80d693c866248b2fa05bd81436646f73f826279d38ef9d7c6059c7ae88c",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/TravelOrders/TravelOrderStatus.php",
+    "git_archive_sha256": "b72cb65bbf1364f6b625b81a822c7695059a8203c2a6f9780b211f89802fd8a3",
+    "package_sha256": "b72cb65bbf1364f6b625b81a822c7695059a8203c2a6f9780b211f89802fd8a3",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Authorization/TransactionAccessDecider.php",
+    "git_archive_sha256": "1a00045abd6844f8b3b3d34873f2ae288d99ca8e0ff9565bf100f7a5ca87c1dc",
+    "package_sha256": "1a00045abd6844f8b3b3d34873f2ae288d99ca8e0ff9565bf100f7a5ca87c1dc",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Authorization/TransactionActorEligibility.php",
+    "git_archive_sha256": "8297633a2178427071c8c9decdb9cd1c53d23fe391b17355ddeac5bec8d663b3",
+    "package_sha256": "8297633a2178427071c8c9decdb9cd1c53d23fe391b17355ddeac5bec8d663b3",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Authorization/TransactionAuthorizationContextFactory.php",
+    "git_archive_sha256": "f21512689beee42f3d1f8124e6264b32aa2fc53b22ebddf2bb33b20640159ddb",
+    "package_sha256": "f21512689beee42f3d1f8124e6264b32aa2fc53b22ebddf2bb33b20640159ddb",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Authorization/TransactionCapabilities.php",
+    "git_archive_sha256": "88a8c2eaed03beef96909e284b900a7df8e7de42ff0a80376045049e5efadc0f",
+    "package_sha256": "88a8c2eaed03beef96909e284b900a7df8e7de42ff0a80376045049e5efadc0f",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Events/WorkflowTransactionCreated.php",
+    "git_archive_sha256": "1ffb7bf67e02904571617a4b8463ac616b6477dbc2df44926efc2226faa9f2cd",
+    "package_sha256": "1ffb7bf67e02904571617a4b8463ac616b6477dbc2df44926efc2226faa9f2cd",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Events/WorkflowTransactionTransitioned.php",
+    "git_archive_sha256": "4396d391e8737c47d7690776ed68ad5b8594d3c491304661207ff16e2c5cf9fa",
+    "package_sha256": "4396d391e8737c47d7690776ed68ad5b8594d3c491304661207ff16e2c5cf9fa",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Listeners/AuditWorkflowTransactionMutation.php",
+    "git_archive_sha256": "99bfdf50c38d27d499d18cb135c078bf0bc12fd420d17c14958166778481a724",
+    "package_sha256": "99bfdf50c38d27d499d18cb135c078bf0bc12fd420d17c14958166778481a724",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php",
+    "git_archive_sha256": "91d6d5abb0b9e4107c43891e982060f99079f48c63ece0a4a58bc119bb370029",
+    "package_sha256": "91d6d5abb0b9e4107c43891e982060f99079f48c63ece0a4a58bc119bb370029",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/Listeners/SyncWorkflowTransactionCalendar.php",
+    "git_archive_sha256": "f28bb153060d3f758f6a51b0bca25f2439ff475f9ffc34e98523f137c22ace80",
+    "package_sha256": "f28bb153060d3f758f6a51b0bca25f2439ff475f9ffc34e98523f137c22ace80",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/ResolvedWorkflowTransition.php",
+    "git_archive_sha256": "239150f6e7049874895ce7d3f3364b3c3054b2a9c39aab375f243be5a432fe72",
+    "package_sha256": "239150f6e7049874895ce7d3f3364b3c3054b2a9c39aab375f243be5a432fe72",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/SlaResolver.php",
+    "git_archive_sha256": "b12b9d4ba133d16de31ec398675413c5b3e3ce75f309278dda87f337bc865a42",
+    "package_sha256": "b12b9d4ba133d16de31ec398675413c5b3e3ce75f309278dda87f337bc865a42",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/WorkflowDefinition.php",
+    "git_archive_sha256": "3f63fd835aa0083fce04560f524dc81ce6787e1b3d1da41e57df87c17d847d96",
+    "package_sha256": "3f63fd835aa0083fce04560f524dc81ce6787e1b3d1da41e57df87c17d847d96",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/WorkflowDefinitionResolver.php",
+    "git_archive_sha256": "af9df9973adbe4dc746f0285b87b6ce96b3aa170eb734d5df09c1f6ade8fd9c6",
+    "package_sha256": "af9df9973adbe4dc746f0285b87b6ce96b3aa170eb734d5df09c1f6ade8fd9c6",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/WorkflowDestinationResolver.php",
+    "git_archive_sha256": "fabc083412aa0ac83e633a6132d649d05aadae6552d7ff489148418c972098fb",
+    "package_sha256": "fabc083412aa0ac83e633a6132d649d05aadae6552d7ff489148418c972098fb",
+    "equal": true
+  },
+  {
+    "path": "app/Domain/Workflow/WorkflowTransitionRule.php",
+    "git_archive_sha256": "3ac7fd5b82591d81c46a16543e5327ee275699adbe6de2ff1c7093c2628cb0eb",
+    "package_sha256": "3ac7fd5b82591d81c46a16543e5327ee275699adbe6de2ff1c7093c2628cb0eb",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/AdminDashboardController.php",
+    "git_archive_sha256": "a94ff89df806253a96fe3f615a4a1e6c2e23c3a007fd214672bbb22a6e3f1c6d",
+    "package_sha256": "a94ff89df806253a96fe3f615a4a1e6c2e23c3a007fd214672bbb22a6e3f1c6d",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/AdminEmployeeRegistrationController.php",
+    "git_archive_sha256": "20a153e67866c0ed36b0d56c931f018179416be8db17402d428384c45856c512",
+    "package_sha256": "20a153e67866c0ed36b0d56c931f018179416be8db17402d428384c45856c512",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Api/V1/CorrespondenceIntegrationController.php",
+    "git_archive_sha256": "4d4a34a06a208fd5522621b765b8f724408d32cd0dec9a77b4d725d2b41af2d0",
+    "package_sha256": "4d4a34a06a208fd5522621b765b8f724408d32cd0dec9a77b4d725d2b41af2d0",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Api/V1/IntegrationProofWriteController.php",
+    "git_archive_sha256": "2d39cc2ff219f71ab8e5ff4f99022522d12dcc0dc444d2ae943cf6c9727d23e6",
+    "package_sha256": "2d39cc2ff219f71ab8e5ff4f99022522d12dcc0dc444d2ae943cf6c9727d23e6",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Api/V1/IntegrationSelfController.php",
+    "git_archive_sha256": "b0b5e493c33d46c0660e0102da226cfbaa48286cae9658d9539a1ac9f307b1b8",
+    "package_sha256": "b0b5e493c33d46c0660e0102da226cfbaa48286cae9658d9539a1ac9f307b1b8",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/AuditController.php",
+    "git_archive_sha256": "4064c26eadd36f501e50ac923f0cc6d75880eab2a58f411332661fe234babc1e",
+    "package_sha256": "4064c26eadd36f501e50ac923f0cc6d75880eab2a58f411332661fe234babc1e",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/AccountSecurityController.php",
+    "git_archive_sha256": "f9488152c5b1fff5ff431cd5bd54f371cdeea290b2cc7684a5fd0955c356d8f5",
+    "package_sha256": "f9488152c5b1fff5ff431cd5bd54f371cdeea290b2cc7684a5fd0955c356d8f5",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+    "git_archive_sha256": "8426218b8056b1f6e2f043f71b9f9ff8a4d3cdc0ecf2d3f63d8165bffd18517b",
+    "package_sha256": "8426218b8056b1f6e2f043f71b9f9ff8a4d3cdc0ecf2d3f63d8165bffd18517b",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/MfaChallengeController.php",
+    "git_archive_sha256": "c32de0af19bdbf80679755ee94295e184555642736f64799432da45580a644bd",
+    "package_sha256": "c32de0af19bdbf80679755ee94295e184555642736f64799432da45580a644bd",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/MfaEnrollmentController.php",
+    "git_archive_sha256": "bf46b7b4fd48517a5be1132d6fdef8b4f8ac089d5a3f83c3c1bbd6c0ca9ab3c7",
+    "package_sha256": "bf46b7b4fd48517a5be1132d6fdef8b4f8ac089d5a3f83c3c1bbd6c0ca9ab3c7",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/MfaSecurityController.php",
+    "git_archive_sha256": "538ab097c157d207d2a787b636e01ff22ae67b0dec41f738525f90d3731a645a",
+    "package_sha256": "538ab097c157d207d2a787b636e01ff22ae67b0dec41f738525f90d3731a645a",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Auth/PasswordChangeController.php",
+    "git_archive_sha256": "79886ef574733cfe0c4c08d616348b5effa562eb6d46b7c348c60cd8fc9d80cb",
+    "package_sha256": "79886ef574733cfe0c4c08d616348b5effa562eb6d46b7c348c60cd8fc9d80cb",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/CalendarController.php",
+    "git_archive_sha256": "42a6192b1bd451cc5866bab9fbe225f5639b5985bcf8c7eb2bd83e1fdd1b5571",
+    "package_sha256": "42a6192b1bd451cc5866bab9fbe225f5639b5985bcf8c7eb2bd83e1fdd1b5571",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/Controller.php",
+    "git_archive_sha256": "6d6b99f70b9c37fbd5a52e3562057764b7ae9766b4c575acbaeaae7bdcb07dda",
+    "package_sha256": "6d6b99f70b9c37fbd5a52e3562057764b7ae9766b4c575acbaeaae7bdcb07dda",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/CorrespondenceLifecycleController.php",
+    "git_archive_sha256": "2db83699d4dc8f86ceb67e28f4dfa8a631b0db50dc016414b43c9d99edb198e6",
+    "package_sha256": "2db83699d4dc8f86ceb67e28f4dfa8a631b0db50dc016414b43c9d99edb198e6",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/CorrespondenceWorkspaceActionController.php",
+    "git_archive_sha256": "9d8eec38dbfa408a3e0a7e3efd17d9c938600856737cffbc867aad83e50761c3",
+    "package_sha256": "9d8eec38dbfa408a3e0a7e3efd17d9c938600856737cffbc867aad83e50761c3",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/CorrespondenceWorkspaceController.php",
+    "git_archive_sha256": "9b592f4961cc29fa389d69440af9d7c8e4ef5114253f9d11b421d1681ba96ac2",
+    "package_sha256": "9b592f4961cc29fa389d69440af9d7c8e4ef5114253f9d11b421d1681ba96ac2",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/DashboardController.php",
+    "git_archive_sha256": "8d3f4c7affaadc55c28228b012e0e9e29b808d347557edd856e5c7ed8bc962b6",
+    "package_sha256": "8d3f4c7affaadc55c28228b012e0e9e29b808d347557edd856e5c7ed8bc962b6",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/DepartmentController.php",
+    "git_archive_sha256": "ef422eecd9086625dd92d5514b34392103980d4226cea2b8ecffcc9ffe6b3e49",
+    "package_sha256": "ef422eecd9086625dd92d5514b34392103980d4226cea2b8ecffcc9ffe6b3e49",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/DocumentCenterController.php",
+    "git_archive_sha256": "ae39376c6be67feddf4a3478bc674c68748aee9deae3542199d14ced1e92661d",
+    "package_sha256": "ae39376c6be67feddf4a3478bc674c68748aee9deae3542199d14ced1e92661d",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/DocumentController.php",
+    "git_archive_sha256": "208b648c236eca625f5bd83fc664a12ab89396b1ea9ed89e71a122c757c4caa2",
+    "package_sha256": "208b648c236eca625f5bd83fc664a12ab89396b1ea9ed89e71a122c757c4caa2",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/DtrController.php",
+    "git_archive_sha256": "a40ba9033461a7f463d8d64e7736efd834ddb3f20fa2e983e34ef5e6caf0d950",
+    "package_sha256": "a40ba9033461a7f463d8d64e7736efd834ddb3f20fa2e983e34ef5e6caf0d950",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeeAttendanceController.php",
+    "git_archive_sha256": "05c4f7029e4ece3a3ceb37bf58660e519bdc67d5a1ab4519141018cc4031a5bf",
+    "package_sha256": "05c4f7029e4ece3a3ceb37bf58660e519bdc67d5a1ab4519141018cc4031a5bf",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeeDirectoryController.php",
+    "git_archive_sha256": "13c4346857291515a67f9d3a41944987183dad6a4f994a8b471cb39af2c82b18",
+    "package_sha256": "13c4346857291515a67f9d3a41944987183dad6a4f994a8b471cb39af2c82b18",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeeDirectoryProfileController.php",
+    "git_archive_sha256": "a9a92a44f16d6faef43d4ee05429fdbabbed87e378497e11f1e02fc91c7aa0c0",
+    "package_sha256": "a9a92a44f16d6faef43d4ee05429fdbabbed87e378497e11f1e02fc91c7aa0c0",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeeHealthVaultController.php",
+    "git_archive_sha256": "0387e03156be4c4fce93c9fd8915f552134a7b8b9fe543db0c4d44be8e40f0e1",
+    "package_sha256": "0387e03156be4c4fce93c9fd8915f552134a7b8b9fe543db0c4d44be8e40f0e1",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeePresenceController.php",
+    "git_archive_sha256": "1eb5b9df8222f7222ef73178f3772437060d7820d1ae5d0681dfa5c2968b9fd0",
+    "package_sha256": "1eb5b9df8222f7222ef73178f3772437060d7820d1ae5d0681dfa5c2968b9fd0",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/EmployeeProfileController.php",
+    "git_archive_sha256": "e32b3e721b50364a7a3ac83ca21769fe51817369f6331005e1ad42b8cde1695c",
+    "package_sha256": "e32b3e721b50364a7a3ac83ca21769fe51817369f6331005e1ad42b8cde1695c",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HealthAccessController.php",
+    "git_archive_sha256": "4c397983167155c881e63c950bdea3723346fd06a48d53e47e25dc30708ed8cf",
+    "package_sha256": "4c397983167155c881e63c950bdea3723346fd06a48d53e47e25dc30708ed8cf",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HrisAdminController.php",
+    "git_archive_sha256": "2cd3e2127e3ab3eb3581564f733a502e271467ef78acdfda19c46deec507db17",
+    "package_sha256": "2cd3e2127e3ab3eb3581564f733a502e271467ef78acdfda19c46deec507db17",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HrisController.php",
+    "git_archive_sha256": "f4310efdf71222cef43d45739ac55bc4e7cfe80904f62e44337310a9527fb33b",
+    "package_sha256": "f4310efdf71222cef43d45739ac55bc4e7cfe80904f62e44337310a9527fb33b",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HrisDevelopmentController.php",
+    "git_archive_sha256": "88ab38306b58299e084e36d236c1724a63723b9709a2f013a66f3158b6b8fe28",
+    "package_sha256": "88ab38306b58299e084e36d236c1724a63723b9709a2f013a66f3158b6b8fe28",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HrisLifecycleController.php",
+    "git_archive_sha256": "57a3e6b6ac428e2666308268f6991d4eb84b11117bab5c67bb87a5842ee0d3f7",
+    "package_sha256": "57a3e6b6ac428e2666308268f6991d4eb84b11117bab5c67bb87a5842ee0d3f7",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/HrisOffboardingController.php",
+    "git_archive_sha256": "cb6dfae456f935dfd6ce6827a89fd100623a57e225e46bd6fe23dfb28098e923",
+    "package_sha256": "cb6dfae456f935dfd6ce6827a89fd100623a57e225e46bd6fe23dfb28098e923",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/LeaveRequestController.php",
+    "git_archive_sha256": "69fcb714430408efcf006a4310c426c1332faa9da541119a79e47df196f38d8f",
+    "package_sha256": "69fcb714430408efcf006a4310c426c1332faa9da541119a79e47df196f38d8f",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/LegislativeRecordController.php",
+    "git_archive_sha256": "a35aea586b51c6ada998e47e696d4daff6a95ef75cb735172ce4a19abfaca962",
+    "package_sha256": "a35aea586b51c6ada998e47e696d4daff6a95ef75cb735172ce4a19abfaca962",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/LegislativeWorkspaceController.php",
+    "git_archive_sha256": "2739d2796e5417a7503c31be28f3892bf36f99dfaea3ca1c8151f76b0f0c94fd",
+    "package_sha256": "2739d2796e5417a7503c31be28f3892bf36f99dfaea3ca1c8151f76b0f0c94fd",
+    "equal": true
+  },
+  {
+    "path": "app/Http/Controllers/MayorOfficeController.php",
+    "git_archive_sha256": "e124806998cf1a31469089d8bbfe939d9cc01835bf5e1e9a710f19ccfe7163b3",
+    "package_sha256": "e124806998cf1a31469089d8bbfe939d9cc01835bf5e1e9a710f19ccfe7163b3",
+    "equal": true
+  }
+]

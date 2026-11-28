@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "287d77dbff4ac911744f3abc03a4de13b6e9847577f36f7a892d3612e1d100a5",
+    "image_sha256": "287d77dbff4ac911744f3abc03a4de13b6e9847577f36f7a892d3612e1d100a5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/BuilderHelpers.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b2d89a515ca23716768d6c179f8df87d67b149276d933ef6a4fbfddec1f61107",
+    "image_sha256": "b2d89a515ca23716768d6c179f8df87d67b149276d933ef6a4fbfddec1f61107",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Comment.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b9255899fa97e4c44ed39dd7a175adf4e87b4487146ab966590f01ef0dca7746",
+    "image_sha256": "b9255899fa97e4c44ed39dd7a175adf4e87b4487146ab966590f01ef0dca7746",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Comment/Doc.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0b891976f6f75d763222e5e34bce2a295db33f489ac98660c5762780172b9935",
+    "image_sha256": "0b891976f6f75d763222e5e34bce2a295db33f489ac98660c5762780172b9935",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ConstExprEvaluationException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6151c45ec5424204f849a3527c79e1687b74adbfdbdef6a404beff36b66335b4",
+    "image_sha256": "6151c45ec5424204f849a3527c79e1687b74adbfdbdef6a404beff36b66335b4",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ConstExprEvaluator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "65c32d6135c2b214eee37a7f00ccf1f2c8d01430c8e65af99ebe74359dffd9a9",
+    "image_sha256": "65c32d6135c2b214eee37a7f00ccf1f2c8d01430c8e65af99ebe74359dffd9a9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Error.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4b25e0ec2643272ae01657d9943fbf5d896b3df0294305a5fb87b8bacab71b7b",
+    "image_sha256": "4b25e0ec2643272ae01657d9943fbf5d896b3df0294305a5fb87b8bacab71b7b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ErrorHandler.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f111088d9f324ae70ff85af766e03f8d91e13f6c98ec5f1aa524f7efd131276d",
+    "image_sha256": "f111088d9f324ae70ff85af766e03f8d91e13f6c98ec5f1aa524f7efd131276d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Collecting.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c218e36ba923384ad1fc6b7b044d92a58d01458601ad3df8a93d623e159818d",
+    "image_sha256": "1c218e36ba923384ad1fc6b7b044d92a58d01458601ad3df8a93d623e159818d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/ErrorHandler/Throwing.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e66978539b72c8f178ea7cc188f19712b96006abb3aee5eb8bf4d3ed890b7d8c",
+    "image_sha256": "e66978539b72c8f178ea7cc188f19712b96006abb3aee5eb8bf4d3ed890b7d8c",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Internal/DiffElem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "53b40a5dc51e4c48f79860416b137d3ff7f344ea2dc4a56b6f38292a9ddf5422",
+    "image_sha256": "53b40a5dc51e4c48f79860416b137d3ff7f344ea2dc4a56b6f38292a9ddf5422",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Internal/Differ.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fe80052c5ff9afaf4d2cec28b6b8bbb476e56d21893de0ff6ebfefc86650297e",
+    "image_sha256": "fe80052c5ff9afaf4d2cec28b6b8bbb476e56d21893de0ff6ebfefc86650297e",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Internal/PrintableNewAnonClassNode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da9e874d628ca1e8ee0f56cdaebb73ba402f12484bd0c03b07164c8538c50ed8",
+    "image_sha256": "da9e874d628ca1e8ee0f56cdaebb73ba402f12484bd0c03b07164c8538c50ed8",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Internal/TokenPolyfill.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "366dbae6222c80f7d5b81f098cbf0d4f683cd6f0240ac1a22ae26900cbbd1216",
+    "image_sha256": "366dbae6222c80f7d5b81f098cbf0d4f683cd6f0240ac1a22ae26900cbbd1216",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Internal/TokenStream.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1b9ceb9fc6f1ba725383d5372dacd83f600c1be902feb3c9ffa2822ac6b7ac9f",
+    "image_sha256": "1b9ceb9fc6f1ba725383d5372dacd83f600c1be902feb3c9ffa2822ac6b7ac9f",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/JsonDecoder.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d404876d2c850af1a83c4c0847a793c52fd88a745227923a3b7cbf54bb42e51b",
+    "image_sha256": "d404876d2c850af1a83c4c0847a793c52fd88a745227923a3b7cbf54bb42e51b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8490565fe986b1f581967863b688ec97fb46a4560720eeb4fca75df841aa0353",
+    "image_sha256": "8490565fe986b1f581967863b688ec97fb46a4560720eeb4fca75df841aa0353",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/Emulative.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "12544449a30282610c2f501cdf7ec741977e0fcd6ae4c41464c195559d2aa6a6",
+    "image_sha256": "12544449a30282610c2f501cdf7ec741977e0fcd6ae4c41464c195559d2aa6a6",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/AsymmetricVisibilityTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2b89f64eb9660ebd3f5ce3f96e9d77391ee876cdb3176e7c1e7b2ffecc6bc033",
+    "image_sha256": "2b89f64eb9660ebd3f5ce3f96e9d77391ee876cdb3176e7c1e7b2ffecc6bc033",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/AttributeEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "88a31ab4ddd114a3ed5d4bb1311fc802d7e908c729856504fa11c76b0bcfc54d",
+    "image_sha256": "88a31ab4ddd114a3ed5d4bb1311fc802d7e908c729856504fa11c76b0bcfc54d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/EnumTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fab022824353dc8074ea249d7adee03411020f4cd7cf2a641d390cae3800b8cb",
+    "image_sha256": "fab022824353dc8074ea249d7adee03411020f4cd7cf2a641d390cae3800b8cb",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/ExplicitOctalEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ca400fd04de3e15f8b54388282ef209430a38dd05c2c904800f18ba440fec5d3",
+    "image_sha256": "ca400fd04de3e15f8b54388282ef209430a38dd05c2c904800f18ba440fec5d3",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/FnTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "95c599bc4e1b6085f514a3d75446850b830817332a5bda5cae40f8c7b925453d",
+    "image_sha256": "95c599bc4e1b6085f514a3d75446850b830817332a5bda5cae40f8c7b925453d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/KeywordEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6f13fa6195dce2e11b35839e59074afe35f3b0b0b999495eccb1b7b5594184dd",
+    "image_sha256": "6f13fa6195dce2e11b35839e59074afe35f3b0b0b999495eccb1b7b5594184dd",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/MatchTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "262107a265db2a777447f7b86afc5f89c7cce6c6468dbd9963cd34345efcc54f",
+    "image_sha256": "262107a265db2a777447f7b86afc5f89c7cce6c6468dbd9963cd34345efcc54f",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/NullsafeTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ad2ab2af4e5d285eb2405d66748baa2854c7480322797a91e9a076be62210ee2",
+    "image_sha256": "ad2ab2af4e5d285eb2405d66748baa2854c7480322797a91e9a076be62210ee2",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/PipeOperatorEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "695d12a66bfa9f2a5ae1a4f267ab5e6222e2bf30ebeff3128c42097cc3950e50",
+    "image_sha256": "695d12a66bfa9f2a5ae1a4f267ab5e6222e2bf30ebeff3128c42097cc3950e50",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/PropertyTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c500d34cb258aaebccd7a504a4d96e3c4caa6a220811cbeaa689ea9f18d7636d",
+    "image_sha256": "c500d34cb258aaebccd7a504a4d96e3c4caa6a220811cbeaa689ea9f18d7636d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/ReadonlyFunctionTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9735b74eb5965953109579d68d44be25b5a8fb8f206300d56459cce5fc1ee708",
+    "image_sha256": "9735b74eb5965953109579d68d44be25b5a8fb8f206300d56459cce5fc1ee708",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/ReadonlyTokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c802f69a5319242aa03e3eed4656551ce8c18e535df4905299f0f2ab931aba46",
+    "image_sha256": "c802f69a5319242aa03e3eed4656551ce8c18e535df4905299f0f2ab931aba46",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/ReverseEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "744ba8ba60d422f07737a1438a541f843432ca7cbcdd8c57c07a89d73ba552b1",
+    "image_sha256": "744ba8ba60d422f07737a1438a541f843432ca7cbcdd8c57c07a89d73ba552b1",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/TokenEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "97d265e8976fa88bc5f105fbce9dde17780d8dfbf6bbe86ec2a5cd2631fe7231",
+    "image_sha256": "97d265e8976fa88bc5f105fbce9dde17780d8dfbf6bbe86ec2a5cd2631fe7231",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/VoidCastEmulator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "33fa68031067f532c0e4930c4a25f41ba817e8681b4b60853c75b2e12900bfd7",
+    "image_sha256": "33fa68031067f532c0e4930c4a25f41ba817e8681b4b60853c75b2e12900bfd7",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Modifiers.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3343e0a931414df07484457919adc64c43d75460875588a07a898cc8228eb816",
+    "image_sha256": "3343e0a931414df07484457919adc64c43d75460875588a07a898cc8228eb816",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/NameContext.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8661124cdfe90d86af7937f563942d59c63630da2fa994e290e7b9294442eed5",
+    "image_sha256": "8661124cdfe90d86af7937f563942d59c63630da2fa994e290e7b9294442eed5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "030ed7dcaa6f4f151f9fff43bbcc832dc4cbc739ad07ed5571dd51dcc3408aec",
+    "image_sha256": "030ed7dcaa6f4f151f9fff43bbcc832dc4cbc739ad07ed5571dd51dcc3408aec",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Arg.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e6b0eb605f056d786138aec752df541d63538b9a59d358686e5e4e6fa5d45fef",
+    "image_sha256": "e6b0eb605f056d786138aec752df541d63538b9a59d358686e5e4e6fa5d45fef",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/ArrayItem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "27fe66c422dea0ce774bdb9cb8fb4aef1852609463349d085c30c858881a820c",
+    "image_sha256": "27fe66c422dea0ce774bdb9cb8fb4aef1852609463349d085c30c858881a820c",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Attribute.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "057986cf63df36ad270b580b8ea4a53503803bd0d0d9e894601d35b0ded0c413",
+    "image_sha256": "057986cf63df36ad270b580b8ea4a53503803bd0d0d9e894601d35b0ded0c413",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/AttributeGroup.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ef83ae1143215706eb696a09ec2b4379a3e6339f54a81f6eb661cb2a9758cd36",
+    "image_sha256": "ef83ae1143215706eb696a09ec2b4379a3e6339f54a81f6eb661cb2a9758cd36",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/ClosureUse.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cfadc646eda7cd40d4f7875a6d79e0ba9b66db75138eb32efba9592babf27180",
+    "image_sha256": "cfadc646eda7cd40d4f7875a6d79e0ba9b66db75138eb32efba9592babf27180",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/ComplexType.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "817a307133e8115db17e35fa66ee6a8251f0eb61c7d43869a0cbe56db0c38752",
+    "image_sha256": "817a307133e8115db17e35fa66ee6a8251f0eb61c7d43869a0cbe56db0c38752",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Const_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "806679ee332545fa2d7cd14e7c52ab5fb299af56d4d215336229caa664fa5ba9",
+    "image_sha256": "806679ee332545fa2d7cd14e7c52ab5fb299af56d4d215336229caa664fa5ba9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e351baf9a98c07e754eac85704d73095c59ee26ff3ddaf69c22080e6d65fbe9e",
+    "image_sha256": "e351baf9a98c07e754eac85704d73095c59ee26ff3ddaf69c22080e6d65fbe9e",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e111a948b8fc23242408d61928d0f15730c3d473952cac46014a519ef4562237",
+    "image_sha256": "e111a948b8fc23242408d61928d0f15730c3d473952cac46014a519ef4562237",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayDimFetch.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1c6d3b5b41a02cb1775f72ad9725419eebdaced3e543cf09742c000b555d4b2a",
+    "image_sha256": "1c6d3b5b41a02cb1775f72ad9725419eebdaced3e543cf09742c000b555d4b2a",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrayItem.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "23b09b9ca53f91e616febe3d3f3e779aab249dd5600f6d0db28d67d67e994f57",
+    "image_sha256": "23b09b9ca53f91e616febe3d3f3e779aab249dd5600f6d0db28d67d67e994f57",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Array_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d5232d1b61200e1b19b1441f5303a4882ca0ff81781bc65c7b3f3401f95ff059",
+    "image_sha256": "d5232d1b61200e1b19b1441f5303a4882ca0ff81781bc65c7b3f3401f95ff059",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "36ba60df88de34b4021408d2976c5166a9b6930f4fe3650318bf774ed2b3a03a",
+    "image_sha256": "36ba60df88de34b4021408d2976c5166a9b6930f4fe3650318bf774ed2b3a03a",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Assign.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e05947ed6756ca0d4c21d0f20880a625c3358aca342f0f241a134ec9e67770b5",
+    "image_sha256": "e05947ed6756ca0d4c21d0f20880a625c3358aca342f0f241a134ec9e67770b5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "090c7a30ac4573dfd5e686af528eab3b9727a6f6228be8b65f26fd982b138269",
+    "image_sha256": "090c7a30ac4573dfd5e686af528eab3b9727a6f6228be8b65f26fd982b138269",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/BitwiseAnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ad8b684d06df61651bfa49823637a41d6a60188578411e431f2f9b952738dda5",
+    "image_sha256": "ad8b684d06df61651bfa49823637a41d6a60188578411e431f2f9b952738dda5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/BitwiseOr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "93e075cd13e7c95047ef83bb9c45b778746ad626a3b0003bc9d28015f609cfc3",
+    "image_sha256": "93e075cd13e7c95047ef83bb9c45b778746ad626a3b0003bc9d28015f609cfc3",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/BitwiseXor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8c81f170fa6f6b028d2e0eb9cf27e04cb037f492d0552ff2f1e8ac984ce8647e",
+    "image_sha256": "8c81f170fa6f6b028d2e0eb9cf27e04cb037f492d0552ff2f1e8ac984ce8647e",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Coalesce.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "26a76e3a13a7c2dc0518033a942f601b03b6e9505c800ee1536d5b93ce5d1915",
+    "image_sha256": "26a76e3a13a7c2dc0518033a942f601b03b6e9505c800ee1536d5b93ce5d1915",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Concat.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7ef917cbd61bc155fb982ae133c1a95dcf7b6cfb9a6469967a0a2a0f5c174e78",
+    "image_sha256": "7ef917cbd61bc155fb982ae133c1a95dcf7b6cfb9a6469967a0a2a0f5c174e78",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Div.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f602a9df74b2ee400fa1ba7b9b01373f68aa8db280a7ee5426d0edd96eea441f",
+    "image_sha256": "f602a9df74b2ee400fa1ba7b9b01373f68aa8db280a7ee5426d0edd96eea441f",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Minus.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8a9934c9859626c9bd5d52abd2ecb94e5cd09e42998f3f3bd052fb2c2e8203dc",
+    "image_sha256": "8a9934c9859626c9bd5d52abd2ecb94e5cd09e42998f3f3bd052fb2c2e8203dc",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Mod.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "39ae0de8479481e48fef0805254bbad09bc911f30d9fa0a8d7e7c7b739116513",
+    "image_sha256": "39ae0de8479481e48fef0805254bbad09bc911f30d9fa0a8d7e7c7b739116513",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Mul.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b6ef355df9fea41fcd2f7b08ee24ce7408335e84cb724d19a08e28a933435209",
+    "image_sha256": "b6ef355df9fea41fcd2f7b08ee24ce7408335e84cb724d19a08e28a933435209",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Plus.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "14c8cb57ace582b939116aca0af9f441490d47fb2b1245d8e45234c547b67c29",
+    "image_sha256": "14c8cb57ace582b939116aca0af9f441490d47fb2b1245d8e45234c547b67c29",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/Pow.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c276f95d4f57549f71d5e46220baad1647f46eb256696a76e134eb30f0d83673",
+    "image_sha256": "c276f95d4f57549f71d5e46220baad1647f46eb256696a76e134eb30f0d83673",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/ShiftLeft.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5776c7f3d35cb921c5534cceddbd966aabe50dd3657a60f6ab7896153e8973c3",
+    "image_sha256": "5776c7f3d35cb921c5534cceddbd966aabe50dd3657a60f6ab7896153e8973c3",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/ShiftRight.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "efb318cc50eca7d859113fa9424ff760e09bd055ffcf730dd713a339d1e6f94d",
+    "image_sha256": "efb318cc50eca7d859113fa9424ff760e09bd055ffcf730dd713a339d1e6f94d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignRef.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "719f694f2a3f357fd7b998d262cab8b835507189c3879fd5e5e56d724808badb",
+    "image_sha256": "719f694f2a3f357fd7b998d262cab8b835507189c3879fd5e5e56d724808badb",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "720a6f7a706c099ab1c2a140bceaeb58581c466ba319ad0efd9f1a40b00a9be9",
+    "image_sha256": "720a6f7a706c099ab1c2a140bceaeb58581c466ba319ad0efd9f1a40b00a9be9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/BitwiseAnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "164eb3c0586a528109b96be8f5d56cd4bb247960420764b51cf1b4ebfb8367dd",
+    "image_sha256": "164eb3c0586a528109b96be8f5d56cd4bb247960420764b51cf1b4ebfb8367dd",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/BitwiseOr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "beebe2a0fe1c60f69fbaddca9621c7b62ea9072a7041de14edc5d32a5e3d4952",
+    "image_sha256": "beebe2a0fe1c60f69fbaddca9621c7b62ea9072a7041de14edc5d32a5e3d4952",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/BitwiseXor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3adbbae3dad2e338e17a0e4769f023eddeb079c382149431caa7ac56314dd62",
+    "image_sha256": "c3adbbae3dad2e338e17a0e4769f023eddeb079c382149431caa7ac56314dd62",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/BooleanAnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb4384315dc721d551e1bc7e4e50b8718521ecf174291e74f584317776361062",
+    "image_sha256": "fb4384315dc721d551e1bc7e4e50b8718521ecf174291e74f584317776361062",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/BooleanOr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d29ebd37a4fe2288352c120bbf306005c7a235c120f2315ec569afdb08090bfb",
+    "image_sha256": "d29ebd37a4fe2288352c120bbf306005c7a235c120f2315ec569afdb08090bfb",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Coalesce.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "66959caea66f97099b7ce1d6370fb1c0d4a663403da860eb3ea7af241bd7ae80",
+    "image_sha256": "66959caea66f97099b7ce1d6370fb1c0d4a663403da860eb3ea7af241bd7ae80",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Concat.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f7b8f699d907c43e89accf6b5d1fcb95ccaee4824a6f429a44138588f8adff35",
+    "image_sha256": "f7b8f699d907c43e89accf6b5d1fcb95ccaee4824a6f429a44138588f8adff35",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Div.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a0e1e7ed8fb3c49ae4b653db1e4cf33f723ae7f4e58cbc76753d8484149d5945",
+    "image_sha256": "a0e1e7ed8fb3c49ae4b653db1e4cf33f723ae7f4e58cbc76753d8484149d5945",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Equal.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "688cbdc563971fbd74ddcbc1519080ac2d5cb847e17bd578f3423fef66d245d7",
+    "image_sha256": "688cbdc563971fbd74ddcbc1519080ac2d5cb847e17bd578f3423fef66d245d7",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Greater.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "31af8b1c279b8da9e3bbdff08e7f7917e304c67fba09c00d56cdbf51d7b36a4a",
+    "image_sha256": "31af8b1c279b8da9e3bbdff08e7f7917e304c67fba09c00d56cdbf51d7b36a4a",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/GreaterOrEqual.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ced953f3ed73a5eaa3709a9be78be68a6b73767e7918ed031f075178ba73b36b",
+    "image_sha256": "ced953f3ed73a5eaa3709a9be78be68a6b73767e7918ed031f075178ba73b36b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Identical.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f68bb5e3894b18f4b2453f8745c39f86adff1005fcdded369d42b69c573d97b9",
+    "image_sha256": "f68bb5e3894b18f4b2453f8745c39f86adff1005fcdded369d42b69c573d97b9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/LogicalAnd.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ba4dc5a0b0aa519ad30765ed0cbf8eecda532f8d3da62471a51f0aba30da1d26",
+    "image_sha256": "ba4dc5a0b0aa519ad30765ed0cbf8eecda532f8d3da62471a51f0aba30da1d26",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/LogicalOr.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "aa1c3a605247652e5b2cc7aef6535e0cc0df286f201df9320fecd335fd50f16a",
+    "image_sha256": "aa1c3a605247652e5b2cc7aef6535e0cc0df286f201df9320fecd335fd50f16a",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/LogicalXor.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "51fd474ffb23c1e1d7e983d0915a2a7062954638eb1bfa01796c002deeccc5b9",
+    "image_sha256": "51fd474ffb23c1e1d7e983d0915a2a7062954638eb1bfa01796c002deeccc5b9",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Minus.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6fe5da966131c05b9e7e165e2f655464e1b0be9089c8ea9bf2b0b6015e6cce8c",
+    "image_sha256": "6fe5da966131c05b9e7e165e2f655464e1b0be9089c8ea9bf2b0b6015e6cce8c",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Mod.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cb19b6c2dfae0ba59bd7b952857c764be8ecfe89abff41e8f016ee5feebcd29f",
+    "image_sha256": "cb19b6c2dfae0ba59bd7b952857c764be8ecfe89abff41e8f016ee5feebcd29f",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Mul.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c3de29ee5fe58ead003386210023f515417587a67c5588335658cf12e1690dff",
+    "image_sha256": "c3de29ee5fe58ead003386210023f515417587a67c5588335658cf12e1690dff",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/NotEqual.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "962b81f95270bbc5d56e20060b501c12b4d25398ed137b66011e2c61aa830ace",
+    "image_sha256": "962b81f95270bbc5d56e20060b501c12b4d25398ed137b66011e2c61aa830ace",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/NotIdentical.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9ed11b099658962a5a3e19c87bf691f00f212fc649f7a8edc2be1d8f7f46b187",
+    "image_sha256": "9ed11b099658962a5a3e19c87bf691f00f212fc649f7a8edc2be1d8f7f46b187",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Pipe.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b5dc11c60a12a37c842a325908f83610f0c0456a0efe6189330e1b5d707d91e5",
+    "image_sha256": "b5dc11c60a12a37c842a325908f83610f0c0456a0efe6189330e1b5d707d91e5",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Plus.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3ec873b8bd0ddb264ab476596c00399ad7270c2c5760046c9698e28364d142b1",
+    "image_sha256": "3ec873b8bd0ddb264ab476596c00399ad7270c2c5760046c9698e28364d142b1",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Pow.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d89f8ddc63969133845536828847c3d471a760ae86b2ae4834ce6b5db625e056",
+    "image_sha256": "d89f8ddc63969133845536828847c3d471a760ae86b2ae4834ce6b5db625e056",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/ShiftLeft.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a3a4ed9612c746fed8cd44f8e247b477b84415c74afdc58cc3bf0b691746c735",
+    "image_sha256": "a3a4ed9612c746fed8cd44f8e247b477b84415c74afdc58cc3bf0b691746c735",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/ShiftRight.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "7739d653b588a8c2f92bda7a0ed1cd0e3ba8a3fa15015fb351de5b97a817cf65",
+    "image_sha256": "7739d653b588a8c2f92bda7a0ed1cd0e3ba8a3fa15015fb351de5b97a817cf65",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Smaller.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "48cd7b36ee38034567ffa45de26c4141ff4757cb2430be0e2739c3b531473869",
+    "image_sha256": "48cd7b36ee38034567ffa45de26c4141ff4757cb2430be0e2739c3b531473869",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/SmallerOrEqual.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b315a0a7bdc878a755870f7e1f791f19f11a23186dac1e1ec45426ca6d7cf34d",
+    "image_sha256": "b315a0a7bdc878a755870f7e1f791f19f11a23186dac1e1ec45426ca6d7cf34d",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Spaceship.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "45cf8952a85469ee478508720a9f2009cb32f173043d8246bc005a7aed5b3c74",
+    "image_sha256": "45cf8952a85469ee478508720a9f2009cb32f173043d8246bc005a7aed5b3c74",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BitwiseNot.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cf5f053949845a53f41f759d3ed8d769f9475b49acc14bad3c888f5aadf76aa6",
+    "image_sha256": "cf5f053949845a53f41f759d3ed8d769f9475b49acc14bad3c888f5aadf76aa6",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BooleanNot.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "23ffeca113e2e04fae51b7e105371575fd3bc7f76af79d0e8a5f2eb70b7b5799",
+    "image_sha256": "23ffeca113e2e04fae51b7e105371575fd3bc7f76af79d0e8a5f2eb70b7b5799",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ad4c2f0a8b942d7e1b54c089775e7e203582f76068bd6c137af331aa088ffd28",
+    "image_sha256": "ad4c2f0a8b942d7e1b54c089775e7e203582f76068bd6c137af331aa088ffd28",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "57abcdd5c84c9cd70a03c2a2f567fcd44aed4c978f58c8b7ec5bc6ee52228a67",
+    "image_sha256": "57abcdd5c84c9cd70a03c2a2f567fcd44aed4c978f58c8b7ec5bc6ee52228a67",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast/Array_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fabf29bd0da462da76e4e020d0b8a0128811aa5821433fa3b7bcc4f3e0abf18b",
+    "image_sha256": "fabf29bd0da462da76e4e020d0b8a0128811aa5821433fa3b7bcc4f3e0abf18b",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast/Bool_.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2922bd29ace168eb14f925d440a7b8c03937d212192b5157e5212833a8aae41c",
+    "image_sha256": "2922bd29ace168eb14f925d440a7b8c03937d212192b5157e5212833a8aae41c",
+    "path": "vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast/Double.php"
+  }
+]

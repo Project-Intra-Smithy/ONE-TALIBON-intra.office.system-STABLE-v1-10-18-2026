@@ -1,0 +1,227 @@
+xt -I/usr/local/include/php/ext/date/lib -I/usr/include/postgresql  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_pgsql.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_pgsql/modules  pdo_pgsql.lo pgsql_driver.lo pgsql_statement.lo pgsql_sql_parser.lo -lpq
+#8 92.79 cc -shared  .libs/pdo_pgsql.o .libs/pgsql_driver.o .libs/pgsql_statement.o .libs/pgsql_sql_parser.o  -lpq  -Wl,-O1 -Wl,-soname -Wl,pdo_pgsql.so -o .libs/pdo_pgsql.so
+#8 92.82 creating pdo_pgsql.la
+#8 92.83 (cd .libs && rm -f pdo_pgsql.la && ln -s ../pdo_pgsql.la pdo_pgsql.la)
+#8 92.84 /bin/bash /usr/src/php/ext/pdo_pgsql/libtool --tag=CC --mode=install cp ./pdo_pgsql.la /usr/src/php/ext/pdo_pgsql/modules
+#8 92.89 cp ./.libs/pdo_pgsql.so /usr/src/php/ext/pdo_pgsql/modules/pdo_pgsql.so
+#8 92.90 cp ./.libs/pdo_pgsql.lai /usr/src/php/ext/pdo_pgsql/modules/pdo_pgsql.la
+#8 92.93 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_pgsql/modules
+#8 92.94 ----------------------------------------------------------------------
+#8 92.94 Libraries have been installed in:
+#8 92.94    /usr/src/php/ext/pdo_pgsql/modules
+#8 92.94 
+#8 92.94 If you ever happen to want to link against installed libraries
+#8 92.94 in a given directory, LIBDIR, you must either use libtool, and
+#8 92.94 specify the full pathname of the library, or use the `-LLIBDIR'
+#8 92.94 flag during linking and do at least one of the following:
+#8 92.94    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#8 92.94      during execution
+#8 92.94    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#8 92.94      during linking
+#8 92.94    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#8 92.94    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#8 92.94 
+#8 92.94 See any operating system documentation about shared libraries for
+#8 92.94 more information, such as the ld(1) and ld.so(8) manual pages.
+#8 92.94 ----------------------------------------------------------------------
+#8 92.94 
+#8 92.94 Build complete.
+#8 92.95 Don't forget to run 'make test'.
+#8 92.95 
+#8 92.98 + strip --strip-all modules/pdo_pgsql.so
+#8 93.03 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#8 93.17 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#8 93.18 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#8 93.19 find . -name \*.la -o -name \*.a | xargs rm -f
+#8 93.19 find . -name \*.so | xargs rm -f
+#8 93.20 find . -name .libs -a -type d|xargs rm -rf
+#8 93.21 rm -f libphp.la      modules/* libs/*
+#8 93.21 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#8 93.22 rm -f ext/opcache/jit/ir/minilua
+#8 93.22 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#8 93.22 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#8 93.23 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#8 93.28 Configuring for:
+#8 93.28 PHP Version:             8.4
+#8 93.28 PHP Api Version:         20240924
+#8 93.28 Zend Module Api No:      20240924
+#8 93.28 Zend Extension Api No:   420240924
+#8 94.18 checking for grep that handles long lines and -e... /usr/bin/grep
+#8 94.18 checking for egrep... /usr/bin/grep -E
+#8 94.19 checking for a sed that does not truncate output... /usr/bin/sed
+#8 94.24 checking build system type... x86_64-pc-linux-gnu
+#8 94.25 checking host system type... x86_64-pc-linux-gnu
+#8 94.25 checking target system type... x86_64-pc-linux-gnu
+#8 94.29 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#8 94.38 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#8 94.41 checking for gawk... no
+#8 94.41 checking for nawk... nawk
+#8 94.41 checking if nawk is broken... no
+#8 94.41 checking for pkg-config... /usr/bin/pkg-config
+#8 94.41 checking pkg-config is at least version 0.9.0... yes
+#8 94.41 checking for cc... cc
+#8 94.47 checking whether the C compiler works... yes
+#8 94.52 checking for C compiler default output file name... a.out
+#8 94.53 checking for suffix of executables... 
+#8 94.59 checking whether we are cross compiling... no
+#8 94.65 checking for suffix of object files... o
+#8 94.70 checking whether the compiler supports GNU C... yes
+#8 94.73 checking whether cc accepts -g... yes
+#8 94.77 checking for cc option to enable C11 features... none needed
+#8 94.83 checking how to run the C preprocessor... cc -E
+#8 94.92 checking for icc... no
+#8 94.93 checking for suncc... no
+#8 94.95 checking for system library directory... lib
+#8 94.95 checking if compiler supports -Wl,-rpath,... yes
+#8 95.03 checking for PHP prefix... /usr/local
+#8 95.03 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#8 95.03 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#8 95.03 checking for PHP installed headers prefix... /usr/local/include/php
+#8 95.03 checking if debugging is enabled... no
+#8 95.06 checking if PHP is built with thread safety (ZTS)... no
+#8 95.09 
+#8 95.09 Configuring extension
+#8 95.09 checking for zip archive read/write support... yes, shared
+#8 95.09 checking for libzip >= 0.11 libzip != 1.3.1 libzip != 1.7.0 libzip != 1.12 libzip != 1.12.0... yes
+#8 95.11 checking for zip_file_set_mtime in -lzip... yes
+#8 95.19 checking for zip_file_set_encryption in -lzip... yes
+#8 95.26 checking for zip_libzip_version in -lzip... yes
+#8 95.34 checking for zip_register_progress_callback_with_state in -lzip... yes
+#8 95.41 checking for zip_register_cancel_callback_with_state in -lzip... yes
+#8 95.48 checking for zip_compression_method_supported in -lzip... yes
+#8 95.57 
+#8 95.57 Configuring libtool
+#8 95.57 checking for a sed that does not truncate output... /usr/bin/sed
+#8 95.58 checking for ld used by cc... /usr/bin/ld
+#8 95.59 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#8 95.59 checking for /usr/bin/ld option to reload object files... -r
+#8 95.59 checking for BSD-compatible nm... /usr/bin/nm -B
+#8 95.60 checking whether ln -s works... yes
+#8 95.60 checking how to recognize dependent libraries... pass_all
+#8 95.62 checking for stdio.h... yes
+#8 95.65 checking for stdlib.h... yes
+#8 95.68 checking for string.h... yes
+#8 95.72 checking for inttypes.h... yes
+#8 95.75 checking for stdint.h... yes
+#8 95.78 checking for strings.h... yes
+#8 95.82 checking for sys/stat.h... yes
+#8 95.85 checking for sys/types.h... yes
+#8 95.88 checking for unistd.h... yes
+#8 95.92 checking for dlfcn.h... yes
+#8 95.96 checking the maximum length of command line arguments... 1572864
+#8 95.97 checking command to parse /usr/bin/nm -B output from cc object... ok
+#8 96.06 checking for objdir... .libs
+#8 96.07 checking for ar... ar
+#8 96.07 checking for ranlib... ranlib
+#8 96.07 checking for strip... strip
+#8 96.14 checking if cc supports -fno-rtti -fno-exceptions... no
+#8 96.17 checking for cc option to produce PIC... -fPIC
+#8 96.17 checking if cc PIC flag -fPIC works... yes
+#8 96.20 checking if cc static flag -static works... yes
+#8 96.30 checking if cc supports -c -o file.o... yes
+#8 96.35 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#8 96.37 checking whether -lc should be explicitly linked in... no
+#8 96.41 checking dynamic linker characteristics... GNU/Linux ld.so
+#8 96.44 checking how to hardcode library paths into programs... immediate
+#8 96.44 checking whether stripping libraries is possible... yes
+#8 96.45 checking if libtool supports shared libraries... yes
+#8 96.45 checking whether to build shared libraries... yes
+#8 96.45 checking whether to build static libraries... no
+#8 96.72 
+#8 96.72 creating libtool
+#8 96.75 appending configuration tag "CXX" to libtool
+#8 96.76 
+#8 96.76 Generating files
+#8 96.79 configure: creating build directories
+#8 96.83 configure: creating Makefile
+#8 96.84 configure: patching config.h.in
+#8 96.85 configure: creating ./config.status
+#8 96.94 config.status: creating config.h
+#8 97.01 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -o php_zip.lo  -MMD -MF php_zip.dep -MT php_zip.lo
+#8 97.01 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -o zip_stream.lo  -MMD -MF zip_stream.dep -MT zip_stream.lo
+#8 97.22 mkdir .libs
+#8 97.22  cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -MMD -MF php_zip.dep -MT php_zip.lo  -fPIC -DPIC -o .libs/php_zip.o
+#8 97.23  cc -I. -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -MMD -MF zip_stream.dep -MT zip_stream.lo  -fPIC -DPIC -o .libs/zip_stream.o
+#8 98.97 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o zip.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/zip/modules  php_zip.lo zip_stream.lo -lzip
+#8 99.20 cc -shared  .libs/php_zip.o .libs/zip_stream.o  -lzip  -Wl,-O1 -Wl,-soname -Wl,zip.so -o .libs/zip.so
+#8 99.23 creating zip.la
+#8 99.25 (cd .libs && rm -f zip.la && ln -s ../zip.la zip.la)
+#8 99.25 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=install cp ./zip.la /usr/src/php/ext/zip/modules
+#8 99.32 cp ./.libs/zip.so /usr/src/php/ext/zip/modules/zip.so
+#8 99.32 cp ./.libs/zip.lai /usr/src/php/ext/zip/modules/zip.la
+#8 99.37 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/zip/modules
+#8 99.37 ----------------------------------------------------------------------
+#8 99.37 Libraries have been installed in:
+#8 99.37    /usr/src/php/ext/zip/modules
+#8 99.37 
+#8 99.37 If you ever happen to want to link against installed libraries
+#8 99.37 in a given directory, LIBDIR, you must either use libtool, and
+#8 99.37 specify the full pathname of the library, or use the `-LLIBDIR'
+#8 99.37 flag during linking and do at least one of the following:
+#8 99.37    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#8 99.37      during execution
+#8 99.37    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#8 99.37      during linking
+#8 99.37    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#8 99.37    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#8 99.37 
+#8 99.37 See any operating system documentation about shared libraries for
+#8 99.37 more information, such as the ld(1) and ld.so(8) manual pages.
+#8 99.37 ----------------------------------------------------------------------
+#8 99.38 
+#8 99.38 Build complete.
+#8 99.38 Don't forget to run 'make test'.
+#8 99.39 
+#8 99.46 + strip --strip-all modules/zip.so
+#8 99.53 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#8 99.70 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#8 99.71 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#8 99.72 find . -name \*.la -o -name \*.a | xargs rm -f
+#8 99.73 find . -name \*.so | xargs rm -f
+#8 99.73 find . -name .libs -a -type d|xargs rm -rf
+#8 99.74 rm -f libphp.la      modules/* libs/*
+#8 99.74 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#8 99.74 rm -f ext/opcache/jit/ir/minilua
+#8 99.75 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#8 99.75 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#8 99.75 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#8 100.7 Enabling module rewrite.
+#8 100.7 Enabling module headers.
+#8 100.7 Enabling module expires.
+#8 100.7 To activate the new configuration, you need to run:
+#8 100.7   service apache2 restart
+#8 DONE 100.8s
+
+#9 [stage-1 3/8] COPY --from=pg_transport /usr/lib/x86_64-linux-gnu/libpq.so.5* /usr/local/lib/
+#9 DONE 0.1s
+
+#10 [stage-1 4/8] RUN ldconfig
+#10 0.247 ldconfig: /usr/local/lib/libpq.so.5 is not a symbolic link
+#10 0.247 
+#10 DONE 0.3s
+
+#11 [stage-1 5/8] WORKDIR /var/www/html
+#11 DONE 0.1s
+
+#12 [stage-1 6/8] COPY package/ ./
+#12 DONE 1.7s
+
+#13 [stage-1 7/8] RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs     && chown -R 33:33 storage bootstrap/cache     && chmod -R u+rwX,go-rwx storage bootstrap/cache
+#13 DONE 0.5s
+
+#14 [stage-1 8/8] COPY runtime.ini /usr/local/etc/php/conf.d/one-talibon-runtime.ini
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 6.1s done
+#15 exporting manifest sha256:27b6c61569c3d90c9577e456bd1c06e0e2e0424bd3c4f0b3552af9a66358d5a1 0.0s done
+#15 exporting config sha256:ad336a08b9a14d16b9b693a73123081d7c32ff52cc50337d4a6cbd7576d9de65 0.0s done
+#15 exporting attestation manifest sha256:d44505c1f21a57be671b6f7383f89003bad02550556e7beba96944a40b2f2c68 0.0s done
+#15 exporting manifest list sha256:b13663a74508a1a3e407a81349039b9dd8fa5180b1487bf291bc924e84028ecc 0.0s done
+#15 naming to docker.io/library/one-talibon-runtime:dc6a86f20111
+#15 naming to docker.io/library/one-talibon-runtime:dc6a86f20111 0.0s done
+#15 unpacking to docker.io/library/one-talibon-runtime:dc6a86f20111
+#15 unpacking to docker.io/library/one-talibon-runtime:dc6a86f20111 3.0s done
+#15 DONE 9.3s
+{"php":"8.4.28","pdo_pgsql":true,"runtime_uid":33}

@@ -1,0 +1,43 @@
+{
+  "classification": "Fresh independent read-only Git source projection check; Git SHA/tree already frozen",
+  "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "git_archive_command": [
+    "git",
+    "-C",
+    "C:/dev/TAL/ot-vps-default-compat-r1",
+    "archive",
+    "51b9b948c8d0df6ab24513bdc80883de673f1199",
+    "app",
+    "bootstrap",
+    "config",
+    "database",
+    "routes",
+    "resources",
+    "public",
+    "bin",
+    "artisan",
+    "composer.json",
+    "composer.lock",
+    "package.json",
+    "package-lock.json"
+  ],
+  "source_files": 1211,
+  "all_source_bytes_match": true,
+  "missing_or_different": [],
+  "parts": [
+    "comparison-parts/git-source-000.json",
+    "comparison-parts/git-source-001.json",
+    "comparison-parts/git-source-002.json",
+    "comparison-parts/git-source-003.json",
+    "comparison-parts/git-source-004.json",
+    "comparison-parts/git-source-005.json",
+    "comparison-parts/git-source-006.json",
+    "comparison-parts/git-source-007.json",
+    "comparison-parts/git-source-008.json",
+    "comparison-parts/git-source-009.json",
+    "comparison-parts/git-source-010.json",
+    "comparison-parts/git-source-011.json",
+    "comparison-parts/git-source-012.json"
+  ]
+}

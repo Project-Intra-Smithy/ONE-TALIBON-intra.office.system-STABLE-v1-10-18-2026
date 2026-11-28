@@ -1,0 +1,65 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb
+#2 DONE 1.5s
+
+#3 [internal] load metadata for docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+#3 DONE 1.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [pg_transport 1/1] FROM docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+#5 resolve docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/9] FROM docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb
+#6 resolve docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 765.14kB 0.4s done
+#7 DONE 0.4s
+
+#8 [stage-1 3/9] COPY --from=pg_transport /usr/lib/x86_64-linux-gnu/libpq.so.5* /usr/local/lib/
+#8 CACHED
+
+#9 [stage-1 4/9] RUN ldconfig
+#9 CACHED
+
+#10 [stage-1 5/9] RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [stage-1 6/9] WORKDIR /var/www/html
+#11 CACHED
+
+#12 [stage-1 2/9] RUN apt-get update     && apt-get install -y --no-install-recommends libicu-dev libpq-dev libzip-dev python3-minimal     && docker-php-ext-install -j2 bcmath intl opcache pdo_pgsql zip     && a2enmod rewrite headers expires     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf     && printf 'ServerName localhost\n<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n' > /etc/apache2/conf-enabled/one-talibon.conf     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-1 7/9] COPY package/ ./
+#13 CACHED
+
+#14 [stage-1 8/9] RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs     && chmod -R a+rX /var/www/html     && chmod a+x bin/legacy-custody-broker     && chown -R 33:33 storage bootstrap/cache     && chmod -R u+rwX,go-rwx storage bootstrap/cache
+#14 DONE 12.4s
+
+#15 [stage-1 9/9] COPY runtime.ini /usr/local/etc/php/conf.d/one-talibon-runtime.ini
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 2.3s done
+#16 exporting manifest sha256:f8a1e3e0100f8055751f3c04d4b24764ce8545dd1773401a6296985fa521a7b6 0.0s done
+#16 exporting config sha256:3354285a47bd74732b843a86df9c69c788c228aa6dcf756d97e203da8f5067d6 0.0s done
+#16 exporting attestation manifest sha256:f05c83d23191df000ecae06ed34a19f0d8e058f08953ecfe4cdc00324ab5df3c 0.0s done
+#16 exporting manifest list sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40
+#16 exporting manifest list sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40 0.0s done
+#16 naming to docker.io/library/one-talibon-runtime:51b9b948c8d0 done
+#16 unpacking to docker.io/library/one-talibon-runtime:51b9b948c8d0
+#16 unpacking to docker.io/library/one-talibon-runtime:51b9b948c8d0 1.9s done
+#16 DONE 4.3s
+{"php":"8.4.28","pdo_pgsql":true,"runtime_uid":33}

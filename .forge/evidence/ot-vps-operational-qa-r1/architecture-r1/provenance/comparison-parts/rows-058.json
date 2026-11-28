@@ -1,0 +1,602 @@
+[
+  {
+    "equal": true,
+    "expected_sha256": "5235bb3390354b6c9ed8446b98f6a8538adeb8d889c3656e11c1b6107701d52e",
+    "image_sha256": "5235bb3390354b6c9ed8446b98f6a8538adeb8d889c3656e11c1b6107701d52e",
+    "path": "vendor/paragonie/constant_time_encoding/src/Binary.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b794cf66d70b24199e36d7d717583e306f3a963022396f220dbdeebacdf32a6c",
+    "image_sha256": "b794cf66d70b24199e36d7d717583e306f3a963022396f220dbdeebacdf32a6c",
+    "path": "vendor/paragonie/constant_time_encoding/src/EncoderInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "062a91eba1850c6830bce2c371b4103a09341546d23e3a2baeb59db0132a5f64",
+    "image_sha256": "062a91eba1850c6830bce2c371b4103a09341546d23e3a2baeb59db0132a5f64",
+    "path": "vendor/paragonie/constant_time_encoding/src/Encoding.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a71ba92f1e16cde5b3cf9593426fb7eb75416340ad7b81f83351ceeaddb1c211",
+    "image_sha256": "a71ba92f1e16cde5b3cf9593426fb7eb75416340ad7b81f83351ceeaddb1c211",
+    "path": "vendor/paragonie/constant_time_encoding/src/Hex.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "20c9d43c55fdfe8d3ede3cd0d72df9f81592c78dca167ef43b03f6b7db6dc1cd",
+    "image_sha256": "20c9d43c55fdfe8d3ede3cd0d72df9f81592c78dca167ef43b03f6b7db6dc1cd",
+    "path": "vendor/paragonie/constant_time_encoding/src/RFC4648.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "image_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "path": "vendor/phpoption/phpoption/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "cab2a81fd472115a50c9f8f657a305bb3ecbd94913b182dade49dabe800e0a81",
+    "image_sha256": "cab2a81fd472115a50c9f8f657a305bb3ecbd94913b182dade49dabe800e0a81",
+    "path": "vendor/phpoption/phpoption/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "baa77385c759b7d9132316681fcd12dac53b624ff838ea78f1c51f42eed6d883",
+    "image_sha256": "baa77385c759b7d9132316681fcd12dac53b624ff838ea78f1c51f42eed6d883",
+    "path": "vendor/phpoption/phpoption/src/PhpOption/LazyOption.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ecea34dd11a812d6eef3c0ee0e03f7d2b03f026fd6d48f3082acb4ac0f8f37b8",
+    "image_sha256": "ecea34dd11a812d6eef3c0ee0e03f7d2b03f026fd6d48f3082acb4ac0f8f37b8",
+    "path": "vendor/phpoption/phpoption/src/PhpOption/None.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "77d91b9052132e161bdba36419fa234cce1ffcda0d50a036f6b8ab4c313df067",
+    "image_sha256": "77d91b9052132e161bdba36419fa234cce1ffcda0d50a036f6b8ab4c313df067",
+    "path": "vendor/phpoption/phpoption/src/PhpOption/Option.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6f61458ae33a9bead0df3eadad5763dfde7efae54e10beed3010a6052205240d",
+    "image_sha256": "6f61458ae33a9bead0df3eadad5763dfde7efae54e10beed3010a6052205240d",
+    "path": "vendor/phpoption/phpoption/src/PhpOption/Some.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d405c6e9cffedc9437ce207ccc0feb45586f6abdc51f5026c547fed4a27267a7",
+    "image_sha256": "d405c6e9cffedc9437ce207ccc0feb45586f6abdc51f5026c547fed4a27267a7",
+    "path": "vendor/pragmarx/google2fa/CODE_OF_CONDUCT.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "be45043cbb8c48befea0cbaacaae5d4c2f6e2ae03cc0106d03feb25ce3af1dfe",
+    "image_sha256": "be45043cbb8c48befea0cbaacaae5d4c2f6e2ae03cc0106d03feb25ce3af1dfe",
+    "path": "vendor/pragmarx/google2fa/CONTRIBUTING.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1d5304c79db3db570892c66ea61e715b5c43f936c97eca34012b20b013c7538a",
+    "image_sha256": "1d5304c79db3db570892c66ea61e715b5c43f936c97eca34012b20b013c7538a",
+    "path": "vendor/pragmarx/google2fa/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3ace7ea8b14062839228514c964270ad786ded9b8041760bd9836927c51b1ad9",
+    "image_sha256": "3ace7ea8b14062839228514c964270ad786ded9b8041760bd9836927c51b1ad9",
+    "path": "vendor/pragmarx/google2fa/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "41ca3fbbac8fa323de16ecf32c7504c0f9386b35db37ba3fb24d2358ef5e8953",
+    "image_sha256": "41ca3fbbac8fa323de16ecf32c7504c0f9386b35db37ba3fb24d2358ef5e8953",
+    "path": "vendor/pragmarx/google2fa/SECURITY.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1e320fa324464d655b48c5b8c5fa27b7613627b53c9477ca53e9d876490204df",
+    "image_sha256": "1e320fa324464d655b48c5b8c5fa27b7613627b53c9477ca53e9d876490204df",
+    "path": "vendor/pragmarx/google2fa/SUPPORT.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "a18b7a0930bc17d87edc89a9b85d200102d5308ffbdee6045fe19fa693865fa8",
+    "image_sha256": "a18b7a0930bc17d87edc89a9b85d200102d5308ffbdee6045fe19fa693865fa8",
+    "path": "vendor/pragmarx/google2fa/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "18e9a48acacb1d0037b6072b7805444ceed772e707e9f86e1e9317e33a92a2cb",
+    "image_sha256": "18e9a48acacb1d0037b6072b7805444ceed772e707e9f86e1e9317e33a92a2cb",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Contracts/Google2FA.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "86d64fc0c19b2a637a80ee1c9d3dbbe029aa102790e3c34855d4742c9d0db8b1",
+    "image_sha256": "86d64fc0c19b2a637a80ee1c9d3dbbe029aa102790e3c34855d4742c9d0db8b1",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Contracts/IncompatibleWithGoogleAuthenticator.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "29ef1db500a85f2026d94348ac1d37bbba37236d529288727996786a271f4c25",
+    "image_sha256": "29ef1db500a85f2026d94348ac1d37bbba37236d529288727996786a271f4c25",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Contracts/InvalidAlgorithm.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f4760f04c17dc9849027b44a1fee29e31532aa5c0b86ee2e8909ed64b89ce0bf",
+    "image_sha256": "f4760f04c17dc9849027b44a1fee29e31532aa5c0b86ee2e8909ed64b89ce0bf",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Contracts/InvalidCharacters.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b12bb53ee7df2cfbe7e47c3887689134fb02aeefccdc5bd0a01a44aa9877e427",
+    "image_sha256": "b12bb53ee7df2cfbe7e47c3887689134fb02aeefccdc5bd0a01a44aa9877e427",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Contracts/SecretKeyTooShort.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8992331f6453d5f9f4aafccf02d28551405886a591302cd6d73f34d9ea21718c",
+    "image_sha256": "8992331f6453d5f9f4aafccf02d28551405886a591302cd6d73f34d9ea21718c",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/Google2FAException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "116f1a48563c9cddc3674b6604c260e9361834db41821a3e184df0e0175a8175",
+    "image_sha256": "116f1a48563c9cddc3674b6604c260e9361834db41821a3e184df0e0175a8175",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/IncompatibleWithGoogleAuthenticatorException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3c4dc067360178b081671a224ea08be817577517aaffb10e28beaaa4aedd0b16",
+    "image_sha256": "3c4dc067360178b081671a224ea08be817577517aaffb10e28beaaa4aedd0b16",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/InvalidAlgorithmException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2dfdd7a428b3134ebcc247e86e6c3fd55416f831fad70171662064f3dba12256",
+    "image_sha256": "2dfdd7a428b3134ebcc247e86e6c3fd55416f831fad70171662064f3dba12256",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/InvalidCharactersException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e4eaec77490d4aab541420bf1599d958368ec68911d467b2e7287d0bd0bdbd5",
+    "image_sha256": "6e4eaec77490d4aab541420bf1599d958368ec68911d467b2e7287d0bd0bdbd5",
+    "path": "vendor/pragmarx/google2fa/src/Exceptions/SecretKeyTooShortException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "dc03fe79988af4ec8bff6345bc4607c7d8670070b1ba6b4a51556bb4c1c88869",
+    "image_sha256": "dc03fe79988af4ec8bff6345bc4607c7d8670070b1ba6b4a51556bb4c1c88869",
+    "path": "vendor/pragmarx/google2fa/src/Google2FA.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "56c194566ccf8a39301b31cc14f614e1fd9579911dfca386c569fdbdfe2285b4",
+    "image_sha256": "56c194566ccf8a39301b31cc14f614e1fd9579911dfca386c569fdbdfe2285b4",
+    "path": "vendor/pragmarx/google2fa/src/Support/Base32.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "e073f0911c55e0f70e2eeb8e9a8db8642ce34350e1e392c2f6912a27713f8bf5",
+    "image_sha256": "e073f0911c55e0f70e2eeb8e9a8db8642ce34350e1e392c2f6912a27713f8bf5",
+    "path": "vendor/pragmarx/google2fa/src/Support/Constants.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "61a716bd12de0410dd0ddaf4ba67d7b6949f0b42414fc7364a13c23d3f954bfc",
+    "image_sha256": "61a716bd12de0410dd0ddaf4ba67d7b6949f0b42414fc7364a13c23d3f954bfc",
+    "path": "vendor/pragmarx/google2fa/src/Support/QRCode.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "733c47bd58564ace4d007f31a9c175f0a6bf435087b2c0a7ff7ac0361c5b1751",
+    "image_sha256": "733c47bd58564ace4d007f31a9c175f0a6bf435087b2c0a7ff7ac0361c5b1751",
+    "path": "vendor/psr/clock/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8f35dcf3247dcce7f0c4d1ad51de19726a56a43ced7a59ad1df0378125ac9227",
+    "image_sha256": "8f35dcf3247dcce7f0c4d1ad51de19726a56a43ced7a59ad1df0378125ac9227",
+    "path": "vendor/psr/clock/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8ae27d483ba087f4233dfdd12f096fe712a8c71b34a55932cafcd70f401af531",
+    "image_sha256": "8ae27d483ba087f4233dfdd12f096fe712a8c71b34a55932cafcd70f401af531",
+    "path": "vendor/psr/clock/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "16dc2de432f61df46987cb2d7f66bb9d5010adbec5f0c77db172a1c59c3363f1",
+    "image_sha256": "16dc2de432f61df46987cb2d7f66bb9d5010adbec5f0c77db172a1c59c3363f1",
+    "path": "vendor/psr/clock/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "da2cd72f7727f28088ea329d6e23cdb8167f0170aabf6d1cc59662eb04f6eb3f",
+    "image_sha256": "da2cd72f7727f28088ea329d6e23cdb8167f0170aabf6d1cc59662eb04f6eb3f",
+    "path": "vendor/psr/clock/src/ClockInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "656e38af54a18b360d1aa51c3728fcb2448444b7aa8bf8ef16afa2ae960c9fb4",
+    "image_sha256": "656e38af54a18b360d1aa51c3728fcb2448444b7aa8bf8ef16afa2ae960c9fb4",
+    "path": "vendor/psr/container/.gitignore"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0688ee39285c33067ad77d82349cdacb5569756bea4398b34bb223af9e57f1c0",
+    "image_sha256": "0688ee39285c33067ad77d82349cdacb5569756bea4398b34bb223af9e57f1c0",
+    "path": "vendor/psr/container/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ccea7f7d8bd4d70686721b6460de8e611928c2a9687153969bd49db726d4c182",
+    "image_sha256": "ccea7f7d8bd4d70686721b6460de8e611928c2a9687153969bd49db726d4c182",
+    "path": "vendor/psr/container/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "56578be478733c8040dfe22a98c56ab63fa853eec024490ef6704b321844c222",
+    "image_sha256": "56578be478733c8040dfe22a98c56ab63fa853eec024490ef6704b321844c222",
+    "path": "vendor/psr/container/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ad5fc7651b5924e68578c60447314a044ee7bd1d69f1d3209b20010d411c0c5e",
+    "image_sha256": "ad5fc7651b5924e68578c60447314a044ee7bd1d69f1d3209b20010d411c0c5e",
+    "path": "vendor/psr/container/src/ContainerExceptionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8c8f8d1a3dececb5f09514a35f7ad01afa5674faa2d08834bcbe5921a9f2e35b",
+    "image_sha256": "8c8f8d1a3dececb5f09514a35f7ad01afa5674faa2d08834bcbe5921a9f2e35b",
+    "path": "vendor/psr/container/src/ContainerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "05937efdba3dcd06a130330d46dafe6f7675a2ae4facde87cf4bfe15f3509f43",
+    "image_sha256": "05937efdba3dcd06a130330d46dafe6f7675a2ae4facde87cf4bfe15f3509f43",
+    "path": "vendor/psr/container/src/NotFoundExceptionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "933e7602e5c8d5350db8331cd5c2e9cdad19a45b73ca89b36c16b5f388bdd7d4",
+    "image_sha256": "933e7602e5c8d5350db8331cd5c2e9cdad19a45b73ca89b36c16b5f388bdd7d4",
+    "path": "vendor/psr/event-dispatcher/.editorconfig"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c7d48291b4f68a80e0774fe834e6983ab875377a4035ab73e218aae5ee02e325",
+    "image_sha256": "c7d48291b4f68a80e0774fe834e6983ab875377a4035ab73e218aae5ee02e325",
+    "path": "vendor/psr/event-dispatcher/.gitignore"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d2e70341a9667b93ad542e4842b0b7022d302aa7c2d2a909b156b8f1e3c4cca8",
+    "image_sha256": "d2e70341a9667b93ad542e4842b0b7022d302aa7c2d2a909b156b8f1e3c4cca8",
+    "path": "vendor/psr/event-dispatcher/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eff8dc7da2a04b9479d3f9644fc2ac9307a84c430794a2c0e719573a168ea995",
+    "image_sha256": "eff8dc7da2a04b9479d3f9644fc2ac9307a84c430794a2c0e719573a168ea995",
+    "path": "vendor/psr/event-dispatcher/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "b8a0bc4b42e5b5fafb557f0acd1892fa4d6024d251ace06e600b8fce4e3a5223",
+    "image_sha256": "b8a0bc4b42e5b5fafb557f0acd1892fa4d6024d251ace06e600b8fce4e3a5223",
+    "path": "vendor/psr/event-dispatcher/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5849167daf7d1e047ab0d5f6daadd3ea4ed1c3c6d03e207141072424298e8c3e",
+    "image_sha256": "5849167daf7d1e047ab0d5f6daadd3ea4ed1c3c6d03e207141072424298e8c3e",
+    "path": "vendor/psr/event-dispatcher/src/EventDispatcherInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1d6f5b55c0401438f8b27c680810ea63a2eaa0ae5c4e7285606be4409741677c",
+    "image_sha256": "1d6f5b55c0401438f8b27c680810ea63a2eaa0ae5c4e7285606be4409741677c",
+    "path": "vendor/psr/event-dispatcher/src/ListenerProviderInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eafe42b0fa6f2704d8c034bf447451927652e6908a5349d6da9e2f3c3982c91f",
+    "image_sha256": "eafe42b0fa6f2704d8c034bf447451927652e6908a5349d6da9e2f3c3982c91f",
+    "path": "vendor/psr/event-dispatcher/src/StoppableEventInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6b23804ba8bb7226ab80b5a68dd0b3d1e9291f4b999385c44f60c40c6585628f",
+    "image_sha256": "6b23804ba8bb7226ab80b5a68dd0b3d1e9291f4b999385c44f60c40c6585628f",
+    "path": "vendor/psr/http-client/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "ea5ec78820494a5256b0ccbecef9212bc7b93b797273ab08cc2eaa34e0ab3e50",
+    "image_sha256": "ea5ec78820494a5256b0ccbecef9212bc7b93b797273ab08cc2eaa34e0ab3e50",
+    "path": "vendor/psr/http-client/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2864b8d922627a18701f9f2730d1506a81ef28544d630cda0f682a94440c2b2d",
+    "image_sha256": "2864b8d922627a18701f9f2730d1506a81ef28544d630cda0f682a94440c2b2d",
+    "path": "vendor/psr/http-client/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0ac2435b7bf0fd6ded53a95d2a8914d8a326f1902b512314391226ee52911af5",
+    "image_sha256": "0ac2435b7bf0fd6ded53a95d2a8914d8a326f1902b512314391226ee52911af5",
+    "path": "vendor/psr/http-client/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2ae6b264ddfc8d48096fe50927634a6b406e1eb26e1d00bd992e9aa36f55410b",
+    "image_sha256": "2ae6b264ddfc8d48096fe50927634a6b406e1eb26e1d00bd992e9aa36f55410b",
+    "path": "vendor/psr/http-client/src/ClientExceptionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "f377b570f3211f8d824c7f1edd5c2288c97b51cc27347b1aa74988b05616e137",
+    "image_sha256": "f377b570f3211f8d824c7f1edd5c2288c97b51cc27347b1aa74988b05616e137",
+    "path": "vendor/psr/http-client/src/ClientInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "93b74d294718e772af07780a6df2bb13671701df8a1d1e752d79cb3decd08f66",
+    "image_sha256": "93b74d294718e772af07780a6df2bb13671701df8a1d1e752d79cb3decd08f66",
+    "path": "vendor/psr/http-client/src/NetworkExceptionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1bcf5fc2b4a6e1a982020caddab497edd889124fd8d17aea1efb1895cb96ee38",
+    "image_sha256": "1bcf5fc2b4a6e1a982020caddab497edd889124fd8d17aea1efb1895cb96ee38",
+    "path": "vendor/psr/http-client/src/RequestExceptionInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d2e70341a9667b93ad542e4842b0b7022d302aa7c2d2a909b156b8f1e3c4cca8",
+    "image_sha256": "d2e70341a9667b93ad542e4842b0b7022d302aa7c2d2a909b156b8f1e3c4cca8",
+    "path": "vendor/psr/http-factory/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "d80b63e2a8c4f80af830e5307683fc73718d15e71db3c5af56e15b56b2a47d63",
+    "image_sha256": "d80b63e2a8c4f80af830e5307683fc73718d15e71db3c5af56e15b56b2a47d63",
+    "path": "vendor/psr/http-factory/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1dedaf2d8613201a978dbcad920bd7a332cd28c95be57c0d75be7a8d6e868362",
+    "image_sha256": "1dedaf2d8613201a978dbcad920bd7a332cd28c95be57c0d75be7a8d6e868362",
+    "path": "vendor/psr/http-factory/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "95bb9e09f52d05bf09630cce49abbfdb2282d396ccc3e16e77e3a9f54cd4071f",
+    "image_sha256": "95bb9e09f52d05bf09630cce49abbfdb2282d396ccc3e16e77e3a9f54cd4071f",
+    "path": "vendor/psr/http-factory/src/RequestFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "fb58f39db8e472bed4109f6392443a10785305ccc0c920d11f98208f91214e02",
+    "image_sha256": "fb58f39db8e472bed4109f6392443a10785305ccc0c920d11f98208f91214e02",
+    "path": "vendor/psr/http-factory/src/ResponseFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8584390af1bc3c624918525e725a7cfa639366c15bb7a3c7c065d04d8a20703b",
+    "image_sha256": "8584390af1bc3c624918525e725a7cfa639366c15bb7a3c7c065d04d8a20703b",
+    "path": "vendor/psr/http-factory/src/ServerRequestFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "25fe9d048ce6718141d21c122ef9b3498be45025300717ccbe912ef5bc0083ec",
+    "image_sha256": "25fe9d048ce6718141d21c122ef9b3498be45025300717ccbe912ef5bc0083ec",
+    "path": "vendor/psr/http-factory/src/StreamFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "712c705ac850b43dbf47458e571c8be314d1d1f01b0e470407ed014b702d9e5b",
+    "image_sha256": "712c705ac850b43dbf47458e571c8be314d1d1f01b0e470407ed014b702d9e5b",
+    "path": "vendor/psr/http-factory/src/UploadedFileFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2600f967cd969706dcdff326d3fe602e812110352c75c6b5e9773601f2d17c7d",
+    "image_sha256": "2600f967cd969706dcdff326d3fe602e812110352c75c6b5e9773601f2d17c7d",
+    "path": "vendor/psr/http-factory/src/UriFactoryInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0e0a6a6166edde635031315c05f880d4e792f2cdd493618f5bac0b09bd9a11a7",
+    "image_sha256": "0e0a6a6166edde635031315c05f880d4e792f2cdd493618f5bac0b09bd9a11a7",
+    "path": "vendor/psr/http-message/CHANGELOG.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8d36e938943b04ef01994bb148793c971685b746d0ced31da03a97594a47ee62",
+    "image_sha256": "8d36e938943b04ef01994bb148793c971685b746d0ced31da03a97594a47ee62",
+    "path": "vendor/psr/http-message/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4cd6339fa85e7a903f2117b081de8446cd45229b9b761539dd8f440ccd2eb288",
+    "image_sha256": "4cd6339fa85e7a903f2117b081de8446cd45229b9b761539dd8f440ccd2eb288",
+    "path": "vendor/psr/http-message/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "96781ea96de30367767e298f5a340a040878144b7540ce490c9089bf7e0b9b37",
+    "image_sha256": "96781ea96de30367767e298f5a340a040878144b7540ce490c9089bf7e0b9b37",
+    "path": "vendor/psr/http-message/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "255d8acfecf55b477403a49775c907b4a9c833237ca9a856b96d8a71b545ea30",
+    "image_sha256": "255d8acfecf55b477403a49775c907b4a9c833237ca9a856b96d8a71b545ea30",
+    "path": "vendor/psr/http-message/docs/PSR7-Interfaces.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "49daf54cea1064dc256357ae684b42bac35ccb6df930a2f4cb3f05fa0226e9a6",
+    "image_sha256": "49daf54cea1064dc256357ae684b42bac35ccb6df930a2f4cb3f05fa0226e9a6",
+    "path": "vendor/psr/http-message/docs/PSR7-Usage.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1ef5798924509ccea3ff3e596af4c5b6b63e121f7d0441503310b29cf837b9df",
+    "image_sha256": "1ef5798924509ccea3ff3e596af4c5b6b63e121f7d0441503310b29cf837b9df",
+    "path": "vendor/psr/http-message/src/MessageInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3d7531e17a3e704d7bed9f0f2bb37ffc7f1842a2cd39f789ce7e7a4023d434f9",
+    "image_sha256": "3d7531e17a3e704d7bed9f0f2bb37ffc7f1842a2cd39f789ce7e7a4023d434f9",
+    "path": "vendor/psr/http-message/src/RequestInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1cc32dded30a668714b17688a2be8a0053effb7fabe7655bd4459ecfbc6eeb44",
+    "image_sha256": "1cc32dded30a668714b17688a2be8a0053effb7fabe7655bd4459ecfbc6eeb44",
+    "path": "vendor/psr/http-message/src/ResponseInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "43c218d6c4426c7f1d354b20736ec77be924b94e7c1b11786057de6c3f3f66e8",
+    "image_sha256": "43c218d6c4426c7f1d354b20736ec77be924b94e7c1b11786057de6c3f3f66e8",
+    "path": "vendor/psr/http-message/src/ServerRequestInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "0a3267552ebbcac5f0cd522dd10d96ad985595fd4f90d8566b449db2e060b385",
+    "image_sha256": "0a3267552ebbcac5f0cd522dd10d96ad985595fd4f90d8566b449db2e060b385",
+    "path": "vendor/psr/http-message/src/StreamInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "2823ae936f8f0030879fe12a507080d4eb91c6a534f57ff38e8f37561d78916c",
+    "image_sha256": "2823ae936f8f0030879fe12a507080d4eb91c6a534f57ff38e8f37561d78916c",
+    "path": "vendor/psr/http-message/src/UploadedFileInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "8d96e63fb984db31eaedd858ae60549dcf6332c939d4cc940ca97f1fe6d91d1e",
+    "image_sha256": "8d96e63fb984db31eaedd858ae60549dcf6332c939d4cc940ca97f1fe6d91d1e",
+    "path": "vendor/psr/http-message/src/UriInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "6e944907067bae93c00a9f2ad51032243820b22df34b77c77690d46cb2e98e24",
+    "image_sha256": "6e944907067bae93c00a9f2ad51032243820b22df34b77c77690d46cb2e98e24",
+    "path": "vendor/psr/log/LICENSE"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "4f2bc231e87cda248b1fa2aef7a930045f3e95f89ee46ff579188d2489372954",
+    "image_sha256": "4f2bc231e87cda248b1fa2aef7a930045f3e95f89ee46ff579188d2489372954",
+    "path": "vendor/psr/log/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "1f8dfc72d50f452d0795681fde72b7c008eedd4fcbca482b70a35401c9fbb661",
+    "image_sha256": "1f8dfc72d50f452d0795681fde72b7c008eedd4fcbca482b70a35401c9fbb661",
+    "path": "vendor/psr/log/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "84c69c6cc60fd805eb525daa79bd04a8d0b73e52776e1a0c2a9e666b37b4512e",
+    "image_sha256": "84c69c6cc60fd805eb525daa79bd04a8d0b73e52776e1a0c2a9e666b37b4512e",
+    "path": "vendor/psr/log/src/AbstractLogger.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "403c6def4d4199a12cb4a54e804c7d29405968871366500f72d6f3ea401bfc64",
+    "image_sha256": "403c6def4d4199a12cb4a54e804c7d29405968871366500f72d6f3ea401bfc64",
+    "path": "vendor/psr/log/src/InvalidArgumentException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9f2520b22945ce1599c4fedba0a4c75985f172ca86cdf386766ebb8b2363768c",
+    "image_sha256": "9f2520b22945ce1599c4fedba0a4c75985f172ca86cdf386766ebb8b2363768c",
+    "path": "vendor/psr/log/src/LogLevel.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "076efac38ab493f4fc3e701cce9a2641135048f2bf0407b322c45712ef73813c",
+    "image_sha256": "076efac38ab493f4fc3e701cce9a2641135048f2bf0407b322c45712ef73813c",
+    "path": "vendor/psr/log/src/LoggerAwareInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "eb114e265de2d1c8c1190b0fa9cb5f8a25e262a46d1d28d1aa02f01aaf025c64",
+    "image_sha256": "eb114e265de2d1c8c1190b0fa9cb5f8a25e262a46d1d28d1aa02f01aaf025c64",
+    "path": "vendor/psr/log/src/LoggerAwareTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "05aecbaded98967719d76a058ea27465ffae03b7800dc36049e1ed23c825e6b3",
+    "image_sha256": "05aecbaded98967719d76a058ea27465ffae03b7800dc36049e1ed23c825e6b3",
+    "path": "vendor/psr/log/src/LoggerInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "c854406af9c4706980e93183b5f37fa9cca523df9bb1019a927f8e4713834172",
+    "image_sha256": "c854406af9c4706980e93183b5f37fa9cca523df9bb1019a927f8e4713834172",
+    "path": "vendor/psr/log/src/LoggerTrait.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "22fbb348f7b25259ca801f595fc9aa22b9f035a44e7899687bd89bf4070d78c8",
+    "image_sha256": "22fbb348f7b25259ca801f595fc9aa22b9f035a44e7899687bd89bf4070d78c8",
+    "path": "vendor/psr/log/src/NullLogger.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "22d780a14a3bb595b6d8156202ae9b15025eee2cfefd8ac37a3dffa2ffc95744",
+    "image_sha256": "22d780a14a3bb595b6d8156202ae9b15025eee2cfefd8ac37a3dffa2ffc95744",
+    "path": "vendor/psr/simple-cache/.editorconfig"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9d7269855b25e36b54461c029260a56c97499a647117ea37f4c5cdfc956a7f8b",
+    "image_sha256": "9d7269855b25e36b54461c029260a56c97499a647117ea37f4c5cdfc956a7f8b",
+    "path": "vendor/psr/simple-cache/LICENSE.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3f6ceb3d1fa73168b7fe2239f303bdd38c190d44e41c12f07fcc4934462c828b",
+    "image_sha256": "3f6ceb3d1fa73168b7fe2239f303bdd38c190d44e41c12f07fcc4934462c828b",
+    "path": "vendor/psr/simple-cache/README.md"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "522318184b43cf837cbfc517a49abbed881d331464946c10a316919f1b66c198",
+    "image_sha256": "522318184b43cf837cbfc517a49abbed881d331464946c10a316919f1b66c198",
+    "path": "vendor/psr/simple-cache/composer.json"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "9b92f4ad92711668a09e4c475f024b23d0d0b8a687908eb59996c61a5ee24e28",
+    "image_sha256": "9b92f4ad92711668a09e4c475f024b23d0d0b8a687908eb59996c61a5ee24e28",
+    "path": "vendor/psr/simple-cache/src/CacheException.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "3210f4d4838fe90b204bdffe60aafe7789dc8684b43d2b0c93ea348ad8af94d5",
+    "image_sha256": "3210f4d4838fe90b204bdffe60aafe7789dc8684b43d2b0c93ea348ad8af94d5",
+    "path": "vendor/psr/simple-cache/src/CacheInterface.php"
+  },
+  {
+    "equal": true,
+    "expected_sha256": "5f45f9c49e02676e2fb03f60386fb292bbf03062890b4bf40c948e90187fcad9",
+    "image_sha256": "5f45f9c49e02676e2fb03f60386fb292bbf03062890b4bf40c948e90187fcad9",
+    "path": "vendor/psr/simple-cache/src/InvalidArgumentException.php"
+  }
+]

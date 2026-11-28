@@ -1,0 +1,602 @@
+[
+  {
+    "path": "app/Models/LegislativeRecord.php",
+    "git_archive_sha256": "54f18955bcb8148b9d0512dca6144631c6cae50c7e8400a089afba27f573adc9",
+    "package_sha256": "54f18955bcb8148b9d0512dca6144631c6cae50c7e8400a089afba27f573adc9",
+    "equal": true
+  },
+  {
+    "path": "app/Models/LegislativeSession.php",
+    "git_archive_sha256": "746d84ab860718036abeb0e0aedbab19a6763759a07603582f747ddc8d79d99e",
+    "package_sha256": "746d84ab860718036abeb0e0aedbab19a6763759a07603582f747ddc8d79d99e",
+    "equal": true
+  },
+  {
+    "path": "app/Models/MemoRecipient.php",
+    "git_archive_sha256": "63174dfad7e6ec6d8909de7c6a98e0539d79d3232752a3d5119b32cfcbd8b6cf",
+    "package_sha256": "63174dfad7e6ec6d8909de7c6a98e0539d79d3232752a3d5119b32cfcbd8b6cf",
+    "equal": true
+  },
+  {
+    "path": "app/Models/Memorandum.php",
+    "git_archive_sha256": "4df5cd172e9b7c174397517ffc595bf77653e505f7da22b6c3bcf2c46493281f",
+    "package_sha256": "4df5cd172e9b7c174397517ffc595bf77653e505f7da22b6c3bcf2c46493281f",
+    "equal": true
+  },
+  {
+    "path": "app/Models/Message.php",
+    "git_archive_sha256": "1841d03f5b0aaf2f0edb0e05713dc3ca872db19d4e9a980b7abfe92dd2ff5971",
+    "package_sha256": "1841d03f5b0aaf2f0edb0e05713dc3ca872db19d4e9a980b7abfe92dd2ff5971",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OffboardingCase.php",
+    "git_archive_sha256": "2bb6fb93424efe5e9dbbc5f1691c0344812f2fc4379d1755bbf123c8a31aa09d",
+    "package_sha256": "2bb6fb93424efe5e9dbbc5f1691c0344812f2fc4379d1755bbf123c8a31aa09d",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OffboardingTask.php",
+    "git_archive_sha256": "0637acbade7815b2ce0865b6b9cc5729df92f5e64c538fbeab89c4701041b199",
+    "package_sha256": "0637acbade7815b2ce0865b6b9cc5729df92f5e64c538fbeab89c4701041b199",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OnboardingCase.php",
+    "git_archive_sha256": "097afe41e9a10f9503bc39f6a66224fafc5f0e5667faab56fc97ccab31303da8",
+    "package_sha256": "097afe41e9a10f9503bc39f6a66224fafc5f0e5667faab56fc97ccab31303da8",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OnboardingTask.php",
+    "git_archive_sha256": "ec1603c013511dc591b9c8bdf765874bb78ee026d6c029b4d7e8a844916d61ad",
+    "package_sha256": "ec1603c013511dc591b9c8bdf765874bb78ee026d6c029b4d7e8a844916d61ad",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OperationalItem.php",
+    "git_archive_sha256": "149e8930641d1c5227e601cee3d1dbe8892ce07045c71e3f8952abde1a6adfd4",
+    "package_sha256": "149e8930641d1c5227e601cee3d1dbe8892ce07045c71e3f8952abde1a6adfd4",
+    "equal": true
+  },
+  {
+    "path": "app/Models/OutboxMessage.php",
+    "git_archive_sha256": "6c062bfafb3589c9894903827af2353cc0122b19dab2791c0165f9c18db6a96e",
+    "package_sha256": "6c062bfafb3589c9894903827af2353cc0122b19dab2791c0165f9c18db6a96e",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PayrollEntry.php",
+    "git_archive_sha256": "5d35c2cad3c5d0b3bdd2b51e6f388cbc63602b4eec17d866844984adc296f749",
+    "package_sha256": "5d35c2cad3c5d0b3bdd2b51e6f388cbc63602b4eec17d866844984adc296f749",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PayrollPeriod.php",
+    "git_archive_sha256": "4b3c81d5dbe5f42e9a7de4710364145c16f420b64a2d92951b48c10cd9d593a0",
+    "package_sha256": "4b3c81d5dbe5f42e9a7de4710364145c16f420b64a2d92951b48c10cd9d593a0",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PerformanceRecord.php",
+    "git_archive_sha256": "f6d63f0004de142e6cd878ccd16b695df9d1e4d5bc3850e1727a5401fa7eae87",
+    "package_sha256": "f6d63f0004de142e6cd878ccd16b695df9d1e4d5bc3850e1727a5401fa7eae87",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanCustodyEvent.php",
+    "git_archive_sha256": "548389db60ad33ca599a24332894fc8e8490141e720fd2ae65c90c565f3933f5",
+    "package_sha256": "548389db60ad33ca599a24332894fc8e8490141e720fd2ae65c90c565f3933f5",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanCustodyGeneration.php",
+    "git_archive_sha256": "4b4898a58076fb64ce62bb1b5843ee912e401de236a2552b3f1cb7702286c235",
+    "package_sha256": "4b4898a58076fb64ce62bb1b5843ee912e401de236a2552b3f1cb7702286c235",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanCustodyScanEvidence.php",
+    "git_archive_sha256": "6c25ee66e7f49c2d50693923d679e35c697e338f9441c3e2879b2e7cfd232327",
+    "package_sha256": "6c25ee66e7f49c2d50693923d679e35c697e338f9441c3e2879b2e7cfd232327",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanDocumentBinding.php",
+    "git_archive_sha256": "8ca1cc03fa52eff49dfaf17340570cec0d059aa4b8fdb8a50c13301ec11dc411",
+    "package_sha256": "8ca1cc03fa52eff49dfaf17340570cec0d059aa4b8fdb8a50c13301ec11dc411",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanEdition.php",
+    "git_archive_sha256": "e4bee35ae0ff2ee6a80b1f07f9bb65b40b9c1d91ed4b4cc6f9ecbfa610ae3fc4",
+    "package_sha256": "e4bee35ae0ff2ee6a80b1f07f9bb65b40b9c1d91ed4b4cc6f9ecbfa610ae3fc4",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanFamily.php",
+    "git_archive_sha256": "f06b991d70ca09a175147431ddcb1effacec2f27094aee53268ef21e888d30d3",
+    "package_sha256": "f06b991d70ca09a175147431ddcb1effacec2f27094aee53268ef21e888d30d3",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanningAttachment.php",
+    "git_archive_sha256": "579957cc74ce6557b0ca683f96e7219f73e75c18a0a0fb620de516b4bdc04f73",
+    "package_sha256": "579957cc74ce6557b0ca683f96e7219f73e75c18a0a0fb620de516b4bdc04f73",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlanningMap.php",
+    "git_archive_sha256": "a86700668df8e43e6bfeba1f118446b2d5dbf574bf3ff3139e915632fe052a59",
+    "package_sha256": "a86700668df8e43e6bfeba1f118446b2d5dbf574bf3ff3139e915632fe052a59",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PlatformNotification.php",
+    "git_archive_sha256": "4111bfe464f07be116caff6670fdffa5e51375acbcfd76f55a1665ead3ffcada",
+    "package_sha256": "4111bfe464f07be116caff6670fdffa5e51375acbcfd76f55a1665ead3ffcada",
+    "equal": true
+  },
+  {
+    "path": "app/Models/PpaRecord.php",
+    "git_archive_sha256": "b7e87ee94c44e7258c2048b0bf3f5aab873a43d77e2122841608eb3396ae2ef5",
+    "package_sha256": "b7e87ee94c44e7258c2048b0bf3f5aab873a43d77e2122841608eb3396ae2ef5",
+    "equal": true
+  },
+  {
+    "path": "app/Models/StaffActivationInvitation.php",
+    "git_archive_sha256": "55ce5123d15fc29a8463fb7e9c0fe952c50c56b6167f026c4bbcb0f48a086431",
+    "package_sha256": "55ce5123d15fc29a8463fb7e9c0fe952c50c56b6167f026c4bbcb0f48a086431",
+    "equal": true
+  },
+  {
+    "path": "app/Models/Task.php",
+    "git_archive_sha256": "ccf349704034d88d5adbcb76d9a63965faafd67e79d6b262a432461c3221e4dd",
+    "package_sha256": "ccf349704034d88d5adbcb76d9a63965faafd67e79d6b262a432461c3221e4dd",
+    "equal": true
+  },
+  {
+    "path": "app/Models/TaskEvent.php",
+    "git_archive_sha256": "aa90828e7d7a2d1703f88b4292a18b0754f4990db3cf72a8765350ca313bf592",
+    "package_sha256": "aa90828e7d7a2d1703f88b4292a18b0754f4990db3cf72a8765350ca313bf592",
+    "equal": true
+  },
+  {
+    "path": "app/Models/TransactionEvent.php",
+    "git_archive_sha256": "6486c6ca13920df58d528840ef61d058c47f2ed0bf2f3dc2f82f90885677f6fb",
+    "package_sha256": "6486c6ca13920df58d528840ef61d058c47f2ed0bf2f3dc2f82f90885677f6fb",
+    "equal": true
+  },
+  {
+    "path": "app/Models/TravelOrder.php",
+    "git_archive_sha256": "a56fde366443f1034ca8217c9322eb125d30144a610c28b35e8084b0ea6ae3e7",
+    "package_sha256": "a56fde366443f1034ca8217c9322eb125d30144a610c28b35e8084b0ea6ae3e7",
+    "equal": true
+  },
+  {
+    "path": "app/Models/TravelOrderEvent.php",
+    "git_archive_sha256": "c7c11f21aeb65b85a36311f6944de7946a4b69db4f696c8761d4131f492e3a99",
+    "package_sha256": "c7c11f21aeb65b85a36311f6944de7946a4b69db4f696c8761d4131f492e3a99",
+    "equal": true
+  },
+  {
+    "path": "app/Models/User.php",
+    "git_archive_sha256": "1548896eef2ad218a570ad9881136c66daf674aca032114c7fd0da75c2540eec",
+    "package_sha256": "1548896eef2ad218a570ad9881136c66daf674aca032114c7fd0da75c2540eec",
+    "equal": true
+  },
+  {
+    "path": "app/Models/WorkflowTransaction.php",
+    "git_archive_sha256": "10444838f6e841b7017cf65f49d48f4f5718ad21de496bf84bbb24a98794af04",
+    "package_sha256": "10444838f6e841b7017cf65f49d48f4f5718ad21de496bf84bbb24a98794af04",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Contracts/CustodySecurityGate.php",
+    "git_archive_sha256": "e3556cf65e93f9112d837cd589ac9a63282b725cf678f9623756b786f65e0ce2",
+    "package_sha256": "e3556cf65e93f9112d837cd589ac9a63282b725cf678f9623756b786f65e0ce2",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Contracts/GenerationIdSource.php",
+    "git_archive_sha256": "5b2f07e6f7120c5ed7e780da2d35993ca90957c08e0ad84d6daa7ae521c404a3",
+    "package_sha256": "5b2f07e6f7120c5ed7e780da2d35993ca90957c08e0ad84d6daa7ae521c404a3",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Contracts/ImmutableObjectStore.php",
+    "git_archive_sha256": "151531f2fb2aacaca6c585bd088321c0877b387bc351ad8f7f292d23e9c63318",
+    "package_sha256": "151531f2fb2aacaca6c585bd088321c0877b387bc351ad8f7f292d23e9c63318",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Contracts/ScannerEvidenceVerifier.php",
+    "git_archive_sha256": "1b7aa91262fbfc413e7d309271e72a0a5541dd901386d3503665dea9769ad57d",
+    "package_sha256": "1b7aa91262fbfc413e7d309271e72a0a5541dd901386d3503665dea9769ad57d",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Data/CustodySecurityContext.php",
+    "git_archive_sha256": "2d3d99e14af3b2c6460115b6c37c629034159bf2f1522425795f05e6abeb7d3a",
+    "package_sha256": "2d3d99e14af3b2c6460115b6c37c629034159bf2f1522425795f05e6abeb7d3a",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Data/ScanEvidence.php",
+    "git_archive_sha256": "6149e91ebec3f9b6b7b4a7e91be8c933f9ffc47affeac55d819c056bcf36eace",
+    "package_sha256": "6149e91ebec3f9b6b7b4a7e91be8c933f9ffc47affeac55d819c056bcf36eace",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Data/StageGeneration.php",
+    "git_archive_sha256": "f9e7f928dfab9b106549cc763d5b8db18e76bfa98fe759a000702828e58c28f6",
+    "package_sha256": "f9e7f928dfab9b106549cc763d5b8db18e76bfa98fe759a000702828e58c28f6",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/DenyAllCustodySecurityGate.php",
+    "git_archive_sha256": "7cce700b750801b13f8cce10f1504c5e41e0fafe0fcec1fda40a4382463fb69b",
+    "package_sha256": "7cce700b750801b13f8cce10f1504c5e41e0fafe0fcec1fda40a4382463fb69b",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/DenyAllScannerEvidenceVerifier.php",
+    "git_archive_sha256": "f49d72a259c13917c093585e28565be314df036b99989e0a5ab4488a500b7d14",
+    "package_sha256": "f49d72a259c13917c093585e28565be314df036b99989e0a5ab4488a500b7d14",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Exceptions/CustodyViolation.php",
+    "git_archive_sha256": "a3bbee761c3f3c1f7bcb6557d5ca628209650d23c24694b025b7247de502179e",
+    "package_sha256": "a3bbee761c3f3c1f7bcb6557d5ca628209650d23c24694b025b7247de502179e",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Exceptions/ObjectCollision.php",
+    "git_archive_sha256": "8c76a102ac6a37382bfde5efa70bc5100783bf0647d4b5b5500a17d0d7d7a7ad",
+    "package_sha256": "8c76a102ac6a37382bfde5efa70bc5100783bf0647d4b5b5500a17d0d7d7a7ad",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/Exceptions/OrphanedCustodyObject.php",
+    "git_archive_sha256": "98af343fe15105fda0524a177361326ae09f03681645c942e90b5150f11e785e",
+    "package_sha256": "98af343fe15105fda0524a177361326ae09f03681645c942e90b5150f11e785e",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/LocalImmutableObjectStore.php",
+    "git_archive_sha256": "fa8eb929f91b35f58d52c1e34c0d325b53ad28cd00e2e94a234efe2b034d9afd",
+    "package_sha256": "fa8eb929f91b35f58d52c1e34c0d325b53ad28cd00e2e94a234efe2b034d9afd",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/PlanCustodyService.php",
+    "git_archive_sha256": "55d9b3ec9dbd1ed31f3c6a97b0c7dfb03b2a1d913b14306f53036bc76bd4c468",
+    "package_sha256": "55d9b3ec9dbd1ed31f3c6a97b0c7dfb03b2a1d913b14306f53036bc76bd4c468",
+    "equal": true
+  },
+  {
+    "path": "app/PlanCustody/RandomGenerationIdSource.php",
+    "git_archive_sha256": "eb9fcd4ff888e40dd58789601ab8122aa0a137a1098d30b054863a606747f3e7",
+    "package_sha256": "eb9fcd4ff888e40dd58789601ab8122aa0a137a1098d30b054863a606747f3e7",
+    "equal": true
+  },
+  {
+    "path": "app/Policies/TransactionPolicy.php",
+    "git_archive_sha256": "b560aad8afa318ebe851721a6dab4e1b82b8cd8f94e44ed880238d6279865d40",
+    "package_sha256": "b560aad8afa318ebe851721a6dab4e1b82b8cd8f94e44ed880238d6279865d40",
+    "equal": true
+  },
+  {
+    "path": "app/Providers/AppServiceProvider.php",
+    "git_archive_sha256": "2c288e65563b2ffae662e8bd6dcebc45b90ef4cd8b4ce8bd9dceb86ba99cfde4",
+    "package_sha256": "2c288e65563b2ffae662e8bd6dcebc45b90ef4cd8b4ce8bd9dceb86ba99cfde4",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AccountRegistryQuery.php",
+    "git_archive_sha256": "13567127e987435b53366ea28a44100e8671dafbc91c907fbfb625dbe1495900",
+    "package_sha256": "13567127e987435b53366ea28a44100e8671dafbc91c907fbfb625dbe1495900",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AccountSessionEligibility.php",
+    "git_archive_sha256": "1893f9a39ba1301006d1e4369896ac77af2692c74a10e1e0ff382dcdb29d3623",
+    "package_sha256": "1893f9a39ba1301006d1e4369896ac77af2692c74a10e1e0ff382dcdb29d3623",
+    "equal": true
+  },
+  {
+    "path": "app/Services/ActivationCredentialBroker.php",
+    "git_archive_sha256": "40712854ed36dbe2ab82976189f0a5807098a7cff1d7f371881d5c05bbc7c1b6",
+    "package_sha256": "40712854ed36dbe2ab82976189f0a5807098a7cff1d7f371881d5c05bbc7c1b6",
+    "equal": true
+  },
+  {
+    "path": "app/Services/ApplicationErrorResponse.php",
+    "git_archive_sha256": "151306e41d7bec6742d8cf58d157f43575ff5610ab89cee4b477218eae324802",
+    "package_sha256": "151306e41d7bec6742d8cf58d157f43575ff5610ab89cee4b477218eae324802",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AssetAccountabilityService.php",
+    "git_archive_sha256": "faecf5d5503bb81f5b88fdd0142389019e1714ed091dbee84b2b0f1d48c63e19",
+    "package_sha256": "faecf5d5503bb81f5b88fdd0142389019e1714ed091dbee84b2b0f1d48c63e19",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AssetLifecycleService.php",
+    "git_archive_sha256": "f7e18e6f97528c0b1c6350de0c3296c30ce07fcf1c75cca01adfd09d8f0a4b51",
+    "package_sha256": "f7e18e6f97528c0b1c6350de0c3296c30ce07fcf1c75cca01adfd09d8f0a4b51",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AuditLogger.php",
+    "git_archive_sha256": "9cf01654b2c536da24cf49f56b24e59ce498afc0eab3491aec3fc86875b84eda",
+    "package_sha256": "9cf01654b2c536da24cf49f56b24e59ce498afc0eab3491aec3fc86875b84eda",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AuthenticationAssurance.php",
+    "git_archive_sha256": "bfbd0c11b382a78af0720cf7baa94e4b1c77cd3d45b5c4c6596a0df3d1e33508",
+    "package_sha256": "bfbd0c11b382a78af0720cf7baa94e4b1c77cd3d45b5c4c6596a0df3d1e33508",
+    "equal": true
+  },
+  {
+    "path": "app/Services/AuthenticationAttemptLimiter.php",
+    "git_archive_sha256": "6229b974c14aee11cf285de809a3523b65d4949f58c9ae8d0843951e13d34d85",
+    "package_sha256": "6229b974c14aee11cf285de809a3523b65d4949f58c9ae8d0843951e13d34d85",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CalendarService.php",
+    "git_archive_sha256": "d48b15334fa011e90fba8a30f875c7eb83621d490a451f86fc0712b6e0e6bc5a",
+    "package_sha256": "d48b15334fa011e90fba8a30f875c7eb83621d490a451f86fc0712b6e0e6bc5a",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CalendarWorkspaceQueryService.php",
+    "git_archive_sha256": "13e3527c524eb4df3186537aa4d6e3644e7892a804803a8a96b746fff1158176",
+    "package_sha256": "13e3527c524eb4df3186537aa4d6e3644e7892a804803a8a96b746fff1158176",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonCoordination/CalendarResponsibilityReader.php",
+    "git_archive_sha256": "dd22e97ada167b1fc5f21b99e696a58c836b53429a0cc737482f80264a30c2c9",
+    "package_sha256": "dd22e97ada167b1fc5f21b99e696a58c836b53429a0cc737482f80264a30c2c9",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonCoordination/CommonCoordinationReader.php",
+    "git_archive_sha256": "1ac4bc541d9e30788c204b269b5a5eb8128d17bdca787bf0dfbdefa62d9d700c",
+    "package_sha256": "1ac4bc541d9e30788c204b269b5a5eb8128d17bdca787bf0dfbdefa62d9d700c",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonCoordination/CoordinationActor.php",
+    "git_archive_sha256": "54d4b9bc9d829d00ec630c636b7faf7e4461caec28a403ce3fb8a2fa4c7f3274",
+    "package_sha256": "54d4b9bc9d829d00ec630c636b7faf7e4461caec28a403ce3fb8a2fa4c7f3274",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonCoordination/NotificationContextReader.php",
+    "git_archive_sha256": "78aa1b9b5b776f3ce1fb61f1c301b487b00e7f4dc97f7b3254f884f9d13a582f",
+    "package_sha256": "78aa1b9b5b776f3ce1fb61f1c301b487b00e7f4dc97f7b3254f884f9d13a582f",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonEvidence/AuthorizedArchiveSql.php",
+    "git_archive_sha256": "1794d70ae7a73dab2ad423405cb9519c5e98d4a4290086dd2f0cc04722b4917d",
+    "package_sha256": "1794d70ae7a73dab2ad423405cb9519c5e98d4a4290086dd2f0cc04722b4917d",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonEvidence/CorrespondenceEvidenceScope.php",
+    "git_archive_sha256": "477f5c32df67cedd47b1ddb7e73d33f5dba7ca468f82f94b2dba44ea8a0534c5",
+    "package_sha256": "477f5c32df67cedd47b1ddb7e73d33f5dba7ca468f82f94b2dba44ea8a0534c5",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonEvidence/DocumentTraceabilityQuery.php",
+    "git_archive_sha256": "082c3ff18f42bd4093651ac1d41a11fe07f0e1708d8814bacdd015098a45ac74",
+    "package_sha256": "082c3ff18f42bd4093651ac1d41a11fe07f0e1708d8814bacdd015098a45ac74",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonEvidence/LegacyEvidenceEligibility.php",
+    "git_archive_sha256": "7920aee2016a47399239c1f82cb3b7f7969630d4b63158bb94c90c6739bde16c",
+    "package_sha256": "7920aee2016a47399239c1f82cb3b7f7969630d4b63158bb94c90c6739bde16c",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/CommonSourceReferencePresenter.php",
+    "git_archive_sha256": "f069d3d6f833f9377770b823dead76f018e018829aff522ae5b27c1cbf14c103",
+    "package_sha256": "f069d3d6f833f9377770b823dead76f018e018829aff522ae5b27c1cbf14c103",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/CommonSourceReferenceResolver.php",
+    "git_archive_sha256": "9f8c9d6768401c8727aca37e6e689c39b3187fa86e9e7d74855e490a1741003a",
+    "package_sha256": "9f8c9d6768401c8727aca37e6e689c39b3187fa86e9e7d74855e490a1741003a",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/ReferenceResolution.php",
+    "git_archive_sha256": "18c7fd24c7907cf273a56e779f8da23d8d51b1af1457a1fbbe04777793ad5f41",
+    "package_sha256": "18c7fd24c7907cf273a56e779f8da23d8d51b1af1457a1fbbe04777793ad5f41",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/ReferenceStatus.php",
+    "git_archive_sha256": "25d8ccf08255dd4f2a90d75d068a79006658a4305d30ee503ac7567068320fbd",
+    "package_sha256": "25d8ccf08255dd4f2a90d75d068a79006658a4305d30ee503ac7567068320fbd",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/SourceKind.php",
+    "git_archive_sha256": "f3e1638ec58a18feca9f7f12735a6f0379331ac66e4eb090d3306b671440fb9c",
+    "package_sha256": "f3e1638ec58a18feca9f7f12735a6f0379331ac66e4eb090d3306b671440fb9c",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonReferences/SourceTarget.php",
+    "git_archive_sha256": "9c0100ba1496193dee653ab42d65ead8394d9e0ab57c53a8c30db701bafb2711",
+    "package_sha256": "9c0100ba1496193dee653ab42d65ead8394d9e0ab57c53a8c30db701bafb2711",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonSearch/AcceptedP0Source.php",
+    "git_archive_sha256": "e1e4e66dc50c6345aa019e70d370274dc64cb2a306e703d1982c26be52444ceb",
+    "package_sha256": "e1e4e66dc50c6345aa019e70d370274dc64cb2a306e703d1982c26be52444ceb",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonSearch/AuthorizedSourceSearch.php",
+    "git_archive_sha256": "3292e13d4636bab8aa63efe6cff09e80a97cc3107bf2542ae44ea377aa81b0fb",
+    "package_sha256": "3292e13d4636bab8aa63efe6cff09e80a97cc3107bf2542ae44ea377aa81b0fb",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonWork/CommonWorkItem.php",
+    "git_archive_sha256": "c28d895156b99ced4e48b7aefd2783bd51b898d605bc343df1b7f0b1fd1f6080",
+    "package_sha256": "c28d895156b99ced4e48b7aefd2783bd51b898d605bc343df1b7f0b1fd1f6080",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonWork/CommonWorkSource.php",
+    "git_archive_sha256": "e89e7593cbaf7233cd9ed5a1451903353dbdf0520a30eb60b9467373fbe273f1",
+    "package_sha256": "e89e7593cbaf7233cd9ed5a1451903353dbdf0520a30eb60b9467373fbe273f1",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CommonWork/UnifiedMyWorkQuery.php",
+    "git_archive_sha256": "aeef17a942e5e0a564499867831df51cbed27f2ac62129eceab84f049665985a",
+    "package_sha256": "aeef17a942e5e0a564499867831df51cbed27f2ac62129eceab84f049665985a",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CoreEvidenceRules.php",
+    "git_archive_sha256": "4cc1bf36820f8c5bd50be09b98b707924da992dc39d05c8cc5ae40c0f761dc74",
+    "package_sha256": "4cc1bf36820f8c5bd50be09b98b707924da992dc39d05c8cc5ae40c0f761dc74",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceAccessDecider.php",
+    "git_archive_sha256": "0308bf2f555e2dab4baedab42ddea7292e021ee25dab4839acdb276347cc7cc5",
+    "package_sha256": "0308bf2f555e2dab4baedab42ddea7292e021ee25dab4839acdb276347cc7cc5",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceDetailPresenter.php",
+    "git_archive_sha256": "e91b00353d3d106c4368ee57d0bcc299491ac3fdb710af07a3f10ae8e863aa5f",
+    "package_sha256": "e91b00353d3d106c4368ee57d0bcc299491ac3fdb710af07a3f10ae8e863aa5f",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceEventRecorder.php",
+    "git_archive_sha256": "7af9a836cdd5f34c47bbcec2f58c8c9c067169c54c29354eb79d2aea817d1cd6",
+    "package_sha256": "7af9a836cdd5f34c47bbcec2f58c8c9c067169c54c29354eb79d2aea817d1cd6",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceEvidenceService.php",
+    "git_archive_sha256": "934506b08c83cb304b7a300bd3d7a3da9dd221a2f0d65babb8ab495fcaefa9c7",
+    "package_sha256": "934506b08c83cb304b7a300bd3d7a3da9dd221a2f0d65babb8ab495fcaefa9c7",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceInboxQuery.php",
+    "git_archive_sha256": "b1ca15f10a4cb26eb3884720e6d395ef21b11bb39e62a107bad51a2fc9fe231b",
+    "package_sha256": "b1ca15f10a4cb26eb3884720e6d395ef21b11bb39e62a107bad51a2fc9fe231b",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceLifecycleService.php",
+    "git_archive_sha256": "fe93ab88ee4214457a86dcdd5f53dceaefdc42b0f37b3025d779d30d0460f65d",
+    "package_sha256": "fe93ab88ee4214457a86dcdd5f53dceaefdc42b0f37b3025d779d30d0460f65d",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceReceiveService.php",
+    "git_archive_sha256": "db108c5e35efa6a46b59436ba3faf25d98b9837b378a06a75ded72cfef5a1db4",
+    "package_sha256": "db108c5e35efa6a46b59436ba3faf25d98b9837b378a06a75ded72cfef5a1db4",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceReferenceNumberService.php",
+    "git_archive_sha256": "a695150cae5c245d6d2d824391bb4605686208758693a397a8790786cb462d09",
+    "package_sha256": "a695150cae5c245d6d2d824391bb4605686208758693a397a8790786cb462d09",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceRoutingService.php",
+    "git_archive_sha256": "0163630ae33db64175d1e5169873021aef54b9df72ccd1228954b9a74b5c00c2",
+    "package_sha256": "0163630ae33db64175d1e5169873021aef54b9df72ccd1228954b9a74b5c00c2",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceTraceQuery.php",
+    "git_archive_sha256": "ad2902cec6bcde81b01eca3bb72db00c7fab1f12719aeb7645d4c28c04af422b",
+    "package_sha256": "ad2902cec6bcde81b01eca3bb72db00c7fab1f12719aeb7645d4c28c04af422b",
+    "equal": true
+  },
+  {
+    "path": "app/Services/CorrespondenceWorkflowStateMapper.php",
+    "git_archive_sha256": "b0fb8559091e385b6b29609406269eccdcfa5a57a1962437c0a28258c913eafc",
+    "package_sha256": "b0fb8559091e385b6b29609406269eccdcfa5a57a1962437c0a28258c913eafc",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/AuthorityFence.php",
+    "git_archive_sha256": "548b1c887f4e312a550b8c0cba62b9745dd83e5571b5a6bf435eaa00c27e8c98",
+    "package_sha256": "548b1c887f4e312a550b8c0cba62b9745dd83e5571b5a6bf435eaa00c27e8c98",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/AuthorityReadClaim.php",
+    "git_archive_sha256": "486450e284c4c12f57c3bea12c065ea4b7c8781b43f2af76f1f6136551da9558",
+    "package_sha256": "486450e284c4c12f57c3bea12c065ea4b7c8781b43f2af76f1f6136551da9558",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/Broker/BrokerRootAttestation.php",
+    "git_archive_sha256": "3157da4886c983c60907a16d5b3e82aae9a8332b8d9d8e9c2c3b8c34d07b4b9e",
+    "package_sha256": "3157da4886c983c60907a16d5b3e82aae9a8332b8d9d8e9c2c3b8c34d07b4b9e",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/Broker/LocalImmutableBrokerEngine.php",
+    "git_archive_sha256": "07cacc2de5c38ea821e54e7deac5342810e1399b9e8fb5aef231b4688c6de82e",
+    "package_sha256": "07cacc2de5c38ea821e54e7deac5342810e1399b9e8fb5aef231b4688c6de82e",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/Broker/ProcessStorageBrokerClient.php",
+    "git_archive_sha256": "2a5cfb8d22c7127465309f2dc1c8c3c927aae273ed814a5fea4004a0c424a46a",
+    "package_sha256": "2a5cfb8d22c7127465309f2dc1c8c3c927aae273ed814a5fea4004a0c424a46a",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/Contracts/StorageBrokerClient.php",
+    "git_archive_sha256": "1196cc79d34a905fd9a670357fc85466936460aa5786d14b75f58fdbcf890b19",
+    "package_sha256": "1196cc79d34a905fd9a670357fc85466936460aa5786d14b75f58fdbcf890b19",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/ExternalWatermarkAuthority.php",
+    "git_archive_sha256": "6033ad72b8f133c3f122d5fc6b716237a84e6c1a2e42d5d30cfd61189b204ab7",
+    "package_sha256": "6033ad72b8f133c3f122d5fc6b716237a84e6c1a2e42d5d30cfd61189b204ab7",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/LegacyCustodyCommandService.php",
+    "git_archive_sha256": "d12eff44e2fcb2d5c869c4b2652c892986ff67fac6620c49d3c0ca3fe00af2fe",
+    "package_sha256": "d12eff44e2fcb2d5c869c4b2652c892986ff67fac6620c49d3c0ca3fe00af2fe",
+    "equal": true
+  },
+  {
+    "path": "app/Services/Custody/LegacyCustodyCompensationService.php",
+    "git_archive_sha256": "77cea609354784e00a9d8794f27b58e514c43918b32e754a220b65d8b04d30b9",
+    "package_sha256": "77cea609354784e00a9d8794f27b58e514c43918b32e754a220b65d8b04d30b9",
+    "equal": true
+  }
+]
