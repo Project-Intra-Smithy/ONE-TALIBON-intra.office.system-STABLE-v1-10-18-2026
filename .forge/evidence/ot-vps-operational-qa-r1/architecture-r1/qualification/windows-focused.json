@@ -1,0 +1,197 @@
+{
+  "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "checks": [
+    {
+      "case": "trusted_builder_source",
+      "pass": true
+    },
+    {
+      "case": "upgrade_nonempty_admin_fixture",
+      "pass": true
+    },
+    {
+      "case": "upgrade_admin_and_employee_present",
+      "pass": true
+    },
+    {
+      "case": "upgrade_exact_54_migration_baseline",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_omitted",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_omitted_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_runtime",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_runtime_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_unclassified",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_unclassified_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_duplicate",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_profile_duplicate_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_public_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_public_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_third_party_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_third_party_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_grant_option_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_grant_option_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_schema_specific_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_schema_specific_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_table_family_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_table_family_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_runtime_owner_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_runtime_owner_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_missing_bootstrap_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_initial_missing_bootstrap_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_late_rollback_diagnostic",
+      "pass": true
+    },
+    {
+      "case": "restrictive_late_rollback_state",
+      "pass": true
+    },
+    {
+      "case": "restrictive_target_shaped_install",
+      "pass": true
+    },
+    {
+      "case": "restrictive_admin_preserved",
+      "pass": true
+    },
+    {
+      "case": "restrictive_runtime_authentication",
+      "pass": true
+    },
+    {
+      "case": "restrictive_runtime_task_positive",
+      "pass": true
+    },
+    {
+      "case": "restrictive_reader_mfa_denied",
+      "pass": true
+    },
+    {
+      "case": "restrictive_owner_row_retained",
+      "pass": true
+    },
+    {
+      "case": "restrictive_no_public_default_execute",
+      "pass": true
+    },
+    {
+      "case": "restrictive_authority_oids_bound",
+      "pass": true
+    },
+    {
+      "case": "restrictive_exact_registered_rerun",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_omitted",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_omitted_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_reduced",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_reduced_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_runtime",
+      "pass": true
+    },
+    {
+      "case": "restrictive_registered_profile_runtime_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_recreated_owner_oid_refused",
+      "pass": true
+    },
+    {
+      "case": "restrictive_recreated_owner_oid_unchanged",
+      "pass": true
+    },
+    {
+      "case": "restrictive_unrelated_database_roles_unchanged",
+      "pass": true
+    }
+  ],
+  "package": {
+    "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+    "tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+    "package_manifest_sha256": "25ab30c56419be54c44946f0c60dfaf499caa5a427f8d983a75d7f3499bda95a",
+    "launcher_sha256": "800849047fe4ea4cd5cf26f1308fe7aa42046642dba1ad82d6b081a724e1bef1",
+    "files": 10336
+  },
+  "server_version_num": "160015"
+}
