@@ -1,0 +1,29 @@
+{
+  "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "tree_sha": "737203688062c1cee79630180102432bd3542a81",
+  "image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+  "migrations": 68,
+  "installations_registry_rows": 1,
+  "app_key_preserved": true,
+  "total_users": 21,
+  "active_users": 1,
+  "owner_preserved": true,
+  "nonowner_active_users": 0,
+  "n03_epoch": "1",
+  "php_binary": "/usr/local/bin/php",
+  "retained_op_gate": "CLOSED:2",
+  "retained_op_receipt": "ABORTED",
+  "tx198_status": "for_review",
+  "custody_counts": {
+    "operations": 1,
+    "operation_items": 1,
+    "operation_gates": 1,
+    "generations": 0,
+    "command_results": 0,
+    "terminal_receipts": 1
+  },
+  "https_login_status": 200,
+  "https_unauth_tx_redirect": 302,
+  "health_issues": [],
+  "health_timer": "active"
+}

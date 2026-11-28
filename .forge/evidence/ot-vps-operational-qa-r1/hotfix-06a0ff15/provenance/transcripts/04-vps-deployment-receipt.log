@@ -1,0 +1,31 @@
+<stdin>:83: SyntaxWarning: "\C" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\C"? A raw string is also an option.
+{
+  "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "tree_sha": "737203688062c1cee79630180102432bd3542a81",
+  "deployed_image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+  "previous_image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+  "app_healthy": true,
+  "read_only_root": true,
+  "app_uid": "33:33",
+  "health_issues": [],
+  "served_assets": [
+    {
+      "asset": "assets/app-DOQYCgxX.js",
+      "sha256": "3f97f343854dd4df47e9e2d3ec1c4bb1456d6c6112247dcef8d473abc058074b",
+      "served_same_bytes": true
+    },
+    {
+      "asset": "assets/app-D0WB-8ci.css",
+      "sha256": "b486fb04d3fe313c7c7f168c341dee19fe3d6edd90082d10d1b5afb333244bdf",
+      "served_same_bytes": true
+    }
+  ],
+  "live_broker_attestation": {
+    "cli_pid": 53,
+    "broker_pid": 59,
+    "separate_pid": true,
+    "backend_kind": "local_broker_v1",
+    "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41"
+  },
+  "epoch_containment_still_active": true
+}

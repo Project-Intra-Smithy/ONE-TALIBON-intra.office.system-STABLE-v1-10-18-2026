@@ -1,0 +1,20 @@
+Created At: 2026-11-29T02:26:00+08:00
+Completed At: 2026-11-29T02:26:15+08:00
+Created At: 2026-11-29T02:26:00+08:00
+Completed At: 2026-11-29T02:26:15+08:00
+Command exited with code 0.
+
+Command output:
+{
+  "namespaces": "[{\"namespace_id\" : \"67932bb3-377e-4440-86e0-a48145c53c41\", \"backend_kind\" : \"local_broker_v1\", \"created_at\" : \"2026-11-28T15:43:06.942708+00:00\"}]",
+  "watermark_checkpoints_count": 0,
+  "operations_count": 1,
+  "generations_count": 0,
+  "command_results_count": 0,
+  "terminal_receipts": "[{\"operation_id\" : \"a0467675-5676-4f01-a695-22252ee12277\", \"outcome\" : \"ABORTED\", \"fence_no\" : 2}]",
+  "registry_v1_documents_count": 0,
+  "authority_dir_entries": [],
+  "broker_dir_entries": [
+    ".fence-journal"
+  ]
+}

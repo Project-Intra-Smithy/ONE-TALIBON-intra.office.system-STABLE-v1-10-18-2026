@@ -1,0 +1,31 @@
+Created At: 2026-11-29T01:08:54+08:00
+Completed At: 2026-11-29T01:09:05+08:00
+Created At: 2026-11-29T01:08:54+08:00
+Completed At: 2026-11-29T01:09:05+08:00
+Command exited with code 0.
+
+Command output:
+{
+    "operation_id": "a0467675-5676-4f01-a695-22252ee12277",
+    "before_gate": {
+        "operation_id": "a0467675-5676-4f01-a695-22252ee12277",
+        "fence_no": 1,
+        "state": "OPEN",
+        "lock_stub": 0
+    },
+    "before_receipts": 0,
+    "reconcile_status": "ABORTED",
+    "reconcile_receipt_uuid": "698b9df1-0ce9-4381-a0ca-798736a946b5",
+    "reconcile_evidence_ref": "ack:7eea1b31-e87d-4271-99e8-3af7a06c7a0d",
+    "reconcile_close_ack_fence": 2,
+    "idempotent_replay_same_receipt": false,
+    "after_gate": {
+        "operation_id": "a0467675-5676-4f01-a695-22252ee12277",
+        "fence_no": 2,
+        "state": "CLOSED",
+        "lock_stub": 0
+    },
+    "after_receipts_count": 1,
+    "after_receipt_outcome": "ABORTED",
+    "tx_198_status": "for_review"
+}

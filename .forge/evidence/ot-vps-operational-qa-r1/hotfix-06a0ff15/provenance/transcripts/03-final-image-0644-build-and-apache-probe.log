@@ -1,0 +1,72 @@
+Created At: 2026-11-29T01:07:24+08:00
+Completed At: 2026-11-29T01:07:39+08:00
+Created At: 2026-11-29T01:07:24+08:00
+Completed At: 2026-11-29T01:07:39+08:00
+Command exited with code 0.
+
+Command output:
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 ...
+
+#6 [pg_transport 1/1] FROM docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9
+#6 resolve docker.io/library/postgres@sha256:5264710be20f409750ac6dc4e5706dcef929c87e241605463f0f9aefa932a8d9 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/9] FROM docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb
+#7 resolve docker.io/library/php@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 765.14kB 0.4s done
+#5 DONE 0.4s
+
+#8 [stage-1 2/9] RUN apt-get update     && apt-get install -y --no-install-recommends libicu-dev libpq-dev libzip-dev python3-minimal     && docker-php-ext-install -j2 bcmath intl opcache pdo_pgsql zip     && a2enmod rewrite headers expires     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf     && printf 'ServerName localhost\n<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n' > /etc/apache2/conf-enabled/one-talibon.conf     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [stage-1 4/9] RUN ldconfig
+#9 CACHED
+
+#10 [stage-1 6/9] WORKDIR /va
+<truncated 274 bytes>
+ge-1 7/9] COPY package/ ./
+#13 CACHED
+
+#14 [stage-1 8/9] RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs     && chmod -R a+rX /var/www/html     && chmod a+x bin/legacy-custody-broker     && chown -R 33:33 storage bootstrap/cache     && chmod -R u+rwX,go-rwx storage bootstrap/cache
+#14 CACHED
+
+#15 [stage-1 9/9] COPY runtime.ini /usr/local/etc/php/conf.d/one-talibon-runtime.ini
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:08b3f0c70fd6f62f99a42f0c11cb9755d2385bd87f01897d26c5cd7264a14283 0.0s done
+#16 exporting config sha256:568e1268d00ae73a0171aac5e9a325c8e28598af35051968e0611b82302fa99f 0.0s done
+#16 exporting attestation manifest sha256:8a14c851ee6020288a776f253ba38a38c0c239ad6517626439f6cdcd0ccdb76a 0.0s done
+#16 exporting manifest list sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e 0.0s done
+#16 naming to docker.io/library/one-talibon-runtime:06a0ff154a16 done
+#16 unpacking to docker.io/library/one-talibon-runtime:06a0ff154a16 0.0s done
+#16 DONE 0.2s
+BUILT_IMAGE=sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e
+{"source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2", "tree_sha": "737203688062c1cee79630180102432bd3542a81", "package_manifest_sha256": "0d89e4ae421c4a9d38ba36e01f04c5113cf47e9bf4ba2f9281a1a17d871749fd", "launcher_sha256": "800849047fe4ea4cd5cf26f1308fe7aa42046642dba1ad82d6b081a724e1bef1", "files": 7989}
+2db184c50f10e4c30095f886bd47517dcf4202346c4f5b21929b1611c85e8abb  /usr/local/bin/php
+9bee109da0dce17a7c9eeaca9f420cc6770a9fe143b9382d73bd22fe59b21a5f  /usr/bin/python3.11
+d57572ae7c46ca1d5684780ce4c9f11cef9c4e0b5931bd2087576c07415cf96d  /usr/local/etc/php/conf.d/one-talibon-runtime.ini
+9d4cc38691c249a7a32017a03bfafeee93b3a67759df8a7e55c09470085302b1  /usr/local/lib/libpq.so.5
+=== BUILT IMAGE REAL APACHE PROBE ===
+{"sapi":"apache2handler","php_binary":"","apache_pid":20,"broker_pid":27,"separate_pid":true,"backend_kind":"local_broker_v1","ok":true}

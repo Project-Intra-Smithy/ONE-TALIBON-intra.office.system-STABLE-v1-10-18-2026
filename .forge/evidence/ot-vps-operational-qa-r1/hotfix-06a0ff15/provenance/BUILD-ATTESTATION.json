@@ -1,0 +1,157 @@
+{
+  "build_image_pins": [
+    "composer@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365",
+    "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "sha256:c3b1a3ea74f104ee7cb83d287fbf82773898fa0b65ed4946a92dd72ca3b9b062"
+  ],
+  "classification": "Executor attestation assembled from retained contemporaneous transcripts, immutable replacement package/image bytes, and fresh read-only checks; not a CI signature or independent acceptance",
+  "contemporaneous_transcript_files": {
+    "01-apache-repro-and-fix-probe.log": {
+      "sha256": "38c5e2a0c8fe425ebe975ebc280b36e2317fad12202277c018471761a8fe94be",
+      "size": 2509
+    },
+    "02-linux-package-and-initial-image-build.log": {
+      "sha256": "5d53f59f08769dae8748e1aa400b24f8e3859c2b943743f9c31e97a1407ba4f5",
+      "size": 18797
+    },
+    "03-final-image-0644-build-and-apache-probe.log": {
+      "sha256": "7f5ae32ac1d30eefe41d8f2e1a9b3d1914b7507870331cf87450271380833201",
+      "size": 4119
+    },
+    "04-vps-deployment-receipt.log": {
+      "sha256": "af1ab9acb2208ebb515bdee1d9539dc2fc793361e70755ed58cd3c1f9a73059f",
+      "size": 1173
+    },
+    "05-work-request-198-reconciliation.log": {
+      "sha256": "89c178cd286813b525ed3def38c0c648b7b80b1ac9a4d9d86ac60f48c45b3442",
+      "size": 983
+    },
+    "06-epoch1-restore-and-auth-check.log": {
+      "sha256": "98dbbf593a9a195fe5e850a5b56fc861d046f8dd0e0ec7ec1f68edb0dc9420de",
+      "size": 251
+    },
+    "07-live-vps-postflight.log": {
+      "sha256": "4cd220fc31b7db2a5697e6a1901f418430ca3340cd84be39e6680d30c105b8db",
+      "size": 841
+    },
+    "08-disposable-real-apache-n03-rehearsal.log": {
+      "sha256": "ecb29ff7470bbb7fdf1de2dde97b9113794b7039b1c96f0d0070021bd1dd23b4",
+      "size": 433
+    },
+    "09-live-watermark-empty-before-precheck.log": {
+      "sha256": "396d5884737b386ecea6c7dcc4cfb93f51cf3173a2943c2f1b07be6a5128a98b",
+      "size": 753
+    },
+    "10-live-watermark-genesis-init.log": {
+      "sha256": "46a700b87a9d148b98f0dc131b91c9d7f22f6f32e0178925186d4288b3504d7e",
+      "size": 608
+    }
+  },
+  "file_count": 7989,
+  "final_pr84_sha": "230e8241576b74e3340c5a155199ba77a4daba61",
+  "final_pr84_tree": "8066a08afaab9a6f562a486d85c89a1acbe793a6",
+  "limitations": [
+    "Replacement image sha256:8fe2f62f... was deployed to srv2146360 prior to external Kirion-Nox review (deviation recorded transparently).",
+    "Live role-based Work Request closure and REGISTRY_V1 egress remain NOT RUN due to preserved 20-inactive-account policy; end-to-end Apache closure/PDF egress/replay/denial was proven in a disposable canonical PG16+Apache rehearsal.",
+    "Final PR84 commit 230e8241... differs from deployed 06a0ff15... solely in 3 CI files outside build-package.py archive scope; runtime projection is identical, while manifest metadata embeds source_sha/tree_sha."
+  ],
+  "locks": {
+    "composer.lock": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+    "package-lock.json": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39"
+  },
+  "manifest_sha256": "0d89e4ae421c4a9d38ba36e01f04c5113cf47e9bf4ba2f9281a1a17d871749fd",
+  "no_dev_installed": true,
+  "pr83_vs_hotfix_summary": {
+    "added": [],
+    "changed_paths": [
+      "app/Services/Custody/Broker/ProcessStorageBrokerClient.php",
+      "config/legacy_custody.php"
+    ],
+    "removed": [],
+    "unchanged_count": 7987
+  },
+  "production_image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+  "retained_files": {
+    "Dockerfile": {
+      "sha256": "62237f7bd545f5ee3f34b8e2c94a79e5c0f9dec48af6ea6229f5e1440cd7c9b0",
+      "size": 1457
+    },
+    "build-image-pins.txt": {
+      "sha256": "68747468c3c1373bdb4102893bb7dc29ef076cc975c8d52d2521143f6542a03a",
+      "size": 230
+    },
+    "composer-installed.json": {
+      "sha256": "7e78c050b79bbb5be449c1072dc9fc769629d2c41e9cde050286e91be271df50",
+      "size": 241822
+    },
+    "composer.lock": {
+      "sha256": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+      "size": 307056
+    },
+    "deployment-hotfix-06a0ff15-receipt.json": {
+      "sha256": "fbff3da1474145440bca144b856249e2fab4d32aff3423aeebbb577bbc10ba70",
+      "size": 1014
+    },
+    "frontend-manifest.json": {
+      "sha256": "d5ea58086953f6e9dee07cafc65fc7dddb1cdd5e7ca48c52278a260394217c0e",
+      "size": 45941
+    },
+    "linux-build-receipt.json": {
+      "sha256": "c2bd01c27b1b8dadcad657ed37b7351a9276c998ffcce93b726820b176fa2a2d",
+      "size": 312
+    },
+    "package-lock.json": {
+      "sha256": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39",
+      "size": 80575
+    },
+    "package-manifest.json": {
+      "sha256": "0d89e4ae421c4a9d38ba36e01f04c5113cf47e9bf4ba2f9281a1a17d871749fd",
+      "size": 1026627
+    },
+    "postflight-hotfix-06a0ff15-receipt.json": {
+      "sha256": "4cd220fc31b7db2a5697e6a1901f418430ca3340cd84be39e6680d30c105b8db",
+      "size": 841
+    },
+    "provision.ini": {
+      "sha256": "b2fa05e186b1eed1ea71918454ddcddecf7d85cf8eb8dd90a691c86f4ccaf16b",
+      "size": 389
+    },
+    "runtime-binary-pins.txt": {
+      "sha256": "07ae6301ea99a07214830cc1d763e3f79951022be75f2cab0fafbf8488671896",
+      "size": 379
+    },
+    "runtime-image-pin.txt": {
+      "sha256": "484b1219f04c1b32e714e69a028b967c1e138a9a403c250697d468544e695ca0",
+      "size": 72
+    },
+    "runtime-os-packages.txt": {
+      "sha256": "30105ef910fb6539dedb61313dbf4ce3b0d67e6de880fde6d811215ac26ec6c7",
+      "size": 5553
+    },
+    "runtime.ini": {
+      "sha256": "d57572ae7c46ca1d5684780ce4c9f11cef9c4e0b5931bd2087576c07415cf96d",
+      "size": 282
+    },
+    "verified-install.py": {
+      "sha256": "800849047fe4ea4cd5cf26f1308fe7aa42046642dba1ad82d6b081a724e1bef1",
+      "size": 16193
+    },
+    "watermark-genesis-receipt.json": {
+      "sha256": "3d4fd517c92f7b704f37daafc347c45f0d6e13d3d46ec2f44609d9baa0ab7045",
+      "size": 407
+    }
+  },
+  "source_readonly_current": {
+    "head": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+    "lock_sha256": {
+      "composer.json": "51541352bd85e92601007aec8762f16efd09f302ee7d2e29031ec78621f33a29",
+      "composer.lock": "69503dcf47d7677176a1a4b11a73e63c8ac5992c545b888859f42cec43079cd4",
+      "package-lock.json": "fce4860ae315c9d5d39967719f01bc3e85c21edd4914e74b4ef19c4c0100ba39",
+      "package.json": "7f86a798ad099dc569aa1ce0dc585b5a55fe9c2cf75c900cc66ef56b3edc1683"
+    },
+    "tracked_status": "",
+    "tree": "737203688062c1cee79630180102432bd3542a81"
+  },
+  "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "tree_sha": "737203688062c1cee79630180102432bd3542a81"
+}

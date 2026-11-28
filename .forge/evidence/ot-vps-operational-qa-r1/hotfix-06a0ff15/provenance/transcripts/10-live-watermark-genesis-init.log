@@ -1,0 +1,20 @@
+Created At: 2026-11-29T02:29:12+08:00
+Completed At: 2026-11-29T02:29:28+08:00
+Created At: 2026-11-29T02:29:12+08:00
+Completed At: 2026-11-29T02:29:28+08:00
+Command exited with code 0.
+
+Command output:
+{
+  "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41",
+  "epoch": 1,
+  "checkpoint_seq": 1,
+  "event_kind": "EPOCH_ADVANCE",
+  "actor_user_id": 1,
+  "state_anchor_digest": "a87554995b02f629e7e9b97c1e7891d5316c9cac6f2e037e2aa33b3a84d6b146",
+  "db_and_external_authority_verified": true,
+  "authority_fence_epoch": 2,
+  "watermark_file_exists": true,
+  "watermark_file_lines": 2,
+  "health_issues": []
+}
