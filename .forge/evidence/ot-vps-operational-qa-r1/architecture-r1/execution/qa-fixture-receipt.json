@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "new_role_accounts": 6,
+    "new_employees_this_script": 119,
+    "employee_registered_in_browser": 1,
+    "synthetic_work_requests": 96,
+    "request_events": 96,
+    "calendar_events": 24
+  },
+  "tasks": "Create via genuine authenticated browser; service requires session actor",
+  "original_15_identities_unchanged": true,
+  "stage": "SEPARATE_ADDITIVE_SYNTHETIC_QA",
+  "original_test_accounts": {
+    "physically_deleted": 0,
+    "newly_suspended_via_authenticated_browser": 3,
+    "previously_deactivated": 11,
+    "total_access_revoked": 14
+  },
+  "authenticated_browser_smoke": "PENDING",
+  "siris_activated": false
+}

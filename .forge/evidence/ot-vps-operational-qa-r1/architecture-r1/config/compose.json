@@ -25,7 +25,7 @@
           "format": "raw"
         }
       ],
-      "image": "sha256:c3b1a3ea74f104ee7cb83d287fbf82773898fa0b65ed4946a92dd72ca3b9b062",
+      "image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -58,16 +58,23 @@
           "read_only": true
         },
         {
-          "type": "volume",
-          "source": "bootstrap_cache",
-          "target": "/var/www/html/bootstrap/cache"
+          "type": "bind",
+          "source": "/var/lib/one-talibon/custody",
+          "target": "/srv/one-talibon-custody"
+        },
+        {
+          "type": "bind",
+          "source": "/opt/devtestportal/infra/apache.conf",
+          "target": "/etc/apache2/conf-enabled/one-talibon.conf",
+          "read_only": true
         }
       ],
       "read_only": true,
       "tmpfs": [
         "/tmp:uid=33,gid=33,mode=1777",
         "/var/run/apache2:uid=33,gid=33,mode=0750",
-        "/var/lock/apache2:uid=33,gid=33,mode=0750"
+        "/var/lock/apache2:uid=33,gid=33,mode=0750",
+        "/var/www/html/bootstrap/cache:uid=33,gid=33,mode=0700"
       ],
       "healthcheck": {
         "test": [
@@ -77,11 +84,12 @@
           "--silent",
           "http://127.0.0.1/up"
         ],
-        "interval": "15s",
+        "interval": "10s",
         "timeout": "5s",
         "retries": 3,
         "start_period": "20s"
-      }
+      },
+      "pull_policy": "never"
     },
     "caddy": {
       "restart": "unless-stopped",

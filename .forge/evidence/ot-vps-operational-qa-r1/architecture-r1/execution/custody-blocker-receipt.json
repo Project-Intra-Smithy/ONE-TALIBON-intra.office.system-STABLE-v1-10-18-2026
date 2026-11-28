@@ -1,0 +1,17 @@
+{
+  "original_close_http_status": 500,
+  "original_exception_class": "ValueError",
+  "original_message": "First element must contain a non-empty program name",
+  "source_path": "app/Services/Custody/Broker/ProcessStorageBrokerClient.php",
+  "source_lines": [
+    151,
+    178
+  ],
+  "original_request_id": "e414ea84-4192-44ff-bd24-72a5517a4ca4",
+  "synthetic_request_id": 198,
+  "containment_http_status": 422,
+  "supported_unconfigured_epoch_guard": true,
+  "business_status_unchanged": "for_review",
+  "ready_for_siris_qa": false,
+  "next_owner": "Engineer KIRCH: authorize a bounded transport/broker executable correction and its exact new release tuple; preserve accepted source and current data pending that decision"
+}

@@ -1,0 +1,56 @@
+{
+  "status": "DEPLOYED_QA_READINESS_HOLD_CUSTODY_APACHE_EXECUTABLE",
+  "source": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "tree": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+  "migration_count": 68,
+  "registry_rows": 1,
+  "managed_runtime_roles_have_no_elevated_role_attributes": true,
+  "owner_active_confirmed_mfa_and_original_links": true,
+  "app_key_preserved": true,
+  "original_other_accounts_active": 0,
+  "original_other_accounts_retained_inactive": 14,
+  "fixture_counts": {
+    "new_role_accounts": 6,
+    "synthetic_employees": 120,
+    "work_requests": 97,
+    "personal_tasks": 7,
+    "plans": 3,
+    "ppas": 12,
+    "maps": 3,
+    "planning_private_files": 3,
+    "calendar_entries": 24,
+    "memoranda": 3
+  },
+  "served_frontend_witness": [
+    {
+      "asset": "assets/app-DOQYCgxX.js",
+      "sha256": "3f97f343854dd4df47e9e2d3ec1c4bb1456d6c6112247dcef8d473abc058074b",
+      "served_same_bytes": true
+    },
+    {
+      "asset": "assets/app-D0WB-8ci.css",
+      "sha256": "b486fb04d3fe313c7c7f168c341dee19fe3d6edd90082d10d1b5afb333244bdf",
+      "served_same_bytes": true
+    }
+  ],
+  "health_issues": [],
+  "health_timer": "active",
+  "app_root_read_only": true,
+  "app_uid": "33:33",
+  "host_baseline_ready": true,
+  "ready_for_siris_qa": false,
+  "municipal_production_ready": false,
+  "siris_activated": false,
+  "custody_close_failed_http": 500,
+  "failed_request_still_for_review": true,
+  "custody_rows_after_failure": {
+    "operations": 1,
+    "operation_items": 1,
+    "operation_gates": 1,
+    "generations": 0,
+    "command_results": 0,
+    "terminal_receipts": 0
+  },
+  "source_or_artifact_changes_to_fix_not_authorized_by_frozen_tuple": true
+}

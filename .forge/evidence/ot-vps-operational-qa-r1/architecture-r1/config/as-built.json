@@ -1,8 +1,10 @@
 {
-  "active_source_release": "bf097d746836ef25a5988bfb081d22bb80122660",
+  "active_source_release": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "release_authority": "exact runtime image and infrastructure compose; historical current symlink is not active authority",
+  "historical_symlink_only": "bf097d746836ef25a5988bfb081d22bb80122660",
   "services": {
     "app": {
-      "image": "sha256:c3b1a3ea74f104ee7cb83d287fbf82773898fa0b65ed4946a92dd72ca3b9b062",
+      "image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
       "user": "33:33",
       "running": true,
       "health": "healthy",
@@ -31,20 +33,26 @@
       "mounts": [
         {
           "type": "bind",
+          "source": "/var/lib/one-talibon/custody",
+          "target": "/srv/one-talibon-custody",
+          "rw": true
+        },
+        {
+          "type": "bind",
           "source": "/opt/devtestportal/infra/postgres-ca.crt",
           "target": "/run/one-talibon/postgres-ca.crt",
+          "rw": false
+        },
+        {
+          "type": "bind",
+          "source": "/opt/devtestportal/infra/apache.conf",
+          "target": "/etc/apache2/conf-enabled/one-talibon.conf",
           "rw": false
         },
         {
           "type": "volume",
           "source": "devtestportal_iam_storage",
           "target": "/var/www/html/storage",
-          "rw": true
-        },
-        {
-          "type": "volume",
-          "source": "devtestportal_bootstrap_cache",
-          "target": "/var/www/html/bootstrap/cache",
           "rw": true
         }
       ]
@@ -182,7 +190,8 @@
   },
   "config_sha256": {
     "health.timer": "a244634a00f862b3afe3fa0e3edfd071ce8f08cd9b38445cddc7ca6525719ceb",
-    "compose.json": "2b000e3362b608e833bccb60bc9aea29047d593d276ffe84a90424d0b9aaf15c",
+    "compose.json": "5b16b48d3a2a929c5f10e1d1b8aa73f0d5bd96e2750ad2eebc859fade1d41640",
+    "apache.conf": "772e2aa2d92fba23f23fc19edf9e71b062e61ec5cddc57a91c2d5b71bedf1fee",
     "pg_hba.conf": "c9a81e826c156ae476aae1d346de84a2f9a3eccc4f8e4cc7da0911363100e526",
     "health.service": "4a9a41c9ac231f54c810c44fdb63c7f79f6b10d0c1587c627e1617f6702485ea",
     "health.py": "d6d19b3157405f30e03a6b44cd5689c1ef182b7fdc4f1452d918e30bef1722c6",
@@ -214,10 +223,10 @@
         "running": true
       }
     },
-    "disk_free_bytes": 187443720192,
+    "disk_free_bytes": 186817994752,
     "issues": [],
-    "memory_available_kib": 15209400,
-    "time": 1795869829,
+    "memory_available_kib": 15372776,
+    "time": 1795881029,
     "tls_login_http": "200"
   }
 }

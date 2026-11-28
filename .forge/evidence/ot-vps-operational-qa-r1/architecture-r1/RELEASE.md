@@ -1,3 +1,5 @@
+> **Historical predeployment runbook.** The installer/cutover and cleanup below have now executed. Use [actual deployed return and current custody HOLD](DEPLOYED-EXECUTION-R1.md) and current configuration. Do not replay initial54-ledger instructions against the registered68-ledger database. Owner new credentials/MFA remain enrolled and preserved.
+
 # Exact-source release, cleanup and QA runbook
 
 Current application source is still the historical bf097d746836 release. Frozen accepted PR82 d55228cb and its security acceptance are immutable. PR83 is a separately authorized narrow admission successor; it must not be deployed until exact-source applicable checks, independent targeted delta acceptance, final disposition and fresh remaining preflight pass. No main merge is required or authorized by this runbook.

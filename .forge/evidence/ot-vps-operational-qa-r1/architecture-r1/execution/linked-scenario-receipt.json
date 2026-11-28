@@ -1,0 +1,130 @@
+{
+  "plans": [
+    {
+      "code": "SYN-QA-R1-PLAN-01",
+      "id": 1
+    },
+    {
+      "code": "SYN-QA-R1-PLAN-02",
+      "id": 2
+    },
+    {
+      "code": "SYN-QA-R1-PLAN-03",
+      "id": 3
+    }
+  ],
+  "maps": [
+    {
+      "code": "SYN-QA-R1-MAP-01",
+      "id": 1
+    },
+    {
+      "code": "SYN-QA-R1-MAP-02",
+      "id": 2
+    },
+    {
+      "code": "SYN-QA-R1-MAP-03",
+      "id": 3
+    }
+  ],
+  "ppas": [
+    {
+      "code": "SYN-QA-R1-PPA-01-01",
+      "id": 1,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-01-02",
+      "id": 2,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-01-03",
+      "id": 3,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-01-04",
+      "id": 4,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-02-01",
+      "id": 5,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-02-02",
+      "id": 6,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-02-03",
+      "id": 7,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-02-04",
+      "id": 8,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-03-01",
+      "id": 9,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-03-02",
+      "id": 10,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-03-03",
+      "id": 11,
+      "decimal_total": "6000.60"
+    },
+    {
+      "code": "SYN-QA-R1-PPA-03-04",
+      "id": 12,
+      "decimal_total": "6000.60"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "547076f4-1590-4a8f-b26e-098e01d724bb",
+      "sha256": "0f43f0ae05c51d4eec7cf173ae1275afb2a65d9ecd588a0336733abeb848aeb0",
+      "authorized_same_bytes": true
+    },
+    {
+      "id": "3b95e03a-1c56-431b-865a-a5a47415894d",
+      "sha256": "deafb392ff7e3d07adbd35db9ffa11e4d6d333d5dd0268fbe554759e4a50133d",
+      "authorized_same_bytes": true
+    },
+    {
+      "id": "eab007c2-56af-4dcc-9231-1ae434032179",
+      "sha256": "8e2d3685e46916a4c790b2dd938d321c51421eab8dc1ee5069e28428c9c875ae",
+      "authorized_same_bytes": true
+    }
+  ],
+  "memos": [
+    {
+      "id": 2,
+      "number": "SYN-QA-R1-MEMO-01",
+      "synthetic_recipients_only": true
+    },
+    {
+      "id": 3,
+      "number": "SYN-QA-R1-MEMO-02",
+      "synthetic_recipients_only": true
+    },
+    {
+      "id": 4,
+      "number": "SYN-QA-R1-MEMO-03",
+      "synthetic_recipients_only": true
+    }
+  ],
+  "cross_office_planning_read_per_accepted_7203434407": true,
+  "planning_files_require_authenticated_eligible_session": true,
+  "employee_plan_write_denied": true,
+  "status": "LINKED_SCENARIOS_PASS"
+}

@@ -1,0 +1,110 @@
+{
+  "actual_tls_verified": true,
+  "session_csrf": true,
+  "transport": "real HTTPS HTTP session requests; not browser automation",
+  "roles": [
+    {
+      "role": "employee",
+      "password_login": "PASS",
+      "mfa": "NOT_REQUIRED_BY_APPLICATION_POLICY",
+      "pre_mfa_dashboard_denied": false,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    },
+    {
+      "role": "department_head",
+      "password_login": "PASS",
+      "mfa": "PASS",
+      "pre_mfa_dashboard_denied": true,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    },
+    {
+      "role": "department_staff",
+      "password_login": "PASS",
+      "mfa": "PASS",
+      "pre_mfa_dashboard_denied": true,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    },
+    {
+      "role": "hr_officer",
+      "password_login": "PASS",
+      "mfa": "PASS",
+      "pre_mfa_dashboard_denied": true,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    },
+    {
+      "role": "legislative_staff",
+      "password_login": "PASS",
+      "mfa": "PASS",
+      "pre_mfa_dashboard_denied": true,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    },
+    {
+      "role": "mayor_staff",
+      "password_login": "PASS",
+      "mfa": "PASS",
+      "pre_mfa_dashboard_denied": true,
+      "authorized_pages": {
+        "/dashboard": 200,
+        "/employees": 200,
+        "/transactions": 200,
+        "/calendar": 200,
+        "/my-tasks": 200
+      },
+      "admin_denied": 403,
+      "authenticated_task_create_start": "PASS",
+      "logout": "PASS"
+    }
+  ],
+  "local_interactive_chrome": {
+    "administrator": "preserved MFA-assured session; supported test-account suspensions and additive employee registration",
+    "employee": "fresh login, scoped workload, personal Task create/start/complete, admin access denied, logout",
+    "department_head": "fresh login, mandatory MFA challenge, direct dashboard blocked before MFA, valid TOTP accepted, scoped request reviewed with append-only event, logout"
+  },
+  "no_forged_sessions": true,
+  "siris_activated": false
+}

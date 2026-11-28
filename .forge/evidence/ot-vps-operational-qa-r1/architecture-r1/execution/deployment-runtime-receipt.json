@@ -1,0 +1,45 @@
+{
+  "status": "ACCEPTED_RUNTIME_DEPLOYED",
+  "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+  "package_sha256": "a51604a649bc87dabb38279037e225965cc5bd6e828eecc4fc196646f5c196ea",
+  "runtime_checks": {
+    "pgsql": {
+      "role": "kirion_g1b_app",
+      "ssl": true
+    },
+    "n03_stage": {
+      "role": "n03_stage",
+      "ssl": true
+    },
+    "n03_command": {
+      "role": "n03_command",
+      "ssl": true
+    },
+    "n03_reconcile": {
+      "role": "n03_reconcile",
+      "ssl": true
+    },
+    "n03_reader": {
+      "role": "n03_reader",
+      "ssl": true
+    },
+    "admin": {
+      "active": true,
+      "mfa_confirmed": true,
+      "links_preserved": true
+    },
+    "uid": 33,
+    "debug": false,
+    "secure_cookie": true,
+    "mail": "log",
+    "queue": "sync",
+    "manifest_sha256": "d5ea58086953f6e9dee07cafc65fc7dddb1cdd5e7ca48c52278a260394217c0e"
+  },
+  "https_login": 200,
+  "health_timer_active": true,
+  "apache_fallback_resource_configured_outside_frozen_source": true,
+  "legacy_release_symlink_is_historical_only": true,
+  "infrastructure_compose_is_active_release_authority": true
+}

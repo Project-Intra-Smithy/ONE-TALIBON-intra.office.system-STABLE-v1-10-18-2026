@@ -1,0 +1,16 @@
+{
+  "status": "DATABASE_INSTALLED_MAINTENANCE_HELD",
+  "source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "package_sha256": "a51604a649bc87dabb38279037e225965cc5bd6e828eecc4fc196646f5c196ea",
+  "runtime_image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+  "migration_count": 68,
+  "authenticated_installer_initial_and_registered_rerun": "PASS",
+  "complete_security_contract_and_retired_role_postconditions": "PASS",
+  "all_existing_users_passwords_mfa_employee_office_rows_preserved": true,
+  "app_key_preserved": true,
+  "registry_receipt_retained_privately": true,
+  "traffic_maintenance_http": 503,
+  "old_application_stopped": true,
+  "next": "Configure least-privilege accepted runtime and broker before traffic"
+}

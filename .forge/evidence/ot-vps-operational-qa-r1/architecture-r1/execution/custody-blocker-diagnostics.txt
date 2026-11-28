@@ -1,0 +1,8 @@
+{"runtime_error_summary": " First element must contain a non-empty program name"}
+{"runtime_error_summary": " Application request failed."}
+{"broker_stack": "[2026-11-28 23:45:10] staging.ERROR: First element must contain a non-empty program name {\"userId\":23,\"exception\":\"[object] (ValueError(code: 0): First element must contain a non-empty program name at /var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php:178)"}
+{"broker_stack": "#0 /var/www/html/app/Services/Custody/Broker/ProcessStorageBrokerClient.php(178): proc_open(Array, Array, NULL, NULL, Array)"}
+{"request_error": {"request_id": "e414ea84-4192-44ff-bd24-72a5517a4ca4", "status": 500, "route": "transactions.transition", "exception_class": "ValueError"}}
+/usr/local/bin/php
+/usr/local/bin/php-config
+/usr/local/bin/phpize

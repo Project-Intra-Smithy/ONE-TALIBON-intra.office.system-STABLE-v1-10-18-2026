@@ -1,4 +1,6 @@
-# ONE TALIBON VPS architecture — implemented baseline
+# ONE TALIBON VPS architecture — deployed, QA readiness held
+
+**Current actual deployment:** [execution return and exact blocker](DEPLOYED-EXECUTION-R1.md). Accepted PR83 source51b9b948/image66cc86a9 is deployed,68 migrations registered; cleanup and substantial fixtures executed. Host baseline healthy; N03 close under Apache fails and is contained. READY_FOR_SIRIS_QA=false. The narrative below records the earlier infrastructure checkpoint; its predeployment claims are historical and superseded by that return.
 
 Engineer KIRCH accountable; Codex sole executor. Authority [7238940453](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7238940453), paired6f30f2b0/7238945386; compatibility fallback7238915276 and paired START7239081344/f74f790d/7239089932. OperationForge0e8765de and Ponytail full. This is the existing srv2146360 only, not a new deployed environment or municipal release.
 
