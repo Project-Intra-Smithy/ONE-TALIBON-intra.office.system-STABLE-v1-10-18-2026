@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## 29 November 2026 — account cleanup before map discovery
+
+[OT-VPS-ACCOUNT-MAP-R2 START and next action](OT-VPS-ACCOUNT-MAP-R2.md), paired issue START7242019755. Codex first removes non-owner access through supported lifecycle, then investigates Leaflet and Talibon web/Drive sources. No new QA users or loss of protected history; original owner preserved.
+
 ## 27 November 2026 — Financial corrective qualification checkpoint
 
 Engineer-directed Maintainer6086736521 correction is implemented in draft PR78 exact ad1d6d60e31e06a49c7eb15fdfbc192dc776179d. Frozen PR77 c979de73 and all accepted candidates remain unchanged. Omitted initial appropriation requires all components known; unknowns/explicit zeroes/existing totals preserved. Hosted14/14 PASS, full914/12,836, Planning45/777; clean local96routes/79interactions PASS. [Complete exact-source evidence](../evidence/ot-functional-completion/ad1d6d60/README.md). Targeted independent Nox disposition pending: actual in-chat browser unavailable. Maintainer final technical disposition, Siris QA and release held. No main merge, production mutation, deployment, general audit or closure.
