@@ -1,5 +1,9 @@
 # OT-VPS-ACCOUNT-MAP-R2 — account cleanup before map discovery
 
+## Owner takeover checkpoint — 29 November2026 PHT
+
+[Detailed issued handoff7242240016](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7242240016) and [complete local/VPS custody, execution history and next actions](../evidence/ot-vps-operational-qa-r1/architecture-r1/TAKEOVER-CHECKPOINT-20261129.md). Owner explicitly requested independent takeover; Codex stopped mutations. Fresh read-only accounts21/active1 original Kirjane/20inactive (9suspended,11deactivated), physical0. Six QA accounts now all suspended; last directly observed Codex UI submission was HR, subsequent three observed only as current server state, authorship not invented. Owner confirmed MFA/employee-office intact. App/image66cc86a9 and PG healthy, Caddy running/health timer active; mainf5a74a7b unchanged. No Leaflet diagnosis, web/Drive search or real data import started. Broker Apache defect still epoch0-contained; bounded hotfix and conditional normal protected main promotion already authorized7241914814/a1103edc, not implemented. All detailed local/remote paths, preservation obligations, retained reservation and runbooks in handoff. Mission remains OPEN; no ready/acceptance/close or further autonomous mutation claimed after owner takeover.
+
 [Issued START7242019755](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7242019755), direct Engineer KIRCH chat authority,29 November2026 PHT. Codex sole executor, OperationForge0e8765de/Ponytail full.
 
 Remove14 inactive original test accounts and6 active synthetic QA accounts except original Kirjane, using supported lifecycle and preserving FK/audit/history. Fresh target21 accounts/7active; owner privately verified id1/employee1/office2/confirmed MFA. Exact PR83 source51b9b948/image66cc86a9 remains deployed. No new QA users, owner reset, APP_KEY/storage change, reset/cascade or audit destruction.
