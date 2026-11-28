@@ -5,7 +5,9 @@ name: Functional completion - Protected PG16
 
 on:
   push:
-    branches: [candidate/ot-functional-completion-r1, candidate/ot-persistent-deployment-r1, candidate/ot-persistent-deployment-r2, candidate/ot-persistent-deployment-r3]
+    branches: [candidate/ot-functional-completion-r1, candidate/ot-persistent-deployment-r1, candidate/ot-persistent-deployment-r2, candidate/ot-persistent-deployment-r3, hotfix/ot-vps-custody-apache-01]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

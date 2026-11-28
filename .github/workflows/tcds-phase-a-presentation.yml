@@ -1,7 +1,9 @@
 name: TCDS Phase A presentation evidence
 on:
   push:
-    branches: [candidate/antigravity-tcds-full-presentation-r1]
+    branches: [candidate/antigravity-tcds-full-presentation-r1, hotfix/ot-vps-custody-apache-01]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

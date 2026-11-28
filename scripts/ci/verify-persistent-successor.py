@@ -4,10 +4,32 @@ import re
 import subprocess
 
 BASE = 'ad1d6d60e31e06a49c7eb15fdfbc192dc776179d'
+PR83 = '51b9b948c8d0df6ab24513bdc80883de673f1199'
+HOTFIX = '06a0ff154a163a8a8b9c91bc3d52171df92595d2'
 
 
 def git(*args):
     return subprocess.check_output(['git', *args])
+
+
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> CI-only successor
+for ancestor in (BASE, PR83, HOTFIX):
+    subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
+
+hotfix_paths = {
+    'app/Services/Custody/Broker/ProcessStorageBrokerClient.php',
+    'config/legacy_custody.php',
+    'tests/Feature/LegacyCustodyK3BrokerIsolationTest.php',
+}
+assert set(git('diff', '--name-only', PR83, HOTFIX).decode().splitlines()) == hotfix_paths
+
+ci_successor_paths = {
+    'scripts/ci/verify-persistent-successor.py',
+    '.github/workflows/functional-completion-pg16.yml',
+    '.github/workflows/tcds-phase-a-presentation.yml',
+}
+post_hotfix_changed = set(git('diff', '--name-only', HOTFIX, 'HEAD').decode().splitlines())
+assert post_hotfix_changed <= ci_successor_paths, post_hotfix_changed - ci_successor_paths
 
 
 allowed = {
@@ -64,6 +86,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
+allowed.update(hotfix_paths | ci_successor_paths)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json','composer.lock','package.json','package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
