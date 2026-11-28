@@ -20,5 +20,13 @@
     "verification_session_logged_out": true,
     "tls_certificate_verified": true,
     "mfa_enrollment_completed": false
+  },
+  "owner_confirmation": {
+    "owner_browser_dashboard_observed": true,
+    "server_mfa_confirmed": true,
+    "encrypted_mfa_and_recovery_state_present": true,
+    "same_active_administrator_and_employee_office_links": true,
+    "new_credentials_are_preservation_baseline": true,
+    "proof": "Owner private dashboard screenshot plus read-only server booleans; no private image or values published"
   }
 }
