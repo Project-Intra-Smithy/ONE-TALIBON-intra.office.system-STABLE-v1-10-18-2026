@@ -1,0 +1,24 @@
+{
+  "authority_issue_comment": 7240153070,
+  "executed_issue_comment": 7240211524,
+  "owner_authorized_override": "password_and_mfa_only",
+  "mutation": {
+    "password_changed_verified": true,
+    "mfa_enrollment_reset": true,
+    "old_recovery_codes_invalidated": true,
+    "session_epoch_advanced": true,
+    "remember_token_revoked": true,
+    "same_account_role_links_key_preserved": true,
+    "other_users_employees_offices_unchanged": true,
+    "fresh_mfa_enrollment_required": true,
+    "operator_audit_recorded": true
+  },
+  "https": {
+    "actual_https_new_password_accepted": true,
+    "fresh_mfa_enrollment_required": true,
+    "dashboard_blocked_until_enrollment": true,
+    "verification_session_logged_out": true,
+    "tls_certificate_verified": true,
+    "mfa_enrollment_completed": false
+  }
+}
