@@ -1,0 +1,109 @@
+{
+  "pr83_source_sha": "51b9b948c8d0df6ab24513bdc80883de673f1199",
+  "pr83_tree_sha": "8c1947a05665e14fcaa774ac8b7a391ea0b7c21d",
+  "pr83_file_count": 7989,
+  "hotfix_source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+  "hotfix_tree_sha": "737203688062c1cee79630180102432bd3542a81",
+  "hotfix_file_count": 7989,
+  "added_files": [],
+  "removed_files": [],
+  "changed_files": [
+    {
+      "path": "app/Services/Custody/Broker/ProcessStorageBrokerClient.php",
+      "pr83_sha256": "2a5cfb8d22c7127465309f2dc1c8c3c927aae273ed814a5fea4004a0c424a46a",
+      "hotfix_sha256": "a3a785b048e2391c8dae3204c8c61cec91f2803da01bda90b631a414c1317f0e"
+    },
+    {
+      "path": "config/legacy_custody.php",
+      "pr83_sha256": "7b7b50a804486218ac342c0ebf6d2c799fc71f37a73742ea23779d04ff817acd",
+      "hotfix_sha256": "7935135ce6de2f553530668259802fb6b93ed45cbf728a44d9d15d89c94e8ea6"
+    }
+  ],
+  "unchanged_files_count": 7987,
+  "linux_build_receipt": {
+    "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+    "tree_sha": "737203688062c1cee79630180102432bd3542a81",
+    "package_manifest_sha256": "0d89e4ae421c4a9d38ba36e01f04c5113cf47e9bf4ba2f9281a1a17d871749fd",
+    "launcher_sha256": "800849047fe4ea4cd5cf26f1308fe7aa42046642dba1ad82d6b081a724e1bef1",
+    "files": 7989
+  },
+  "runtime_image_pin": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+  "runtime_binary_pins": [
+    "2db184c50f10e4c30095f886bd47517dcf4202346c4f5b21929b1611c85e8abb  /usr/local/bin/php",
+    "9bee109da0dce17a7c9eeaca9f420cc6770a9fe143b9382d73bd22fe59b21a5f  /usr/bin/python3.11",
+    "d57572ae7c46ca1d5684780ce4c9f11cef9c4e0b5931bd2087576c07415cf96d  /usr/local/etc/php/conf.d/one-talibon-runtime.ini",
+    "9d4cc38691c249a7a32017a03bfafeee93b3a67759df8a7e55c09470085302b1  /usr/local/lib/libpq.so.5"
+  ],
+  "deployment_receipt": {
+    "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+    "tree_sha": "737203688062c1cee79630180102432bd3542a81",
+    "deployed_image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+    "previous_image": "sha256:66cc86a9c2590d7a1ae93d93a0e91df5f7963186bedbc1bc3a129c078e7b1c40",
+    "app_healthy": true,
+    "read_only_root": true,
+    "app_uid": "33:33",
+    "health_issues": [],
+    "served_assets": [
+      {
+        "asset": "assets/app-DOQYCgxX.js",
+        "sha256": "3f97f343854dd4df47e9e2d3ec1c4bb1456d6c6112247dcef8d473abc058074b",
+        "served_same_bytes": true
+      },
+      {
+        "asset": "assets/app-D0WB-8ci.css",
+        "sha256": "b486fb04d3fe313c7c7f168c341dee19fe3d6edd90082d10d1b5afb333244bdf",
+        "served_same_bytes": true
+      }
+    ],
+    "live_broker_attestation": {
+      "cli_pid": 53,
+      "broker_pid": 59,
+      "separate_pid": true,
+      "backend_kind": "local_broker_v1",
+      "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41"
+    },
+    "epoch_containment_still_active": true
+  },
+  "postflight_receipt": {
+    "source_sha": "06a0ff154a163a8a8b9c91bc3d52171df92595d2",
+    "tree_sha": "737203688062c1cee79630180102432bd3542a81",
+    "image": "sha256:8fe2f62f91652dac62b6f3272365db3829340698e8b0d449b0d378cb6e81b14e",
+    "migrations": 68,
+    "installations_registry_rows": 1,
+    "app_key_preserved": true,
+    "total_users": 21,
+    "active_users": 1,
+    "owner_preserved": true,
+    "nonowner_active_users": 0,
+    "n03_epoch": "1",
+    "php_binary": "/usr/local/bin/php",
+    "retained_op_gate": "CLOSED:2",
+    "retained_op_receipt": "ABORTED",
+    "tx198_status": "for_review",
+    "custody_counts": {
+      "operations": 1,
+      "operation_items": 1,
+      "operation_gates": 1,
+      "generations": 0,
+      "command_results": 0,
+      "terminal_receipts": 1
+    },
+    "https_login_status": 200,
+    "https_unauth_tx_redirect": 302,
+    "health_issues": [],
+    "health_timer": "active"
+  },
+  "watermark_genesis_receipt": {
+    "namespace_id": "67932bb3-377e-4440-86e0-a48145c53c41",
+    "epoch": 1,
+    "checkpoint_seq": 1,
+    "event_kind": "EPOCH_ADVANCE",
+    "actor_user_id": 1,
+    "state_anchor_digest": "a87554995b02f629e7e9b97c1e7891d5316c9cac6f2e037e2aa33b3a84d6b146",
+    "db_and_external_authority_verified": true,
+    "authority_fence_epoch": 2,
+    "watermark_file_exists": true,
+    "watermark_file_lines": 2,
+    "health_issues": []
+  }
+}
