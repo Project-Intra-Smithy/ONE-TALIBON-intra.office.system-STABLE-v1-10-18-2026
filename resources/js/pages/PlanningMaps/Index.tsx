@@ -386,9 +386,19 @@ export default function PlanningMapsIndex({
                                         </span>
                                     </div>
                                     {referencePlate('inline-')}
-                                    <Button className="mt-3" variant="secondary" onClick={() => setExpandedPlateCode(selectedMap.code)}>
-                                        Open reference plate
-                                    </Button>
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        <Button variant="secondary" onClick={() => setExpandedPlateCode(selectedMap.code)}>
+                                            Open reference plate
+                                        </Button>
+                                        <a
+                                            href="/maps/ppdo-bohol-talibon-base-map.jpg"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-9 items-center rounded-lg border border-slate-600 bg-slate-800 px-3 text-xs font-semibold text-slate-100 transition hover:bg-slate-700"
+                                        >
+                                            Open PPDO-Bohol Base Map (Indicative)
+                                        </a>
+                                    </div>
                                 </div>
 
                                 <p className="mt-3 text-xs leading-5 text-[var(--municipal-text)]">
