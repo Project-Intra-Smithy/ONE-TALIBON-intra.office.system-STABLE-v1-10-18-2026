@@ -190,7 +190,9 @@ export default function InteractiveReferenceMap({
         labelPane.style.zIndex = '250';
         labelPane.style.pointerEvents = 'none';
 
-        map.attributionControl.addAttribution('© OpenStreetMap contributors (ODbL 1.0) · Indicative');
+        map.attributionControl.addAttribution(
+            '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>) · Indicative',
+        );
         basemapLayerRef.current = L.layerGroup().addTo(map);
         basemapLabelsRef.current = L.layerGroup().addTo(map);
         overlaysLayerRef.current = L.layerGroup().addTo(map);

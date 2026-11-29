@@ -37,11 +37,14 @@ test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with 
     assert.doesNotMatch(mapsPage, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.doesNotMatch(referenceMap, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.match(referenceMap, /\/maps\/talibon-basemap\.geojson/);
-    assert.match(referenceMap, /OpenStreetMap contributors \(ODbL 1\.0\)/);
+    assert.match(referenceMap, /https:\/\/www\.openstreetmap\.org\/copyright/);
+    assert.match(referenceMap, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
+    assert.match(referenceMap, /OpenStreetMap contributors/);
 
     const basemap = JSON.parse(read('public/maps/talibon-basemap.geojson'));
     assert.equal(basemap.type, 'FeatureCollection');
-    assert.match(basemap.metadata?.license ?? '', /ODbL/i);
+    assert.match(basemap.metadata?.source ?? '', /https:\/\/www\.openstreetmap\.org\/copyright/);
+    assert.match(basemap.metadata?.license ?? '', /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
     assert.match(basemap.metadata?.disclaimer ?? '', /indicative/i);
     assert.equal(basemap.features.filter((f) => f.properties?.layer === 'talibon_boundary').length, 1);
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'road'));

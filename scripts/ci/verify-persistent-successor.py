@@ -2,18 +2,58 @@
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 BASE = 'ad1d6d60e31e06a49c7eb15fdfbc192dc776179d'
 PR83 = '51b9b948c8d0df6ab24513bdc80883de673f1199'
 HOTFIX = '06a0ff154a163a8a8b9c91bc3d52171df92595d2'
+MAIN_PR84 = 'd6fd1747084e46bdbbf249de7efd770c6a2d5805'
+
+PLANNING_MAPS_PATHS = frozenset({
+    '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
+    'docs/planning/TALIBON-BASEMAP-PROVENANCE.md',
+    'public/maps/talibon-basemap.geojson',
+    'resources/css/base.css',
+    'resources/js/components/maps/InteractiveReferenceMap.tsx',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Frontend/m4-planning-suite-contract.test.mjs',
+})
 
 
 def git(*args):
     return subprocess.check_output(['git', *args])
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> CI-only successor
-for ancestor in (BASE, PR83, HOTFIX):
+def assert_post_pr84_bounded(paths: set[str]) -> None:
+    unexpected = paths - PLANNING_MAPS_PATHS
+    assert not unexpected, unexpected
+
+
+def run_self_test() -> None:
+    assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
+    for rejected in (
+        {'app/Models/User.php'},
+        {'.forge/memory/UNRELATED-MISSION.md'},
+        {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
+        {'.github/workflows/functional-completion-pg16.yml'},
+        {'composer.lock'},
+        {'public/maps/ppdo-bohol-talibon-base-map.jpg'},
+    ):
+        try:
+            assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS) | rejected)
+        except AssertionError:
+            continue
+        raise SystemExit(f'Self-test failed: verifier did not reject {rejected}')
+    print('Persistent successor self-test: negative path rejection PASS')
+
+
+if '--self-test' in sys.argv[1:]:
+    run_self_test()
+    raise SystemExit(0)
+
+
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> bounded Planning Maps successor
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -28,8 +68,10 @@ ci_successor_paths = {
     '.github/workflows/functional-completion-pg16.yml',
     '.github/workflows/tcds-phase-a-presentation.yml',
 }
-post_hotfix_changed = set(git('diff', '--name-only', HOTFIX, 'HEAD').decode().splitlines())
-assert post_hotfix_changed <= ci_successor_paths, post_hotfix_changed - ci_successor_paths
+assert set(git('diff', '--name-only', HOTFIX, MAIN_PR84).decode().splitlines()) == ci_successor_paths
+
+post_pr84_changed = set(git('diff', '--name-only', MAIN_PR84, 'HEAD').decode().splitlines())
+assert_post_pr84_bounded(post_pr84_changed)
 
 
 allowed = {
@@ -86,7 +128,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json','composer.lock','package.json','package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
