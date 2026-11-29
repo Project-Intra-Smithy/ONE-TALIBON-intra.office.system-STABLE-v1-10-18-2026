@@ -8,6 +8,7 @@ BASE = 'ad1d6d60e31e06a49c7eb15fdfbc192dc776179d'
 PR83 = '51b9b948c8d0df6ab24513bdc80883de673f1199'
 HOTFIX = '06a0ff154a163a8a8b9c91bc3d52171df92595d2'
 MAIN_PR84 = 'd6fd1747084e46bdbbf249de7efd770c6a2d5805'
+MAIN_PR85 = '5468c804aa5d710aba7e5ba1faa24d3f3b22872c'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -15,6 +16,19 @@ PLANNING_MAPS_PATHS = frozenset({
     'public/maps/talibon-basemap.geojson',
     'resources/css/base.css',
     'resources/js/components/maps/InteractiveReferenceMap.tsx',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Frontend/m4-planning-suite-contract.test.mjs',
+})
+
+PARITY_PATHS = frozenset({
+    'docs/planning/TALIBON-BASEMAP-PROVENANCE.md',
+    'public/maps/talibon-basemap.geojson',
+    'public/maps/talibon-clup-zoning.jpg',
+    'public/maps/talibon-hazard-drrm.jpg',
+    'public/maps/talibon-ppdo-base.jpg',
+    'resources/js/components/maps/InteractiveReferenceMap.tsx',
+    'resources/js/data/talibonReferenceCatalog.ts',
+    'resources/js/pages/PlanningMaps/Index.tsx',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Frontend/m4-planning-suite-contract.test.mjs',
 })
@@ -29,8 +43,14 @@ def assert_post_pr84_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr85_bounded(paths: set[str]) -> None:
+    unexpected = paths - PARITY_PATHS
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
+    assert_post_pr85_bounded(set(PARITY_PATHS))
     for rejected in (
         {'app/Models/User.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
@@ -39,11 +59,12 @@ def run_self_test() -> None:
         {'composer.lock'},
         {'public/maps/ppdo-bohol-talibon-base-map.jpg'},
     ):
-        try:
-            assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS) | rejected)
-        except AssertionError:
-            continue
-        raise SystemExit(f'Self-test failed: verifier did not reject {rejected}')
+        for check, base_set in ((assert_post_pr84_bounded, PLANNING_MAPS_PATHS), (assert_post_pr85_bounded, PARITY_PATHS)):
+            try:
+                check(set(base_set) | rejected)
+            except AssertionError:
+                continue
+            raise SystemExit(f'Self-test failed: verifier did not reject {rejected}')
     print('Persistent successor self-test: negative path rejection PASS')
 
 
@@ -52,8 +73,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> bounded Planning Maps successor
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> bounded parity successor
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -70,8 +91,11 @@ ci_successor_paths = {
 }
 assert set(git('diff', '--name-only', HOTFIX, MAIN_PR84).decode().splitlines()) == ci_successor_paths
 
-post_pr84_changed = set(git('diff', '--name-only', MAIN_PR84, 'HEAD').decode().splitlines())
-assert_post_pr84_bounded(post_pr84_changed)
+pr85_changed = set(git('diff', '--name-only', MAIN_PR84, MAIN_PR85).decode().splitlines())
+assert_post_pr84_bounded(pr85_changed)
+
+post_pr85_changed = set(git('diff', '--name-only', MAIN_PR85, 'HEAD').decode().splitlines())
+assert_post_pr85_bounded(post_pr85_changed)
 
 
 allowed = {
@@ -128,7 +152,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json','composer.lock','package.json','package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

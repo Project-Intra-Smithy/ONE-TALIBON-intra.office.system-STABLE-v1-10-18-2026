@@ -4,6 +4,11 @@ import MapGalleryCard from '../../components/maps/MapGalleryCard';
 import MapStudioView from '../../components/maps/MapStudioView';
 import MapPlateDialog from '../../components/maps/MapPlateDialog';
 import InteractiveReferenceMap from '../../components/maps/InteractiveReferenceMap';
+import {
+    PUBLIC_REFERENCE_PLATES,
+    TALIBON_BARANGAYS,
+    type PublicReferencePlate,
+} from '../../data/talibonReferenceCatalog';
 import { Link, router } from '@inertiajs/react';
 import { BookOpen, Compass, Layers, Map, MapPin, Plus } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
@@ -71,6 +76,10 @@ export default function PlanningMapsIndex({
     const [selectedMapCode, setSelectedMapCode] = useState<string | null>(
         planningMaps[0]?.code ?? null,
     );
+    const [selectedReferenceCode, setSelectedReferenceCode] = useState<string | null>(
+        PUBLIC_REFERENCE_PLATES[0]?.code ?? null,
+    );
+    const [expandedRefPlate, setExpandedRefPlate] = useState<PublicReferencePlate | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
     const [editingMap,setEditingMap]=useState<ServerPlanningMap|null>(null);
     const [mapCode, setMapCode] = useState('');
@@ -108,8 +117,76 @@ export default function PlanningMapsIndex({
         });
     }, [planningMaps, selectedCategory, searchQuery]);
 
+    const filteredReferencePlates = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
+        return PUBLIC_REFERENCE_PLATES.filter((plate) => {
+            const matchesCategory =
+                selectedCategory === 'All' || plate.category === selectedCategory;
+            const searchable = [
+                plate.code,
+                plate.title,
+                plate.category,
+                plate.coverage,
+                plate.sourceLabel,
+                ...plate.barangays,
+            ]
+                .join(' ')
+                .toLowerCase();
+            return matchesCategory && (!query || searchable.includes(query));
+        });
+    }, [selectedCategory, searchQuery]);
+
     const selectedMap =
         filteredMaps.find((m) => m.code === selectedMapCode) ?? filteredMaps[0] ?? null;
+
+    const mapPinCategories = useMemo(
+        () => [
+            ...new Set([
+                ...PUBLIC_REFERENCE_PLATES.map((plate) => plate.category),
+                ...planningMaps.map((map) => map.category),
+            ]),
+        ],
+        [planningMaps],
+    );
+
+    const explorerPins = useMemo(() => {
+        const refPins = filteredReferencePlates
+            .filter((plate) => !hiddenPinCategories.includes(plate.category))
+            .map((plate) => ({
+                id: `ref:${plate.code}`,
+                code: plate.code,
+                title: plate.title,
+                category: plate.category,
+                color: plate.color,
+                lat: plate.lat,
+                lng: plate.lng,
+            }));
+        const recordPins = filteredMaps
+            .filter(
+                (map) =>
+                    !hiddenPinCategories.includes(map.category) &&
+                    Number.isFinite(map.centerLat) &&
+                    Number.isFinite(map.centerLng) &&
+                    Math.abs(map.centerLat ?? Infinity) <= 90 &&
+                    Math.abs(map.centerLng ?? Infinity) <= 180,
+            )
+            .map((map) => ({
+                id: `rec:${map.code}`,
+                code: map.code,
+                title: map.title,
+                category: map.category,
+                color: '#176b4a',
+                lat: map.centerLat!,
+                lng: map.centerLng!,
+            }));
+        return [...refPins, ...recordPins];
+    }, [filteredReferencePlates, filteredMaps, hiddenPinCategories]);
+
+    const activeExplorerPinId = selectedReferenceCode
+        ? `ref:${selectedReferenceCode}`
+        : selectedMap
+          ? `rec:${selectedMap.code}`
+          : null;
 
     const openMapStudio=(map:ServerPlanningMap|null)=>{
         setDossier({development_plan_id:String(map?.developmentPlanId??''),plate_attachment_id:String(map?.plateAttachmentId??''),source_attribution:map?.sourceAttribution??'',effective_period:map?.effectivePeriod??'',authority:map?.authority??'',legend_notes:map?.legendNotes??''});setCoordinateInput({lat:map?.centerLat==null?'':String(map.centerLat),lng:map?.centerLng==null?'':String(map.centerLng)});
@@ -334,18 +411,105 @@ export default function PlanningMapsIndex({
                         aria-label="Planning map catalog"
                         className="space-y-3"
                     >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="text-sm font-bold text-[var(--municipal-text)]">
+                                Municipal Planning Map Registry (Server Records)
+                            </h2>
+                            <span className="text-xs font-semibold text-[var(--municipal-muted)]">
+                                {filteredMaps.length} {filteredMaps.length === 1 ? 'record' : 'records'}
+                            </span>
+                        </div>
                         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedMap?.code===map.code}
-                                onInspect={()=>{setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
+                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} imageUrl={map.platePreviewUrl ?? undefined} effectivePeriod={map.effectivePeriod ?? undefined} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedReferenceCode===null && selectedMap?.code===map.code}
+                                onInspect={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
                                 onEdit={map.canEdit?()=>openMapStudio(map):undefined}
                                 managementActions={map.canDelete?<PlanningDeleteAction title={map.code} busy={busy} disabledReason={map.status!=='Draft'?'Only draft maps can be deleted.':undefined} onDelete={()=>{setBusy(true);setSubmissionError('');router.delete(`/planning-maps/${map.dbId}`,{preserveScroll:true,onError:errors=>setSubmissionError(Object.values(errors).join(' ')),onFinish:()=>setBusy(false)});}} />:undefined}
-                                onLocate={()=>{setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
+                                onLocate={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
                         </div>
                         {filteredMaps.length === 0 && (
                             <div className="municipal-panel border-dashed p-6 text-center text-xs text-[var(--municipal-muted)]">
                                 No planning maps match the selected category or search query.
                             </div>
                         )}
+                    </section>
+
+                    <section
+                        aria-label="Public geographic reference plates"
+                        className="space-y-3"
+                    >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <div>
+                                <h2 className="text-sm font-bold text-[var(--municipal-text)]">
+                                    Public Geographic Reference Plates (Indicative · Read-Only)
+                                </h2>
+                                <p className="text-xs text-[var(--municipal-muted)]">
+                                    Open-licensed Wikimedia Commons (CC BY-SA 4.0) plates, local OpenStreetMap (ODbL 1.0) vector basemap, and external PPDO Bohol portals. Distinct from official municipal registry records above.
+                                </p>
+                            </div>
+                            <span className="text-xs font-semibold text-[var(--municipal-muted)]">
+                                {filteredReferencePlates.length} reference {filteredReferencePlates.length === 1 ? 'plate' : 'plates'}
+                            </span>
+                        </div>
+                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            {filteredReferencePlates.map((plate) => (
+                                <MapGalleryCard
+                                    key={plate.code}
+                                    code={plate.code}
+                                    title={plate.title}
+                                    description={plate.description}
+                                    category={plate.category}
+                                    status="Indicative Reference"
+                                    imageUrl={plate.imageUrl}
+                                    effectivePeriod={plate.licenseLabel}
+                                    updatedLabel={plate.scale}
+                                    selected={selectedReferenceCode === plate.code}
+                                    onInspect={() => {
+                                        setSelectedReferenceCode(plate.code);
+                                        setExpandedRefPlate(plate);
+                                    }}
+                                    onLocate={() => {
+                                        setSelectedReferenceCode(plate.code);
+                                        document
+                                            .getElementById('planning-map-explorer')
+                                            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </section>
+
+                    <section id="planning-map-explorer" aria-label="Planning map explorer" className="tcds-card p-4">
+                        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="text-sm font-bold text-[var(--municipal-text)]">
+                                Interactive Talibon Planning Map Explorer
+                            </h2>
+                            <span className="text-xs text-[var(--municipal-muted)]">
+                                {explorerPins.length} plotted {explorerPins.length === 1 ? 'pin' : 'pins'}
+                            </span>
+                        </div>
+                        <div className="grid w-full min-w-0 gap-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,0.85fr)]">
+                            <InteractiveReferenceMap
+                                pins={explorerPins}
+                                selectedPinId={activeExplorerPinId}
+                                onSelectPin={(pinId) => {
+                                    if (pinId.startsWith('ref:')) {
+                                        const code = pinId.slice(4);
+                                        const refPlate = PUBLIC_REFERENCE_PLATES.find((p) => p.code === code);
+                                        if (refPlate) {
+                                            setSelectedReferenceCode(refPlate.code);
+                                            setExpandedRefPlate(refPlate);
+                                        }
+                                        return;
+                                    }
+                                    if (pinId.startsWith('rec:')) {
+                                        setSelectedReferenceCode(null);
+                                        setSelectedMapCode(pinId.slice(4));
+                                    }
+                                }}
+                                ariaLabel="Interactive planning reference coordinates"
+                            />
+                            <aside className="tcds-card p-4"><MapExplorerControls overlays={['CLUP Land Use Zones','Flood & Landslide Advisories','National Road Corridor'].map(label=>({label,checked:false}))} unavailableReason="Official overlay geometries are not supplied by the current GIS contract. The map shows indicative reference coordinates and open-licensed basemap only." categories={mapPinCategories.map(label=>({label,checked:!hiddenPinCategories.includes(label),color:PUBLIC_REFERENCE_PLATES.find(p=>p.category===label)?.color??'#176b4a',onChange:()=>setHiddenPinCategories(previous=>previous.includes(label)?previous.filter(category=>category!==label):[...previous,label])}))} /></aside>
+                        </div>
                     </section>
 
                     <section
@@ -394,19 +558,6 @@ export default function PlanningMapsIndex({
                                 <p className="mt-3 text-xs leading-5 text-[var(--municipal-text)]">
                                     {selectedMap.summary}
                                 </p>
-
-                                <section id="planning-map-explorer" aria-label="Planning map explorer" className="mt-4 grid w-full min-w-0 gap-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,0.85fr)]">
-                                    <InteractiveReferenceMap
-                                        pins={filteredMaps.filter(map => !hiddenPinCategories.includes(map.category) && Number.isFinite(map.centerLat) && Number.isFinite(map.centerLng) && Math.abs(map.centerLat??Infinity) <= 90 && Math.abs(map.centerLng??Infinity) <= 180).map(map => ({
-                                            id: map.code, code: map.code, title: map.title, category: map.category,
-                                            color: '#176b4a', lat: map.centerLat!, lng: map.centerLng!,
-                                        }))}
-                                        selectedPinId={selectedMap.code}
-                                        onSelectPin={setSelectedMapCode}
-                                        ariaLabel="Interactive planning reference coordinates"
-                                    />
-                                    <aside className="tcds-card p-4"><MapExplorerControls overlays={['CLUP Land Use Zones','Flood & Landslide Advisories','National Road Corridor'].map(label=>({label,checked:false}))} unavailableReason="Official overlay geometries are not supplied by the current GIS contract. The map shows reference coordinates only." categories={[...new Set(planningMaps.map(map=>map.category))].map(label=>({label,checked:!hiddenPinCategories.includes(label),color:'#176b4a',onChange:()=>setHiddenPinCategories(previous=>previous.includes(label)?previous.filter(category=>category!==label):[...previous,label])}))} /></aside>
-                                </section>
 
                                 <dl className="mt-3 grid gap-2.5 sm:grid-cols-3">
                                     <div className="rounded-lg bg-[var(--municipal-surface-subtle)] p-2.5 text-xs">
@@ -467,6 +618,50 @@ export default function PlanningMapsIndex({
                 ['Covered Barangays',selectedMap.barangays.join(', ')],['Authority / Reference',selectedMap.authority??'Not supplied'],['Scale & Projection',`${selectedMap.scale} · ${selectedMap.crs}`],['Map Pin Coordinates',`${selectedMap.centerLat} · ${selectedMap.centerLng}`],['Legend & Notes',selectedMap.legendNotes??'Not supplied'],['Source Attribution & Last Update',`${selectedMap.sourceAttribution??'Not supplied'} · ${selectedMap.provenanceStatus} · ${selectedMap.updatedYear??'Not supplied'}`]
             ]} />}
 
+            {expandedRefPlate && (
+                <MapPlateDialog
+                    key={expandedRefPlate.code}
+                    open
+                    onClose={() => setExpandedRefPlate(null)}
+                    title={expandedRefPlate.title}
+                    description="Publicly sourced indicative geographic reference plate (read-only). Not an official cadastral survey or legally binding zoning clearance."
+                    status="Indicative Reference"
+                    category={expandedRefPlate.category}
+                    imageUrl={expandedRefPlate.imageUrl}
+                    filename={expandedRefPlate.filename}
+                    plate={
+                        !expandedRefPlate.imageUrl ? (
+                            <div className="rounded-lg border border-dashed border-[var(--border-control)] bg-[var(--surface-card)] p-6 text-center text-sm text-[var(--ink-secondary)]">
+                                <p className="font-semibold text-[var(--ink-primary)]">
+                                    No bundled static image redistributed for this plate.
+                                </p>
+                                <p className="mt-1.5 text-xs">
+                                    {expandedRefPlate.legendNotes}
+                                </p>
+                                <a
+                                    href={expandedRefPlate.sourceUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="municipal-primary-button mt-4 inline-flex"
+                                >
+                                    Open Official Source Portal
+                                </a>
+                            </div>
+                        ) : undefined
+                    }
+                    note={expandedRefPlate.description}
+                    metadata={[
+                        ['Source', <a key="src" href={expandedRefPlate.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{expandedRefPlate.sourceLabel}</a>],
+                        ['License', <a key="lic" href={expandedRefPlate.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{expandedRefPlate.licenseLabel}</a>],
+                        ['Coverage', expandedRefPlate.coverage],
+                        ['Scale & Projection', `${expandedRefPlate.scale} · ${expandedRefPlate.crs}`],
+                        ['Reference Coordinates', `${expandedRefPlate.lat.toFixed(4)}° N, ${expandedRefPlate.lng.toFixed(4)}° E`],
+                        ['Covered Barangays', expandedRefPlate.barangays.join(', ')],
+                        ['Legend & Notes', expandedRefPlate.legendNotes],
+                    ]}
+                />
+            )}
+
             <MapStudioView error={submissionError} open={showCreateModal} editing={editingMap} onClose={()=>setShowCreateModal(false)} busy={busy}
                 values={{code:mapCode,title,category,status,description:summary,imageUrl:'',sourceAttribution:dossier.source_attribution??'',barangaysText:barangaysInput,scale,projection:crs,effectivePeriod:dossier.effective_period??'',authority:dossier.authority??'',legendNotes:dossier.legend_notes??'',lat:coordinateInput.lat,lng:coordinateInput.lng}}
                 onChange={(field,value)=>{
@@ -476,7 +671,7 @@ export default function PlanningMapsIndex({
                     setters[field]?.(String(value));
                 }}
                 onSubmit={handleCreateMap} categories={Object.fromEntries(categories.filter(category=>category!=='All').map(category=>[category,{label:category}]))}
-                templates={[]} barangays={[]} statuses={['Draft','For Review',...(planningPermissions?.canPublishOrArchive?['Published','Archived']:[])].map(value=>({value,label:value,description:value==='Published'?'Visible according to server authorization':'Provisional registry record'}))}
+                templates={[]} barangays={TALIBON_BARANGAYS} statuses={['Draft','For Review',...(planningPermissions?.canPublishOrArchive?['Published','Archived']:[])].map(value=>({value,label:value,description:value==='Published'?'Visible according to server authorization':'Provisional registry record'}))}
                 onFileUpload={()=>{}} unavailable={[...(editingMap?['code' as const]:[]),'imageUrl']}
                 coordinatePicker={<InteractiveReferenceMap pins={[]} pickMode pickedCoords={coordinateInput.lat!==''&&coordinateInput.lng!==''?coordinates:undefined} onPickCoords={value=>{setCoordinates(value);setCoordinateInput({lat:String(value.lat),lng:String(value.lng)});}} ariaLabel="Click to pick map pin coordinates in Talibon" heightClass="h-52" />}
                 referenceFields={<div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-semibold">Verified development plan<select className="tcds-input" value={dossier.development_plan_id??''} onChange={e=>setDossier(d=>({...d,development_plan_id:e.target.value}))}><option value="">Not linked</option>{planOptions.map(p=><option key={p.id} value={p.id}>{p.code}</option>)}</select></label>{editingMap&&<label className="text-xs font-semibold">Private cartographic plate<select className="tcds-input" value={dossier.plate_attachment_id??''} onChange={e=>setDossier(d=>({...d,plate_attachment_id:e.target.value}))}><option value="">Not supplied</option>{attachments.filter(a=>a.parentType==='map'&&a.parentRecordId===editingMap.dbId&&a.category==='cartographic_plate').map(a=><option key={a.publicId} value={a.attachmentId}>{a.title}</option>)}</select></label>}<label className="text-xs font-semibold">Linked Plan Reference<input required={!dossier.development_plan_id} value={planCode} onChange={event=>setPlanCode(event.target.value)} className="tcds-input mt-1" /></label><label className="text-xs font-semibold">Coverage Scope<input value={coverage} onChange={event=>setCoverage(event.target.value)} className="tcds-input mt-1" /></label></div>}

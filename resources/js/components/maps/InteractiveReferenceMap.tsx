@@ -296,12 +296,15 @@ export default function InteractiveReferenceMap({
         const renderLabels = () => {
             labelsGroup.clearLayers();
             const zoom = map.getZoom();
+            const seenNames = new Set<string>();
 
             for (const f of basemapData.features) {
                 const props = f.properties;
                 if (!props) continue;
+                const key = (props.name ?? '').trim().toLowerCase();
 
                 if (props.layer === 'municipal_hall' && f.geometry.type === 'Point') {
+                    if (key) seenNames.add(key);
                     const [lng, lat] = f.geometry.coordinates;
                     const safeName = (props.name ?? '').replace(/[<>&"']/g, '');
                     const isTalibon = Boolean(props.is_talibon);
@@ -321,6 +324,8 @@ export default function InteractiveReferenceMap({
                     ((props.layer === 'talibon_barangay' && Array.isArray(props.label_pt)) ||
                         (props.layer === 'place_label' && f.geometry.type === 'Point'))
                 ) {
+                    if (!key || seenNames.has(key)) continue;
+                    seenNames.add(key);
                     const [lng, lat] =
                         props.layer === 'place_label' && f.geometry.type === 'Point'
                             ? f.geometry.coordinates
@@ -501,13 +506,15 @@ export default function InteractiveReferenceMap({
                 </button>
             </div>
 
-            {/* Coordinate & municipality badge */}
-            <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-lg border border-[var(--border-elevated)] bg-[var(--surface-elevated)]/95 px-3 py-1.5 text-xs shadow-sm backdrop-blur">
+            {/* Coordinate & municipality badge — positioned above Leaflet attribution on mobile */}
+            <div className="pointer-events-none absolute bottom-14 left-2.5 z-[400] max-w-[calc(100%-1.25rem)] truncate rounded-lg border border-[var(--border-elevated)] bg-[var(--surface-elevated)]/95 px-2.5 py-1 text-[11px] shadow-sm backdrop-blur sm:bottom-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-xs">
                 <span className="font-bold text-[var(--ink-primary)]">Talibon, Bohol</span>
-                <span className="mx-1.5 text-[var(--ink-secondary)]">·</span>
+                <span className="mx-1 text-[var(--ink-secondary)]">·</span>
                 <span className="font-mono text-[var(--ink-secondary)]">10.151° N, 124.327° E</span>
-                <span className="mx-1.5 text-[var(--ink-secondary)]">·</span>
-                <span className="text-[var(--ink-secondary)]">25 Barangays</span>
+                <span className="hidden sm:inline">
+                    <span className="mx-1.5 text-[var(--ink-secondary)]">·</span>
+                    <span className="text-[var(--ink-secondary)]">25 Barangays</span>
+                </span>
             </div>
 
             {(!pickMode || basemapStatus === 'error') && (

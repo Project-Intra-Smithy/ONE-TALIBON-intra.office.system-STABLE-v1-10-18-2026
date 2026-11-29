@@ -1,39 +1,28 @@
-# Talibon Planning Maps — Local Basemap Provenance & Licensing
+# Talibon Planning Maps — Local Basemap & Reference Plate Provenance
 
-**Mission:** `OT-PLANNING-MAPS-FIX-R1`  
-**Acquisition Date:** 2026-11-29 (PHT)  
-**Serving Mode:** 100% locally served static GeoJSON under `public/maps/` — zero third-party tile servers, zero paid services, zero external runtime dependencies.
+**Mission:** `OT-PLANNING-MAPS-FIX-R1` (Parity Restoration Follow-up)  
+**Serving Mode:** 100% locally served open-licensed static assets under `public/maps/` — zero third-party tile servers, zero paid services, zero external runtime dependencies.
 
-## 1. Locally Served Repository Asset
+## 1. Active Locally Served Repository Assets (Verified Open Licenses)
 
-| Repository Path | Size | SHA-256 | License |
+| Repository Path | Size | SHA-256 | Upstream Source & Author | License |
+|---|---:|---|---|---|
+| `public/maps/talibon-basemap.geojson` | 404,927 B | `81d95350f4ae96226a317804d6bf4279fb9187b795fee63ab47a77a0aaab518b` | OpenStreetMap contributors via Overpass API (`https://www.openstreetmap.org/copyright`, raw SHA-256 `2be5a3e2d921755eb23a1d809bc312bee04348794fccaf91eaa01d86919e0c3e`, deduplicated labels) | **ODbL 1.0** (`https://opendatacommons.org/licenses/odbl/1-0/`) |
+| `public/maps/talibon-barangay-base.jpg` | 84,382 B | `ca1f81d19bfcdd1815827e208fa00d1900b72940cedd24b735cdca45e00a39b7` | `BhlJRama` via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Map_of_Talibon.png`, uploaded `2015-03-07`, original `2586×2480` PNG; adapted by resizing/converting to `1200×1151` JPEG) | **CC BY-SA 4.0** (`https://creativecommons.org/licenses/by-sa/4.0`) |
+| `public/maps/talibon-islands.jpg` | 171,798 B | `6d82f3f42e42929aa031c533f4503030252a785dff3ecade7e00e163666fe07a` | `Alice Zhang Mengping` via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Talibon_bw-001.jpg`, created `2017-02-04` / uploaded `2017-02-11`, original `7520×7700` JPEG; adapted by downscaling to `1200×1229` JPEG) | **CC BY-SA 4.0** (`https://creativecommons.org/licenses/by-sa/4.0`) |
+
+## 2. Removed Inherited Donor JPEGs (Deleted from Deployable `public/maps/`)
+
+Direct visual, repo-wide reference, and upstream inspection of the remaining 3 historical donor JPEGs confirmed zero live application references and unsubstantiated/fabricated status; all 3 have been **deleted from `public/maps/`** so they are never publicly served in deployable packages:
+
+| Removed Path | Size | SHA-256 | Finding & Disposition |
 |---|---:|---|---|
-| `public/maps/talibon-basemap.geojson` | 406,319 B | `6c389b8192b149f831293dd56416e7e934be5eb51a55a4c2310f27167e9f6118` | **Open Database License (ODbL) v1.0** (`https://opendatacommons.org/licenses/odbl/1-0/`) |
+| `public/maps/talibon-ppdo-base.jpg` | 195,063 B | `cb7fd96779e4b865c6b639e3a8c1662e368c555ba06525ce0d07a3558a458681` | PPDO Bohol `Base Map A4 Landscape.jpg`. No explicit redistribution license published on `ppdo.bohol.gov.ph`. **Removed from `public/maps/`**; linked externally to `https://ppdo.bohol.gov.ph/maps/municipal-maps/2nd-district/talibon/basic-maps/`. |
+| `public/maps/talibon-clup-zoning.jpg` | 177,085 B | `4a621bab78bef305835ece1077c2e3b80fc90312fe1e6595169933140bdab29a` | Fabricated mockup: PPDO Bohol base map with 4 translucent synthetic ovals and a fake legend box overlaid. **Removed from `public/maps/`** (no fabricated zoning geometry). |
+| `public/maps/talibon-hazard-drrm.jpg` | 177,864 B | `0cb04366ade1d72c043d5d4fa7611f26be65a3585fe10d47495c6f6987e34470` | Fabricated mockup: PPDO Bohol base map with 3 translucent synthetic ovals and a fake legend box overlaid. **Removed from `public/maps/`**; linked externally to `https://ppdo.bohol.gov.ph/maps/municipal-maps/2nd-district/talibon/hazard-maps/`. |
 
-## 2. Upstream Open Data Source & Integrity
+## 3. Compliance, Attribution & Indicative Disclaimers
 
-- **Source:** OpenStreetMap contributors (`https://www.openstreetmap.org/copyright`)
-- **Retrieval Endpoint:** `https://overpass-api.de/api/interpreter`
-- **Raw Overpass Response Size / SHA-256:** `4,401,062 B` / `2be5a3e2d921755eb23a1d809bc312bee04348794fccaf91eaa01d86919e0c3e` (`41,635` elements)
-- **CRS:** `EPSG:4326` (WGS 84)
-- **Geographic Extent:** Talibon, Bohol & immediate northern Bohol / Danajon Bank context (`124.12°E–124.50°E, 9.97°N–10.29°N`)
-- **Included Derived Layers (`talibon-basemap.geojson`):**
-  - `neighbor_land` (`1` MultiPolygon): Bohol mainland (`relation/3625899`) + `30` closed coastline islands/islets clipped to extent.
-  - `talibon_boundary` (`1` MultiPolygon): Indicative Talibon municipal boundary (`relation/16123774`, `admin_level=6`).
-  - `talibon_barangay` (`10` MultiPolygons): OSM-mapped Talibon barangay/island administrative polygons (`admin_level=10`).
-  - `reef` (`11` LineStrings): Danajon Bank reefs/shoals (`natural=reef|shoal`).
-  - `river` (`105` LineStrings): Rivers & streams (`waterway=river|stream`) within Talibon.
-  - `road` (`1,161` LineStrings): National (`trunk`/`primary`), Provincial (`secondary`/`tertiary`), Municipal (`unclassified`), and Barangay (`residential`) road networks.
-  - `municipal_hall` (`6` Points) & `place_label` (`45` Points): Talibon municipal center (`10.15082°N, 124.32678°E`), adjacent municipal centers, and Talibon barangay/village/island place labels.
-
-## 3. License & Redistribution Compliance (ODbL 1.0)
-
-- **Permitted Redistribution:** OpenStreetMap data is explicitly licensed under the **Open Database License (ODbL) v1.0** (`https://www.openstreetmap.org/copyright`), which expressly permits copying, distributing, transmitting, adapting, and bundling derived static geographic extracts in web applications without prior individual permission, subject to attribution and ODbL notice.
-- **Required Attribution (Rendered in Leaflet UI & GeoJSON Metadata):** `© OpenStreetMap contributors (ODbL 1.0) · Indicative`.
-- **Share-Alike / Derivative Database Notice:** `public/maps/talibon-basemap.geojson` is a direct filtered/simplified extract of OpenStreetMap data with no proprietary municipal data mixed in; it remains available under ODbL 1.0.
-- **Indicative-Boundary Disclaimer:** All boundaries, coastlines, hydrography, and road networks in `talibon-basemap.geojson` are indicative geographic references only — they are **not** official cadastral surveys or legally binding zoning clearances and remain subject to official MPDO/DHSUD/NAMRIA verification.
-
-## 4. Removed Unresolved Assets & Remaining External MPDO Requirement
-
-- **Removed GADM / PPDO-Bohol Bundled Assets:** Earlier draft assets derived from PPDO-Bohol `Boundaries.7z` (which depends on GADM, whose license at `https://gadm.org/license.html` restricts redistribution without prior written permission) and `Base Map A4 Landscape.jpg` (lacking explicit redistribution license terms) were removed from this deployable candidate and replaced exclusively with ODbL 1.0 OpenStreetMap reference geometry.
-- **Official MPDO Plates Still Awaiting Upload:** Public open datasets do not provide Talibon's legally adopted CLUP zoning ordinance plates or certified cadastral GIS layers. Thematic records remain honestly marked `awaiting_official_gis` until MPDO uploads official plates through the existing protected attachment workflow.
+- **OpenStreetMap (ODbL 1.0):** Rendered in Leaflet attribution with clickable links to `https://www.openstreetmap.org/copyright` and `https://opendatacommons.org/licenses/odbl/1-0/`, and embedded in `public/maps/talibon-basemap.geojson` metadata.
+- **Wikimedia Commons (CC BY-SA 4.0):** Rendered in `MapPlateDialog` metadata with clickable author/source links (`File:Map_of_Talibon.png`, `File:Talibon_bw-001.jpg`) and `https://creativecommons.org/licenses/by-sa/4.0`.
+- **Separation from Official Municipal Records:** Read-only public reference plates are clearly separated from server-persisted Municipal Planning Map Records (`awaiting_official_gis`). Official Talibon CLUP zoning and MGB/PHIVOLCS hazard plates remain an external MPDO upload requirement through the existing protected attachment workflow.
