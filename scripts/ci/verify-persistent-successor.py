@@ -9,6 +9,7 @@ PR83 = '51b9b948c8d0df6ab24513bdc80883de673f1199'
 HOTFIX = '06a0ff154a163a8a8b9c91bc3d52171df92595d2'
 MAIN_PR84 = 'd6fd1747084e46bdbbf249de7efd770c6a2d5805'
 MAIN_PR85 = '5468c804aa5d710aba7e5ba1faa24d3f3b22872c'
+MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -33,6 +34,17 @@ PARITY_PATHS = frozenset({
     'tests/Frontend/m4-planning-suite-contract.test.mjs',
 })
 
+EXPERIENCE_PATHS = frozenset({
+    'resources/js/components/maps/InteractiveReferenceMap.tsx',
+    'resources/js/components/maps/MapExplorerControls.tsx',
+    'resources/js/components/maps/MapGalleryCard.tsx',
+    'resources/js/components/maps/MapPlateDialog.tsx',
+    'resources/js/components/maps/MapStudioView.tsx',
+    'resources/js/pages/PlanningMaps/Index.tsx',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Frontend/m4-planning-suite-contract.test.mjs',
+})
+
 
 def git(*args):
     return subprocess.check_output(['git', *args])
@@ -48,9 +60,15 @@ def assert_post_pr85_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr86_bounded(paths: set[str]) -> None:
+    unexpected = paths - EXPERIENCE_PATHS
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
+    assert_post_pr86_bounded(set(EXPERIENCE_PATHS))
     for rejected in (
         {'app/Models/User.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
@@ -59,7 +77,11 @@ def run_self_test() -> None:
         {'composer.lock'},
         {'public/maps/ppdo-bohol-talibon-base-map.jpg'},
     ):
-        for check, base_set in ((assert_post_pr84_bounded, PLANNING_MAPS_PATHS), (assert_post_pr85_bounded, PARITY_PATHS)):
+        for check, base_set in (
+            (assert_post_pr84_bounded, PLANNING_MAPS_PATHS),
+            (assert_post_pr85_bounded, PARITY_PATHS),
+            (assert_post_pr86_bounded, EXPERIENCE_PATHS),
+        ):
             try:
                 check(set(base_set) | rejected)
             except AssertionError:
@@ -73,8 +95,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> bounded parity successor
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> bounded experience successor
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -94,8 +116,11 @@ assert set(git('diff', '--name-only', HOTFIX, MAIN_PR84).decode().splitlines()) 
 pr85_changed = set(git('diff', '--name-only', MAIN_PR84, MAIN_PR85).decode().splitlines())
 assert_post_pr84_bounded(pr85_changed)
 
-post_pr85_changed = set(git('diff', '--name-only', MAIN_PR85, 'HEAD').decode().splitlines())
-assert_post_pr85_bounded(post_pr85_changed)
+pr86_changed = set(git('diff', '--name-only', MAIN_PR85, MAIN_PR86).decode().splitlines())
+assert_post_pr85_bounded(pr86_changed)
+
+post_pr86_changed = set(git('diff', '--name-only', MAIN_PR86, 'HEAD').decode().splitlines())
+assert_post_pr86_bounded(post_pr86_changed)
 
 
 allowed = {
@@ -152,7 +177,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | EXPERIENCE_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json','composer.lock','package.json','package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

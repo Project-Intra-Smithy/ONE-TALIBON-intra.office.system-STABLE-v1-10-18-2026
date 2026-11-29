@@ -29,12 +29,14 @@ test('PL-07: Plans, PPAs, and Planning Maps connect exclusively to server-author
     assert.match(staffModal, /router\.post\(\s*'\/planning\/designated-staff'/);
 });
 
-test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with awaiting_official_gis disclosure and zero third-party tile leakage', () => {
+test('PL-08: PlanningMaps removes fabricated SVG schematics, uses real local OSM basemap layers and verified open-licensed plates with zero third-party tile leakage', () => {
     const mapsPage = read('resources/js/pages/PlanningMaps/Index.tsx');
     const referenceMap = read('resources/js/components/maps/InteractiveReferenceMap.tsx');
     const refCatalog = read('resources/js/data/talibonReferenceCatalog.ts');
     assert.match(mapsPage, /awaiting_official_gis/);
-    assert.match(mapsPage, /SCHEMATIC PLATE · NOT AN OFFICIAL CADASTRAL SURVEY/);
+    assert.doesNotMatch(mapsPage, /SCHEMATIC PLATE · NOT AN OFFICIAL CADASTRAL SURVEY|<ellipse\b|viewBox="0 0 640 260"/);
+    assert.match(mapsPage, /No cartographic plate attached to this record yet\./);
+    assert.match(mapsPage, /Road Network \(OSM\)/);
     assert.doesNotMatch(mapsPage, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.doesNotMatch(referenceMap, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.doesNotMatch(refCatalog, /localStorage\.|sessionStorage\.|planningStore|talibon-clup-zoning\.jpg|talibon-hazard-drrm\.jpg|talibon-ppdo-base\.jpg/);
