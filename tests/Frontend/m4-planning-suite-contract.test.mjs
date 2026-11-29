@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
@@ -31,9 +31,26 @@ test('PL-07: Plans, PPAs, and Planning Maps connect exclusively to server-author
 
 test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with awaiting_official_gis disclosure and zero third-party tile leakage', () => {
     const mapsPage = read('resources/js/pages/PlanningMaps/Index.tsx');
+    const referenceMap = read('resources/js/components/maps/InteractiveReferenceMap.tsx');
     assert.match(mapsPage, /awaiting_official_gis/);
     assert.match(mapsPage, /SCHEMATIC PLATE · NOT AN OFFICIAL CADASTRAL SURVEY/);
     assert.doesNotMatch(mapsPage, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
+    assert.doesNotMatch(referenceMap, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
+    assert.match(referenceMap, /\/maps\/talibon-basemap\.geojson/);
+    assert.match(referenceMap, /https:\/\/www\.openstreetmap\.org\/copyright/);
+    assert.match(referenceMap, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
+    assert.match(referenceMap, /OpenStreetMap contributors/);
+
+    const basemap = JSON.parse(read('public/maps/talibon-basemap.geojson'));
+    assert.equal(basemap.type, 'FeatureCollection');
+    assert.match(basemap.metadata?.source ?? '', /https:\/\/www\.openstreetmap\.org\/copyright/);
+    assert.match(basemap.metadata?.license ?? '', /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
+    assert.match(basemap.metadata?.disclaimer ?? '', /indicative/i);
+    assert.equal(basemap.features.filter((f) => f.properties?.layer === 'talibon_boundary').length, 1);
+    assert.ok(basemap.features.some((f) => f.properties?.layer === 'road'));
+    assert.ok(basemap.features.some((f) => f.properties?.layer === 'river'));
+    assert.ok(basemap.features.some((f) => f.properties?.layer === 'place_label'));
+    assert.equal(existsSync(new URL('../../public/maps/ppdo-bohol-talibon-base-map.jpg', import.meta.url)), false);
 });
 
 test('HELD boundaries: Messages and unverified Correspondence mutations remain fail-closed in routes/web.php', () => {

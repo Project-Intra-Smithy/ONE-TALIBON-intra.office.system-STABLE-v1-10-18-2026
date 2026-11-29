@@ -449,10 +449,25 @@
     filter: brightness(0.82) contrast(1.04) saturate(0.92);
   }
 
-  .leaflet-container {
+  .tcds-map-paper .leaflet-container,
+  .tcds-map-night .leaflet-container {
     font-family: var(--font-sans);
-    background: var(--surface-recessed);
+    background: #d6e8f6;
     z-index: 1;
+  }
+
+  .dark .tcds-map-night .leaflet-container {
+    background: #0f2336;
+  }
+
+  .dark .tcds-map-paper .leaflet-container {
+    background: #c7def0;
+  }
+
+  .tcds-basemap-label {
+    background: transparent !important;
+    border: 0 !important;
+    pointer-events: none !important;
   }
 
   .leaflet-control-attribution {
