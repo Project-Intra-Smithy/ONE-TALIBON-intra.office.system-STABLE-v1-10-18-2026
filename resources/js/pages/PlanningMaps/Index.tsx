@@ -408,6 +408,32 @@ export default function PlanningMapsIndex({
 
                 <div className="space-y-4">
                     <section
+                        aria-label="Planning map catalog"
+                        className="space-y-3"
+                    >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="text-sm font-bold text-[var(--municipal-text)]">
+                                Municipal Planning Map Registry (Server Records)
+                            </h2>
+                            <span className="text-xs font-semibold text-[var(--municipal-muted)]">
+                                {filteredMaps.length} {filteredMaps.length === 1 ? 'record' : 'records'}
+                            </span>
+                        </div>
+                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} imageUrl={map.platePreviewUrl ?? undefined} effectivePeriod={map.effectivePeriod ?? undefined} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedReferenceCode===null && selectedMap?.code===map.code}
+                                onInspect={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
+                                onEdit={map.canEdit?()=>openMapStudio(map):undefined}
+                                managementActions={map.canDelete?<PlanningDeleteAction title={map.code} busy={busy} disabledReason={map.status!=='Draft'?'Only draft maps can be deleted.':undefined} onDelete={()=>{setBusy(true);setSubmissionError('');router.delete(`/planning-maps/${map.dbId}`,{preserveScroll:true,onError:errors=>setSubmissionError(Object.values(errors).join(' ')),onFinish:()=>setBusy(false)});}} />:undefined}
+                                onLocate={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
+                        </div>
+                        {filteredMaps.length === 0 && (
+                            <div className="municipal-panel border-dashed p-6 text-center text-xs text-[var(--municipal-muted)]">
+                                No planning maps match the selected category or search query.
+                            </div>
+                        )}
+                    </section>
+
+                    <section
                         aria-label="Public geographic reference plates"
                         className="space-y-3"
                     >
@@ -417,7 +443,7 @@ export default function PlanningMapsIndex({
                                     Public Geographic Reference Plates (Indicative · Read-Only)
                                 </h2>
                                 <p className="text-xs text-[var(--municipal-muted)]">
-                                    Open-licensed Wikimedia Commons (CC BY-SA 4.0) plates, local OpenStreetMap (ODbL 1.0) vector basemap, and external PPDO Bohol portals. Distinct from official municipal registry records below.
+                                    Open-licensed Wikimedia Commons (CC BY-SA 4.0) plates, local OpenStreetMap (ODbL 1.0) vector basemap, and external PPDO Bohol portals. Distinct from official municipal registry records above.
                                 </p>
                             </div>
                             <span className="text-xs font-semibold text-[var(--municipal-muted)]">
@@ -450,32 +476,6 @@ export default function PlanningMapsIndex({
                                 />
                             ))}
                         </div>
-                    </section>
-
-                    <section
-                        aria-label="Planning map catalog"
-                        className="space-y-3"
-                    >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h2 className="text-sm font-bold text-[var(--municipal-text)]">
-                                Municipal Planning Map Registry (Server Records)
-                            </h2>
-                            <span className="text-xs font-semibold text-[var(--municipal-muted)]">
-                                {filteredMaps.length} {filteredMaps.length === 1 ? 'record' : 'records'}
-                            </span>
-                        </div>
-                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} imageUrl={map.platePreviewUrl ?? undefined} effectivePeriod={map.effectivePeriod ?? undefined} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedReferenceCode===null && selectedMap?.code===map.code}
-                                onInspect={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
-                                onEdit={map.canEdit?()=>openMapStudio(map):undefined}
-                                managementActions={map.canDelete?<PlanningDeleteAction title={map.code} busy={busy} disabledReason={map.status!=='Draft'?'Only draft maps can be deleted.':undefined} onDelete={()=>{setBusy(true);setSubmissionError('');router.delete(`/planning-maps/${map.dbId}`,{preserveScroll:true,onError:errors=>setSubmissionError(Object.values(errors).join(' ')),onFinish:()=>setBusy(false)});}} />:undefined}
-                                onLocate={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
-                        </div>
-                        {filteredMaps.length === 0 && (
-                            <div className="municipal-panel border-dashed p-6 text-center text-xs text-[var(--municipal-muted)]">
-                                No planning maps match the selected category or search query.
-                            </div>
-                        )}
                     </section>
 
                     <section id="planning-map-explorer" aria-label="Planning map explorer" className="tcds-card p-4">
