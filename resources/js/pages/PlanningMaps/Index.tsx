@@ -153,7 +153,7 @@ export default function PlanningMapsIndex({
         const refPins = filteredReferencePlates
             .filter((plate) => !hiddenPinCategories.includes(plate.category))
             .map((plate) => ({
-                id: plate.code,
+                id: `ref:${plate.code}`,
                 code: plate.code,
                 title: plate.title,
                 category: plate.category,
@@ -171,7 +171,7 @@ export default function PlanningMapsIndex({
                     Math.abs(map.centerLng ?? Infinity) <= 180,
             )
             .map((map) => ({
-                id: map.code,
+                id: `rec:${map.code}`,
                 code: map.code,
                 title: map.title,
                 category: map.category,
@@ -181,6 +181,12 @@ export default function PlanningMapsIndex({
             }));
         return [...refPins, ...recordPins];
     }, [filteredReferencePlates, filteredMaps, hiddenPinCategories]);
+
+    const activeExplorerPinId = selectedReferenceCode
+        ? `ref:${selectedReferenceCode}`
+        : selectedMap
+          ? `rec:${selectedMap.code}`
+          : null;
 
     const openMapStudio=(map:ServerPlanningMap|null)=>{
         setDossier({development_plan_id:String(map?.developmentPlanId??''),plate_attachment_id:String(map?.plateAttachmentId??''),source_attribution:map?.sourceAttribution??'',effective_period:map?.effectivePeriod??'',authority:map?.authority??'',legend_notes:map?.legendNotes??''});setCoordinateInput({lat:map?.centerLat==null?'':String(map.centerLat),lng:map?.centerLng==null?'':String(map.centerLng)});
@@ -459,17 +465,51 @@ export default function PlanningMapsIndex({
                             </span>
                         </div>
                         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} imageUrl={map.platePreviewUrl ?? undefined} effectivePeriod={map.effectivePeriod ?? undefined} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedMap?.code===map.code}
-                                onInspect={()=>{setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
+                            {filteredMaps.map(map=><MapGalleryCard key={map.code} code={map.code} title={map.title} description={map.summary} category={map.category} status={map.status} imageUrl={map.platePreviewUrl ?? undefined} effectivePeriod={map.effectivePeriod ?? undefined} updatedLabel={`Updated year ${map.updatedYear}`} selected={selectedReferenceCode===null && selectedMap?.code===map.code}
+                                onInspect={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);setExpandedPlateCode(map.code);}}
                                 onEdit={map.canEdit?()=>openMapStudio(map):undefined}
                                 managementActions={map.canDelete?<PlanningDeleteAction title={map.code} busy={busy} disabledReason={map.status!=='Draft'?'Only draft maps can be deleted.':undefined} onDelete={()=>{setBusy(true);setSubmissionError('');router.delete(`/planning-maps/${map.dbId}`,{preserveScroll:true,onError:errors=>setSubmissionError(Object.values(errors).join(' ')),onFinish:()=>setBusy(false)});}} />:undefined}
-                                onLocate={()=>{setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
+                                onLocate={()=>{setSelectedReferenceCode(null);setSelectedMapCode(map.code);document.getElementById('planning-map-explorer')?.scrollIntoView({behavior:'smooth',block:'center'});}} />)}
                         </div>
                         {filteredMaps.length === 0 && (
                             <div className="municipal-panel border-dashed p-6 text-center text-xs text-[var(--municipal-muted)]">
                                 No planning maps match the selected category or search query.
                             </div>
                         )}
+                    </section>
+
+                    <section id="planning-map-explorer" aria-label="Planning map explorer" className="tcds-card p-4">
+                        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="text-sm font-bold text-[var(--municipal-text)]">
+                                Interactive Talibon Planning Map Explorer
+                            </h2>
+                            <span className="text-xs text-[var(--municipal-muted)]">
+                                {explorerPins.length} plotted {explorerPins.length === 1 ? 'pin' : 'pins'}
+                            </span>
+                        </div>
+                        <div className="grid w-full min-w-0 gap-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,0.85fr)]">
+                            <InteractiveReferenceMap
+                                pins={explorerPins}
+                                selectedPinId={activeExplorerPinId}
+                                onSelectPin={(pinId) => {
+                                    if (pinId.startsWith('ref:')) {
+                                        const code = pinId.slice(4);
+                                        const refPlate = PUBLIC_REFERENCE_PLATES.find((p) => p.code === code);
+                                        if (refPlate) {
+                                            setSelectedReferenceCode(refPlate.code);
+                                            setExpandedRefPlate(refPlate);
+                                        }
+                                        return;
+                                    }
+                                    if (pinId.startsWith('rec:')) {
+                                        setSelectedReferenceCode(null);
+                                        setSelectedMapCode(pinId.slice(4));
+                                    }
+                                }}
+                                ariaLabel="Interactive planning reference coordinates"
+                            />
+                            <aside className="tcds-card p-4"><MapExplorerControls overlays={['CLUP Land Use Zones','Flood & Landslide Advisories','National Road Corridor'].map(label=>({label,checked:false}))} unavailableReason="Official overlay geometries are not supplied by the current GIS contract. The map shows indicative reference coordinates and open-licensed basemap only." categories={mapPinCategories.map(label=>({label,checked:!hiddenPinCategories.includes(label),color:PUBLIC_REFERENCE_PLATES.find(p=>p.category===label)?.color??'#176b4a',onChange:()=>setHiddenPinCategories(previous=>previous.includes(label)?previous.filter(category=>category!==label):[...previous,label])}))} /></aside>
+                        </div>
                     </section>
 
                     <section
@@ -518,25 +558,6 @@ export default function PlanningMapsIndex({
                                 <p className="mt-3 text-xs leading-5 text-[var(--municipal-text)]">
                                     {selectedMap.summary}
                                 </p>
-
-                                <section id="planning-map-explorer" aria-label="Planning map explorer" className="mt-4 grid w-full min-w-0 gap-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,0.85fr)]">
-                                    <InteractiveReferenceMap
-                                        pins={explorerPins}
-                                        selectedPinId={selectedReferenceCode ?? selectedMap.code}
-                                        onSelectPin={(pinId) => {
-                                            const refPlate = PUBLIC_REFERENCE_PLATES.find((p) => p.code === pinId);
-                                            if (refPlate) {
-                                                setSelectedReferenceCode(refPlate.code);
-                                                setExpandedRefPlate(refPlate);
-                                                return;
-                                            }
-                                            setSelectedReferenceCode(null);
-                                            setSelectedMapCode(pinId);
-                                        }}
-                                        ariaLabel="Interactive planning reference coordinates"
-                                    />
-                                    <aside className="tcds-card p-4"><MapExplorerControls overlays={['CLUP Land Use Zones','Flood & Landslide Advisories','National Road Corridor'].map(label=>({label,checked:false}))} unavailableReason="Official overlay geometries are not supplied by the current GIS contract. The map shows indicative reference coordinates and open-licensed basemap only." categories={mapPinCategories.map(label=>({label,checked:!hiddenPinCategories.includes(label),color:PUBLIC_REFERENCE_PLATES.find(p=>p.category===label)?.color??'#176b4a',onChange:()=>setHiddenPinCategories(previous=>previous.includes(label)?previous.filter(category=>category!==label):[...previous,label])}))} /></aside>
-                                </section>
 
                                 <dl className="mt-3 grid gap-2.5 sm:grid-cols-3">
                                     <div className="rounded-lg bg-[var(--municipal-surface-subtle)] p-2.5 text-xs">

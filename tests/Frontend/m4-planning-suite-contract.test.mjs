@@ -60,6 +60,9 @@ test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with 
         .map((f) => (f.properties?.name ?? '').trim().toLowerCase());
     assert.equal(new Set(labelNames).size, labelNames.length, 'Basemap labels must not contain duplicates');
     assert.equal(existsSync(new URL('../../public/maps/ppdo-bohol-talibon-base-map.jpg', import.meta.url)), false);
+    assert.equal(existsSync(new URL('../../public/maps/talibon-ppdo-base.jpg', import.meta.url)), false);
+    assert.equal(existsSync(new URL('../../public/maps/talibon-clup-zoning.jpg', import.meta.url)), false);
+    assert.equal(existsSync(new URL('../../public/maps/talibon-hazard-drrm.jpg', import.meta.url)), false);
 });
 
 test('HELD boundaries: Messages and unverified Correspondence mutations remain fail-closed in routes/web.php', () => {
