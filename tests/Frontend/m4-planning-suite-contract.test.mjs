@@ -32,10 +32,15 @@ test('PL-07: Plans, PPAs, and Planning Maps connect exclusively to server-author
 test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with awaiting_official_gis disclosure and zero third-party tile leakage', () => {
     const mapsPage = read('resources/js/pages/PlanningMaps/Index.tsx');
     const referenceMap = read('resources/js/components/maps/InteractiveReferenceMap.tsx');
+    const refCatalog = read('resources/js/data/talibonReferenceCatalog.ts');
     assert.match(mapsPage, /awaiting_official_gis/);
     assert.match(mapsPage, /SCHEMATIC PLATE · NOT AN OFFICIAL CADASTRAL SURVEY/);
     assert.doesNotMatch(mapsPage, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
     assert.doesNotMatch(referenceMap, /tile\.openstreetmap\.org|cartocdn\.com|mapbox\.com|googleapis\.com/);
+    assert.doesNotMatch(refCatalog, /localStorage\.|sessionStorage\.|planningStore|talibon-clup-zoning\.jpg|talibon-hazard-drrm\.jpg|talibon-ppdo-base\.jpg/);
+    assert.match(refCatalog, /\/maps\/talibon-barangay-base\.jpg/);
+    assert.match(refCatalog, /\/maps\/talibon-islands\.jpg/);
+    assert.match(refCatalog, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0/);
     assert.match(referenceMap, /\/maps\/talibon-basemap\.geojson/);
     assert.match(referenceMap, /https:\/\/www\.openstreetmap\.org\/copyright/);
     assert.match(referenceMap, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
@@ -50,6 +55,10 @@ test('PL-08: PlanningMaps uses self-contained SVG spatial reference plates with 
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'road'));
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'river'));
     assert.ok(basemap.features.some((f) => f.properties?.layer === 'place_label'));
+    const labelNames = basemap.features
+        .filter((f) => ['municipal_hall', 'talibon_barangay', 'place_label'].includes(f.properties?.layer))
+        .map((f) => (f.properties?.name ?? '').trim().toLowerCase());
+    assert.equal(new Set(labelNames).size, labelNames.length, 'Basemap labels must not contain duplicates');
     assert.equal(existsSync(new URL('../../public/maps/ppdo-bohol-talibon-base-map.jpg', import.meta.url)), false);
 });
 
