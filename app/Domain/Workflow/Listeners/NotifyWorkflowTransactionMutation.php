@@ -107,7 +107,7 @@ final readonly class NotifyWorkflowTransactionMutation
             'source_type' => WorkflowTransaction::class,
             'source_id' => $transaction->id,
             'priority' => $this->notificationPriority($transaction->priority),
-            'title' => $this->officeNotificationTitle($office, $initialReceipt),
+            'title' => $this->officeNotificationTitle($office, $initialReceipt, (string) $event->action),
             'message' => $transaction->reference_no.' · '.$transaction->title,
             'action_url' => '/transactions/'.$transaction->id,
         ]);
@@ -156,13 +156,21 @@ final readonly class NotifyWorkflowTransactionMutation
             : null;
     }
 
-    private function officeNotificationTitle(Department $office, bool $initialReceipt): string
+    private function officeNotificationTitle(Department $office, bool $initialReceipt, string $action): string
     {
         if (in_array($office->code, config('workflow.executive_attention_office_codes', []), true)) {
             return 'Executive action required';
         }
 
-        return $initialReceipt ? 'New transaction received' : 'Transaction routed to your office';
+        if ($initialReceipt) {
+            return 'New transaction received';
+        }
+
+        return match ($action) {
+            'return_origin' => 'Transaction returned to your office',
+            'request_information' => 'Information requested on transaction',
+            default => 'Transaction routed to your office',
+        };
     }
 
     private function decisionTitle(string $action): string

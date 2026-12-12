@@ -118,6 +118,7 @@ export default function Show({
     const [allowedActions, setAllowedActions] = useState<AllowedActions | undefined>(initialAllowedActions);
     const [liveState, setLiveState] = useState<'checking' | 'current' | 'stale' | 'expired'>('checking');
     const latestEventId = useRef(initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0));
+    const evidenceReloadInFlight = useRef(false);
     const form = useForm<WorkflowForm>({
         action: 'mark_review',
         target_department_id: '',
@@ -172,7 +173,15 @@ export default function Show({
             }
             if (payload.events.length > 0) {
                 latestEventId.current = Math.max(latestEventId.current, ...payload.events.map((event) => event.id));
-                router.reload({ only: ['evidence'] });
+                if (!evidenceReloadInFlight.current) {
+                    evidenceReloadInFlight.current = true;
+                    router.reload({
+                        only: ['evidence'],
+                        onFinish: () => {
+                            evidenceReloadInFlight.current = false;
+                        },
+                    });
+                }
             }
 
             setTx((current) => {
@@ -230,6 +239,14 @@ export default function Show({
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
+    const seenEventDocIds = new Set(evidence.record.map((item) => item.publicId));
+    const workflowEventEvidence = tx.events.flatMap((event) =>
+        (evidence.events[String(event.id)] ?? []).filter((item) => {
+            if (seenEventDocIds.has(item.publicId)) return false;
+            seenEventDocIds.add(item.publicId);
+            return true;
+        }),
+    );
     const liveStatusLabel = liveState === 'current'
         ? 'Updates current'
         : liveState === 'expired'
@@ -543,8 +560,22 @@ export default function Show({
                                 <FileText size={14} aria-hidden="true" />
                                 <span>Transaction evidence</span>
                             </div>
-                            <div className="mt-3">
-                                <EvidenceList items={evidence.record} emptyLabel="No supporting files attached to this request." />
+                            <div className="mt-3 space-y-3">
+                                {evidence.record.length === 0 && workflowEventEvidence.length === 0 ? (
+                                    <EvidenceList items={[]} emptyLabel="No supporting files attached to this request." />
+                                ) : (
+                                    <>
+                                        {evidence.record.length > 0 && <EvidenceList items={evidence.record} />}
+                                        {workflowEventEvidence.length > 0 && (
+                                            <div className={evidence.record.length > 0 ? 'border-t border-[var(--border-default)] pt-3' : ''}>
+                                                <div className="mb-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                                                    Workflow &amp; completion evidence
+                                                </div>
+                                                <EvidenceList items={workflowEventEvidence} compact />
+                                            </div>
+                                        )}
+                                    </>
+                                )}
                             </div>
                         </section>
 

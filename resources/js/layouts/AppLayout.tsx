@@ -58,6 +58,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
     const [dismissedMemoId, setDismissedMemoId] = useState<number | null>(null);
     const [liveAlert, setLiveAlert] = useState<LiveNotification | null>(null);
     const [unseenWorkflowCount, setUnseenWorkflowCount] = useState(0);
+    const [unreadWorkflowKeys, setUnreadWorkflowKeys] = useState<string[]>([]);
     const knownNotificationKeys = useRef<Set<string>>(new Set());
     const notificationsInitialized = useRef(false);
     const notificationsPopoverId = useId();
@@ -140,7 +141,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
             if (signal.aborted) return;
             setFeedState('unavailable');
         }
-    }, 30000, Boolean(user?.id));
+    }, 10000, Boolean(user?.id));
 
     useEffect(() => {
         if (feedState !== 'current') return;
@@ -155,7 +156,21 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
         newItems.forEach((n) => knownNotificationKeys.current.add(n.key));
         setLiveAlert(newItems[0]);
         setUnseenWorkflowCount((count) => count + newItems.length);
+        setUnreadWorkflowKeys((prev) => Array.from(new Set([...prev, ...newItems.map((item) => item.key)])));
     }, [feedState, notifications]);
+
+    const markNotificationRead = (notification: LiveNotification) => {
+        setUnreadWorkflowKeys((prev) => prev.filter((key) => key !== notification.key));
+        if (!notification.read_url) return;
+        const cookie = document.cookie.split('; ').find((item) => item.startsWith('XSRF-TOKEN='))?.slice(11);
+        if (!cookie) return;
+        void fetch(notification.read_url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': decodeURIComponent(cookie) },
+            keepalive: true,
+        }).catch(() => {});
+    };
 
     useEffect(() => {
         if (!liveAlert) return;
@@ -296,6 +311,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
                                         type="button"
                                         popoverTarget={notificationsPopoverId}
                                         popoverTargetAction="hide"
+                                        onClick={() => setUnreadWorkflowKeys([])}
                                         aria-label="Close notifications"
                                         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                                     >
@@ -303,34 +319,49 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
                                     </button>
                                 </div>
                                 <div className="divide-y divide-[var(--border-default)]">
-                                    {notifications.map((notification) => (
-                                        <Link
-                                            key={notification.key}
-                                            href={notification.url}
-                                            className="block px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
-                                        >
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div className="min-w-0">
-                                                    <div className="text-xs font-bold uppercase tracking-wide text-[var(--brand-ink)]">
-                                                        {notification.title}
-                                                    </div>
-                                                    <div className="mt-0.5 text-sm leading-5 text-[var(--ink-primary)]">
-                                                        {notification.message}
-                                                    </div>
-                                                    {notification.created_at && (
-                                                        <div className="mt-1 text-xs text-[var(--ink-secondary)]">
-                                                            {relativeTimePH(notification.created_at)}
+                                    {notifications.map((notification) => {
+                                        const isNew = unreadWorkflowKeys.includes(notification.key);
+                                        const isUnread = isNew || Boolean(notification.read_url);
+                                        return (
+                                            <Link
+                                                key={notification.key}
+                                                href={notification.url}
+                                                onClick={() => markNotificationRead(notification)}
+                                                data-notification-unread={isUnread ? 'true' : undefined}
+                                                className={`block px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] ${
+                                                    isNew
+                                                        ? 'border-l-2 border-l-[var(--brand-primary)] bg-[var(--brand-soft)]/40'
+                                                        : ''
+                                                }`}
+                                            >
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div className="min-w-0">
+                                                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--brand-ink)]">
+                                                            <span>{notification.title}</span>
+                                                            {isNew && (
+                                                                <span className="rounded-full bg-[var(--brand-primary)] px-1.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-white">
+                                                                    New
+                                                                </span>
+                                                            )}
                                                         </div>
+                                                        <div className="mt-0.5 text-sm leading-5 text-[var(--ink-primary)]">
+                                                            {notification.message}
+                                                        </div>
+                                                        {notification.created_at && (
+                                                            <div className="mt-1 text-xs text-[var(--ink-secondary)]">
+                                                                {relativeTimePH(notification.created_at)}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                    {notification.urgent && (
+                                                        <span className="shrink-0 rounded-full border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--status-warn-fg)]">
+                                                            Action
+                                                        </span>
                                                     )}
                                                 </div>
-                                                {notification.urgent && (
-                                                    <span className="shrink-0 rounded-full border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--status-warn-fg)]">
-                                                        Action
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </Link>
-                                    ))}
+                                            </Link>
+                                        );
+                                    })}
                                     {notifications.length === 0 && (
                                         <div className="px-4 py-8 text-center text-sm text-[var(--ink-secondary)]">
                                             No recent notifications.
