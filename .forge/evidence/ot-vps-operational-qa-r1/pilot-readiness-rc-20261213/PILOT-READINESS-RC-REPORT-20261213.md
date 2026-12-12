@@ -4,7 +4,7 @@
 - **Directive:** [`Project-Intra-Smithy/engineering-hub#197#issuecomment-7655196951`](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7655196951)
 - **Paired START:** [`engineering-hub#197#issuecomment-7655240887`](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7655240887) / evidence commit `ea39653c5c11d28165487eb44edf054427a10cbe`
 - **Governance:** OperationForge `GLOBAL_SUPERVISED` (`L1_SUPERVISED`, `86238cd6eb86aafa9477535014fab3e46a5573c7`) + Ponytail full
-- **Disposition:** Engineering release-candidate remediation & interactive browser rehearsal complete; **Draft PR #89 opened (NOT merged, NOT deployed to live VPS)**. Human UAT acceptance remains **`0/21`** until real Talibon municipal users sign off.
+- **Disposition:** **FULLY QUALIFIED ENGINEERING RELEASE CANDIDATE** — **Draft PR #89** passes **14/14 hosted GitHub Actions CI checks** (`Protected PG16` 12/12 + `TCDS Phase A` 2/2) and exact-SHA interactive desktop & mobile browser rehearsal (**NOT merged, NOT deployed to live VPS**). Human UAT acceptance remains **`0/21`** until real Talibon municipal users sign off.
 
 ---
 
@@ -15,17 +15,17 @@
 | **Repository** | `Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026` |
 | **Base (`origin/main`)** | `a142289ff6a2a7ce7ee773baefe1f1b955b96061` (verified live VPS runtime provenance) |
 | **Candidate Branch** | `candidate/pilot-readiness-remediation` |
-| **Candidate Commit SHA** | `5feb5d553e5a41a21ae1933f445a39965bf9f5ee` |
-| **Candidate Tree SHA** | `e9c5684b57537027150b829f9a197545f1483b82` |
+| **Candidate Commit SHA** | `8e4135961b1750154d784d90cae9b917f681f15a` |
+| **Candidate Tree SHA** | `d2d29d32f6fd57be1a76a7345425ffafd1d3f089` |
 | **Draft Pull Request** | https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/pull/89 |
 | **Preserved Frozen Provenance** | PR #88 (`fix/office-directory-enrollment-status` @ `6023364720a7c59e2c5a44ad1247e37c7b956780`) and PR #87 (`candidate/ot-planning-maps-experience-r1` @ `bb4d99fc9154c30f04c77b905a5a542acbfe41ea`) untouched |
 | **Live VPS Status (`srv2146360`)** | **Untouched & Healthy** — `devtestportal-app-1` (`running healthy`, image `sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44`), `devtestportal-db-1` (`running healthy`), zero live edits/restarts/resets |
 
 ---
 
-## 2. Consolidated Engineering Remediations (25 Bounded Files)
+## 2. Consolidated Engineering Remediations (26 Bounded Files)
 
-Zero database migrations, schema changes, lockfile mutations, authentication/MFA weakens, workflow-state changes, RBAC/policy expansions, or custody invariant alterations were introduced.
+Zero database migrations, schema changes, `composer.json`/`package*.json` constraint changes, authentication/MFA weakens, workflow-state changes, RBAC/policy expansions, or custody invariant alterations were introduced.
 
 1. **Office Directory Wording (reconciled from PR #88):**
    - `resources/js/pages/Departments/Index.tsx`, `tests/Frontend/office-directory-status.test.mjs`
@@ -41,15 +41,20 @@ Zero database migrations, schema changes, lockfile mutations, authentication/MFA
 4. **Compatible Defensive Content-Security-Policy (CSP):**
    - `app/Http/Middleware/SecurityHeaders.php`, `bootstrap/app.php`, `tests/Feature/SecurityHeadersCspTest.php`
    - Registered on `web` middleware; emits strict CSP using the exact dynamic SHA-256 hash of `resources/views/app.blade.php`'s appearance bootstrap script (`'sha256-BrpNc6t8AZL5ITCCOV0ztkOIxSzZLkbUxO1BA28Jok0='`), zero `'unsafe-inline'` or `'unsafe-eval'` in `script-src`, `object-src 'none'`, `frame-ancestors 'self'`, `frame-src 'self' blob:`, `img-src 'self' data: blob:`, plus `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin` without overwriting `DocumentController`'s stricter `no-referrer`. Result in full browser rehearsal: **zero CSP violations**.
-5. **Genuine Overdue Verification & Idempotent Timed In-App Reminders:**
+5. **Genuine Overdue Verification & Configurable Idempotent Timed In-App Reminders:**
    - `config/workflow.php`, `app/Console/Commands/SendWorkRequestDueRemindersCommand.php`, `routes/console.php`, `tests/Feature/WorkRequestOverdueAndReminderTest.php`
-   - Added `work-requests:send-due-reminders` scheduled hourly (`Asia/Manila`, `withoutOverlapping`), delivering idempotent in-app-only reminders (`due_soon` within 24h once per due date; `overdue` once per Manila calendar day) scoped strictly to the currently assigned active user or active/routable current office via `PlatformNotificationService`, with zero external broadcast or invented escalation. Verified end-to-end with controlled `Carbon::setTestNow` clock progression across Dashboard KPIs, Escalations/Overdue queues, detail `dueState`, Overdue Report, CSV export, top-bar Bell popover, and Dashboard right rail.
-6. **Usability & Browser Defects Found & Fixed During Rehearsal:**
+   - Added `work-requests:send-due-reminders` scheduled hourly (`Asia/Manila`, `withoutOverlapping`), delivering idempotent in-app-only reminders (`due_soon` within configurable `due_soon_hours` once per due date; `overdue` once per Manila calendar day) scoped strictly to the currently assigned active user (falling back to the active/routable current office if the assigned employee is suspended/separated/ineligible, without ever notifying ineligible users or origin offices) via `PlatformNotificationService`, with zero external broadcast or invented escalation.
+   - All unapproved municipal reminder policies remain env-configurable (`WORK_REQUEST_REMINDERS_ENABLED`, `WORK_REQUEST_REMINDERS_DUE_SOON_ENABLED`, `WORK_REQUEST_REMINDERS_OVERDUE_ENABLED`, `WORK_REQUEST_REMINDERS_DUE_SOON_HOURS`, `WORK_REQUEST_REMINDERS_UNASSIGNED_AUDIENCE` = `department_all` | `department_heads` | `none`).
+   - Verified end-to-end with controlled `Carbon::setTestNow` clock progression across Dashboard KPIs, Escalations/Overdue queues, detail `dueState`, Overdue Report, CSV export, top-bar Bell popover, Dashboard right rail, reassignment (`action=assign`), office forwarding (`action=forward`), separated/ineligible assignee fallback, non-routable offices, all terminal states (`approved`, `disapproved`, `closed`), and policy configuration toggles (6 tests, 198 assertions).
+6. **Authorized Minimal Security Dependency Refresh (`composer.lock` only, `composer.json` untouched):**
+   - Updated only the 5 packages affected by Nov–Dec 2026 Packagist advisories plus 3 required transitive packages (0 removals): `guzzlehttp/guzzle` (`8.0.2 → 8.7.0`), `guzzlehttp/promises` (`3.0.1 → 3.2.0`), `guzzlehttp/psr7` (`3.0.0 → 3.6.1`), `laravel/framework` (`v13.44.1 → v13.46.0`), `laravel/pint` (`v1.30.5 → v1.32.3`), `league/commonmark` (`2.10.2 → 2.10.12`), `nesbot/carbon` (`3.13.2 → 3.15.2`), `symfony/polyfill-time` (`v1.42.0`).
+   - Verified `composer validate --strict --no-check-publish`, `composer audit --locked` (0 advisories), `composer audit --locked --no-dev` (0 advisories), and 14/14 `scripts/ci/dependency-security-regressions.php` checks PASS.
+7. **Usability & Browser Defects Found & Fixed During Rehearsal:**
    - `resources/js/components/dashboard/SystemOverview.tsx`: Replaced stale false text `"Account administration UI is not staged"` with a live `"Manage accounts & offices"` link to `/admin`.
    - `resources/js/pages/Dashboard.tsx`: Added permission-gated `"Audit & Security"` (`/audit`) header action for `sysadmin` (previously unreachable by any UI click) and `"Mayor's Office"` (`/mayor-office`) + `"Operational Reports"` (`/reports`) header actions for `executive_oversight`, while keeping server-authoritative `portalNavigation.ts` sidebar contract untouched.
    - `resources/js/pages/Admin/Index.tsx`: Fixed HTML5 `pattern` regex `[A-Za-z][A-Za-z0-9._\-]{2,63}` to eliminate Chromium `/v` Unicode Sets `SyntaxError` console error on `/admin`.
-7. **Bounded Successor Lineage Verifier:**
-   - `scripts/ci/verify-persistent-successor.py`: Anchored `MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'`, added exact 25-file `PILOT_READINESS_PATHS` frozenset, and extended `--self-test` negative rejections.
+8. **Bounded Successor Lineage & Lockfile Verifier:**
+   - `scripts/ci/verify-persistent-successor.py`: Anchored `MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'`, added exact 26-file `PILOT_READINESS_PATHS` frozenset, mechanically verified `composer.json`/`package.json`/`package-lock.json` remain byte-identical to `BASE` and `composer.lock` changes only the exact 8 authorized security packages with 0 removals, and extended `--self-test` negative rejections.
 
 ---
 
@@ -57,16 +62,17 @@ Zero database migrations, schema changes, lockfile mutations, authentication/MFA
 
 | Check | Level | Result | Exact Evidence / Notes |
 |---|---|---|---|
-| `python scripts/ci/verify-persistent-successor.py` & `--self-test` | `TESTED` | **PASS** | Bounded 25 paths, unchanged migrations/SQL/lockfiles, negative path rejection PASS |
-| `php vendor/bin/pint --test` (all 8 changed/new PHP files) | `TESTED` | **PASS** | `{"tool":"pint","result":"passed"}` |
+| `python scripts/ci/verify-persistent-successor.py` & `--self-test` | `TESTED` | **PASS** | Bounded 26 paths, unchanged migrations/SQL/`composer.json`/`package*.json`, exact 8-package `composer.lock` delta, negative path rejection PASS |
+| `composer validate --strict`, `composer audit --locked` (dev & `--no-dev`), `dependency-security-regressions.php` | `TESTED` | **PASS** | 0 security advisories; 14/14 dependency security regressions PASS |
+| `php vendor/bin/pint --test` (all 8 changed/new PHP files, Pint v1.32.3) | `TESTED` | **PASS** | `{"tool":"pint","result":"passed"}` |
 | `npm run types:check` & `npm run types:preview` | `TESTED` | **PASS** | 0 TypeScript errors |
 | `npm run test:contracts` | `TESTED` | **PASS (134/134)** | Includes new `office-directory-status`, `background-sync-coalescing`, updated `m4-planning-suite-contract` |
 | `npm run test:ux` (Chromium 320–1440px) | `TESTED` | **PASS (9/9)** | Zero layout/accessibility regressions |
 | `npm run build` & `npm run build:preview` | `TESTED` | **PASS** | Clean production & preview Vite builds |
-| Local Disposable PG16 Feature Tests (`SecurityHeadersCspTest`, `WorkRequestOverdueAndReminderTest`, `OfficeDirectoryCatalogTest`, `CorePortalReportsTest`, `Phase1ReportingAuditSecurityTest`, `NotificationRecipientEligibilityTest`) | `TESTED` | **PASS** | All targeted PG16 tests passed (4/4 new CSP+Overdue/Reminder tests, 158 assertions). Note: pre-existing Windows-only backslash artifact observed in untouched `AuditSourceReferenceReadModelTest:29` (`rtrim($disk->path(''), '/')`). |
-| **Hosted CI — `TCDS Phase A presentation evidence` (Run `49003576018`)** | `TESTED` | **PASS (2/2)** | [`canonical-runtime`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49003576018/job/150725780405) PASS (`2m40s`); [`presentation`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49003576018/job/150725780699) PASS (`6m48s`) on exact SHA `5feb5d55` |
-| **Hosted CI — `Functional completion - Protected PG16` (Run `49003576014`)** | `BLOCKED` | **BLOCKED at `composer audit --locked`** | `Verify accepted dependency baseline and bounded functional delta` (`verify-persistent-successor.py`) **PASSED across all 11 matrix jobs**. All 11 jobs stopped at `composer audit --locked` due to **21 new Packagist advisories** (`low`/`medium`, published 18 Nov – 7 Dec 2026) affecting 5 locked packages in `main`'s `composer.lock` (`guzzlehttp/guzzle` [5], `laravel/framework` [10], `laravel/pint` [1], `league/commonmark` [3], `nesbot/carbon` [2]) — identical failure to frozen PR #88 (`Run 48992442280`). **Not bypassed; escalated to Engineer as `ENG-05`.** |
-| **Interactive Desktop & Mobile Browser Rehearsal (Disposable RC on `127.0.0.1:8011`)** | `RUNTIME_OBSERVED` | **PASS** | 21 viewports (`1440×900` & `390×844`): **0 CSP violations, 0 `429` errors, 0 JS page errors, 0 HTTP 500s, 0 horizontal overflow, 0 broken images**. Full end-to-end journeys verified via UI clicks & forms (see Section 4). |
+| Local Disposable PG16 Feature Tests (`SecurityHeadersCspTest`, `WorkRequestOverdueAndReminderTest`) | `TESTED` | **PASS (6/6, 198 assertions)** | Covers CSP, overdue consistency, eligibility, idempotency, reassignment, forwarding, separated/ineligible assignee fallback, non-routable office, all terminal states, and policy configurability |
+| **Hosted CI — `TCDS Phase A presentation evidence` ([Run `49012776213`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49012776213))** | `TESTED` | **PASS (2/2)** | `canonical-runtime` PASS (`3m24s`); `presentation` PASS (`6m25s`) on exact SHA `8e4135961b1750154d784d90cae9b917f681f15a` |
+| **Hosted CI — `Functional completion - Protected PG16` ([Run `49012776194`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49012776194))** | `TESTED` | **PASS (12/12)** | `aggregate gate`, `broker`, `browser`, `c01`, `c02`, `focused`, `full` (all 921 Feature tests), `g2a-roles`, `iam-cross-session`, `p0-cross-session`, `roles`, `task-cross-session` ALL GREEN on exact SHA `8e4135961b1750154d784d90cae9b917f681f15a` |
+| **Exact-SHA Interactive Desktop & Mobile Browser Rehearsal (`8e413596` on `127.0.0.1:8011`)** | `RUNTIME_OBSERVED` | **PASS** | 21 viewports (`1440×900` & `390×844`): **0 CSP violations, 0 `429` errors, 0 JS page errors, 0 HTTP 500s, 0 horizontal overflow, 0 broken images**, `/audit` TTFB `649 ms`. Full end-to-end journeys verified via UI clicks & forms (see Section 4). |
 
 ---
 
@@ -117,7 +123,7 @@ Executed in Chromium against the exact compiled release candidate (`http://127.0
 | 17 | Mobile compatibility | **PASS** | `0/21` Open | Verified at `390×844` across Home, Planning Maps, ENG Dashboard, Office Directory, Reports (0 overflow) |
 | 18 | Desktop compatibility | **PASS** | `0/21` Open | Verified at `1440×900` across all 5 role workspaces (0 overflow, 0 CSP/429/JS errors) |
 | 19 | Loading/responsiveness | **PASS** (engineering) / **PARTIAL** (post-deploy WAN) | `0/21` Open | Logo cut 96.7% (`2.59 MB` -> `88.1 KB`), Audit SQL collapsed 4->1, 429s eliminated, HTTP/3 empirically probed; post-deploy WAN timing pending controlled deploy |
-| 20 | Privacy/security | **PASS** (engineering) / **PARTIAL** (hosted `composer audit`) | `0/21` Open | Strict dynamic-hash CSP (0 violations), MFA/RBAC/N03 preserved; upstream `composer audit` advisories escalated as `ENG-05` |
+| 20 | Privacy/security | **PASS** | `0/21` Open | Strict dynamic-hash CSP (0 violations), 0 Composer audit advisories, 14/14 dependency security regressions, 12/12 Protected PG16 CI, MFA/RBAC/N03 preserved |
 | 21 | User-friendly interface | **PARTIAL** (engineering fixes complete; human evaluation open) | `0/21` Open | Office Directory label, `SystemOverview` stale label, `/audit` & Mayor links, `/admin` regex, and Planning Maps backticks fixed; human LGU evaluation required |
 
 ---
@@ -133,9 +139,9 @@ Published as a standalone non-technical register:
 
 ## 7. Controlled Deployment & Rollback Plan (Ready When Engineer Authorizes)
 
-**Do not execute until Engineer Kirch resolves `ENG-05`, approves/merges PR #89, and explicitly authorizes VPS deployment:**
+**Do not execute until Engineer Kirch approves/merges PR #89 and explicitly authorizes VPS deployment:**
 
-1. **Resolve `ENG-05` & Green Hosted CI:** Authorize bounded `composer.lock` security update for the 5 packages with Nov–Dec 2026 advisories so all 12/12 `Functional completion - Protected PG16` jobs pass alongside the already-green 2/2 `TCDS Phase A presentation evidence` jobs.
+1. **Merge & provenance:** Review and merge Draft PR #89 (`candidate/pilot-readiness-remediation` @ `8e4135961b1750154d784d90cae9b917f681f15a`, **14/14 hosted CI PASS**) through normal protected merge to `main`.
 2. **Pre-deploy live snapshot (read-only/reversible):** Record current running image ID (`sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44`) and keep `/opt/devtestportal/infra/private/app.env`, `APP_KEY`, DB volume `devtestportal_db_data`, custody bind mount `/var/lib/one-talibon/custody`, and `sysadmin` / pilot accounts completely untouched. Zero migrations required.
 3. **Build & deploy:** Build new immutable runtime image from merged `main` commit (`one-talibon-runtime:<short_sha>`), update image tag in `/opt/devtestportal/infra/compose.yaml`, run `docker compose up -d app`, verify container health (`33:33`, read-only rootfs, TLS verify-full/SCRAM).
 4. **Optional reversible Caddyfile option (`ENG-02`):** Keep HTTP/3 enabled (verified 0 stalls once 2.59 MB logo is replaced), OR add global `servers { protocols h1 h2 }` to `/opt/devtestportal/infra/Caddyfile` and reload Caddy if lower uniform WAN TTFB is preferred.
