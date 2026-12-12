@@ -1,0 +1,403 @@
+{
+  "startedAt": "2026-12-12T17:19:06.116Z",
+  "baseUrl": "http://127.0.0.1:8011",
+  "consoleErrors": [
+    {
+      "url": "http://127.0.0.1:8011/transactions/179",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "url": "http://127.0.0.1:8011/transactions/179",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "url": "http://127.0.0.1:8011/transactions/179",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "url": "http://127.0.0.1:8011/transactions/179",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "pageErrors": [],
+  "cspViolations": [],
+  "rateLimit429s": [],
+  "presencePostCount": 22,
+  "viewports": [
+    {
+      "label": "01-public-home-desktop",
+      "url": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 296,
+      "loadMs": 353,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "02-login-desktop",
+      "url": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 296,
+      "loadMs": 353,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "03-public-home-mobile",
+      "url": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 276,
+      "loadMs": 316,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "04-sysadmin-dashboard-desktop",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 269,
+      "loadMs": 313,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "05-fixed-office-directory-desktop",
+      "url": "/departments",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 269,
+      "loadMs": 313,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "06-sysadmin-audit-desktop",
+      "url": "/audit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 912,
+      "loadMs": 1055,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "07-mpdo-dashboard-desktop",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 368,
+      "loadMs": 438,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "08-planning-maps-pr87-desktop",
+      "url": "/planning-maps",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 368,
+      "loadMs": 438,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "10-planning-maps-mobile",
+      "url": "/planning-maps",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 368,
+      "loadMs": 438,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "11-mpdo-my-tasks-desktop",
+      "url": "/my-tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "mpdo-module-search-portal",
+      "url": "/portal-search",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "mpdo-module-document-center",
+      "url": "/documents",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "mpdo-module-municipal-records",
+      "url": "/records",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "mpdo-module-official-memoranda",
+      "url": "/memoranda",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "mpdo-module-my-department",
+      "url": "/my-department",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 791,
+      "loadMs": 845,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "12-eng-dashboard-with-overdue-and-reminder",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 330,
+      "loadMs": 390,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "15-staff-assigned-tx-desktop",
+      "url": "/transactions/179",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 2448,
+      "loadMs": 2518,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "17-mayor-office-workspace-desktop",
+      "url": "/mayor-office",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 710,
+      "loadMs": 789,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "19-mobile-eng-dashboard-overdue",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 742,
+      "loadMs": 794,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "20-mobile-fixed-directory",
+      "url": "/departments?view=directory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 1768,
+      "loadMs": 1836,
+      "logoTransferBytes": 90480
+    },
+    {
+      "label": "21-mobile-reports-overdue",
+      "url": "/reports?report=overdue-action-required",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "ttfbMs": 597,
+      "loadMs": 649,
+      "logoTransferBytes": 90480
+    }
+  ],
+  "journeys": {
+    "publicHome": {
+      "status": 200,
+      "cspPresent": true,
+      "cspHeader": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'sha256-BrpNc6t8AZL5ITCCOV0ztkOIxSzZLkbUxO1BA28Jok0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:"
+    },
+    "fixedOfficeDirectory": {
+      "mpdoShowsEnrolledRoutable": true,
+      "engShowsEnrolledRoutable": true,
+      "unenrolledStillShowsPending": true,
+      "unauthorizedRecordsLinksCount": 0
+    },
+    "onboardingAndRecovery": {
+      "registered": true,
+      "activatedAndMfaEnrolled": true,
+      "recoveryCodesDisplayedOnce": true,
+      "recoveredAndMfaReEnrolled": true
+    },
+    "auditFastLoad": {
+      "ttfbMs": 912,
+      "loadMs": 1055
+    },
+    "commandPaletteKeyboard": {
+      "openedWithCtrlK": true
+    },
+    "planningMapsPr87": {
+      "hasSchematicText": false,
+      "fakeSvgCount": 0,
+      "explorerTopPx": 506,
+      "explorerVisibleAboveFold": true,
+      "leafletCanvasCount": 0,
+      "plottedPinClusters": 3,
+      "liveRoadToggleWorked": true,
+      "mapStudioOpened": true,
+      "referencePlateModalOpenedUnderCsp": true
+    },
+    "deferredMessagesHeld403": true,
+    "genuineOverdueAndTimedReminder": {
+      "dashboardShowsOfficeOverdue1": true,
+      "dashboardRailShowsOverdueReminder": true,
+      "bellPopoverOpened": true,
+      "bellPopoverShowsOverdueReminder": true,
+      "escalationsQueueListsPastDueRef": true
+    },
+    "workRequestRoundtrip": {
+      "tx1Ref": "TAL-2026-000179",
+      "staffSawAssigned": true,
+      "staffCloseHidden": true,
+      "closedWithCompletionPdf": true
+    },
+    "authorizedMayorApprovalFlow": {
+      "tx2Ref": "TAL-2026-000180",
+      "approvedRendered": true
+    },
+    "reportsAll6AndOverdueCsv": {
+      "office-workload": {
+        "csvStatus": 200,
+        "csvRows": 2
+      },
+      "transaction-aging": {
+        "csvStatus": 200,
+        "csvRows": 2
+      },
+      "completed-work": {
+        "csvStatus": 200,
+        "csvRows": 2
+      },
+      "overdue-action-required": {
+        "csvStatus": 200,
+        "csvRows": 2,
+        "containsPastDueRef": true
+      },
+      "correspondence-status": {
+        "csvStatus": 200,
+        "csvRows": 1
+      },
+      "document-movement": {
+        "csvStatus": 200,
+        "csvRows": 1
+      }
+    }
+  },
+  "screenshots": [
+    "screenshots/01-public-home-desktop.png",
+    "screenshots/02-login-desktop.png",
+    "screenshots/03-public-home-mobile.png",
+    "screenshots/05-fixed-office-directory-desktop.png",
+    "screenshots/06-sysadmin-audit-desktop.png",
+    "screenshots/08-planning-maps-pr87-desktop.png",
+    "screenshots/09-planning-maps-plate-modal-desktop.png",
+    "screenshots/10-planning-maps-mobile.png",
+    "screenshots/12-eng-dashboard-with-overdue-and-reminder.png",
+    "screenshots/13-eng-notifications-bell-popover-desktop.png",
+    "screenshots/14-eng-genuine-overdue-escalations-desktop.png",
+    "screenshots/16-eng-tx1-closed-with-pdfs-desktop.png",
+    "screenshots/17-mayor-office-workspace-desktop.png",
+    "screenshots/18-reports-genuine-overdue-desktop.png",
+    "screenshots/19-mobile-eng-dashboard-overdue.png",
+    "screenshots/20-mobile-fixed-directory.png",
+    "screenshots/21-mobile-reports-overdue.png"
+  ],
+  "finishedAt": "2026-12-12T17:21:55.228Z"
+}
