@@ -26,17 +26,26 @@ final class SendWorkRequestDueRemindersCommand extends Command
             return self::SUCCESS;
         }
 
+        $dueSoonEnabled = (bool) config('workflow.reminders.due_soon_enabled', true);
+        $overdueEnabled = (bool) config('workflow.reminders.overdue_enabled', true);
+        if (! $dueSoonEnabled && ! $overdueEnabled) {
+            $this->info('Work request reminder windows are disabled.');
+
+            return self::SUCCESS;
+        }
+
         $timezone = (string) config('app.timezone', 'Asia/Manila');
         $now = CarbonImmutable::now($timezone);
         $dueSoonHours = max(1, (int) config('workflow.reminders.due_soon_hours', 24));
         $dueSoonEnd = $now->addHours($dueSoonHours);
         $todayKey = $now->toDateString();
+        $unassignedAudience = (string) config('workflow.reminders.unassigned_audience', 'department_all');
         $terminalStatuses = array_values((array) config('workflow.default.terminal_statuses', ['approved', 'disapproved', 'closed']));
 
         $candidates = WorkflowTransaction::query()
             ->whereNotIn('status', $terminalStatuses)
             ->whereNotNull('due_at')
-            ->where('due_at', '<=', $dueSoonEnd)
+            ->where('due_at', '<=', $dueSoonEnabled ? $dueSoonEnd : $now)
             ->with([
                 'currentDepartment:id,code,name,short_name,is_active,is_routable',
                 'assignedEmployee.user',
@@ -53,6 +62,12 @@ final class SendWorkRequestDueRemindersCommand extends Command
             }
             $dueAt = CarbonImmutable::instance($transaction->due_at)->setTimezone($timezone);
             $isOverdue = $dueAt->lt($now);
+            if ($isOverdue && ! $overdueEnabled) {
+                continue;
+            }
+            if (! $isOverdue && ! $dueSoonEnabled) {
+                continue;
+            }
             $dueDateLabel = $dueAt->format('M j, Y');
 
             $payload = $isOverdue
@@ -83,11 +98,15 @@ final class SendWorkRequestDueRemindersCommand extends Command
             $assignedUser = $transaction->assignedEmployee?->user;
             if ($assignedUser !== null) {
                 $record = $notifications->notifyUser($assignedUser, $payload);
-                if ($record?->wasRecentlyCreated) {
-                    $delivered = 1;
+                if ($record !== null) {
+                    if ($record->wasRecentlyCreated) {
+                        $delivered = 1;
+                    }
+                } elseif ($transaction->currentDepartment !== null) {
+                    $delivered = $this->notifyDepartmentFresh($notifications, $transaction->currentDepartment, $payload, $unassignedAudience);
                 }
             } elseif ($transaction->currentDepartment !== null) {
-                $delivered = $this->notifyDepartmentFresh($notifications, $transaction->currentDepartment, $payload);
+                $delivered = $this->notifyDepartmentFresh($notifications, $transaction->currentDepartment, $payload, $unassignedAudience);
             }
 
             if ($isOverdue) {
@@ -112,8 +131,9 @@ final class SendWorkRequestDueRemindersCommand extends Command
         PlatformNotificationService $notifications,
         Department $department,
         array $payload,
+        string $audience,
     ): int {
-        if (! $department->is_active || ! $department->is_routable) {
+        if (! $department->is_active || ! $department->is_routable || $audience === 'none') {
             return 0;
         }
 
@@ -121,6 +141,7 @@ final class SendWorkRequestDueRemindersCommand extends Command
             ->where('is_active', true)
             ->where('account_status', 'active')
             ->whereNull('suspended_at')
+            ->when($audience === 'department_heads', fn ($query) => $query->where('role', 'department_head'))
             ->whereHas('employee', fn ($query) => $query
                 ->where('department_id', $department->id)
                 ->where('employment_status', 'active')

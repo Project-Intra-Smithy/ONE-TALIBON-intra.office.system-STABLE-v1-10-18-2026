@@ -178,6 +178,151 @@ class WorkRequestOverdueAndReminderTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('records.total', 0));
     }
 
+    public function test_reminders_handle_reassignment_forwarding_ineligible_assignee_and_all_terminal_states(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 10, 10, 0, 0, 'Asia/Manila'));
+
+        $mpdo = $this->makeOffice('MPDO', 'Municipal Planning and Development Office', 'Planning');
+        $eng = $this->makeOffice('ENG', 'Municipal Engineering Office', 'Engineering');
+
+        $mpdoHead = $this->makeActor('department_head', $mpdo, 'REAS-MPDO-1', 'MPDO Head');
+        $engHead = $this->makeActor('department_head', $eng, 'REAS-ENG-1', 'ENG Head');
+        $engStaffA = $this->makeActor('department_staff', $eng, 'REAS-ENG-2', 'ENG Staff A');
+        $engStaffB = $this->makeActor('department_staff', $eng, 'REAS-ENG-3', 'ENG Staff B');
+
+        $this->actingAsAssured($mpdoHead)
+            ->post('/transactions', [
+                'transaction_type' => 'internal_request',
+                'title' => 'Reassignment Reminder Verification',
+                'priority' => 'high',
+                'target_department_id' => $eng->id,
+                'assigned_employee_id' => $engStaffA->employee->id,
+                'due_at' => '2026-12-10',
+            ])
+            ->assertRedirect();
+
+        $transaction = WorkflowTransaction::query()->latest('id')->firstOrFail();
+
+        // Day 2 morning: ENG Staff A receives overdue reminder once.
+        Carbon::setTestNow(Carbon::create(2026, 12, 11, 9, 0, 0, 'Asia/Manila'));
+        $day2Key = "work-request-reminder-overdue-{$transaction->id}-2026-12-11";
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day2Key)->where('user_id', $engStaffA->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day2Key)->where('user_id', $engStaffB->id)->count());
+
+        // Reassign via real transition from ENG Staff A -> ENG Staff B.
+        $this->actingAsAssured($engHead)
+            ->post("/transactions/{$transaction->id}/transition", [
+                'action' => 'assign',
+                'assigned_employee_id' => $engStaffB->employee->id,
+                'remarks' => 'Reassigning to Staff B.',
+            ])
+            ->assertRedirect();
+
+        // Next hourly run same day: Staff B receives reminder, Staff A gets no duplicate; repeat run is idempotent.
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day2Key)->where('user_id', $engStaffB->id)->count());
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day2Key)->where('user_id', $engStaffB->id)->count());
+
+        // Day 3: ONLY Staff B receives the new day's reminder (previous assignee Staff A gets zero).
+        Carbon::setTestNow(Carbon::create(2026, 12, 12, 9, 0, 0, 'Asia/Manila'));
+        $day3Key = "work-request-reminder-overdue-{$transaction->id}-2026-12-12";
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day3Key)->where('user_id', $engStaffA->id)->count());
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day3Key)->where('user_id', $engStaffB->id)->count());
+
+        // Separated assignee receives zero reminders; active current office safely receives fallback reminder.
+        $engStaffB->employee->forceFill(['separation_date' => '2026-12-12'])->save();
+        Carbon::setTestNow(Carbon::create(2026, 12, 13, 9, 0, 0, 'Asia/Manila'));
+        $day4Key = "work-request-reminder-overdue-{$transaction->id}-2026-12-13";
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day4Key)->where('user_id', $engStaffB->id)->count());
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day4Key)->where('user_id', $engHead->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day4Key)->where('user_id', $mpdoHead->id)->count());
+
+        // Forwarding to MPDO clears assignment and scopes reminders strictly to MPDO (zero to ENG).
+        $this->actingAsAssured($engHead)
+            ->post("/transactions/{$transaction->id}/transition", [
+                'action' => 'forward',
+                'target_department_id' => $mpdo->id,
+                'remarks' => 'Forwarding back to MPDO.',
+            ])
+            ->assertRedirect();
+
+        Carbon::setTestNow(Carbon::create(2026, 12, 14, 9, 0, 0, 'Asia/Manila'));
+        $day5Key = "work-request-reminder-overdue-{$transaction->id}-2026-12-14";
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day5Key)->where('user_id', $mpdoHead->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day5Key)->where('user_id', $engHead->id)->count());
+
+        // Non-routable current office produces zero reminders.
+        $mpdo->forceFill(['is_routable' => false])->save();
+        Carbon::setTestNow(Carbon::create(2026, 12, 15, 9, 0, 0, 'Asia/Manila'));
+        $day6Key = "work-request-reminder-overdue-{$transaction->id}-2026-12-15";
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day6Key)->count());
+        $mpdo->forceFill(['is_routable' => true])->save();
+
+        // All terminal states (approved, disapproved, closed) emit zero future reminders.
+        foreach (['approved' => '2026-12-16', 'disapproved' => '2026-12-17', 'closed' => '2026-12-18'] as $status => $date) {
+            $transaction->forceFill(['status' => $status, 'completed_at' => now()])->save();
+            Carbon::setTestNow(Carbon::parse("{$date} 09:00:00", 'Asia/Manila'));
+            $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+            $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-overdue-{$transaction->id}-{$date}")->count());
+        }
+    }
+
+    public function test_unapproved_municipal_reminder_policies_remain_configurable(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 10, 10, 0, 0, 'Asia/Manila'));
+
+        $mpdo = $this->makeOffice('MPDO', 'Municipal Planning and Development Office', 'Planning');
+        $eng = $this->makeOffice('ENG', 'Municipal Engineering Office', 'Engineering');
+
+        $mpdoHead = $this->makeActor('department_head', $mpdo, 'CFG-MPDO-1', 'MPDO Head');
+        $engHead = $this->makeActor('department_head', $eng, 'CFG-ENG-1', 'ENG Head');
+        $engStaff = $this->makeActor('department_staff', $eng, 'CFG-ENG-2', 'ENG Staff');
+
+        $this->actingAsAssured($mpdoHead)
+            ->post('/transactions', [
+                'transaction_type' => 'internal_request',
+                'title' => 'Configurable Reminder Policy Check',
+                'priority' => 'normal',
+                'target_department_id' => $eng->id,
+                'due_at' => '2026-12-10',
+            ])
+            ->assertRedirect();
+
+        $transaction = WorkflowTransaction::query()->latest('id')->firstOrFail();
+
+        // 1. Global disable emits zero reminders.
+        config(['workflow.reminders.enabled' => false]);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-due-soon-{$transaction->id}-2026-12-10")->count());
+
+        // 2. Due-soon toggle off emits zero due-soon reminders.
+        config(['workflow.reminders.enabled' => true, 'workflow.reminders.due_soon_enabled' => false]);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-due-soon-{$transaction->id}-2026-12-10")->count());
+
+        // 3. Unassigned audience = department_heads notifies ONLY ENG head, not ENG staff.
+        config(['workflow.reminders.due_soon_enabled' => true, 'workflow.reminders.unassigned_audience' => 'department_heads']);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', "work-request-reminder-due-soon-{$transaction->id}-2026-12-10")->where('user_id', $engHead->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-due-soon-{$transaction->id}-2026-12-10")->where('user_id', $engStaff->id)->count());
+
+        // 4. Overdue toggle off suppresses overdue reminders; unassigned_audience = none suppresses unassigned fan-out.
+        Carbon::setTestNow(Carbon::create(2026, 12, 11, 9, 0, 0, 'Asia/Manila'));
+        config(['workflow.reminders.overdue_enabled' => false, 'workflow.reminders.unassigned_audience' => 'department_all']);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-overdue-{$transaction->id}-2026-12-11")->count());
+
+        config(['workflow.reminders.overdue_enabled' => true, 'workflow.reminders.unassigned_audience' => 'none']);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-overdue-{$transaction->id}-2026-12-11")->count());
+    }
+
     public function test_audit_summary_single_aggregate_query_matches_24h_and_7d_windows(): void
     {
         Carbon::setTestNow(Carbon::create(2026, 12, 12, 12, 0, 0, 'Asia/Manila'));

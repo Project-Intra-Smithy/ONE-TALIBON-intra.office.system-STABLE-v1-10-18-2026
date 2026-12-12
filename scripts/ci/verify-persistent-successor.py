@@ -1,5 +1,6 @@
 """Bound the deployment successor and prove the moved SQL policy is unchanged."""
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -39,6 +40,7 @@ PILOT_READINESS_PATHS = frozenset({
     'app/Http/Controllers/AuditController.php',
     'app/Http/Middleware/SecurityHeaders.php',
     'bootstrap/app.php',
+    'composer.lock',
     'config/workflow.php',
     'public/brand/municipal.logo.png',
     'resources/js/components/maps/InteractiveReferenceMap.tsx',
@@ -91,7 +93,7 @@ def run_self_test() -> None:
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
         {'.github/workflows/functional-completion-pg16.yml'},
-        {'composer.lock'},
+        {'composer.json'},
         {'public/maps/ppdo-bohol-talibon-base-map.jpg'},
         {'app/Services/OfficeDirectoryCatalog.php'},
     ):
@@ -197,6 +199,28 @@ allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
 allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
-for path in ['composer.json','composer.lock','package.json','package-lock.json']:
+for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
-print('Persistent successor: bounded paths, unchanged SQL contracts/disposable guards and locked dependencies PASS')
+
+# Verify composer.lock only contains the authorized minimal security refresh (8 packages, 0 removals)
+AUTHORIZED_COMPOSER_SECURITY_PACKAGES = {
+    'guzzlehttp/guzzle',
+    'guzzlehttp/promises',
+    'guzzlehttp/psr7',
+    'laravel/framework',
+    'laravel/pint',
+    'league/commonmark',
+    'nesbot/carbon',
+    'symfony/polyfill-time',
+}
+base_lock = json.loads(git('show', BASE+':composer.lock').decode('utf-8'))
+head_lock = json.loads(Path('composer.lock').read_text(encoding='utf-8'))
+for section in ('packages', 'packages-dev'):
+    base_pkgs = {p['name']: p['version'] for p in base_lock.get(section, [])}
+    head_pkgs = {p['name']: p['version'] for p in head_lock.get(section, [])}
+    removed = set(base_pkgs) - set(head_pkgs)
+    assert not removed, f'Unexpected composer.lock removals in {section}: {removed}'
+    delta = {name for name, ver in head_pkgs.items() if base_pkgs.get(name) != ver}
+    unexpected_pkgs = delta - AUTHORIZED_COMPOSER_SECURITY_PACKAGES
+    assert not unexpected_pkgs, f'Unexpected composer.lock package changes in {section}: {unexpected_pkgs}'
+print('Persistent successor: bounded paths, unchanged SQL contracts/disposable guards and authorized security lockfile PASS')
