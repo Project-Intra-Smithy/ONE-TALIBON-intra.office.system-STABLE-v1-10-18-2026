@@ -1,0 +1,489 @@
+{
+  "startedAt": "2026-12-12T19:44:08.892Z",
+  "baseUrl": "https://devtestportal.talibonbohol.com",
+  "deployedMainSha": "4472bf980bac4504f7da1deabbca6086bf707ac0",
+  "deployedImageId": "sha256:e6d5b4b15b081a228603214dbdf571fe46b06402fe0bbd33b9d2c867c4b2bdc8",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "cspViolations": [],
+  "rateLimit429s": [],
+  "http5xx": [],
+  "presencePostCount": 14,
+  "viewports": [
+    {
+      "label": "01-live-public-home-desktop",
+      "url": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 97,
+      "loadMs": 856,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "02-live-login-desktop",
+      "url": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 97,
+      "loadMs": 856,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "03-live-public-home-mobile",
+      "url": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 93,
+      "loadMs": 106,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "04-live-sysadmin-dashboard-desktop",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 89,
+      "loadMs": 681,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "05-live-fixed-office-directory-desktop",
+      "url": "/departments",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 89,
+      "loadMs": 681,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "06-live-sysadmin-admin-desktop",
+      "url": "/admin",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 89,
+      "loadMs": 681,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "07-live-sysadmin-audit-desktop",
+      "url": "/audit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 89,
+      "loadMs": 681,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "08-live-mpdo-dashboard-desktop",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "09-live-planning-maps-pr87-desktop",
+      "url": "/planning-maps",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "11-live-planning-maps-mobile",
+      "url": "/planning-maps",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-my-tasks",
+      "url": "/my-tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-search-portal",
+      "url": "/portal-search",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-document-center",
+      "url": "/documents",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-municipal-records",
+      "url": "/records",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-official-memoranda",
+      "url": "/memoranda",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-my-department",
+      "url": "/my-department",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "mpdo-module-calendar",
+      "url": "/calendar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 84,
+      "loadMs": 785,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "12-live-eng-dashboard-desktop",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h2",
+      "ttfbMs": 92,
+      "loadMs": 723,
+      "logoTransferBytes": 90480,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "14-live-staff-assigned-tx-desktop",
+      "url": "/transactions/3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 205,
+      "loadMs": 225,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "15-live-staff-dashboard-mobile",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 210,
+      "loadMs": 236,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "18-live-mobile-eng-dashboard",
+      "url": "/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 307,
+      "loadMs": 330,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "19-live-mobile-fixed-directory",
+      "url": "/departments?view=directory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 145,
+      "loadMs": 166,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    },
+    {
+      "label": "20-live-mobile-reports",
+      "url": "/reports?report=completed-work",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 0,
+      "brokenImgs": [],
+      "protocol": "h3",
+      "ttfbMs": 225,
+      "loadMs": 253,
+      "logoTransferBytes": 0,
+      "logoDecodedBytes": 90180
+    }
+  ],
+  "journeyClassification": {
+    "readOnly": [
+      "Public Home & Login (desktop & mobile)",
+      "Guest unauthenticated denial check",
+      "Sysadmin Dashboard, Fixed Office Directory, System Administration, Audit & Security (read-only; zero account/MFA changes)",
+      "MPDO Command Palette (Ctrl+K), Planning Maps PR #87 explorer + live OSM toggle + Reference Plate modal + Map Studio open/dismiss + Mobile",
+      "MPDO My Tasks, Search Portal, Document Center, Municipal Records, Official Memoranda, My Department, Calendar, deferred /messages 403 hold",
+      "ENG Staff assigned Work Request inspection, PDF download, non-close RBAC guard, Mobile dashboard",
+      "ENG Head Notifications Bell Popover, All 6 Operational Reports & CSV exports, Mobile Dashboard/Directory/Reports"
+    ],
+    "authorizedSyntheticMutation": [
+      "One clearly labeled synthetic Work Request (MPDO -> ENG For Information) with manual supporting PDF, staff assignment, Mark for Review, Return to Origin with review PDF, Forward to Engineering, Mark for Review, and Close Work Request (N03 custody receipt + completion PDF)"
+    ],
+    "notRunOnLiveByPolicy": [
+      "Mayor Approver live UI workflow (no live Mayor identity authorized; verified in disposable PG16 rehearsal on exact qualified candidate)",
+      "Live past-due overdue clock mutation (no live DB clock/row tampering; verified in disposable PG16 rehearsal + 6/6 PG16 Feature tests)",
+      "Live scheduled reminder firing (explicitly disabled on live via WORK_REQUEST_REMINDERS_ENABLED=false with zero active reminder timer per Engineer directive)"
+    ]
+  },
+  "journeys": {
+    "coldPublicAndLogin": {
+      "homeStatus": 200,
+      "cspPresent": true,
+      "altSvcPresent": true,
+      "homeProtocol": "h2",
+      "loginProtocol": "h2",
+      "homeTtfbMs": 97,
+      "homeLoadMs": 856,
+      "logoTransferBytes": 90480,
+      "guestDashboardStatus": 302
+    },
+    "sysadminReadOnly": {
+      "dashboardAuditLinkVisible": true,
+      "systemOverviewManageLinkVisible": true,
+      "staleNotStagedTextAbsent": true,
+      "mpdoShowsEnrolledRoutable": true,
+      "engShowsEnrolledRoutable": true,
+      "unenrolledStillShowsPending": true,
+      "unauthorizedRecordsLinksCount": 0,
+      "adminShows4ActiveUsers": true,
+      "auditProtocol": "h2",
+      "auditTtfbMs": 89,
+      "auditLoadMs": 681
+    },
+    "planningMapsLive": {
+      "commandPaletteOpenedWithCtrlK": true,
+      "hasSchematicText": false,
+      "hasRawBackticksInDisclosure": false,
+      "fakeSvgCount": 0,
+      "explorerTopPx": 506,
+      "explorerVisibleAboveFold": true,
+      "plottedPinClusters": 3,
+      "liveRoadToggleWorked": true,
+      "referencePlateModalOpenedUnderCsp": true,
+      "mapStudioOpened": true
+    },
+    "mpdoModulesAndDeferredHold": {
+      "visitedModules": [
+        "My Tasks",
+        "Search Portal",
+        "Document Center",
+        "Municipal Records",
+        "Official Memoranda",
+        "My Department",
+        "Calendar"
+      ],
+      "deferredMessagesStatus": 403
+    },
+    "liveWorkRequestRoundtrip": {
+      "txRef": "TAL-2026-000003",
+      "mpdoSawReturnedWithBriefAndReview": true,
+      "bellPopoverOpened": true,
+      "bellShowsArrivalNotification": true,
+      "staffSawAssigned": true,
+      "staffCloseHidden": true,
+      "staffBriefPdfDownloaded": true,
+      "closedWithCompletionPdf": true,
+      "completionPdfBytes": 641,
+      "completionPdfValid": true,
+      "guestCompletionDeniedStatus": 302
+    },
+    "liveReportsAll6AndCsv": {
+      "office-workload": {
+        "csvStatus": 200,
+        "csvRows": 2
+      },
+      "transaction-aging": {
+        "csvStatus": 200,
+        "csvRows": 1
+      },
+      "completed-work": {
+        "csvStatus": 200,
+        "csvRows": 4,
+        "containsNewCompletedRef": true
+      },
+      "overdue-action-required": {
+        "csvStatus": 200,
+        "csvRows": 1
+      },
+      "correspondence-status": {
+        "csvStatus": 200,
+        "csvRows": 1
+      },
+      "document-movement": {
+        "csvStatus": 200,
+        "csvRows": 1
+      }
+    }
+  },
+  "screenshots": [
+    "screenshots/01-live-public-home-desktop.png",
+    "screenshots/02-live-login-desktop.png",
+    "screenshots/03-live-public-home-mobile.png",
+    "screenshots/04-live-sysadmin-dashboard-desktop.png",
+    "screenshots/05-live-fixed-office-directory-desktop.png",
+    "screenshots/06-live-sysadmin-admin-desktop.png",
+    "screenshots/07-live-sysadmin-audit-desktop.png",
+    "screenshots/09-live-planning-maps-pr87-desktop.png",
+    "screenshots/10-live-planning-maps-plate-modal-desktop.png",
+    "screenshots/11-live-planning-maps-mobile.png",
+    "screenshots/12-live-eng-dashboard-desktop.png",
+    "screenshots/13-live-eng-bell-popover-desktop.png",
+    "screenshots/15-live-staff-dashboard-mobile.png",
+    "screenshots/16-live-tx-closed-with-pdfs-desktop.png",
+    "screenshots/17-live-reports-completed-work-desktop.png",
+    "screenshots/18-live-mobile-eng-dashboard.png",
+    "screenshots/19-live-mobile-fixed-directory.png",
+    "screenshots/20-live-mobile-reports.png"
+  ],
+  "finishedAt": "2026-12-12T19:45:07.043Z"
+}
