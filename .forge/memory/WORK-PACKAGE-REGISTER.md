@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## 12 December2026 — owner-directed complete synthetic application reset
+
+[Reset START7653518036 and current execution memory](OT-SYNTHETIC-APPLICATION-RESET.md). Latest direct owner instruction includes replacing old administrator; preserve permanent schema/security/infrastructure and unrelated services. IMPLEMENTING, no live deletion yet.
+
 ## 29 November 2026 — account cleanup before map discovery
 
 [OT-VPS-ACCOUNT-MAP-R2 START and next action](OT-VPS-ACCOUNT-MAP-R2.md), paired issue START7242019755. Codex first removes non-owner access through supported lifecycle, then investigates Leaflet and Talibon web/Drive sources. No new QA users or loss of protected history; original owner preserved.
