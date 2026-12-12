@@ -79,33 +79,7 @@ return [
     ],
 
     'types' => [
-        // Provisional UAT0 D01 ordinary internal-request acceptance states & actions.
-        // Kept scoped to internal_request so funding_request and Mayor approval flows
-        // retain their canonical vocabulary and rules unchanged.
-        'internal_request' => [
-            'transitions' => [
-                'close' => [
-                    'status' => 'closed',
-                    'allowed_from' => ['for_review', 'for_acceptance'],
-                    'destination' => 'current',
-                    'completes' => true,
-                ],
-                'submit_output' => [
-                    'status' => 'for_acceptance',
-                    'allowed_from' => ['for_review'],
-                    'destination' => 'origin',
-                    'clear_assignment' => true,
-                    'refresh_received_at' => true,
-                ],
-                'return_for_revision' => [
-                    'status' => 'returned',
-                    'allowed_from' => ['for_acceptance'],
-                    'destination' => 'target',
-                    'clear_assignment' => true,
-                    'refresh_received_at' => true,
-                ],
-            ],
-        ],
+        // Add transaction-type-specific transition overrides here.
     ],
 
     'origin_acceptance' => [

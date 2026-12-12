@@ -330,7 +330,7 @@ class TransactionWorkflowService
             $action,
         );
 
-        $definition = $this->definitions->resolve((string) $locked->transaction_type);
+        $definition = $this->definitions->resolve((string) $locked->transaction_type, (string) $locked->status);
         $currentStatus = (string) $locked->status;
         if ($definition->isTerminal($currentStatus)) {
             throw ValidationException::withMessages([

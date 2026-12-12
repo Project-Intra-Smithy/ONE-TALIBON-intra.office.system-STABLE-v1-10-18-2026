@@ -69,6 +69,7 @@ OPERATIONAL_UX_PATHS = frozenset({
     'app/Console/Commands/SendWorkRequestDueRemindersCommand.php',
     'app/Domain/Workflow/Authorization/TransactionAccessDecider.php',
     'app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php',
+    'app/Domain/Workflow/WorkflowDefinitionResolver.php',
     'app/Http/Controllers/TransactionLiveController.php',
     'app/Http/Requests/TransitionWorkRequestRequest.php',
     'app/Policies/TransactionPolicy.php',
