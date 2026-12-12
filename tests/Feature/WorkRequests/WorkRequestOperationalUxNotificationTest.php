@@ -127,21 +127,19 @@ final class WorkRequestOperationalUxNotificationTest extends TestCase
             ->assertJsonMissingPath('evidence')
             ->assertJsonMissingPath('documents');
 
-        // Authorized Inertia partial reload for `only: ['evidence']` returns the newly attached event PDF
+        // Authorized /transactions/{id}/evidence endpoint returns newly attached event PDF without Inertia reload
         $this->actingAs($originHead)
-            ->get("/transactions/{$transaction->id}")
+            ->getJson("/transactions/{$transaction->id}/evidence")
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Transactions/Show')
-                ->reloadOnly('evidence', fn (Assert $reload) => $reload
-                    ->has("evidence.events.{$returnEventId}", 1)
-                    ->where("evidence.events.{$returnEventId}.0.name", 'return-notes.pdf')
-                )
-            );
+            ->assertJsonCount(1, "events.{$returnEventId}")
+            ->assertJsonPath("events.{$returnEventId}.0.name", 'return-notes.pdf');
 
-        // Unauthorized outsider cannot access either /live or /transactions/{id} partial evidence reload
+        // Unauthorized outsider cannot access /live, /evidence, or /transactions/{id}
         $this->actingAs($outsider)
             ->getJson("/transactions/{$transaction->id}/live?after_event_id={$firstEventId}")
+            ->assertForbidden();
+        $this->actingAs($outsider)
+            ->getJson("/transactions/{$transaction->id}/evidence")
             ->assertForbidden();
         $this->actingAs($outsider)
             ->get("/transactions/{$transaction->id}")

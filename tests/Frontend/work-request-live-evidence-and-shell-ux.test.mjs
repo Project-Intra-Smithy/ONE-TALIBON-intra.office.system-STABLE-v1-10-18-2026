@@ -7,14 +7,14 @@ import { fileURLToPath } from 'node:url';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (relativePath) => fs.readFileSync(path.join(dir, relativePath), 'utf8');
 
-test('Transactions/Show refreshes authorized evidence via deduplicated Inertia partial reload and displays workflow & completion attachments consistently', () => {
+test('Transactions/Show refreshes authorized evidence via dedicated JSON endpoint on live event arrival without router.reload', () => {
     const showPage = read('../../resources/js/pages/Transactions/Show.tsx');
 
-    assert.match(showPage, /import \{ Link, router, useForm \} from '@inertiajs\/react';/);
-    assert.match(showPage, /const evidenceReloadInFlight = useRef\(false\);/);
-    assert.match(showPage, /if \(payload\.events\.length > 0\)\s*\{[\s\S]*?router\.reload\(\{\s*only: \['evidence'\],\s*onFinish:/);
+    assert.doesNotMatch(showPage, /router\.reload/);
+    assert.match(showPage, /const evidenceFetchInFlight = useRef\(false\);/);
+    assert.match(showPage, /if \(payload\.events\.length > 0\)\s*\{[\s\S]*?fetch\(`\/transactions\/\$\{tx\.id\}\/evidence`/);
     assert.match(showPage, /Workflow &amp; completion evidence/);
-    assert.match(showPage, /evidence\.record\.length === 0 && workflowEventEvidence\.length === 0/);
+    assert.match(showPage, /evidenceState\.record\.length === 0 && workflowEventEvidence\.length === 0/);
 });
 
 test('Transactions/Index renders Work Overview previews on bare /transactions and never advertises Assign on terminal work requests', () => {

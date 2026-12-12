@@ -1,4 +1,4 @@
-import { Link, router, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import {
     ArrowLeft,
     ArrowRight,
@@ -99,7 +99,7 @@ export default function Show({
     accountability: initialAccountability,
     transactionPermissions: initialPermissions,
     allowedActions: initialAllowedActions,
-    evidence,
+    evidence: initialEvidence,
     returnTo,
 }: {
     transaction: Tx;
@@ -116,9 +116,10 @@ export default function Show({
     const [accountability, setAccountability] = useState(initialAccountability);
     const [permissions, setPermissions] = useState(initialPermissions);
     const [allowedActions, setAllowedActions] = useState<AllowedActions | undefined>(initialAllowedActions);
+    const [evidenceState, setEvidenceState] = useState<EvidencePayload>(initialEvidence);
     const [liveState, setLiveState] = useState<'checking' | 'current' | 'stale' | 'expired'>('checking');
     const latestEventId = useRef(initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0));
-    const evidenceReloadInFlight = useRef(false);
+    const evidenceFetchInFlight = useRef(false);
     const form = useForm<WorkflowForm>({
         action: 'mark_review',
         target_department_id: '',
@@ -133,9 +134,10 @@ export default function Show({
         setAccountability(initialAccountability);
         setPermissions(initialPermissions);
         setAllowedActions(initialAllowedActions);
+        setEvidenceState(initialEvidence);
         setLiveState('checking');
         latestEventId.current = initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0);
-    }, [initialTx, initialAssignableEmployees, initialAccountability, initialPermissions, initialAllowedActions]);
+    }, [initialTx, initialAssignableEmployees, initialAccountability, initialPermissions, initialAllowedActions, initialEvidence]);
 
     useVisiblePolling(
         async (signal) => {
@@ -173,14 +175,23 @@ export default function Show({
             }
             if (payload.events.length > 0) {
                 latestEventId.current = Math.max(latestEventId.current, ...payload.events.map((event) => event.id));
-                if (!evidenceReloadInFlight.current) {
-                    evidenceReloadInFlight.current = true;
-                    router.reload({
-                        only: ['evidence'],
-                        onFinish: () => {
-                            evidenceReloadInFlight.current = false;
-                        },
-                    });
+                if (!evidenceFetchInFlight.current) {
+                    evidenceFetchInFlight.current = true;
+                    void fetch(`/transactions/${tx.id}/evidence`, {
+                        credentials: 'same-origin',
+                        headers: { Accept: 'application/json' },
+                        signal,
+                    })
+                        .then((res) => (res.ok && res.headers.get('content-type')?.includes('application/json') ? res.json() : null))
+                        .then((nextEvidence: EvidencePayload | null) => {
+                            if (nextEvidence && Array.isArray(nextEvidence.record) && nextEvidence.events && typeof nextEvidence.events === 'object') {
+                                setEvidenceState(nextEvidence);
+                            }
+                        })
+                        .catch(() => {})
+                        .finally(() => {
+                            evidenceFetchInFlight.current = false;
+                        });
                 }
             }
 
@@ -239,9 +250,9 @@ export default function Show({
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
-    const seenEventDocIds = new Set(evidence.record.map((item) => item.publicId));
+    const seenEventDocIds = new Set(evidenceState.record.map((item) => item.publicId));
     const workflowEventEvidence = tx.events.flatMap((event) =>
-        (evidence.events[String(event.id)] ?? []).filter((item) => {
+        (evidenceState.events[String(event.id)] ?? []).filter((item) => {
             if (seenEventDocIds.has(item.publicId)) return false;
             seenEventDocIds.add(item.publicId);
             return true;
@@ -509,7 +520,7 @@ export default function Show({
                                                     {event.remarks}
                                                 </div>
                                             )}
-                                            <EvidenceList items={evidence.events[String(event.id)] ?? []} compact />
+                                            <EvidenceList items={evidenceState.events[String(event.id)] ?? []} compact />
                                         </div>
                                         <time
                                             dateTime={event.created_at}
@@ -561,13 +572,13 @@ export default function Show({
                                 <span>Transaction evidence</span>
                             </div>
                             <div className="mt-3 space-y-3">
-                                {evidence.record.length === 0 && workflowEventEvidence.length === 0 ? (
+                                {evidenceState.record.length === 0 && workflowEventEvidence.length === 0 ? (
                                     <EvidenceList items={[]} emptyLabel="No supporting files attached to this request." />
                                 ) : (
                                     <>
-                                        {evidence.record.length > 0 && <EvidenceList items={evidence.record} />}
+                                        {evidenceState.record.length > 0 && <EvidenceList items={evidenceState.record} />}
                                         {workflowEventEvidence.length > 0 && (
-                                            <div className={evidence.record.length > 0 ? 'border-t border-[var(--border-default)] pt-3' : ''}>
+                                            <div className={evidenceState.record.length > 0 ? 'border-t border-[var(--border-default)] pt-3' : ''}>
                                                 <div className="mb-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
                                                     Workflow &amp; completion evidence
                                                 </div>

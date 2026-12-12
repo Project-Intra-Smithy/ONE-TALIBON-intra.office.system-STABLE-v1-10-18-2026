@@ -67,6 +67,7 @@ PILOT_READINESS_PATHS = frozenset({
 
 OPERATIONAL_UX_PATHS = frozenset({
     'app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php',
+    'app/Http/Controllers/TransactionLiveController.php',
     'resources/js/components/shell/CommandPalette.tsx',
     'resources/js/components/shell/PortalTools.tsx',
     'resources/js/layouts/AppLayout.tsx',
@@ -75,6 +76,7 @@ OPERATIONAL_UX_PATHS = frozenset({
     'resources/js/pages/Reports/Index.tsx',
     'resources/js/pages/Transactions/Index.tsx',
     'resources/js/pages/Transactions/Show.tsx',
+    'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/WorkRequests/WorkRequestOperationalUxNotificationTest.php',
     'tests/Frontend/work-request-live-evidence-and-shell-ux.test.mjs',
