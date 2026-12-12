@@ -1,5 +1,9 @@
 # Mission OT-PILOT-READINESS-REMEDIATION
 
+## Final pilot release handoff — 13 December 2026
+
+[Handoff #7658099970](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7658099970). Maintainer reverified draft PR89 `8e4135961b1750154d784d90cae9b917f681f15a`, tree `d2d29d32f6fd57be1a76a7345425ffafd1d3f089`, protected main `a142289ff6a2a7ce7ee773baefe1f1b955b96061`, 14/14 hosted checks, no formal approval. Continuation of existing mission: targeted nonauthor acceptance, Engineer release authorization, controlled exact-tree deployment, approved scheduler settings and live user-style browser rehearsal, municipal decision register. Preserve PR87/88, current DB/accounts/MFA/APP_KEY/custody and ingress. No new development, automatic merge/deploy or human acceptance. This is handoff documentation, not execution evidence. Human UAT 0/21.
+
 ## START — 13 December 2026 PHT
 
 [Mission START #7655240887](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7655240887), executing [Engineer Directive #7655196951](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7655196951) under Engineer Kirch Ivan Balite authority. OperationForge `86238cd6eb86aafa9477535014fab3e46a5573c7` (`L1_SUPERVISED`), Ponytail full.
