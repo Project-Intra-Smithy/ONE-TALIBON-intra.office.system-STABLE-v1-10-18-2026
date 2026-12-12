@@ -39,7 +39,7 @@ export default function Dashboard({
     systemOverview,
     municipalDashboard,
 }: DashboardProps) {
-    const { auth } = usePage<SharedProps>().props;
+    const { auth, permissions } = usePage<SharedProps>().props;
     const [tasks, setTasks] = useState<TaskPreview[]>([]);
     const [taskState, setTaskState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
 
@@ -150,11 +150,33 @@ export default function Dashboard({
                                 <span>Open My Tasks</span>
                             </Link>
                         )}
+                        {isExecutive && (
+                            <>
+                                <Link href="/mayor-office" className="municipal-primary-button">
+                                    <Building2 size={16} aria-hidden="true" />
+                                    <span>Mayor&apos;s Office</span>
+                                </Link>
+                                {permissions?.reports && (
+                                    <Link href="/reports" className="municipal-secondary-button">
+                                        <FileText size={16} aria-hidden="true" />
+                                        <span>Operational Reports</span>
+                                    </Link>
+                                )}
+                            </>
+                        )}
                         {isAdmin && (
-                            <Link href="/admin" className="municipal-primary-button">
-                                <ShieldCheck size={16} aria-hidden="true" />
-                                <span>System Administration</span>
-                            </Link>
+                            <>
+                                <Link href="/admin" className="municipal-primary-button">
+                                    <ShieldCheck size={16} aria-hidden="true" />
+                                    <span>System Administration</span>
+                                </Link>
+                                {permissions?.navigation?.audit && (
+                                    <Link href="/audit" className="municipal-secondary-button">
+                                        <FileText size={16} aria-hidden="true" />
+                                        <span>Audit &amp; Security</span>
+                                    </Link>
+                                )}
+                            </>
                         )}
                     </div>
                 </header>

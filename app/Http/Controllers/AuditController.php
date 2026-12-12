@@ -52,6 +52,17 @@ class AuditController extends Controller
         $events = $query->latest('created_at')->limit(250)->get();
         $references = $this->sourceReferences($request->user(), $events);
 
+        $now = now();
+        $since24h = $now->copy()->subDay();
+        $since7d = $now->copy()->subDays(7);
+        $summaryRow = AuditLog::query()
+            ->where('created_at', '>=', $since7d)
+            ->selectRaw('COUNT(*) AS events_7d')
+            ->selectRaw('COUNT(DISTINCT actor_user_id) AS distinct_actors_7d')
+            ->selectRaw('SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) AS events_24h', [$since24h])
+            ->selectRaw('SUM(CASE WHEN created_at >= ? AND outcome = ? THEN 1 ELSE 0 END) AS denied_24h', [$since24h, 'denied'])
+            ->first();
+
         return Inertia::render('Audit/Index', [
             'events' => $events->map(fn (AuditLog $event): array => [
                 'id' => $event->id,
@@ -68,10 +79,10 @@ class AuditController extends Controller
                 ] : null,
             ]),
             'summary' => [
-                'events24h' => AuditLog::query()->where('created_at', '>=', now()->subDay())->count(),
-                'denied24h' => AuditLog::query()->where('outcome', 'denied')->where('created_at', '>=', now()->subDay())->count(),
-                'events7d' => AuditLog::query()->where('created_at', '>=', now()->subDays(7))->count(),
-                'distinctActors7d' => AuditLog::query()->whereNotNull('actor_user_id')->where('created_at', '>=', now()->subDays(7))->distinct('actor_user_id')->count('actor_user_id'),
+                'events24h' => (int) ($summaryRow?->events_24h ?? 0),
+                'denied24h' => (int) ($summaryRow?->denied_24h ?? 0),
+                'events7d' => (int) ($summaryRow?->events_7d ?? 0),
+                'distinctActors7d' => (int) ($summaryRow?->distinct_actors_7d ?? 0),
             ],
             'filters' => [
                 'outcome' => $filters['outcome'] ?? '',

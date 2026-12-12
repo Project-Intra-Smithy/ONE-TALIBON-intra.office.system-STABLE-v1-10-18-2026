@@ -20,13 +20,13 @@ export type MapStudioValues = {
     lat: number|string;
     lng: number|string;
 };
-export default function MapStudioView({ open, editing, onClose, values, onChange, onSubmit: handleSubmit, categories: PLANNING_MAP_CATEGORY_META, templates: PLANNING_MAP_TEMPLATES, barangays: TALIBON_BARANGAYS, statuses: STATUS_OPTIONS, onFileUpload: handleFileUpload, coordinatePicker, unavailable = [], busy = false, error, referenceFields, studioDescription = 'Register a planning map with its source, coverage, reference coordinates and visibility.' }: {
+export default function MapStudioView({ open, editing, onClose, values, onChange, onSubmit: handleSubmit, categories: PLANNING_MAP_CATEGORY_META, templates: PLANNING_MAP_TEMPLATES, barangays: TALIBON_BARANGAYS, statuses: STATUS_OPTIONS, onFileUpload: handleFileUpload, coordinatePicker, unavailable = [], busy = false, error, referenceFields, plateAttachmentSection, studioDescription = 'Register a planning map with its source, coverage, reference coordinates and visibility.' }: {
     open:boolean; editing:{code:string}|null; onClose:()=>void; values:MapStudioValues;
     onChange:(field:keyof MapStudioValues,value:string|number)=>void; onSubmit:(event:FormEvent<HTMLFormElement>)=>void;
     categories:Record<string,{label:string}>; templates:ReadonlyArray<{id:string;imageUrl:string;sourceAttribution:string;label:string}>;
     barangays:readonly string[]; statuses:Array<{value:string;label:string;description:string}>;
     onFileUpload:(event:ChangeEvent<HTMLInputElement>)=>void; coordinatePicker:ReactNode;
-    unavailable?:Array<keyof MapStudioValues>; busy?:boolean; error?:string|null; referenceFields?:ReactNode; studioDescription?:string;
+    unavailable?:Array<keyof MapStudioValues>; busy?:boolean; error?:string|null; referenceFields?:ReactNode; plateAttachmentSection?:ReactNode; studioDescription?:string;
 }) {
     const [showCoordPicker,setShowCoordPicker] = useState(false);
     const {code,title,category,status,description,imageUrl,sourceAttribution,barangaysText,scale,projection,effectivePeriod,authority,legendNotes,lat,lng}=values;
@@ -62,7 +62,7 @@ export default function MapStudioView({ open, editing, onClose, values, onChange
         >
             <form id="planning-map-crud-form" onSubmit={handleSubmit} className="space-y-4">
                 {referenceFields}
-                {unavailable.length > 0 && <p role="note" className="text-xs text-[var(--ink-secondary)]">Disabled fields are unavailable in the current server contract.</p>}
+                {unavailable.filter((field) => field !== 'code' && field !== 'imageUrl').length > 0 && <p role="note" className="text-xs text-[var(--ink-secondary)]">Disabled fields are unavailable in the current server contract.</p>}
                 {error && (
                     <div role="alert" className="rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3.5 py-2.5 text-sm font-semibold text-[var(--status-danger-fg)]">
                         {error}
@@ -116,7 +116,9 @@ export default function MapStudioView({ open, editing, onClose, values, onChange
                     options={STATUS_OPTIONS}
                 />
 
-                {/* Map plate image selector: upload local file OR pick Talibon placeholder template */}
+                {plateAttachmentSection ? (
+                    plateAttachmentSection
+                ) : (
                 <fieldset disabled={unavailable.includes('imageUrl')} className="space-y-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3.5">
                     <legend className="px-1 text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
                         Map Plate Image
@@ -160,6 +162,7 @@ export default function MapStudioView({ open, editing, onClose, values, onChange
                         <span className="truncate">{sourceAttribution}</span>
                     </p>
                 </fieldset>
+                )}
 
                 <FormField
                     label="Description & Planning Context"

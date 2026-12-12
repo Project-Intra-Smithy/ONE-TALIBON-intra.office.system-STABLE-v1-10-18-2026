@@ -62,6 +62,17 @@ export function safeRecordsHref(entry: DirectoryEntry): string | null {
     return entry.recordsHref === '/records' ? '/records' : null;
 }
 
+/** Distinguish enrolled office routing status from separate Records access authority. */
+export function directoryRecordsUnavailableLabel(entry: DirectoryEntry): string {
+    if (entry.routable) {
+        return 'Office enrolled and routable · Records access unavailable — authority pending';
+    }
+    if (entry.backingDepartmentCode) {
+        return 'Office enrolled (routing inactive) · Records access unavailable — authority pending';
+    }
+    return 'Records access unavailable — authority pending — office enrollment pending';
+}
+
 export default function Index({ departments, summary, directoryEntries, directoryGroups }: {
     departments: Office[];
     summary: Summary;
@@ -221,7 +232,7 @@ export default function Index({ departments, summary, directoryEntries, director
                                                                 Open authorized office records →
                                                             </a>
                                                         ) : (
-                                                            <p className="text-xs text-[var(--ink-secondary)]">Records access unavailable — authority pending — office enrollment pending</p>
+                                                            <p className="text-xs text-[var(--ink-secondary)]">{directoryRecordsUnavailableLabel(entry)}</p>
                                                         )}
                                                     </div>
                                                 </article>

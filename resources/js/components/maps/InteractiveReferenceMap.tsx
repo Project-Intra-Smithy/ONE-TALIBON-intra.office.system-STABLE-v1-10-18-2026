@@ -83,11 +83,19 @@ export type InteractiveMapPin = {
     lng: number;
 };
 
+export type BasemapLayerVisibility = {
+    roads?: boolean;
+    rivers?: boolean;
+    boundaries?: boolean;
+    labels?: boolean;
+};
+
 export type InteractiveMapProps = {
     pins: InteractiveMapPin[];
     selectedPinId?: string | null;
     onSelectPin?: (pinId: string) => void;
     renderOverlays?: (group: L.LayerGroup) => void;
+    visibleLayers?: BasemapLayerVisibility;
     disclosure?: string;
     pickMode?: boolean;
     pickedCoords?: { lat: number; lng: number } | null;
@@ -115,6 +123,7 @@ export default function InteractiveReferenceMap({
     selectedPinId,
     onSelectPin,
     renderOverlays,
+    visibleLayers,
     disclosure = 'Indicative OpenStreetMap (ODbL 1.0) basemap & reference coordinates only. Boundaries are not official cadastral surveys.',
     pickMode = false,
     pickedCoords = null,
@@ -224,9 +233,19 @@ export default function InteractiveReferenceMap({
         labelsGroup.clearLayers();
         if (!basemapData) return;
 
+        const showRoads = visibleLayers?.roads ?? true;
+        const showRivers = visibleLayers?.rivers ?? true;
+        const showBoundaries = visibleLayers?.boundaries ?? true;
+        const showLabels = visibleLayers?.labels ?? true;
+
         const useNightPalette = isDarkTheme && mapTone === 'night';
         const palette = getBasemapPalette(useNightPalette);
-        const layerOrder = ['neighbor_land', 'reef', 'talibon_boundary', 'talibon_barangay', 'river', 'road'];
+        const layerOrder = [
+            'neighbor_land',
+            ...(showBoundaries ? ['reef', 'talibon_boundary', 'talibon_barangay'] : []),
+            ...(showRivers ? ['river'] : []),
+            ...(showRoads ? ['road'] : []),
+        ];
 
         for (const layerName of layerOrder) {
             const subset = basemapData.features.filter((f) => f.properties?.layer === layerName);
@@ -295,6 +314,7 @@ export default function InteractiveReferenceMap({
 
         const renderLabels = () => {
             labelsGroup.clearLayers();
+            if (!showLabels) return;
             const zoom = map.getZoom();
             const seenNames = new Set<string>();
 
@@ -353,7 +373,7 @@ export default function InteractiveReferenceMap({
             group.clearLayers();
             labelsGroup.clearLayers();
         };
-    }, [basemapData, isDarkTheme, mapTone]);
+    }, [basemapData, isDarkTheme, mapTone, visibleLayers?.roads, visibleLayers?.rivers, visibleLayers?.boundaries, visibleLayers?.labels]);
 
     // Coordinate pick mode listener
     useEffect(() => {

@@ -90,6 +90,13 @@ return [
         ],
     ],
 
+    'reminders' => [
+        // In-app reminders only; external delivery channels and cross-office
+        // escalation remain held pending validated Talibon LGU policy (LGU-08/10).
+        'enabled' => true,
+        'due_soon_hours' => 24,
+    ],
+
     'executive_attention_office_codes' => [
         'MAYOR',
     ],

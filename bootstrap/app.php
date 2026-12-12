@@ -12,6 +12,7 @@ use App\Http\Middleware\RequireHrisAdmin;
 use App\Http\Middleware\RequireIntegrationScope;
 use App\Http\Middleware\RequireMfaAssurance;
 use App\Http\Middleware\RequireMfaSubject;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ThrottleIntegrationClient;
 use App\Http\Middleware\TrustConfiguredProxies;
 use App\Services\ApplicationErrorResponse;
@@ -34,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Normalize /tasks requests before web auth, CSRF or exception handling.
         $middleware->prepend(EnsureTaskJsonAccept::class);
         $middleware->append(AssignRequestId::class);
-        $middleware->web(append: [HandleInertiaRequests::class]);
+        $middleware->web(append: [HandleInertiaRequests::class, SecurityHeaders::class]);
         $middleware->alias([
             'active' => RequireActiveAccount::class,
             'mfa.assured' => RequireMfaAssurance::class,
