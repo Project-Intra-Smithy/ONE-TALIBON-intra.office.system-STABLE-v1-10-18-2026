@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## Antigravity takeover execution START — 12 December 2026
+
+[Antigravity START #7654306404](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7654306404) paired in [OT-PILOT-OFFICE-READINESS.md](OT-PILOT-OFFICE-READINESS.md). Provenance verified: live image `sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44` matches `origin/main` `a142289ff6a2a7ce7ee773baefe1f1b955b96061`. Executing Office Directory copy fix candidate branch (live runtime preserved) and full 21-item real-browser UAT without reset or `sysadmin` alteration.
+
 ## Antigravity takeover — 12 December 2026
 
 [Checkpoint7654134242](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7654134242), paired OT-PILOT-OFFICE-READINESS.md and pilot-office-readiness-20261212 evidence. MPDO/ENG active,2 synthetic heads,actual MFA HTTPS request closed,8 events/one custody receipt/PDF;3 accounts/offices/employees. Directory text defect and broader/browser UAT remain;0/21 human accepted. Engineer requests Antigravity continuation with full private credentials. Codex execution stops at takeover; Antigravity start not asserted. Mission OPEN / HANDOFF; preserve current administrator/security, no additional reset.
