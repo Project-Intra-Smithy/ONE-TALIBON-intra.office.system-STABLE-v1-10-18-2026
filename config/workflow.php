@@ -90,6 +90,17 @@ return [
         ],
     ],
 
+    'reminders' => [
+        // In-app reminders only; unapproved municipal reminder cadence, audience,
+        // external delivery channels, and cross-office escalation remain configurable
+        // or held pending validated Talibon LGU policy (LGU-08/10, MDR-04).
+        'enabled' => filter_var(env('WORK_REQUEST_REMINDERS_ENABLED', true), FILTER_VALIDATE_BOOL),
+        'due_soon_enabled' => filter_var(env('WORK_REQUEST_REMINDERS_DUE_SOON_ENABLED', true), FILTER_VALIDATE_BOOL),
+        'overdue_enabled' => filter_var(env('WORK_REQUEST_REMINDERS_OVERDUE_ENABLED', true), FILTER_VALIDATE_BOOL),
+        'due_soon_hours' => max(1, (int) env('WORK_REQUEST_REMINDERS_DUE_SOON_HOURS', 24)),
+        'unassigned_audience' => (string) env('WORK_REQUEST_REMINDERS_UNASSIGNED_AUDIENCE', 'department_all'),
+    ],
+
     'executive_attention_office_codes' => [
         'MAYOR',
     ],

@@ -2,6 +2,11 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { Bell, Menu, Search, X } from 'lucide-react';
 import { type PropsWithChildren, useEffect, useId, useRef, useState } from 'react';
 import { emptyNotificationFeed, parseNotificationFeed } from '../compat/notificationFeed';
+import {
+    fetchCoalescedNotificationFeed,
+    getCachedNotificationFeed,
+    sendCoalescedPresenceHeartbeat,
+} from '../lib/backgroundSync';
 import { NotificationContext, NotificationStateContext } from '../components/shell/NotificationContext';
 import CommandPalette from '../components/shell/CommandPalette';
 import MobileNavigation from '../components/shell/MobileNavigation';
@@ -32,8 +37,9 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
     const currentUrl = page.url.split('#')[0] + hash;
     const pageProps = page.props;
     const { auth, flash } = pageProps;
-    const [feed, setFeed] = useState<NotificationFeed>(emptyNotificationFeed);
-    const [feedState, setFeedState] = useState<'loading' | 'current' | 'unavailable' | 'expired'>('loading');
+    const user = auth?.user ?? null;
+    const [feed, setFeed] = useState<NotificationFeed>(() => (user?.id ? getCachedNotificationFeed(user.id) ?? emptyNotificationFeed() : emptyNotificationFeed()));
+    const [feedState, setFeedState] = useState<'loading' | 'current' | 'unavailable' | 'expired'>(() => (user?.id && getCachedNotificationFeed(user.id) ? 'current' : 'loading'));
     const [mobileOpen, setMobileOpen] = useState(false);
     const [commandOpen, setCommandOpen] = useState(false);
     const [desktopCollapsed, setDesktopCollapsed] = useState(false);
@@ -55,7 +61,6 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
     const knownNotificationKeys = useRef<Set<string>>(new Set());
     const notificationsInitialized = useRef(false);
     const notificationsPopoverId = useId();
-    const user = auth?.user ?? null;
     const { pendingMemo, unreadMemoCount, notifications } = feed;
     const navigation = pageProps.permissions?.navigation ?? ({} as SharedProps['permissions']['navigation']);
     const canViewReports = Boolean(pageProps.permissions?.reports && navigation.reports);
@@ -64,15 +69,12 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
 
     useEffect(() => {
         if (!user?.id) return;
+        const userId = user.id;
         const heartbeat = () => {
             if (document.visibilityState !== 'visible') return;
             const cookie = document.cookie.split('; ').find((item) => item.startsWith('XSRF-TOKEN='))?.slice(11);
             if (!cookie) return;
-            void fetch('/employees/presence', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { Accept: 'application/json', 'X-XSRF-TOKEN': decodeURIComponent(cookie) },
-            }).catch(() => {});
+            void sendCoalescedPresenceHeartbeat(userId, decodeURIComponent(cookie));
         };
         heartbeat();
         const interval = window.setInterval(heartbeat, 60000);
@@ -103,28 +105,42 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
         });
     };
 
+    const hasFetchedFeedOnce = useRef(false);
     useVisiblePolling(async (signal) => {
+        if (!user?.id) return;
+        const force = hasFetchedFeedOnce.current;
+        hasFetchedFeedOnce.current = true;
         try {
-            const response = await fetch('/notifications/feed', {
-                credentials: 'same-origin',
-                headers: { Accept: 'application/json' },
+            const result = await fetchCoalescedNotificationFeed(user.id, {
+                endpoint: '/notifications/feed',
+                parseFeed: parseNotificationFeed,
+                emptyFeed: emptyNotificationFeed,
                 signal,
+                force,
             });
-            if (response.status === 401 || response.status === 403 || response.status === 419) {
-                setFeed(emptyNotificationFeed());
+            if (result.status === 'expired') {
+                setFeed(result.feed);
                 setFeedState('expired');
                 return;
             }
-            if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-                throw new Error('Notification feed unavailable');
+            if (result.status === 'current') {
+                setFeed(result.feed);
+                setFeedState('current');
+                return;
             }
-            setFeed(parseNotificationFeed(await response.json()));
-            setFeedState('current');
+            if (result.status === 'rate_limited') {
+                if (result.feed) {
+                    setFeed(result.feed);
+                    setFeedState('current');
+                }
+                return;
+            }
+            setFeedState('unavailable');
         } catch {
             if (signal.aborted) return;
             setFeedState('unavailable');
         }
-    }, 30000);
+    }, 30000, Boolean(user?.id));
 
     useEffect(() => {
         if (feedState !== 'current') return;
