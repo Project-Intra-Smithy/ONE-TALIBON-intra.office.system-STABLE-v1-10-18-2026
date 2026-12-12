@@ -277,6 +277,7 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                                     {records.data.map((item) => {
                                         const href = withReturnContext(`/transactions/${item.id}`, page.url, '/transactions');
                                         const isOverdue = item.dueState === 'overdue';
+                                        const isTerminal = ['closed', 'completed', 'cancelled', 'rejected', 'archived', 'disapproved', 'released'].includes(item.status);
                                         return (
                                             <tr key={item.reference}>
                                                 <th scope="row" className="max-w-xs font-normal xl:max-w-md">
@@ -318,7 +319,7 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                                                         href={href}
                                                         className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[var(--border-control)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] xl:min-h-11 xl:px-3 xl:text-sm"
                                                     >
-                                                        <span>{item.assignedEmployee ? 'Open' : 'Assign'}</span>
+                                                        <span>{isTerminal || item.assignedEmployee ? 'Open' : 'Assign'}</span>
                                                         <ArrowRight size={14} aria-hidden="true" />
                                                     </Link>
                                                 </td>

@@ -381,9 +381,10 @@ export default function PlanningMapsIndex({
 
                 <div
                     role="note"
+                    data-provenance-status="awaiting_official_gis"
                     className="rounded-lg border border-amber-300 bg-amber-50/90 px-3.5 py-2.5 text-xs leading-5 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
                 >
-                    <strong>Spatial Reference Disclosure (awaiting_official_gis):</strong> The interactive basemap uses locally hosted OpenStreetMap vector data (ODbL 1.0) and public reference plates use verified Wikimedia Commons (CC BY-SA 4.0) sources. They are indicative planning references and do not constitute certified cadastral surveys or legally binding zoning clearances until official MPDO/DHSUD GIS layers are supplied.
+                    <strong>Spatial Reference Disclosure (Awaiting Official GIS):</strong> The interactive basemap uses locally hosted OpenStreetMap vector data (ODbL 1.0) and public reference plates use verified Wikimedia Commons (CC BY-SA 4.0) sources. They are indicative planning references and do not constitute certified cadastral surveys or legally binding zoning clearances until official MPDO/DHSUD GIS layers are supplied.
                 </div>
 
                 <div className="municipal-panel flex flex-wrap items-center justify-between gap-3 p-3">
@@ -907,7 +908,12 @@ export default function PlanningMapsIndex({
                                 selectedMap.barangays.join(', ') || 'Not supplied',
                             ],
                             ['Authority / Reference', selectedMap.authority ?? 'Not supplied'],
-                            ['Scale & Projection', `${selectedMap.scale} · ${selectedMap.crs}`],
+                            [
+                                'Scale & Projection',
+                                selectedMap.scale === selectedMap.crs
+                                    ? selectedMap.scale
+                                    : `${selectedMap.scale} · ${selectedMap.crs}`,
+                            ],
                             ['Map Pin Coordinates', formatCoords(selectedMap)],
                             ['Legend & Notes', selectedMap.legendNotes ?? 'Not supplied'],
                             [
@@ -980,7 +986,9 @@ export default function PlanningMapsIndex({
                         ['Coverage', expandedRefPlate.coverage],
                         [
                             'Scale & Projection',
-                            `${expandedRefPlate.scale} · ${expandedRefPlate.crs}`,
+                            expandedRefPlate.scale === expandedRefPlate.crs
+                                ? expandedRefPlate.scale
+                                : `${expandedRefPlate.scale} · ${expandedRefPlate.crs}`,
                         ],
                         [
                             'Reference Coordinates',

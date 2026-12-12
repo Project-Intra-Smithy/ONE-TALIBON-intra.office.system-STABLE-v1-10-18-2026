@@ -75,7 +75,8 @@ export default function Dashboard({
     const isExecutive = experience.key === 'executive_oversight';
     const isAdmin = experience.key === 'system_administration';
 
-    const firstName = (auth?.user?.name || 'Colleague').trim().split(/\s+/)[0];
+    const displayName = (auth?.user?.name || 'Colleague').replace(/^(?:\[[^\]]+\]\s*)+/, '').trim() || 'Colleague';
+    const firstName = displayName.split(/\s+/)[0];
     const deptLabel = experience.department.shortName || experience.department.code || experience.department.name;
     const todayLabel = new Intl.DateTimeFormat('en-PH', {
         weekday: 'short',

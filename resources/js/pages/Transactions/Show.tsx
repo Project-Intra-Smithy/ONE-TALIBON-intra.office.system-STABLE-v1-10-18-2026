@@ -1,4 +1,4 @@
-import { Link, useForm } from '@inertiajs/react';
+import { Link, router, useForm } from '@inertiajs/react';
 import {
     ArrowLeft,
     ArrowRight,
@@ -172,6 +172,7 @@ export default function Show({
             }
             if (payload.events.length > 0) {
                 latestEventId.current = Math.max(latestEventId.current, ...payload.events.map((event) => event.id));
+                router.reload({ only: ['evidence'] });
             }
 
             setTx((current) => {

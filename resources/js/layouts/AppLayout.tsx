@@ -339,7 +339,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
                                 </div>
                             </div>
 
-                            <PortalLauncher groups={navigationGroups} />
+                            <PortalLauncher groups={navigationGroups} canViewReports={canViewReports} />
                             <PortalIdentity user={user} />
                         </div>
                     </header>
@@ -437,6 +437,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
                 open={commandOpen}
                 onClose={() => setCommandOpen(false)}
                 navigationGroups={navigationGroups}
+                canViewReports={canViewReports}
             />
 
             {liveAlert && (

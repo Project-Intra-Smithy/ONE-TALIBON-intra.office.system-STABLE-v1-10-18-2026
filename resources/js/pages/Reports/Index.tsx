@@ -5,6 +5,7 @@ import ProgressiveFilterBar from '../../components/filters/ProgressiveFilterBar'
 import PageHeader from '../../components/PageHeader';
 import { DateInput } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
+import { formatDateTimePH } from '../../lib/format';
 
 type Column = { key: string; label: string };
 type Report = {
@@ -292,8 +293,14 @@ function resultEmphasisClass(key: string, value: string | number | null | undefi
     return `inline-flex max-w-full rounded-md border px-1.5 py-0.5 text-xs font-bold sm:text-xs ${overdue ? 'border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-rose-700' : 'border-slate-200 bg-slate-50 text-slate-700 dark:bg-[var(--surface-card)] dark:text-[var(--ink-secondary)] dark:border-[var(--border-control)]'}`;
 }
 
+const ISO_DATE_TIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$/;
+
 function display(value: string | number | null | undefined) {
-    return value === null || value === undefined || value === '' ? '—' : String(value);
+    if (value === null || value === undefined || value === '') return '—';
+    if (typeof value === 'string' && ISO_DATE_TIME_PATTERN.test(value)) {
+        return formatDateTimePH(value);
+    }
+    return String(value);
 }
 
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
