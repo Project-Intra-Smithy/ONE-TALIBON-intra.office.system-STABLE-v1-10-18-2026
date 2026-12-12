@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## Antigravity UAT & remediation checkpoint — 12 December 2026
+
+[Checkpoint #7655011326](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7655011326) paired in [OT-PILOT-OFFICE-READINESS.md](OT-PILOT-OFFICE-READINESS.md) and `.forge/evidence/ot-vps-operational-qa-r1/antigravity-uat-20261212/`. Draft PR #88 (`fix/office-directory-enrollment-status` @ `6023364720a7c59e2c5a44ad1247e37c7b956780`) ready for Engineer review/release authorization; live image `sha256:15b4edf592a4` preserved. Full 21-item real-browser UAT completed with 4 active MFA accounts, `TAL-2026-000002` closed via browser with manual PDF uploads/custody receipt, all 6 reports/CSVs, desktop+mobile checks, and honest open findings. Human acceptance remains `0/21`; awaiting Engineer disposition.
+
 ## Antigravity takeover execution START — 12 December 2026
 
 [Antigravity START #7654306404](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7654306404) paired in [OT-PILOT-OFFICE-READINESS.md](OT-PILOT-OFFICE-READINESS.md). Provenance verified: live image `sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44` matches `origin/main` `a142289ff6a2a7ce7ee773baefe1f1b955b96061`. Executing Office Directory copy fix candidate branch (live runtime preserved) and full 21-item real-browser UAT without reset or `sysadmin` alteration.

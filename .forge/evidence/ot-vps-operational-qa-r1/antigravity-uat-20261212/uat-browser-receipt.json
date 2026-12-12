@@ -1,0 +1,592 @@
+{
+  "startedAt": "2026-12-12T15:48:03.233Z",
+  "baseUrl": "https://devtestportal.talibonbohol.com",
+  "browser": {
+    "name": "chromium",
+    "version": "140.0.7339.186"
+  },
+  "consoleErrors": [
+    {
+      "url": "https://devtestportal.talibonbohol.com/reports?report=completed-work",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "url": "https://devtestportal.talibonbohol.com/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 429 ()"
+    }
+  ],
+  "pageErrors": [],
+  "viewports": [
+    {
+      "label": "guest-login-desktop",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 203,
+      "domContentLoadedMs": 899,
+      "loadEventMs": 900
+    },
+    {
+      "label": "guest-login-mobile",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 313,
+      "domContentLoadedMs": 352,
+      "loadEventMs": 354
+    },
+    {
+      "label": "login-page-uat_planning_head",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 91,
+      "domContentLoadedMs": 682,
+      "loadEventMs": 683
+    },
+    {
+      "label": "login-page-uat_engineering_head",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 127,
+      "domContentLoadedMs": 1063,
+      "loadEventMs": 1063
+    },
+    {
+      "label": "login-page-uat_eng_staff",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 296,
+      "domContentLoadedMs": 1468,
+      "loadEventMs": 1469
+    },
+    {
+      "label": "eng-tx2-closed-desktop",
+      "url": "/transactions/2",
+      "title": "TAL-2026-000002 | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 156,
+      "domContentLoadedMs": 192,
+      "loadEventMs": 193
+    },
+    {
+      "label": "eng-dashboard-closed-desktop",
+      "url": "/dashboard",
+      "title": "Dashboard | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 154,
+      "domContentLoadedMs": 205,
+      "loadEventMs": 206
+    },
+    {
+      "label": "mpdo-dashboard-desktop",
+      "url": "/dashboard",
+      "title": "Dashboard | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 164,
+      "domContentLoadedMs": 200,
+      "loadEventMs": 202
+    },
+    {
+      "label": "mpdo-my-department-desktop",
+      "url": "/my-department",
+      "title": "My Department | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 152,
+      "domContentLoadedMs": 201,
+      "loadEventMs": 204
+    },
+    {
+      "label": "staff-dashboard-desktop",
+      "url": "/dashboard",
+      "title": "Dashboard | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 158,
+      "domContentLoadedMs": 200,
+      "loadEventMs": 201
+    },
+    {
+      "label": "staff-mytasks-desktop",
+      "url": "/my-tasks",
+      "title": "My Tasks | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 129,
+      "domContentLoadedMs": 171,
+      "loadEventMs": 175
+    },
+    {
+      "label": "eng-reports-completed-desktop",
+      "url": "/reports?report=completed-work",
+      "title": "Operational Reports | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 231,
+      "domContentLoadedMs": 254,
+      "loadEventMs": 257
+    },
+    {
+      "label": "15-mobile-eng-dashboard",
+      "url": "/dashboard",
+      "title": "Dashboard | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 150,
+      "domContentLoadedMs": 180,
+      "loadEventMs": 181
+    },
+    {
+      "label": "16-mobile-eng-transactions",
+      "url": "/transactions",
+      "title": "Work Requests | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 147,
+      "domContentLoadedMs": 199,
+      "loadEventMs": 201
+    },
+    {
+      "label": "17-mobile-eng-tx-detail",
+      "url": "/transactions/2",
+      "title": "TAL-2026-000002 | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 369,
+      "domContentLoadedMs": 431,
+      "loadEventMs": 433
+    },
+    {
+      "label": "18-mobile-eng-reports",
+      "url": "/reports?report=office-workload",
+      "title": "Operational Reports | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 166,
+      "domContentLoadedMs": 197,
+      "loadEventMs": 200
+    },
+    {
+      "label": "19-mobile-eng-directory",
+      "url": "/departments?view=directory",
+      "title": "Office Directory | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 166,
+      "domContentLoadedMs": 187,
+      "loadEventMs": 188
+    },
+    {
+      "label": "login-page-sysadmin",
+      "url": "/login",
+      "title": "Staff Sign In | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 92,
+      "domContentLoadedMs": 1175,
+      "loadEventMs": 1176
+    },
+    {
+      "label": "sysadmin-directory-desktop",
+      "url": "/departments?view=directory",
+      "title": "Office Directory | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 157,
+      "domContentLoadedMs": 188,
+      "loadEventMs": 190
+    },
+    {
+      "label": "sysadmin-audit-desktop",
+      "url": "/audit",
+      "title": "Audit & Security | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 1594,
+      "domContentLoadedMs": 1668,
+      "loadEventMs": 1670
+    },
+    {
+      "label": "sysadmin-audit-mobile",
+      "url": "/audit",
+      "title": "Audit & Security | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 260,
+      "domContentLoadedMs": 295,
+      "loadEventMs": 298
+    },
+    {
+      "label": "sysadmin-admin-mobile",
+      "url": "/admin",
+      "title": "Accounts & Access | Talibon Intra-Office Portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "brokenImgs": 0,
+      "hasSkipLink": true,
+      "hasMainLandmark": true,
+      "ttfbMs": 178,
+      "domContentLoadedMs": 200,
+      "loadEventMs": 202
+    }
+  ],
+  "securityChecks": {
+    "loginHeaders": {
+      "status": 200,
+      "strictTransportSecurity": "max-age=31536000",
+      "xFrameOptions": "SAMEORIGIN",
+      "xContentTypeOptions": "nosniff",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "contentSecurityPolicy": false
+    },
+    "cookies": [
+      {
+        "name": "XSRF-TOKEN",
+        "secure": true,
+        "httpOnly": false,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "one-talibon-devtest-portal_session",
+        "secure": true,
+        "httpOnly": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "guestProtectedDenials": {
+      "/dashboard": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/admin": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/audit": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/reports": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/transactions": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/notifications/feed": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/documents/1/download": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      },
+      "/documents/2/download": {
+        "status": 302,
+        "location": "https://devtestportal.talibonbohol.com/login"
+      }
+    },
+    "mpdoHeadDenials": {
+      "/admin": 403,
+      "/audit": 403,
+      "/messages": 403,
+      "/reports?office=3": 200
+    },
+    "departmentStaffDenials": {
+      "/admin": 403,
+      "/audit": 403,
+      "/messages": 403,
+      "/reports?office=2": 200,
+      "/my-department": 403
+    }
+  },
+  "verifiedTx2EvidenceAndDenials": {
+    "referenceNo": "TAL-2026-000002",
+    "statusHasClosed": true,
+    "renderedEventsCount": 7,
+    "evidenceCount": 4,
+    "downloadedDocs": [
+      {
+        "href": "/documents/f3bc2dcb-0710-49b8-aa33-c85b63d5ad09/download",
+        "status": 200,
+        "bytes": 647,
+        "isPdfMagic": true
+      },
+      {
+        "href": "/documents/cc2a66e8-10b7-4dcc-95c9-d65971764445/download",
+        "status": 200,
+        "bytes": 649,
+        "isPdfMagic": true
+      },
+      {
+        "href": "/documents/64e5362a-f43d-42ca-bf0d-58a6e9111301/download",
+        "status": 200,
+        "bytes": 964,
+        "isPdfMagic": true
+      },
+      {
+        "href": "/documents/f3bc2dcb-0710-49b8-aa33-c85b63d5ad09/download",
+        "status": 200,
+        "bytes": 647,
+        "isPdfMagic": true
+      }
+    ],
+    "duplicateCloseHttpStatus": 403,
+    "staffCloseHttpStatus": 403
+  },
+  "notifications": {
+    "popoverOpened": false,
+    "engCountBefore": 6,
+    "engCountAfter": 5,
+    "markReadStatus": 200,
+    "mpdoCount": 4,
+    "staffCount": 3
+  },
+  "dashboardsAndOverdue": {
+    "afterClosure": {
+      "tx2NoLongerInOverdueQueue": true
+    }
+  },
+  "reports": {
+    "viewsAndCsv": {
+      "office-workload": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 2,
+        "csvHeader": "Office,Active,Overdue,Completed,\"Assigned active\",\"Unassigned active\""
+      },
+      "transaction-aging": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 1,
+        "csvHeader": "Reference,Title,Type,\"Origin office\",\"Current office\",Assignee,Status,Priority,Received,Due,Age,\"Due state\",\"Overdue by\""
+      },
+      "completed-work": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 3,
+        "csvHeader": "Reference,Title,\"Origin office\",\"Final office\",Completed,\"Processing duration\",\"Final status\""
+      },
+      "overdue-action-required": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 1,
+        "csvHeader": "Reference,Title,\"Current office\",Assignee,Due,\"Overdue by\",Status,Priority"
+      },
+      "correspondence-status": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 1,
+        "csvHeader": "\"Municipal reference\",\"External reference\",Subject,Sender,Organization,Received,Lifecycle,Classification,\"Receiving office\",\"Accountable office\",Assignee,\"Last movement\""
+      },
+      "document-movement": {
+        "pageOk": true,
+        "csvStatus": 200,
+        "csvContentType": "text/csv; charset=UTF-8",
+        "csvLineCount": 1,
+        "csvHeader": "\"Municipal reference\",Subject,Event,Source,\"From office\",\"To office\",Actor,Remarks,Timestamp,\"Accountable office\",Assignee"
+      }
+    },
+    "engOutOfScopeOfficeFilterStatus": 200
+  },
+  "auditAndHistory": {
+    "auditPageRendered": true,
+    "mentionsTransactionClose": true,
+    "mentionsIdentityEvent": true
+  },
+  "directoryObservation": {
+    "liveImageStillShowsPendingLabelForMpdo": true,
+    "liveImageStillShowsPendingLabelForEng": true,
+    "mpdoCardSnippet": "MPDO Municipal Planning & Development Office Planning, zoning, AIP / LDIP, project monitoring Records access unavailable — authority pending — office enrollment pending",
+    "engCardSnippet": "Engineering Municipal Engineering Office Infrastructure, estimates and technical inspection Records access unavailable — authority pending — office enrollment pending"
+  },
+  "logoutChecks": {
+    "mpdoLogoutOk": true,
+    "engLogoutOk": true,
+    "staffLogoutOk": true,
+    "sysadminLogoutOk": true
+  },
+  "screenshots": [
+    "screenshots/11-eng-notifications-popover-desktop.png",
+    "screenshots/12-mpdo-dashboard-desktop.png",
+    "screenshots/13-mpdo-my-department-desktop.png",
+    "screenshots/14-eng-reports-completed-desktop.png",
+    "screenshots/15-mobile-eng-dashboard.png",
+    "screenshots/16-mobile-eng-transactions.png",
+    "screenshots/17-mobile-eng-tx-detail.png",
+    "screenshots/18-mobile-eng-reports.png",
+    "screenshots/19-mobile-eng-directory.png",
+    "screenshots/20-sysadmin-audit-desktop.png",
+    "screenshots/21-sysadmin-audit-mobile.png",
+    "screenshots/22-sysadmin-admin-mobile.png"
+  ],
+  "finishedAt": "2026-12-12T15:52:58.835Z"
+}

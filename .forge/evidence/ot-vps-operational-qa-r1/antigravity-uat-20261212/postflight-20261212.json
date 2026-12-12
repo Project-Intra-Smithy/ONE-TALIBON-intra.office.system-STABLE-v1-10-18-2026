@@ -1,0 +1,200 @@
+{
+  "image": "sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44",
+  "app_user": "33:33",
+  "rootfs_read_only": true,
+  "health": {
+    "containers": {
+      "app": {
+        "health": "healthy",
+        "restarts": 0,
+        "running": true
+      },
+      "caddy": {
+        "health": "not_configured",
+        "restarts": 2,
+        "running": true
+      },
+      "db": {
+        "health": "healthy",
+        "restarts": 0,
+        "running": true
+      }
+    },
+    "disk_free_bytes": 186431320064,
+    "issues": [],
+    "memory_available_kib": 15286108,
+    "time": 1797090829,
+    "tls_login_http": "200"
+  },
+  "users": [
+    {
+      "id": 1,
+      "username": "sysadmin",
+      "role": "system_admin",
+      "is_active": true,
+      "mfa_enrolled": true
+    },
+    {
+      "id": 2,
+      "username": "uat_planning_head",
+      "role": "department_head",
+      "is_active": true,
+      "mfa_enrolled": true
+    },
+    {
+      "id": 3,
+      "username": "uat_engineering_head",
+      "role": "department_head",
+      "is_active": true,
+      "mfa_enrolled": true
+    },
+    {
+      "id": 4,
+      "username": "uat_eng_staff",
+      "role": "department_staff",
+      "is_active": true,
+      "mfa_enrolled": true
+    }
+  ],
+  "offices": [
+    {
+      "id": 1,
+      "code": "ADMIN",
+      "is_active": true,
+      "is_routable": true
+    },
+    {
+      "id": 2,
+      "code": "MPDO",
+      "is_active": true,
+      "is_routable": true
+    },
+    {
+      "id": 3,
+      "code": "ENG",
+      "is_active": true,
+      "is_routable": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "reference_no": "TAL-2026-000001",
+      "status": "closed",
+      "origin_department_id": 2,
+      "current_department_id": 3,
+      "assigned_employee_id": 3
+    },
+    {
+      "id": 2,
+      "reference_no": "TAL-2026-000002",
+      "status": "closed",
+      "origin_department_id": 2,
+      "current_department_id": 3,
+      "assigned_employee_id": null
+    }
+  ],
+  "audit_actions": [
+    {
+      "action": "auth.assurance.denied",
+      "count": 1
+    },
+    {
+      "action": "auth.assurance.satisfied",
+      "count": 18
+    },
+    {
+      "action": "auth.login.failed",
+      "count": 1
+    },
+    {
+      "action": "auth.mfa.challenge.succeeded",
+      "count": 15
+    },
+    {
+      "action": "auth.mfa.enrollment.confirmed",
+      "count": 3
+    },
+    {
+      "action": "auth.mfa.enrollment.started",
+      "count": 3
+    },
+    {
+      "action": "auth.password.succeeded",
+      "count": 17
+    },
+    {
+      "action": "document.download",
+      "count": 11
+    },
+    {
+      "action": "document.uploaded",
+      "count": 4
+    },
+    {
+      "action": "identity.account.reactivated",
+      "count": 1
+    },
+    {
+      "action": "identity.account.recovery_started",
+      "count": 1
+    },
+    {
+      "action": "identity.account.suspended",
+      "count": 1
+    },
+    {
+      "action": "identity.activation.completed",
+      "count": 2
+    },
+    {
+      "action": "identity.employee.registered",
+      "count": 1
+    },
+    {
+      "action": "identity.invitation.disclosed",
+      "count": 2
+    },
+    {
+      "action": "identity.invitation.issued",
+      "count": 2
+    },
+    {
+      "action": "identity.password.changed",
+      "count": 2
+    },
+    {
+      "action": "transaction.assign",
+      "count": 3
+    },
+    {
+      "action": "transaction.close",
+      "count": 2
+    },
+    {
+      "action": "transaction.created",
+      "count": 2
+    },
+    {
+      "action": "transaction.forward",
+      "count": 2
+    },
+    {
+      "action": "transaction.mark_review",
+      "count": 4
+    },
+    {
+      "action": "transaction.return_origin",
+      "count": 2
+    },
+    {
+      "action": "uat.pilot.identity.provisioned",
+      "count": 2
+    }
+  ],
+  "migrations": 68,
+  "installer_registry": 1,
+  "terminal_receipts": 2,
+  "documents": 4,
+  "elevated_managed_roles": 0
+}
