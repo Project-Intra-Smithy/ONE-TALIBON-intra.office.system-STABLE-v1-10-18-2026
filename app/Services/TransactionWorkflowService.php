@@ -347,6 +347,17 @@ class TransactionWorkflowService
 
         $fromDepartmentId = (int) $locked->current_department_id;
         $previousAssignment = $locked->assigned_employee_id !== null ? (int) $locked->assigned_employee_id : null;
+        if ($action === 'return_for_revision' && $targetDepartmentId === null) {
+            $latestOutputFrom = $connection->table('transaction_events')
+                ->where('transaction_id', $transactionId)
+                ->where('action', 'submit_output')
+                ->orderByDesc('id')
+                ->limit(1)
+                ->value('from_department_id');
+            if ($latestOutputFrom !== null) {
+                $targetDepartmentId = (int) $latestOutputFrom;
+            }
+        }
         $assignment = $this->resolveAssignmentOnConnection(
             $connection,
             $rule,
