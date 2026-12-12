@@ -50,7 +50,10 @@ final readonly class NotifyWorkflowTransactionMutation
         WorkflowTransaction $transaction,
         TransactionEvent $event,
     ): void {
-        $rule = $this->definitions->resolve($transaction)->transition($domainEvent->action);
+        $rule = $this->definitions->resolve(
+            (string) $transaction->transaction_type,
+            (string) ($event->previous_status ?: $transaction->status),
+        )->transition($domainEvent->action);
 
         if ($rule->requiresAssignment && $domainEvent->assignmentEmployeeId) {
             $this->notifyAssignedEmployee($transaction, $event, $domainEvent->assignmentEmployeeId);
