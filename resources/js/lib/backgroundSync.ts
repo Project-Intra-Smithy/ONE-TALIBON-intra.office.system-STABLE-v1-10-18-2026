@@ -87,6 +87,7 @@ export function getCachedNotificationFeed(userId: number): NotificationFeed | nu
 export async function fetchCoalescedNotificationFeed(
     userId: number,
     options: {
+        endpoint?: string;
         parseFeed: (value: unknown) => NotificationFeed;
         emptyFeed: () => NotificationFeed;
         signal?: AbortSignal;
@@ -119,7 +120,7 @@ export async function fetchCoalescedNotificationFeed(
 
     const request = (async (): Promise<FeedFetchResult> => {
         try {
-            const response = await fetchImpl('/notifications/feed', {
+            const response = await fetchImpl(options.endpoint ?? '/notifications/feed', {
                 credentials: 'same-origin',
                 headers: { Accept: 'application/json' },
                 signal: options.signal,

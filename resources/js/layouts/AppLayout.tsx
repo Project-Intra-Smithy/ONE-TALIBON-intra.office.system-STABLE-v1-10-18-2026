@@ -112,6 +112,7 @@ export default function AppLayout({ title, presentation = 'standard', workspaceR
         hasFetchedFeedOnce.current = true;
         try {
             const result = await fetchCoalescedNotificationFeed(user.id, {
+                endpoint: '/notifications/feed',
                 parseFeed: parseNotificationFeed,
                 emptyFeed: emptyNotificationFeed,
                 signal,
