@@ -1,0 +1,4690 @@
+{
+  "stages": [
+    {
+      "label": "submitted",
+      "status": "submitted",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": null,
+            "receivedAt": "2026-12-12T23:13:46+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:46+08:00",
+            "ageInOffice": "1 second",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 0,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 1,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 1,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "submitted",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "submitted",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": null,
+              "receivedAt": "2026-12-12T23:13:46+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:46+08:00",
+              "ageInOffice": "1 second",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "assign",
+      "status": "submitted",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:46+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:48+08:00",
+            "ageInOffice": "2 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 1,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 1,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:46+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:48+08:00",
+            "ageInOffice": "3 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "submitted",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [
+            {
+              "employee": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head",
+              "active": 1,
+              "overdue": 0,
+              "requiresAction": 1
+            }
+          ],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "submitted",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": {
+                "name": "[UAT PILOT] Engineering Head",
+                "position": "Synthetic Pilot Office Head"
+              },
+              "receivedAt": "2026-12-12T23:13:46+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:48+08:00",
+              "ageInOffice": "3 seconds",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "review",
+      "status": "for_review",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "for_review",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:46+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:50+08:00",
+            "ageInOffice": "5 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 1,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 1,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "for_review",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:46+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:50+08:00",
+            "ageInOffice": "6 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "for_review",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [
+            {
+              "employee": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head",
+              "active": 1,
+              "overdue": 0,
+              "requiresAction": 1
+            }
+          ],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "for_review",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": {
+                "name": "[UAT PILOT] Engineering Head",
+                "position": "Synthetic Pilot Office Head"
+              },
+              "receivedAt": "2026-12-12T23:13:46+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:50+08:00",
+              "ageInOffice": "6 seconds",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "return",
+      "status": "returned",
+      "current_department_id": 2,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 1,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "returned",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "assignedEmployee": null,
+            "receivedAt": "2026-12-12T23:13:52+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:52+08:00",
+            "ageInOffice": "1 second",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 1,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "returned",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "returned",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "assignedEmployee": null,
+              "receivedAt": "2026-12-12T23:13:52+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:52+08:00",
+              "ageInOffice": "1 second",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 0,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      }
+    },
+    {
+      "label": "forward",
+      "status": "submitted",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        },
+        {
+          "id": 5,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "forward",
+          "previous_status": "returned",
+          "new_status": "submitted",
+          "remarks": "Synthetic clarification supplied; resubmitted to Engineering.",
+          "created_at": "2026-12-12T15:13:55.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": null,
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:55+08:00",
+            "ageInOffice": "1 second",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 0,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 1,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 1,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "submitted",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "submitted",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": null,
+              "receivedAt": "2026-12-12T23:13:55+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:55+08:00",
+              "ageInOffice": "1 second",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "reassign",
+      "status": "submitted",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        },
+        {
+          "id": 5,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "forward",
+          "previous_status": "returned",
+          "new_status": "submitted",
+          "remarks": "Synthetic clarification supplied; resubmitted to Engineering.",
+          "created_at": "2026-12-12T15:13:55.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 6,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic receiving-office reassignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:57.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:57+08:00",
+            "ageInOffice": "3 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 1,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 1,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "submitted",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:13:57+08:00",
+            "ageInOffice": "5 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "submitted",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [
+            {
+              "employee": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head",
+              "active": 1,
+              "overdue": 0,
+              "requiresAction": 1
+            }
+          ],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "submitted",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": {
+                "name": "[UAT PILOT] Engineering Head",
+                "position": "Synthetic Pilot Office Head"
+              },
+              "receivedAt": "2026-12-12T23:13:55+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:13:57+08:00",
+              "ageInOffice": "5 seconds",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "review_again",
+      "status": "for_review",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        },
+        {
+          "id": 5,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "forward",
+          "previous_status": "returned",
+          "new_status": "submitted",
+          "remarks": "Synthetic clarification supplied; resubmitted to Engineering.",
+          "created_at": "2026-12-12T15:13:55.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 6,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic receiving-office reassignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:57.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 7,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic clarification review complete.",
+          "created_at": "2026-12-12T15:14:00.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 1,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "for_review",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:14:00+08:00",
+            "ageInOffice": "7 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 1,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 1,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 1,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 0,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 1,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 0,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "for_review",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:14:00+08:00",
+            "ageInOffice": "7 seconds",
+            "dueState": "on_track",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 1,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 0,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [
+            {
+              "status": "for_review",
+              "count": 1
+            }
+          ],
+          "staffWorkload": [
+            {
+              "employee": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head",
+              "active": 1,
+              "overdue": 0,
+              "requiresAction": 1
+            }
+          ],
+          "oldestUnresolved": [
+            {
+              "reference": "TAL-2026-000001",
+              "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+              "transactionType": "Internal Request",
+              "status": "for_review",
+              "priority": "normal",
+              "originOffice": {
+                "code": "MPDO",
+                "name": "Municipal Planning and Development Office",
+                "shortName": "Planning"
+              },
+              "currentOffice": {
+                "code": "ENG",
+                "name": "Municipal Engineering Office",
+                "shortName": "Engineering"
+              },
+              "assignedEmployee": {
+                "name": "[UAT PILOT] Engineering Head",
+                "position": "Synthetic Pilot Office Head"
+              },
+              "receivedAt": "2026-12-12T23:13:55+08:00",
+              "dueAt": "2026-12-17T23:59:59+08:00",
+              "updatedAt": "2026-12-12T23:14:00+08:00",
+              "ageInOffice": "7 seconds",
+              "dueState": "on_track",
+              "detailUrl": "/transactions/1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "close",
+      "status": "closed",
+      "current_department_id": 3,
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        },
+        {
+          "id": 5,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "forward",
+          "previous_status": "returned",
+          "new_status": "submitted",
+          "remarks": "Synthetic clarification supplied; resubmitted to Engineering.",
+          "created_at": "2026-12-12T15:13:55.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 6,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic receiving-office reassignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:57.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 7,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic clarification review complete.",
+          "created_at": "2026-12-12T15:14:00.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 8,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "close",
+          "previous_status": "for_review",
+          "new_status": "closed",
+          "remarks": "Synthetic pilot receiving-office completion only; no official approval or signature.",
+          "created_at": "2026-12-12T15:14:03.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ],
+      "planning_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 0,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 1,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 1,
+                "link": "/reports?report=completed-work&office_id=2"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "closed",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:14:03+08:00",
+            "ageInOffice": "10 seconds",
+            "dueState": "completed",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 1,
+              "link": "/reports?report=completed-work&office_id=2"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      },
+      "engineering_dashboard": {
+        "metricGroups": [
+          {
+            "key": "personal",
+            "title": "My responsibilities",
+            "metrics": [
+              {
+                "label": "Needs Action",
+                "value": 0,
+                "link": "/transactions?view=needs_my_action"
+              },
+              {
+                "label": "Assigned to Me",
+                "value": 0,
+                "link": "/transactions?view=assigned_to_me"
+              },
+              {
+                "label": "Due Soon",
+                "value": 0,
+                "link": "/transactions?view=due_soon"
+              },
+              {
+                "label": "Overdue",
+                "value": 0,
+                "link": "/transactions?view=overdue"
+              },
+              {
+                "label": "Recently Updated",
+                "value": 0,
+                "link": "/transactions?view=recently_updated"
+              },
+              {
+                "label": "Waiting on Another Office",
+                "value": 0,
+                "link": "/transactions?view=waiting_on_others"
+              },
+              {
+                "label": "Completed Recently",
+                "value": 1,
+                "link": "/transactions?view=recently_completed"
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "title": "Office accountability",
+            "metrics": [
+              {
+                "label": "Active Office Work",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Incoming",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Outgoing",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "In Progress",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Waiting Externally",
+                "value": 0,
+                "link": "/transactions?view=office_queue"
+              },
+              {
+                "label": "Office Overdue",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              },
+              {
+                "label": "Unassigned",
+                "value": 0,
+                "link": "/transactions?view=unassigned"
+              },
+              {
+                "label": "Recently Completed",
+                "value": 1,
+                "link": "/reports?report=completed-work&office_id=3"
+              },
+              {
+                "label": "Escalations",
+                "value": 0,
+                "link": "/transactions?view=escalations"
+              }
+            ]
+          }
+        ],
+        "recentWork": [
+          {
+            "reference": "TAL-2026-000001",
+            "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+            "transactionType": "Internal Request",
+            "status": "closed",
+            "priority": "normal",
+            "originOffice": {
+              "code": "MPDO",
+              "name": "Municipal Planning and Development Office",
+              "shortName": "Planning"
+            },
+            "currentOffice": {
+              "code": "ENG",
+              "name": "Municipal Engineering Office",
+              "shortName": "Engineering"
+            },
+            "assignedEmployee": {
+              "name": "[UAT PILOT] Engineering Head",
+              "position": "Synthetic Pilot Office Head"
+            },
+            "receivedAt": "2026-12-12T23:13:55+08:00",
+            "dueAt": "2026-12-17T23:59:59+08:00",
+            "updatedAt": "2026-12-12T23:14:03+08:00",
+            "ageInOffice": "10 seconds",
+            "dueState": "completed",
+            "detailUrl": "/transactions/1"
+          }
+        ],
+        "officeOverview": {
+          "metrics": {
+            "active": {
+              "label": "Active Office Work",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "incoming": {
+              "label": "Incoming",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "outgoing": {
+              "label": "Outgoing",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "inProgress": {
+              "label": "In Progress",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "waitingExternally": {
+              "label": "Waiting Externally",
+              "value": 0,
+              "link": "/transactions?view=office_queue"
+            },
+            "overdue": {
+              "label": "Office Overdue",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            },
+            "unassigned": {
+              "label": "Unassigned",
+              "value": 0,
+              "link": "/transactions?view=unassigned"
+            },
+            "recentlyCompleted": {
+              "label": "Recently Completed",
+              "value": 1,
+              "link": "/reports?report=completed-work&office_id=3"
+            },
+            "escalations": {
+              "label": "Escalations",
+              "value": 0,
+              "link": "/transactions?view=escalations"
+            }
+          },
+          "statusOverview": [],
+          "staffWorkload": [],
+          "oldestUnresolved": []
+        }
+      }
+    }
+  ],
+  "password_and_totp_https_sessions": true,
+  "users": [
+    "uat_planning_head",
+    "uat_engineering_head"
+  ],
+  "transaction_id": 1,
+  "duplicate_close_status": 403,
+  "engineering_final": {
+    "transaction": {
+      "id": 1,
+      "reference_no": "TAL-2026-000001",
+      "transaction_type": "internal_request",
+      "title": "[UAT PILOT] Planning-Engineering round trip 20261212",
+      "description": "Synthetic pilot workflow only; no official request, approval or signature. Planning sends to Engineering, receives return, then resubmits for receiving-office closure.",
+      "priority": "normal",
+      "origin_department_id": 2,
+      "current_department_id": 3,
+      "created_by_user_id": 2,
+      "assigned_to_user_id": null,
+      "status": "closed",
+      "closed_at": null,
+      "created_at": "2026-12-12T15:13:46.000000Z",
+      "updated_at": "2026-12-12T15:14:03.000000Z",
+      "assigned_employee_id": 3,
+      "received_at": "2026-12-12T15:13:55.000000Z",
+      "due_at": "2026-12-17T15:59:59.000000Z",
+      "completed_at": "2026-12-12T15:14:03.000000Z",
+      "request_category": "Other",
+      "request_type": "General Request",
+      "action_required": "For Information",
+      "current_department": {
+        "id": 3,
+        "code": "ENG",
+        "name": "Municipal Engineering Office",
+        "short_name": "Engineering"
+      },
+      "origin_department": {
+        "id": 2,
+        "code": "MPDO",
+        "name": "Municipal Planning and Development Office",
+        "short_name": "Planning"
+      },
+      "creator": {
+        "id": 2,
+        "name": "[UAT PILOT] Planning Head",
+        "email": "uat_planning@synthetic.invalid"
+      },
+      "assigned_employee": {
+        "id": 3,
+        "employee_number": "UAT-PILOT-ENG",
+        "full_name": "[UAT PILOT] Engineering Head",
+        "department_id": 3,
+        "position_title": "Synthetic Pilot Office Head"
+      },
+      "events": [
+        {
+          "id": 1,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "submitted",
+          "previous_status": "draft",
+          "new_status": "submitted",
+          "remarks": null,
+          "created_at": "2026-12-12T15:13:46.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 2,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic pilot receiving head assignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:48.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 3,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic engineering review.",
+          "created_at": "2026-12-12T15:13:50.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 4,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 2,
+          "action": "return_origin",
+          "previous_status": "for_review",
+          "new_status": "returned",
+          "remarks": "Synthetic return to Planning for clarification.",
+          "created_at": "2026-12-12T15:13:52.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          }
+        },
+        {
+          "id": 5,
+          "transaction_id": 1,
+          "actor_user_id": 2,
+          "from_department_id": 2,
+          "to_department_id": 3,
+          "action": "forward",
+          "previous_status": "returned",
+          "new_status": "submitted",
+          "remarks": "Synthetic clarification supplied; resubmitted to Engineering.",
+          "created_at": "2026-12-12T15:13:55.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": null,
+          "actor": {
+            "id": 2,
+            "name": "[UAT PILOT] Planning Head"
+          },
+          "from_department": {
+            "id": 2,
+            "code": "MPDO",
+            "name": "Municipal Planning and Development Office",
+            "short_name": "Planning"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 6,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "assign",
+          "previous_status": "submitted",
+          "new_status": "submitted",
+          "remarks": "Synthetic receiving-office reassignment. Assigned to [UAT PILOT] Engineering Head.",
+          "created_at": "2026-12-12T15:13:57.000000Z",
+          "from_assigned_employee_id": null,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 7,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "mark_review",
+          "previous_status": "submitted",
+          "new_status": "for_review",
+          "remarks": "Synthetic clarification review complete.",
+          "created_at": "2026-12-12T15:14:00.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        },
+        {
+          "id": 8,
+          "transaction_id": 1,
+          "actor_user_id": 3,
+          "from_department_id": 3,
+          "to_department_id": 3,
+          "action": "close",
+          "previous_status": "for_review",
+          "new_status": "closed",
+          "remarks": "Synthetic pilot receiving-office completion only; no official approval or signature.",
+          "created_at": "2026-12-12T15:14:03.000000Z",
+          "from_assigned_employee_id": 3,
+          "to_assigned_employee_id": 3,
+          "actor": {
+            "id": 3,
+            "name": "[UAT PILOT] Engineering Head"
+          },
+          "from_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          },
+          "to_department": {
+            "id": 3,
+            "code": "ENG",
+            "name": "Municipal Engineering Office",
+            "short_name": "Engineering"
+          }
+        }
+      ]
+    },
+    "returnTo": "/transactions",
+    "departments": [
+      {
+        "id": 2,
+        "code": "MPDO",
+        "name": "Municipal Planning and Development Office",
+        "short_name": "Planning",
+        "branch": "executive",
+        "office_type": "department"
+      },
+      {
+        "id": 3,
+        "code": "ENG",
+        "name": "Municipal Engineering Office",
+        "short_name": "Engineering",
+        "branch": "executive",
+        "office_type": "department"
+      },
+      {
+        "id": 1,
+        "code": "ADMIN",
+        "name": "System Administration",
+        "short_name": "Administrator",
+        "branch": "executive",
+        "office_type": "office"
+      }
+    ],
+    "assignableEmployees": [],
+    "accountability": {
+      "dueState": "completed",
+      "timeInCurrentOffice": "12 seconds",
+      "receivedAt": "2026-12-12T23:13:55+08:00",
+      "dueAt": "2026-12-17T23:59:59+08:00",
+      "completedAt": "2026-12-12T23:14:03+08:00"
+    },
+    "transactionPermissions": {
+      "canTransition": false,
+      "canMayorDecision": false,
+      "canClose": false,
+      "canAssign": false
+    },
+    "allowedActions": {
+      "assign": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": true
+      },
+      "mark_review": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "close": {
+        "allowed": false,
+        "requiresRemarks": true,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "forward": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": true,
+        "requiresAssignedEmployee": false
+      },
+      "send_to_mayor": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "return_origin": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "request_information": {
+        "allowed": false,
+        "requiresRemarks": true,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "approve": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      },
+      "disapprove": {
+        "allowed": false,
+        "requiresRemarks": false,
+        "requiresTargetDepartment": false,
+        "requiresAssignedEmployee": false
+      }
+    },
+    "evidence": {
+      "record": [],
+      "events": {
+        "8": [
+          {
+            "publicId": "da63fddd-7ac6-423d-9cb9-0582578ed45f",
+            "name": "work-request-completion.pdf",
+            "mimeType": "application/pdf",
+            "sizeBytes": 971,
+            "classification": "internal",
+            "relationship": "action_evidence",
+            "uploadedAt": "2026-12-12T15:14:03.000000Z",
+            "uploadedBy": "[UAT PILOT] Engineering Head",
+            "downloadUrl": "/documents/da63fddd-7ac6-423d-9cb9-0582578ed45f/download",
+            "previewUrl": "/documents/da63fddd-7ac6-423d-9cb9-0582578ed45f/preview"
+          }
+        ]
+      }
+    },
+    "relatedWork": []
+  },
+  "planning_notifications": {
+    "pendingMemo": null,
+    "unreadMemoCount": 0,
+    "unreadPlatformNotificationCount": 2,
+    "notifications": [
+      {
+        "id": 6,
+        "key": "platform-6",
+        "type": "transaction",
+        "title": "Transaction completed",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/6/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:14:04+08:00",
+        "urgent": true,
+        "requires_acknowledgement": false
+      },
+      {
+        "id": 3,
+        "key": "platform-3",
+        "type": "transaction",
+        "title": "Transaction routed to your office",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/3/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:13:52+08:00",
+        "urgent": false,
+        "requires_acknowledgement": false
+      }
+    ],
+    "notificationCount": 2
+  },
+  "engineering_notifications": {
+    "pendingMemo": null,
+    "unreadMemoCount": 0,
+    "unreadPlatformNotificationCount": 4,
+    "notifications": [
+      {
+        "id": 5,
+        "key": "platform-5",
+        "type": "transaction",
+        "title": "Work assigned to you",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/5/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:13:57+08:00",
+        "urgent": true,
+        "requires_acknowledgement": false
+      },
+      {
+        "id": 4,
+        "key": "platform-4",
+        "type": "transaction",
+        "title": "Transaction routed to your office",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/4/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:13:55+08:00",
+        "urgent": false,
+        "requires_acknowledgement": false
+      },
+      {
+        "id": 2,
+        "key": "platform-2",
+        "type": "transaction",
+        "title": "Work assigned to you",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/2/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:13:48+08:00",
+        "urgent": true,
+        "requires_acknowledgement": false
+      },
+      {
+        "id": 1,
+        "key": "platform-1",
+        "type": "transaction",
+        "title": "New transaction received",
+        "message": "TAL-2026-000001 \u00b7 [UAT PILOT] Planning-Engineering round trip 20261212",
+        "url": "/transactions/1",
+        "read_url": "/notifications/1/read",
+        "acknowledgement_url": null,
+        "created_at": "2026-12-12T23:13:46+08:00",
+        "urgent": false,
+        "requires_acknowledgement": false
+      }
+    ],
+    "notificationCount": 4
+  },
+  "evidence": {
+    "record": [],
+    "events": {
+      "8": [
+        {
+          "publicId": "da63fddd-7ac6-423d-9cb9-0582578ed45f",
+          "name": "work-request-completion.pdf",
+          "mimeType": "application/pdf",
+          "sizeBytes": 971,
+          "classification": "internal",
+          "relationship": "action_evidence",
+          "uploadedAt": "2026-12-12T15:14:03.000000Z",
+          "uploadedBy": "[UAT PILOT] Engineering Head",
+          "downloadUrl": "/documents/da63fddd-7ac6-423d-9cb9-0582578ed45f/download",
+          "previewUrl": "/documents/da63fddd-7ac6-423d-9cb9-0582578ed45f/preview"
+        }
+      ]
+    }
+  },
+  "result": "HTTPS_ROUND_TRIP_CLOSED",
+  "logout_verified": true,
+  "document_downloads": [
+    {
+      "role": "planning",
+      "status": 200,
+      "sha256": "e3ca1c6abcb0154ac759a346c35ea1c0b6ba587c405a53e6e5a4e800468c6647",
+      "bytes": 971
+    },
+    {
+      "role": "engineering",
+      "status": 200,
+      "sha256": "e3ca1c6abcb0154ac759a346c35ea1c0b6ba587c405a53e6e5a4e800468c6647",
+      "bytes": 971
+    }
+  ],
+  "guest_document_status": 302,
+  "dashboard_assertions": {
+    "planning_dashboard": {
+      "active": 0,
+      "recentlyCompleted": 1,
+      "closed_request_visible": true
+    },
+    "engineering_dashboard": {
+      "active": 0,
+      "recentlyCompleted": 1,
+      "closed_request_visible": true
+    }
+  }
+}
