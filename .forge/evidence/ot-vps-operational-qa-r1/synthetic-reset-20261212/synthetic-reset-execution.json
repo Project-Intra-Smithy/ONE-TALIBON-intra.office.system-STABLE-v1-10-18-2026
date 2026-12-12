@@ -1,0 +1,25 @@
+{
+  "status": "RESET_COMPLETE_PENDING_EXTERNAL_LOGIN_VERIFICATION",
+  "image": "sha256:15b4edf592a47e861b58d165c6f0392aa6b5af8b9a03594afd2192662fc06f44",
+  "database_exact_match": true,
+  "application_tables_to_reset": 94,
+  "permanent_registry_and_68_ledger_retained": true,
+  "old_administrator_will_be_replaced": true,
+  "linked_storage_roots_classified": true,
+  "unrelated_databases_and_services_out_of_scope": true,
+  "old_records_and_accounts_removed": true,
+  "fresh_administrator": {
+    "user_count": 1,
+    "username": "sysadmin",
+    "password_matches": true,
+    "new_mfa_required": true,
+    "employee_count": 1,
+    "office_count": 1
+  },
+  "empty_operational_tables_verified": true,
+  "permanent_security_contract_unchanged": true,
+  "fresh_custody_genesis_verified": true,
+  "app_key_and_image_preserved": true,
+  "https_login": 200,
+  "private_credentials_retained": true
+}
