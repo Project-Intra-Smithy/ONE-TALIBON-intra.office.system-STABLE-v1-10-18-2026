@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## Post-reset Planning and Engineering pilot readiness
+
+[Pilot setup START7653920949 and execution memory](OT-PILOT-OFFICE-READINESS.md). Restore only two canonical offices and minimum synthetic personnel, verify actual round trip under existing rules; preserve reset administrator and security contract. UAT checklist remains0verified until item-specific evidence.
+
 ## 12 December2026 — owner-directed complete synthetic application reset
 
 [Reset START7653518036 and current execution memory](OT-SYNTHETIC-APPLICATION-RESET.md). Latest direct owner instruction includes replacing old administrator; preserve permanent schema/security/infrastructure and unrelated services. IMPLEMENTING, no live deletion yet.
