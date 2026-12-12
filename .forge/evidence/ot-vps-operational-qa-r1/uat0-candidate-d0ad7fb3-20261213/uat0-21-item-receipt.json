@@ -1,0 +1,66 @@
+{
+  "candidateSha": "d0ad7fb32dad17f7cc190fc22d2d06a8d9a1d605",
+  "startedAt": "2026-12-12T22:14:22.863Z",
+  "seedSummary": {
+    "pastDueRef": "TAL-2026-000001",
+    "d04Run1": "Work request reminders processed (Asia/Manila): 0 due-soon, 2 overdue delivered.",
+    "d04Run2": "Work request reminders processed (Asia/Manila): 0 due-soon, 0 overdue delivered.",
+    "d04Recipients": [
+      3,
+      4
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "http5xx": [],
+  "rateLimit429": [],
+  "timingsMs": {
+    "coldCreateSubmitMs": 1124,
+    "engCreateNotifLatencyMs": 8590,
+    "warmCreateSubmitMs": 1922,
+    "mpdoD01SubmitOutputLiveDomMs": 4513,
+    "mpdoD01SubmitOutputNotifMs": 8639,
+    "engRevisionNotifLatencyMs": 10218,
+    "d01N03AcceptCloseMs": 1967
+  },
+  "pollingEfficiency": {
+    "mpdoLivePollsTotal": 18,
+    "mpdoIdleLivePolls": 14,
+    "mpdoEventLivePolls": 4,
+    "mpdoEvidenceFetches": 4
+  },
+  "checks": {
+    "d04StaffReceivedOverdueReminder": true,
+    "item13StaffOverdueQueueVisible": true,
+    "item03AdminDashboardAdminAudit": true,
+    "greetingStripsBracketPrefix": true,
+    "d04HeadReceivedOverdueReminder": true,
+    "d04NoCrossOfficeLeakToMpdo": true,
+    "zeroIdleEvidenceFetches": true,
+    "engBareTransactionsShowsD01": true,
+    "d01ReceivingSeesSubmitOutputNotClose": true,
+    "d01OutputPdfAppearedLiveWithoutReload": true,
+    "d01SubmitOutputNotificationTitle": true,
+    "d01RevisionNotificationTitle": true,
+    "d01ClosedWithAllEvidence": true,
+    "authorizedPdfDownloadValid": false,
+    "authorizedPdfDownloadMeta": {
+      "href": "/documents/d5b972cc-f409-4300-bd62-f0c52db9167e/download",
+      "status": 404,
+      "bytes": 9
+    },
+    "outsiderBudgetDenied403All": true,
+    "d02MayorApprovalPreserved": true,
+    "reportsCompletedWorkFormatted": true,
+    "item17MobileZeroOverflow": true,
+    "item01CleanLogout": true
+  },
+  "d01Request": {
+    "id": 2,
+    "ref": "TAL-2026-000002"
+  },
+  "d02Request": {
+    "id": 3
+  },
+  "finishedAt": "2026-12-12T22:16:16.349Z"
+}
