@@ -66,11 +66,21 @@ PILOT_READINESS_PATHS = frozenset({
 })
 
 OPERATIONAL_UX_PATHS = frozenset({
+    'app/Console/Commands/SendWorkRequestDueRemindersCommand.php',
+    'app/Domain/Workflow/Authorization/TransactionAccessDecider.php',
     'app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php',
     'app/Http/Controllers/TransactionLiveController.php',
+    'app/Http/Requests/TransitionWorkRequestRequest.php',
+    'app/Policies/TransactionPolicy.php',
+    'app/Services/TransactionEvidenceService.php',
+    'app/Services/TransactionLiveQuery.php',
+    'app/Services/TransactionWorkflowService.php',
+    'config/workflow.php',
     'resources/js/components/shell/CommandPalette.tsx',
     'resources/js/components/shell/PortalTools.tsx',
+    'resources/js/components/ui/StatusBadge.tsx',
     'resources/js/layouts/AppLayout.tsx',
+    'resources/js/lib/format.ts',
     'resources/js/pages/Dashboard.tsx',
     'resources/js/pages/PlanningMaps/Index.tsx',
     'resources/js/pages/Reports/Index.tsx',
@@ -78,7 +88,9 @@ OPERATIONAL_UX_PATHS = frozenset({
     'resources/js/pages/Transactions/Show.tsx',
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/WorkRequestOverdueAndReminderTest.php',
     'tests/Feature/WorkRequests/WorkRequestOperationalUxNotificationTest.php',
+    'tests/Feature/WorkRequests/WorkRequestOriginAcceptanceD01Test.php',
     'tests/Frontend/work-request-live-evidence-and-shell-ux.test.mjs',
 })
 

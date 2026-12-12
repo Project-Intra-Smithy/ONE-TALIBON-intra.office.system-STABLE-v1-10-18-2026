@@ -454,6 +454,8 @@ class TransactionWorkflowService
 
         $allowed = match ($action) {
             'close' => $access->allows($buildContext(TransactionAccessDecider::CLOSE)),
+            'submit_output' => $access->allows($buildContext(TransactionAccessDecider::SUBMIT_OUTPUT)),
+            'return_for_revision' => $access->allows($buildContext(TransactionAccessDecider::RETURN_FOR_REVISION)),
             'assign' => $access->allows($buildContext(TransactionAccessDecider::ASSIGN)),
             'approve', 'disapprove' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION)),
             'request_information' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION))
@@ -593,14 +595,20 @@ class TransactionWorkflowService
 
     private function validateCompletionRemarks(string $action, ?string $remarks): ?string
     {
-        if ($action !== 'close') {
+        if (! in_array($action, ['close', 'submit_output', 'return_for_revision'], true)) {
             return $remarks;
         }
 
         $outcome = trim($remarks ?? '');
         if ($outcome === '' || mb_strlen($outcome) > 2000) {
+            $message = match ($action) {
+                'submit_output' => 'Enter an output summary of 1 to 2000 characters.',
+                'return_for_revision' => 'Enter a revision reason of 1 to 2000 characters.',
+                default => 'Enter a completion outcome of 1 to 2000 characters.',
+            };
+
             throw ValidationException::withMessages([
-                'remarks' => 'Enter a completion outcome of 1 to 2000 characters.',
+                'remarks' => $message,
             ]);
         }
 
@@ -614,6 +622,8 @@ class TransactionWorkflowService
     ): void {
         $ability = match ($action) {
             'close' => 'close',
+            'submit_output' => 'submitOutput',
+            'return_for_revision' => 'returnForRevision',
             'assign' => 'assign',
             'approve', 'disapprove' => 'mayorDecision',
             'request_information' => Gate::forUser($actor)->allows('mayorDecision', $transaction)
@@ -694,6 +704,16 @@ class TransactionWorkflowService
         }
 
         $remarks = $this->validateCompletionRemarks($action, $remarks);
+        if ($action === 'return_for_revision' && $targetDepartmentId === null) {
+            $latestOutputFrom = TransactionEvent::query()
+                ->where('transaction_id', $locked->id)
+                ->where('action', 'submit_output')
+                ->latest('id')
+                ->value('from_department_id');
+            if ($latestOutputFrom !== null) {
+                $targetDepartmentId = (int) $latestOutputFrom;
+            }
+        }
         $resolved = $this->resolveTransition(
             $locked,
             $rule,

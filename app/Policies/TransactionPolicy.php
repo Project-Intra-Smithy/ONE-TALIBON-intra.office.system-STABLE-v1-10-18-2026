@@ -39,6 +39,16 @@ final readonly class TransactionPolicy
         return $this->allows($user, TransactionAccessDecider::CLOSE, $transaction);
     }
 
+    public function submitOutput(User $user, WorkflowTransaction $transaction): bool
+    {
+        return $this->allows($user, TransactionAccessDecider::SUBMIT_OUTPUT, $transaction);
+    }
+
+    public function returnForRevision(User $user, WorkflowTransaction $transaction): bool
+    {
+        return $this->allows($user, TransactionAccessDecider::RETURN_FOR_REVISION, $transaction);
+    }
+
     public function assign(User $user, WorkflowTransaction $transaction): bool
     {
         return $this->allows($user, TransactionAccessDecider::ASSIGN, $transaction);

@@ -16,6 +16,10 @@ final class TransactionAccessDecider
 
     public const CLOSE = 'close';
 
+    public const SUBMIT_OUTPUT = 'submit_output';
+
+    public const RETURN_FOR_REVISION = 'return_for_revision';
+
     public const ASSIGN = 'assign';
 
     public const MAYOR_DECISION = 'mayor_decision';
@@ -34,6 +38,8 @@ final class TransactionAccessDecider
             self::CREATE => $this->canEnterTransactionArea($context),
             self::TRANSITION => $this->canTransition($context),
             self::CLOSE => $this->canClose($context),
+            self::SUBMIT_OUTPUT => $this->canSubmitOutput($context),
+            self::RETURN_FOR_REVISION => $this->canReturnForRevision($context),
             self::ASSIGN => $this->canAssign($context),
             self::MAYOR_DECISION => $this->canMayorDecision($context),
             default => false,
@@ -54,15 +60,49 @@ final class TransactionAccessDecider
 
     private function canTransition(AuthorizationContext $context): bool
     {
+        if ($context->workflowState === 'for_acceptance') {
+            return false;
+        }
+
         return $context->can(TransactionCapabilities::TRANSITION)
             && $context->hasResourceOfficeAuthority();
     }
 
     private function canClose(AuthorizationContext $context): bool
     {
-        return $context->hasRole('department_head')
-            && $context->can(TransactionCapabilities::CLOSE)
-            && $context->isActorResourceOffice()
+        if (! $context->hasRole('department_head')
+            || ! $context->can(TransactionCapabilities::CLOSE)
+            || ! $context->isActorResourceOffice()
+            || $context->resourceOriginOfficeId === null
+            || $context->resourceOfficeCode === null
+            || in_array($context->resourceOfficeCode, config('workflow.executive_attention_office_codes', []), true)
+            || $context->actionRequired !== 'For Information') {
+            return false;
+        }
+
+        // D01: authorized originating-office head validates & closes in-flight
+        // `for_acceptance` items via N03 custody (remains explicitly reconcilable
+        // even if WORK_REQUEST_ORIGIN_ACCEPTANCE_ENABLED is later reversed).
+        if ($context->workflowState === 'for_acceptance') {
+            return $context->isActorOriginOffice();
+        }
+
+        if ($context->workflowState === 'for_review') {
+            if ((bool) config('workflow.origin_acceptance.enabled', false)) {
+                return false;
+            }
+
+            return ! $context->isActorOriginOffice();
+        }
+
+        return false;
+    }
+
+    private function canSubmitOutput(AuthorizationContext $context): bool
+    {
+        return (bool) config('workflow.origin_acceptance.enabled', false)
+            && $context->can(TransactionCapabilities::TRANSITION)
+            && $context->hasResourceOfficeAuthority()
             && $context->resourceOriginOfficeId !== null
             && ! $context->isActorOriginOffice()
             && $context->resourceOfficeCode !== null
@@ -71,8 +111,24 @@ final class TransactionAccessDecider
             && $context->workflowState === 'for_review';
     }
 
+    private function canReturnForRevision(AuthorizationContext $context): bool
+    {
+        return $context->hasRole('department_head')
+            && $context->can(TransactionCapabilities::TRANSITION)
+            && $context->isActorResourceOffice()
+            && $context->isActorOriginOffice()
+            && $context->resourceOfficeCode !== null
+            && ! in_array($context->resourceOfficeCode, config('workflow.executive_attention_office_codes', []), true)
+            && $context->actionRequired === 'For Information'
+            && $context->workflowState === 'for_acceptance';
+    }
+
     private function canAssign(AuthorizationContext $context): bool
     {
+        if ($context->workflowState === 'for_acceptance') {
+            return false;
+        }
+
         return $context->can(TransactionCapabilities::ASSIGN)
             && $context->hasResourceOfficeAuthority();
     }

@@ -59,7 +59,14 @@ type Accountability = {
     dueAt?: string | null;
     completedAt?: string | null;
 };
-type Permissions = { canTransition: boolean; canMayorDecision: boolean; canAssign: boolean; canClose: boolean };
+type Permissions = {
+    canTransition: boolean;
+    canMayorDecision: boolean;
+    canAssign: boolean;
+    canClose: boolean;
+    canSubmitOutput?: boolean;
+    canReturnForRevision?: boolean;
+};
 type ActionCapability = {
     allowed: boolean;
     requiresRemarks?: boolean;
@@ -248,6 +255,14 @@ export default function Show({
         ? allowedActions.request_information.allowed
         : (permissions.canTransition || permissions.canMayorDecision) && !['approved', 'disapproved', 'closed'].includes(tx.status);
 
+    const canSubmitOutput = allowedActions?.submit_output
+        ? allowedActions.submit_output.allowed
+        : Boolean(permissions.canSubmitOutput) && tx.status === 'for_review';
+
+    const canReturnForRevision = allowedActions?.return_for_revision
+        ? allowedActions.return_for_revision.allowed
+        : Boolean(permissions.canReturnForRevision) && tx.status === 'for_acceptance';
+
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
     const seenEventDocIds = new Set(evidenceState.record.map((item) => item.publicId));
@@ -338,19 +353,35 @@ export default function Show({
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_290px] xl:grid-cols-[minmax(0,1.45fr)_320px] lg:items-start">
                     <div className="min-w-0 space-y-4">
-                        {(permissions.canTransition || permissions.canMayorDecision || permissions.canClose) && (
+                        {(permissions.canTransition || permissions.canMayorDecision || permissions.canClose || canSubmitOutput || canReturnForRevision) && (
                             <section className="tcds-card border-l-4 border-l-[var(--brand-primary)] p-4 sm:p-5">
                                 <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink-primary)]">
                                     <Send size={16} aria-hidden="true" className="text-[var(--brand-ink)]" />
-                                    <span>Workflow actions</span>
+                                    <span>{tx.status === 'for_acceptance' ? 'Originating-office validation' : 'Workflow actions'}</span>
                                 </div>
                                 <textarea
                                     value={form.data.remarks}
                                     onChange={(e) => form.setData('remarks', e.target.value)}
                                     rows={2}
                                     className="tcds-input mt-3 min-h-20 resize-y"
-                                    aria-label={permissions.canClose ? 'Completion outcome or routing remarks' : 'Review note / routing remarks'}
-                                    placeholder={permissions.canClose ? 'Completion outcome required to close' : 'Review note / routing remarks'}
+                                    aria-label={
+                                        tx.status === 'for_acceptance'
+                                            ? 'Acceptance outcome or revision reason'
+                                            : permissions.canClose
+                                                ? 'Completion outcome or routing remarks'
+                                                : canSubmitOutput
+                                                    ? 'Completed output summary or routing remarks'
+                                                    : 'Review note / routing remarks'
+                                    }
+                                    placeholder={
+                                        tx.status === 'for_acceptance'
+                                            ? 'Enter acceptance outcome to close or reason to return for revision'
+                                            : permissions.canClose
+                                                ? 'Completion outcome required to close'
+                                                : canSubmitOutput
+                                                    ? 'Completed output summary required to submit for acceptance'
+                                                    : 'Review note / routing remarks'
+                                    }
                                 />
                                 {(form.errors.remarks || form.errors.action) && (
                                     <p role="alert" className="mt-2 text-sm font-semibold text-[var(--status-danger-fg)]">
@@ -369,6 +400,47 @@ export default function Show({
                                             <CheckCircle2 size={15} aria-hidden="true" />
                                             <span>Close Work Request</span>
                                         </button>
+                                    </div>
+                                )}
+
+                                {canSubmitOutput && tx.status === 'for_review' && liveState !== 'expired' && (
+                                    <div className="mt-3">
+                                        <button
+                                            type="button"
+                                            disabled={form.processing || !form.data.remarks.trim()}
+                                            onClick={() => transition('submit_output')}
+                                            className="municipal-primary-button disabled:opacity-50"
+                                        >
+                                            <CheckCircle2 size={15} aria-hidden="true" />
+                                            <span>Submit Completed Output</span>
+                                        </button>
+                                    </div>
+                                )}
+
+                                {(permissions.canClose || canReturnForRevision) && tx.status === 'for_acceptance' && liveState !== 'expired' && (
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {permissions.canClose && (
+                                            <button
+                                                type="button"
+                                                disabled={form.processing || !form.data.remarks.trim()}
+                                                onClick={() => transition('close')}
+                                                className="municipal-primary-button disabled:opacity-50"
+                                            >
+                                                <CheckCircle2 size={15} aria-hidden="true" />
+                                                <span>Accept &amp; Close Work Request</span>
+                                            </button>
+                                        )}
+                                        {canReturnForRevision && (
+                                            <button
+                                                type="button"
+                                                disabled={form.processing || !form.data.remarks.trim()}
+                                                onClick={() => transition('return_for_revision')}
+                                                className="municipal-secondary-button disabled:opacity-50"
+                                            >
+                                                <RotateCcw size={14} aria-hidden="true" />
+                                                <span>Return for Revision</span>
+                                            </button>
+                                        )}
                                     </div>
                                 )}
 

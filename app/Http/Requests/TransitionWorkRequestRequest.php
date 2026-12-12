@@ -25,6 +25,8 @@ class TransitionWorkRequestRequest extends FormRequest
 
         return match ($action) {
             'close' => $user->can('close', $transaction),
+            'submit_output' => $user->can('submitOutput', $transaction),
+            'return_for_revision' => $user->can('returnForRevision', $transaction),
             'assign' => $user->can('assign', $transaction),
             'approve', 'disapprove' => $user->can('mayorDecision', $transaction),
             'request_information' => $user->can('mayorDecision', $transaction)
@@ -58,7 +60,7 @@ class TransitionWorkRequestRequest extends FormRequest
                 ),
             ],
             'assigned_employee_id' => ['nullable', 'integer', 'exists:employees,id'],
-            'remarks' => ['required_if:action,close', 'nullable', 'string', 'max:2000'],
+            'remarks' => ['required_if:action,close,submit_output,return_for_revision', 'nullable', 'string', 'max:2000'],
             ...CoreEvidenceRules::rules(),
         ];
     }

@@ -32,7 +32,7 @@ export function StatusBadge({
 export function toneForWorkState(state?: string | null): BadgeTone {
     const normalized = (state || '').toLowerCase();
     if (['overdue', 'urgent', 'rejected', 'denied', 'returned'].includes(normalized)) return 'danger';
-    if (['high', 'priority', 'due_soon', 'for_review', 'needs_action', 'pending'].includes(normalized)) return 'warn';
+    if (['high', 'priority', 'due_soon', 'for_review', 'for_acceptance', 'needs_action', 'pending'].includes(normalized)) return 'warn';
     if (['completed', 'approved', 'active', 'acknowledged', 'good'].includes(normalized)) return 'ok';
     if (['in_progress', 'routed'].includes(normalized)) return 'info';
     return 'neutral';

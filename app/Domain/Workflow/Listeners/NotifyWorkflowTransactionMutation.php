@@ -167,6 +167,8 @@ final readonly class NotifyWorkflowTransactionMutation
         }
 
         return match ($action) {
+            'submit_output' => 'Output submitted for acceptance',
+            'return_for_revision' => 'Returned for revision',
             'return_origin' => 'Transaction returned to your office',
             'request_information' => 'Information requested on transaction',
             default => 'Transaction routed to your office',

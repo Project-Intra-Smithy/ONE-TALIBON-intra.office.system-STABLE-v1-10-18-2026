@@ -38,12 +38,16 @@ final class TransactionLiveQuery
         $canTransition = ! $terminal && $actor->can('transition', $transaction);
         $canMayorDecision = ! $terminal && $actor->can('mayorDecision', $transaction);
         $canClose = $n03Ready && ! $terminal && $actor->can('close', $transaction);
+        $canSubmitOutput = ! $terminal && $actor->can('submitOutput', $transaction);
+        $canReturnForRevision = ! $terminal && $actor->can('returnForRevision', $transaction);
         $canAssign = ! $terminal && $actor->can('assign', $transaction);
 
         $permissions = [
             'canTransition' => $canTransition,
             'canMayorDecision' => $canMayorDecision,
             'canClose' => $canClose,
+            'canSubmitOutput' => $canSubmitOutput,
+            'canReturnForRevision' => $canReturnForRevision,
             'canAssign' => $canAssign,
         ];
 
@@ -53,6 +57,8 @@ final class TransactionLiveQuery
             $validFromState = $rule->allowsFrom($transaction->status);
             $authorized = match ($action) {
                 'close' => $canClose,
+                'submit_output' => $canSubmitOutput,
+                'return_for_revision' => $canReturnForRevision,
                 'assign' => $canAssign,
                 'approve', 'disapprove' => $canMayorDecision,
                 'request_information' => $canMayorDecision || $canTransition,
@@ -60,7 +66,7 @@ final class TransactionLiveQuery
             };
             $allowedActions[$action] = [
                 'allowed' => $validFromState && $authorized,
-                'requiresRemarks' => in_array($action, ['close', 'request_information'], true),
+                'requiresRemarks' => in_array($action, ['close', 'submit_output', 'return_for_revision', 'request_information'], true),
                 'requiresTargetDepartment' => $action === 'forward',
                 'requiresAssignedEmployee' => $action === 'assign',
             ];

@@ -65,3 +65,17 @@ test('Dashboard greeting strips leading bracketed prefixes and PlanningMaps huma
     assert.match(planningMaps, /Spatial Reference Disclosure \(Awaiting Official GIS\):/);
     assert.match(planningMaps, /expandedRefPlate\.scale === expandedRefPlate\.crs/);
 });
+
+test('Transactions/Show supports D01 receiving output submission and originating-office acceptance/revision controls', () => {
+    const showPage = read('../../resources/js/pages/Transactions/Show.tsx');
+    const formatLib = read('../../resources/js/lib/format.ts');
+
+    assert.match(showPage, /canSubmitOutput && tx\.status === 'for_review' && liveState !== 'expired'/);
+    assert.match(showPage, /Submit Completed Output/);
+    assert.match(showPage, /transition\('submit_output'\)/);
+    assert.match(showPage, /tx\.status === 'for_acceptance' && liveState !== 'expired'/);
+    assert.match(showPage, /Accept &amp; Close Work Request/);
+    assert.match(showPage, /Return for Revision/);
+    assert.match(showPage, /transition\('return_for_revision'\)/);
+    assert.match(formatLib, /for_acceptance:\s*'For Acceptance'/);
+});
