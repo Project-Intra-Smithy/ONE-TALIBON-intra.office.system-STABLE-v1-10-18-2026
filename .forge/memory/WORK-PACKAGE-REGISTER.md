@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## OT-UAT0 NX-01 / NX-02 corrective continuation
+
+[Handoff](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7677766364). Reported FIX_REQUIRED on `d0ad7fb32dad17f7cc190fc22d2d06a8d9a1d605`; 14/14 prior CI, 927/13147, prior 21/21 engineering evidence preserved. Antigravity bounded correction only, targeted nonauthor recheck next. Candidate-specific municipal evidence unestablished; separate owner-reported Sir Gerry 21/21 retained, release identity pending. No merge/deploy, main unchanged.
+
 ## OT-UAT0 final targeted acceptance handoff — 14 December 2026
 
 [Handoff](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7676750538) | [Decision memory](OT-UAT0-DECISIONS-R1.md). Frozen draft PR90 `d0ad7fb32dad17f7cc190fc22d2d06a8d9a1d605`, 14/14 hosted checks, 927/13147, operator 21/21 engineering; human 0/21. Requested Nox nonauthor review, no session dispatch or approval observed. Main 4472bf980bac4504f7da1deabbca6086bf707ac0 and VPS unchanged. Staging configuration proposal only; Engineer merge/deployment authority retained.
