@@ -1,0 +1,19 @@
+{
+  "cronTxId": 1,
+  "verifiedAt": "2026-12-13T16:25:03.8660939Z",
+  "cronDaemonFired": true,
+  "candidateSha": "d0ad7fb32dad17f7cc190fc22d2d06a8d9a1d605",
+  "cronLogOutput": "2026-12-14 04:00:03 Running ['artisan' work-requests:send-due-reminders]",
+  "deliveredNotifications": [
+    {
+      "user_id": 2,
+      "title": "Overdue work request reminder",
+      "event_key": "work-request-reminder-overdue-1-2026-12-14"
+    },
+    {
+      "user_id": 3,
+      "title": "Overdue work request reminder",
+      "event_key": "work-request-reminder-overdue-1-2026-12-14"
+    }
+  ]
+}
