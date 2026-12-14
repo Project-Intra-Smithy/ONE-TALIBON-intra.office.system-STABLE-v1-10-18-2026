@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## OT-UAT0 NX-02-R1 final bounded correction — 14 December 2026
+
+[Handoff](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7697790247). Supplied Nox report: NX-01 ACCEPT, NX-02 core PASS, sole residual lifecycle finding FIX_REQUIRED at `396003b4c83f30d9c8dcb265061dd5e4f7ed53c5`. Verified 14/14 prior hosted checks and source-level inconsistency; no formal PR review recorded. Existing writer frontend-only correction, integrated regression, targeted recheck. Preserve prior evidence and Sir Gerry's separate 21/21 milestone. No merge/deploy or main change.
+
 ## OT-UAT0 NX-01 / NX-02 corrective continuation
 
 [Handoff](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7677766364). Reported FIX_REQUIRED on `d0ad7fb32dad17f7cc190fc22d2d06a8d9a1d605`; 14/14 prior CI, 927/13147, prior 21/21 engineering evidence preserved. Antigravity bounded correction only, targeted nonauthor recheck next. Candidate-specific municipal evidence unestablished; separate owner-reported Sir Gerry 21/21 retained, release identity pending. No merge/deploy, main unchanged.
