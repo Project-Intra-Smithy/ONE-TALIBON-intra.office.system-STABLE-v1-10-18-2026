@@ -376,11 +376,13 @@ function CalendarWorkspace({
 
     const buildQuery = (overrides: Record<string, string | number | undefined>) => {
         const activeScopes = (['municipality', 'office', 'personal'] as const).filter((k) => filters[k]);
-        const params: Record<string, string> = {
-            section: String(overrides.section ?? section),
-            view: String(overrides.view ?? view),
-            date: String(overrides.date ?? selectedDate),
-        };
+        const targetSection = String(overrides.section ?? section);
+        const params: Record<string, string> = {};
+        if (targetSection !== 'calendar') {
+            params.section = targetSection;
+        }
+        params.view = String(overrides.view ?? view);
+        params.date = String(overrides.date ?? selectedDate);
         const scopesVal =
             overrides.scopes !== undefined
                 ? String(overrides.scopes)
