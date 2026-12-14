@@ -1,0 +1,47 @@
+{
+  "candidateSha": "2e05e0d136b51c5a794d89deed2870974fd59510",
+  "startedAt": "2026-12-14T17:39:47.142Z",
+  "preservedRetryAndIdle": {
+    "retryRecoveredAutomatically": true,
+    "zeroIdleEvidenceFetches": true,
+    "workflowControlsVisibleBeforeExpiry": 5
+  },
+  "liveExpiryCancelsEvidence": {
+    "expiredBannerVisible": true,
+    "statusPillText": "Session expired — sign in again",
+    "workflowControlsCountWhileExpired": 0,
+    "inFlightEvidenceAborted": true,
+    "lateEvidenceSuppressed": true,
+    "zeroAdditionalLivePollsWhileExpired": true,
+    "zeroAdditionalEvidenceFetchesWhileExpired": true
+  },
+  "evidenceExpiryCancelsLiveAndSuppressesAllControls": {
+    "workflowControlsBeforeExpiry": 9,
+    "workflowControlsWhileExpired": 0,
+    "expiredBannerVisible": true,
+    "statusPillText": "Session expired — sign in again",
+    "inFlightLiveAbortedOrSuppressed": true,
+    "liveAbortedByNetwork": true,
+    "zeroAdditionalLivePollsWhileExpired": true,
+    "zeroAdditionalEvidenceFetchesWhileExpired": true
+  },
+  "authenticatedReset": {
+    "mpdoResetRestored": {
+      "expiredBannerGone": true,
+      "statusPillText": "Updates current",
+      "v2VisibleFromFreshAuthProps": true,
+      "workflowControlsRestored": 5,
+      "pollingResumed": true
+    },
+    "engResetRestored": {
+      "expiredBannerGone": true,
+      "statusPillText": "Updates current",
+      "workflowControlsRestored": 10,
+      "submitCompletedOutputVisible": true,
+      "assignControlVisible": true,
+      "forwardControlVisible": true
+    }
+  },
+  "pageErrors": [],
+  "finishedAt": "2026-12-14T17:41:08.033Z"
+}
