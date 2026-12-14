@@ -1,0 +1,50 @@
+{
+  "candidateSha": "396003b4c83f30d9c8dcb265061dd5e4f7ed53c5",
+  "startedAt": "2026-12-14T11:27:24.162Z",
+  "nx01": {
+    "tamperedTargetStatus": 422,
+    "tamperedTargetRejected422": true,
+    "authorizedUiReturnRoutedToEng": true
+  },
+  "nx02": {
+    "evidenceRequests": [
+      {
+        "call": 1,
+        "injected": "none",
+        "status": 200,
+        "atMs": 1797247660271
+      },
+      {
+        "call": 2,
+        "injected": "http_500",
+        "atMs": 1797247664216
+      },
+      {
+        "call": 3,
+        "injected": "none",
+        "status": 200,
+        "atMs": 1797247668232
+      },
+      {
+        "call": 4,
+        "injected": "delayed_overlap_snapshot",
+        "status": 200,
+        "atMs": 1797247681160
+      },
+      {
+        "call": 5,
+        "injected": "none",
+        "status": 200,
+        "atMs": 1797247686741
+      }
+    ],
+    "failedRefreshRecoveredAutomatically": true,
+    "callsAfterRecovery": 3,
+    "zeroIdleFetchesAfterRecovery": true,
+    "overlappingEventCaughtUpWithoutReload": true,
+    "callsAfterOverlapCatchUp": 5,
+    "zeroIdleFetchesAfterOverlap": true
+  },
+  "pageErrors": [],
+  "finishedAt": "2026-12-14T11:28:13.728Z"
+}
