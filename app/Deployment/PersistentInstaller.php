@@ -127,19 +127,31 @@ final class PersistentInstaller
                 $installed = DB::selectOne("SELECT to_regclass('deployment_control.installations') IS NOT NULL AS ready")->ready;
                 $security = app(PersistentSecurity::class);
                 $authority = $security->authority($target);
+                $isForwardUpgrade = false;
                 if ($installed) {
-                    app(SecurityCatalog::class)->verify($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
                     $rows = DB::select('SELECT * FROM deployment_control.installations');
                     $row = count($rows) === 1 ? (array) $rows[0] : null;
                     if ($row !== null) {
                         $row['authority'] = json_decode($row['authority'], true, 32, JSON_THROW_ON_ERROR);
                     }
                     $previous = $target['previous_installation'];
+                    $samePackage = $row !== null
+                        && $row['source_sha'] === $package['source_sha']
+                        && $row['tree_sha'] === $package['tree_sha']
+                        && $row['package_sha256'] === $package['package_sha256'];
+                    $isForwardUpgrade = ($target['registered_successor_upgrade'] ?? false) === true
+                        && ! $samePackage
+                        && count($existing) < count($files)
+                        && array_diff($existing, array_keys($files)) === []
+                        && array_diff(self::GUARDED, $existing) === [];
+
                     if (! is_array($previous) || $row === null || $row != $previous || $row['authority'] != $authority
-                        || $row['source_sha'] !== $package['source_sha'] || $row['tree_sha'] !== $package['tree_sha']
-                        || $row['package_sha256'] !== $package['package_sha256']
+                        || (! $samePackage && ! $isForwardUpgrade)
                         || $row['ledger_sha256'] !== hash('sha256', json_encode($existing, JSON_THROW_ON_ERROR))) {
                         throw new RuntimeException('Untrusted installation identity, package or ledger lineage.');
+                    }
+                    if (! $isForwardUpgrade) {
+                        app(SecurityCatalog::class)->verify($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
                     }
                     foreach ($roles as $role) {
                         CredentialBoundary::registeredPassword(config('database.connections.'.config('database.default')), $role, $passwords[$role]);
@@ -147,7 +159,7 @@ final class PersistentInstaller
                 } elseif ($target['previous_installation'] !== null) {
                     throw new RuntimeException('Unexpected prior installation lineage.');
                 }
-                $legacy = $security->preflight($target, $installed);
+                $legacy = $security->preflight($target, $installed, $isForwardUpgrade);
                 if (! $installed && DB::selectOne("SELECT count(*) AS n FROM pg_roles WHERE rolname LIKE 'kirion_g1b_%' OR rolname LIKE 'n03_%'")->n > 0) {
                     throw new RuntimeException('Protected role collision outside registered installation.');
                 }
@@ -191,7 +203,7 @@ final class PersistentInstaller
                     }
                 }
                 $this->phase = 'complete security postflight';
-                if (! $installed) {
+                if (! $installed || $isForwardUpgrade) {
                     $security->finalize($legacy, $target);
                 }
                 if ($before !== $this->identityDigest()) {
@@ -207,6 +219,10 @@ final class PersistentInstaller
                     DB::unprepared(file_get_contents(database_path('deployment/registry.sql')));
                     DB::statement('INSERT INTO deployment_control.installations VALUES (true,?::uuid,3,?,?,?,?,?::jsonb)', [
                         (string) Str::uuid(), $package['source_sha'], $package['tree_sha'], $package['package_sha256'], hash('sha256', json_encode($ledger, JSON_THROW_ON_ERROR)), json_encode($authority, JSON_THROW_ON_ERROR),
+                    ]);
+                } elseif ($isForwardUpgrade) {
+                    DB::statement('UPDATE deployment_control.installations SET source_sha=?,tree_sha=?,package_sha256=?,ledger_sha256=? WHERE singleton=true', [
+                        $package['source_sha'], $package['tree_sha'], $package['package_sha256'], hash('sha256', json_encode($ledger, JSON_THROW_ON_ERROR)),
                     ]);
                 }
                 app(SecurityCatalog::class)->verify($target['bootstrap_role'], $security->restrictiveDefaults($target, true));

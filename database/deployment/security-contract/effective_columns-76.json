@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reader",
-    "name": "public.payroll_periods.processed_at",
+    "name": "public.offboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.payroll_periods.released_at",
+    "name": "public.offboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.payroll_periods.source_notes",
+    "name": "public.offboarding_cases.effective_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.payroll_periods.status",
+    "name": "public.offboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.payroll_periods.updated_at",
+    "name": "public.offboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.created_at",
+    "name": "public.offboarding_cases.initiated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.created_by_user_id",
+    "name": "public.offboarding_cases.initiated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.employee_id",
+    "name": "public.offboarding_cases.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.evaluator_user_id",
+    "name": "public.offboarding_cases.separation_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.id",
+    "name": "public.offboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.period_end",
+    "name": "public.offboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.period_start",
+    "name": "public.offboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.rating",
+    "name": "public.offboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.rating_scale",
+    "name": "public.offboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.reviewed_at",
+    "name": "public.offboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.status",
+    "name": "public.offboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.summary",
+    "name": "public.offboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.performance_records.updated_at",
+    "name": "public.offboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.actor_id",
+    "name": "public.offboarding_tasks.offboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.details",
+    "name": "public.offboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.event_id",
+    "name": "public.offboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.event_type",
+    "name": "public.offboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.id",
+    "name": "public.offboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.occurred_at",
+    "name": "public.offboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.office_id",
+    "name": "public.onboarding_cases.appointment_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.plan_custody_generation_id",
+    "name": "public.onboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_events.service_identity",
+    "name": "public.onboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.actor_id",
+    "name": "public.onboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.created_at",
+    "name": "public.onboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.custody_state",
+    "name": "public.onboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.generation_id",
+    "name": "public.onboarding_cases.planned_start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.id",
+    "name": "public.onboarding_cases.started_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.idempotency_key_hash",
+    "name": "public.onboarding_cases.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.integrity_status",
+    "name": "public.onboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.media_type",
+    "name": "public.onboarding_cases.supervisor_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.office_id",
+    "name": "public.onboarding_cases.target_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.service_identity",
+    "name": "public.onboarding_cases.target_position_title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.sha256",
+    "name": "public.onboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.size_bytes",
+    "name": "public.onboarding_tasks.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.storage_disk",
+    "name": "public.onboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_generations.storage_locator",
+    "name": "public.onboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.decision",
+    "name": "public.onboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.engine_version",
+    "name": "public.onboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.evidence_id",
+    "name": "public.onboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
+    "name": "public.onboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.id",
+    "name": "public.onboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
+    "name": "public.onboarding_tasks.onboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.received_at",
+    "name": "public.onboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.scanned_at",
+    "name": "public.onboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.scanned_sha256",
+    "name": "public.onboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
+    "name": "public.onboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.scanner_identity",
+    "name": "public.onboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.signature_version",
+    "name": "public.operational_items.allocated_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_custody_scan_evidence.trusted",
+    "name": "public.operational_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.binding_state",
+    "name": "public.operational_items.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.created_at",
+    "name": "public.operational_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.document_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "name": "public.operational_items.item_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.id",
+    "name": "public.operational_items.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.plan_edition_id",
+    "name": "public.operational_items.progress_percent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.revision_no",
+    "name": "public.operational_items.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.role",
+    "name": "public.operational_items.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_bindings.updated_at",
+    "name": "public.operational_items.responsible_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_origin_receipts.document_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "name": "public.operational_items.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_origin_receipts.origin",
+    "name": "public.operational_items.target_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_document_origin_receipts.sealed_at",
+    "name": "public.operational_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.created_at",
+    "name": "public.operational_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.edition_label",
+    "name": "public.operational_items.utilized_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.id",
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.plan_family_id",
+    "name": "public.ops009_close_audit_bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.public_id",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_editions.updated_at",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_families.created_at",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_families.id",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_families.public_id",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_families.title",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.plan_families.updated_at",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.actor_user_id",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.attachment_id",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.created_at",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.evidence_reference",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.id",
+    "name": "public.ops009_origin_delivery_exceptions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachment_reconciliations.parent_record_id",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.archived_at",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.category",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.checksum_sha256",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.created_at",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.file_name",
+    "name": "public.outbox_messages.aggregate_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.id",
+    "name": "public.outbox_messages.aggregate_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.mime_type",
+    "name": "public.outbox_messages.attempt_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.owner_department_id",
+    "name": "public.outbox_messages.available_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.parent_code",
+    "name": "public.outbox_messages.claimed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.parent_record_id",
+    "name": "public.outbox_messages.claimed_by",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.parent_type",
+    "name": "public.outbox_messages.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.public_id",
+    "name": "public.outbox_messages.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.size_bytes",
+    "name": "public.outbox_messages.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.storage_disk",
+    "name": "public.outbox_messages.last_error",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.storage_path",
+    "name": "public.outbox_messages.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.title",
+    "name": "public.outbox_messages.payload",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.updated_at",
+    "name": "public.outbox_messages.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.planning_attachments.uploaded_by_user_id",
+    "name": "public.outbox_messages.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

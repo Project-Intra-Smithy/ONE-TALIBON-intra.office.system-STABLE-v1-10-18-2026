@@ -1,0 +1,122 @@
+[
+  {
+    "object": "type public.portal_presence_sessions",
+    "reference": "table public.portal_presence_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.portal_presence_sessions[]",
+    "reference": "type public.portal_presence_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ppa_records",
+    "reference": "table public.ppa_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ppa_records[]",
+    "reference": "type public.ppa_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.prototype_messages",
+    "reference": "table public.prototype_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.prototype_messages[]",
+    "reference": "type public.prototype_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.staff_activation_invitations",
+    "reference": "table public.staff_activation_invitations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.staff_activation_invitations[]",
+    "reference": "type public.staff_activation_invitations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.task_events",
+    "reference": "table public.task_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.task_events[]",
+    "reference": "type public.task_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.tasks",
+    "reference": "table public.tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.tasks[]",
+    "reference": "type public.tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.transaction_events",
+    "reference": "table public.transaction_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.transaction_events[]",
+    "reference": "type public.transaction_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.transactions",
+    "reference": "table public.transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.transactions[]",
+    "reference": "type public.transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_order_employee",
+    "reference": "table public.travel_order_employee",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_order_employee[]",
+    "reference": "type public.travel_order_employee",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_order_events",
+    "reference": "table public.travel_order_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_order_events[]",
+    "reference": "type public.travel_order_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_orders",
+    "reference": "table public.travel_orders",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.travel_orders[]",
+    "reference": "type public.travel_orders",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.users",
+    "reference": "table public.users",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.users[]",
+    "reference": "type public.users",
+    "deptype": "i"
+  }
+]

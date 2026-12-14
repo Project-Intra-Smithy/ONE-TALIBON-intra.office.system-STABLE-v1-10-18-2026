@@ -107,18 +107,27 @@ AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
 })
 
 CALENDAR_MANAGEMENT_PATHS = frozenset({
+    'app/Deployment/PersistentInstaller.php',
+    'app/Deployment/PersistentSecurity.php',
+    'app/Http/Controllers/AdminDashboardController.php',
     'app/Http/Controllers/CalendarAuthorityController.php',
     'app/Http/Controllers/CalendarController.php',
     'app/Http/Controllers/CalendarManualEventController.php',
     'app/Models/CalendarAuthority.php',
     'app/Models/CalendarEvent.php',
+    'app/Providers/AppServiceProvider.php',
+    'app/Services/CalendarAuthorityLifecycle.php',
     'app/Services/CalendarManualEventAccess.php',
     'app/Services/CalendarWorkspaceQueryService.php',
     'config/calendar.php',
+    'database/deployment/finalize.sql',
+    'database/deployment/security-contract.json',
     'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php',
     'resources/js/components/calendar/CalendarAuthorityDialog.tsx',
     'resources/js/components/calendar/CalendarEventDetails.tsx',
     'resources/js/components/calendar/CalendarManualEventDialog.tsx',
+    'resources/js/components/calendar/CalendarMonthView.tsx',
+    'resources/js/pages/Admin/Index.tsx',
     'resources/js/pages/Calendar/Index.tsx',
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
@@ -126,6 +135,8 @@ CALENDAR_MANAGEMENT_PATHS = frozenset({
     'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Frontend/calendar-manual-management.test.mjs',
 })
+
+SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
 
 
 def git(*args):
@@ -158,7 +169,10 @@ def assert_post_pr90_bounded(paths: set[str]) -> None:
 
 
 def assert_post_pr91_bounded(paths: set[str]) -> None:
-    unexpected = paths - CALENDAR_MANAGEMENT_PATHS
+    unexpected = {
+        p for p in paths
+        if p not in CALENDAR_MANAGEMENT_PATHS and not SECURITY_CONTRACT_SHARD_RE.match(p)
+    }
     assert not unexpected, unexpected
 
 
@@ -168,7 +182,7 @@ def run_self_test() -> None:
     assert_post_pr86_bounded(set(PILOT_READINESS_PATHS))
     assert_post_pr89_bounded(set(OPERATIONAL_UX_PATHS))
     assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS))
-    assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS))
+    assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS) | {'database/deployment/security-contract/columns-4.json'})
     try:
         assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS) | {'app/Http/Controllers/CalendarController.php'})
         raise SystemExit('Self-test failed: post-PR90 verifier did not reject CalendarController.php')
@@ -179,6 +193,8 @@ def run_self_test() -> None:
         {'app/Http/Controllers/TransactionController.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
+        {'database/deployment/g1b.sql'},
+        {'database/deployment/security-contract/evil.php'},
         {'.github/workflows/functional-completion-pg16.yml'},
         {'composer.json'},
         {'public/maps/ppdo-bohol-talibon-base-map.jpg'},

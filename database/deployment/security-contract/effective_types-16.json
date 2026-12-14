@@ -1,6 +1,108 @@
 [
   {
     "rolname": "n03_stage",
+    "name": "public._document_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._dtr_daily_summaries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._dtr_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employee_development_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employee_health_access_grants",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employee_health_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employee_movement_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employee_movements",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._employees",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._initial_admin_bootstraps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._integration_client_credentials",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._integration_clients",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._integration_idempotency_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._integration_proof_writes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._leave_credit_accounts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public._leave_credit_transactions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
     "name": "public._leave_requests",
     "usage": true,
     "grantable": false
@@ -343,6 +445,12 @@
   },
   {
     "rolname": "n03_stage",
+    "name": "public.calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
     "name": "public.calendar_events",
     "usage": true,
     "grantable": false
@@ -488,114 +596,6 @@
   {
     "rolname": "n03_stage",
     "name": "public.leave_requests",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.leave_types",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.legislative_agenda_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.legislative_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.legislative_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.memo_recipients",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.memoranda",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.migrations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.offboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.offboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.onboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.onboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.operational_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.ops009_close_audit_bindings",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.ops009_origin_delivery_exception_actions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.ops009_origin_delivery_exceptions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.outbox_messages",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.password_reset_tokens",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public.payroll_entries",
     "usage": true,
     "grantable": false
   }

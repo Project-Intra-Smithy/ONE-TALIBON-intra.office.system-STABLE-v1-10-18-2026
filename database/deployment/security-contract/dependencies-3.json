@@ -1,5 +1,175 @@
 [
   {
+    "object": "constraint correspondence_events_correspondence_record_id_foreign on table public.correspondence_events",
+    "reference": "column correspondence_record_id of table public.correspondence_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_events_correspondence_record_id_foreign on table public.correspondence_events",
+    "reference": "column id of table public.correspondence_records",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_correspondence_record_id_foreign on table public.correspondence_events",
+    "reference": "index public.correspondence_records_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_integration_client_actor_id_foreign on table public.correspondence_events",
+    "reference": "column id of table public.integration_clients",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_integration_client_actor_id_foreign on table public.correspondence_events",
+    "reference": "column integration_client_actor_id of table public.correspondence_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_events_integration_client_actor_id_foreign on table public.correspondence_events",
+    "reference": "index public.integration_clients_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_office_department_id_foreign on table public.correspondence_events",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_office_department_id_foreign on table public.correspondence_events",
+    "reference": "column office_department_id of table public.correspondence_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_events_office_department_id_foreign on table public.correspondence_events",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_pkey on table public.correspondence_events",
+    "reference": "column id of table public.correspondence_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_action_started_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column action_started_by_user_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_action_started_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_action_started_by_user_id_foreign on table public.correspondence_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_classified_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column classified_by_user_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_classified_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_classified_by_user_id_foreign on table public.correspondence_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_external_reference_no_unique on table public.correspondence_records",
+    "reference": "column external_reference_no of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_municipal_reference_no_unique on table public.correspondence_records",
+    "reference": "column municipal_reference_no of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_pkey on table public.correspondence_records",
+    "reference": "column id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_public_id_unique on table public.correspondence_records",
+    "reference": "column public_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_department_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_department_id_foreign on table public.correspondence_records",
+    "reference": "column receiving_department_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_department_id_foreign on table public.correspondence_records",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_credential_ on table public.correspondence_records",
+    "reference": "column id of table public.integration_client_credentials",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_credential_ on table public.correspondence_records",
+    "reference": "column receiving_integration_client_credential_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_credential_ on table public.correspondence_records",
+    "reference": "index public.integration_client_credentials_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.integration_clients",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_id_foreign on table public.correspondence_records",
+    "reference": "column receiving_integration_client_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_receiving_integration_client_id_foreign on table public.correspondence_records",
+    "reference": "index public.integration_clients_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_registered_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_registered_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column registered_by_user_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_records_registered_by_user_id_foreign on table public.correspondence_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_routed_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_records_routed_by_user_id_foreign on table public.correspondence_records",
+    "reference": "column routed_by_user_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
     "object": "constraint correspondence_records_routed_by_user_id_foreign on table public.correspondence_records",
     "reference": "index public.users_pkey",
     "deptype": "n"
@@ -328,175 +498,5 @@
     "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
     "reference": "index public.dtr_periods_pkey",
     "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
-    "reference": "column employee_id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_pkey on table public.dtr_daily_summaries",
-    "reference": "column id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
-    "reference": "column generated_by_user_id of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
-    "reference": "column locked_by_user_id of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_periods_period_start_period_end_unique on table public.dtr_periods",
-    "reference": "column period_end of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_periods_period_start_period_end_unique on table public.dtr_periods",
-    "reference": "column period_start of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_periods_pkey on table public.dtr_periods",
-    "reference": "column id of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
-    "reference": "column created_by_user_id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
-    "reference": "column employee_id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_development_records_pkey on table public.employee_development_records",
-    "reference": "column id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
-    "reference": "column employee_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column granted_by_user_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_pkey on table public.employee_health_access_grants",
-    "reference": "column id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column revoked_by_user_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "column user_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_health_records_created_by_user_id_foreign on table public.employee_health_records",
-    "reference": "column created_by_user_id of table public.employee_health_records",
-    "deptype": "a"
   }
 ]

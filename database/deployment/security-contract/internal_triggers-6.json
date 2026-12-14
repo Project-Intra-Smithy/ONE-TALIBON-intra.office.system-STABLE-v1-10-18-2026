@@ -1,5 +1,165 @@
 [
   {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_exception_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_exception_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_exception_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_exception_id_fkey",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_operation_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_operation_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_origin_department_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_origin_department_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_transaction_event_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_transaction_event_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_transaction_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exceptions",
+    "constraint_relation": "public.ops009_origin_delivery_exceptions",
+    "conname": "ops009_origin_delivery_exceptions_transaction_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.payroll_entries",
+    "constraint_relation": "public.payroll_entries",
+    "conname": "payroll_entries_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.payroll_entries",
+    "constraint_relation": "public.payroll_entries",
+    "conname": "payroll_entries_employee_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.payroll_entries",
+    "constraint_relation": "public.payroll_entries",
+    "conname": "payroll_entries_payroll_period_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.payroll_entries",
+    "constraint_relation": "public.payroll_entries",
+    "conname": "payroll_entries_payroll_period_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
     "relation": "public.payroll_periods",
     "constraint_relation": "public.payroll_entries",
     "conname": "payroll_entries_payroll_period_id_foreign",
@@ -835,166 +995,6 @@
     "conname": "staff_activation_invitations_employee_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.task_events",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_actor_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.task_events",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_actor_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.task_events",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_task_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.task_events",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_task_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_task_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.task_events",
-    "conname": "task_events_task_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_assigned_to_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_assigned_to_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_created_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_created_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_owning_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.tasks",
-    "constraint_relation": "public.tasks",
-    "conname": "tasks_owning_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.transaction_events",
-    "constraint_relation": "legacy_custody.command_results",
-    "conname": "command_results_transaction_event_id_transaction_id_actor__fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.transaction_events",
-    "constraint_relation": "legacy_custody.command_results",
-    "conname": "command_results_transaction_event_id_transaction_id_actor__fkey",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

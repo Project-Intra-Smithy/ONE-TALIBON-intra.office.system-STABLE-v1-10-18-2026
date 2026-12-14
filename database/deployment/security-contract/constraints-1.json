@@ -375,6 +375,51 @@
     "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
   },
   {
+    "name": "public.calendar_authorities.calendar_authorities_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_granted_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (granted_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_revocation_chronology_chk",
+    "convalidated": true,
+    "definition": "CHECK (revoked_at IS NULL OR revoked_at >= granted_at)"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_revoked_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (revoked_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_type_scope_chk",
+    "convalidated": true,
+    "definition": "CHECK (authority_type::text = 'department_manager'::text AND department_id IS NOT NULL OR authority_type::text = 'municipality_publisher'::text AND department_id IS NULL AND authorization_reference IS NOT NULL AND length(btrim(authorization_reference::text)) >= 3)"
+  },
+  {
+    "name": "public.calendar_authorities.calendar_authorities_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.calendar_events.calendar_events_archived_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (archived_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.calendar_events.calendar_events_cancelled_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (cancelled_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
     "name": "public.calendar_events.calendar_events_created_by_user_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (created_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
@@ -393,6 +438,16 @@
     "name": "public.calendar_events.calendar_events_pkey",
     "convalidated": true,
     "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.calendar_events.calendar_events_revision_positive_chk",
+    "convalidated": true,
+    "definition": "CHECK (revision >= 1)"
+  },
+  {
+    "name": "public.calendar_events.calendar_events_updated_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (updated_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
   },
   {
     "name": "public.calendar_events.calendar_events_user_id_foreign",
@@ -443,60 +498,5 @@
     "name": "public.correspondence_records.correspondence_records_external_reference_no_unique",
     "convalidated": true,
     "definition": "UNIQUE (external_reference_no)"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_municipal_reference_no_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (municipal_reference_no)"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_public_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (public_id)"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_receiving_department_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (receiving_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_receiving_integration_client_credential_",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (receiving_integration_client_credential_id) REFERENCES public.integration_client_credentials(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_receiving_integration_client_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (receiving_integration_client_id) REFERENCES public.integration_clients(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_registered_by_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (registered_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_routed_by_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (routed_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_workflow_transaction_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (workflow_transaction_id) REFERENCES public.transactions(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.correspondence_records.correspondence_records_workflow_transaction_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (workflow_transaction_id)"
-  },
-  {
-    "name": "public.correspondence_reference_counters.correspondence_reference_counters_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (year)"
   }
 ]

@@ -18,14 +18,18 @@ export default function CalendarEventDetails({
     onClose,
     onEdit,
     onCancelEvent,
-    cancelling = false,
+    onArchiveEvent,
+    onRestoreEvent,
+    busy = false,
 }: {
     event: CalendarEvent | null;
     timezone: string;
     onClose: () => void;
     onEdit?: (event: CalendarEvent) => void;
     onCancelEvent?: (event: CalendarEvent) => void;
-    cancelling?: boolean;
+    onArchiveEvent?: (event: CalendarEvent) => void;
+    onRestoreEvent?: (event: CalendarEvent) => void;
+    busy?: boolean;
 }) {
     const [confirmCancel, setConfirmCancel] = useState(false);
 
@@ -51,28 +55,28 @@ export default function CalendarEventDetails({
             footer={
                 <div className="flex flex-wrap items-center justify-end gap-2">
                     {event?.can_manage && onCancelEvent && !confirmCancel && (
-                        <Button
-                            variant="secondary"
-                            type="button"
-                            disabled={cancelling}
-                            onClick={() => setConfirmCancel(true)}
-                        >
+                        <Button variant="secondary" type="button" disabled={busy} onClick={() => setConfirmCancel(true)}>
                             Cancel Event
                         </Button>
                     )}
                     {event?.can_manage && onCancelEvent && confirmCancel && (
-                        <Button
-                            variant="danger"
-                            type="button"
-                            disabled={cancelling}
-                            onClick={() => onCancelEvent(event)}
-                        >
-                            {cancelling ? 'Cancelling…' : 'Confirm Cancellation'}
+                        <Button variant="danger" type="button" disabled={busy} onClick={() => onCancelEvent(event)}>
+                            {busy ? 'Cancelling…' : 'Confirm Cancellation'}
                         </Button>
                     )}
                     {event?.can_manage && onEdit && (
-                        <Button variant="primary" type="button" disabled={cancelling} onClick={() => onEdit(event)}>
+                        <Button variant="primary" type="button" disabled={busy} onClick={() => onEdit(event)}>
                             Edit
+                        </Button>
+                    )}
+                    {event?.can_archive && onArchiveEvent && (
+                        <Button variant="secondary" type="button" disabled={busy} onClick={() => onArchiveEvent(event)}>
+                            {busy ? 'Archiving…' : 'Archive'}
+                        </Button>
+                    )}
+                    {event?.can_restore && onRestoreEvent && (
+                        <Button variant="primary" type="button" disabled={busy} onClick={() => onRestoreEvent(event)}>
+                            {busy ? 'Restoring…' : 'Restore'}
                         </Button>
                     )}
                     <Button variant="secondary" type="button" onClick={onClose}>
@@ -89,7 +93,13 @@ export default function CalendarEventDetails({
             {event && (
                 <div className="space-y-3 text-sm">
                     <div className="flex flex-wrap gap-2">
-                        <StatusBadge tone={toneForWorkState(event.status)}>{humanizeSlug(event.status)}</StatusBadge>
+                        <StatusBadge tone={event.status === 'cancelled' ? 'danger' : toneForWorkState(event.status)}>
+                            {humanizeSlug(event.status)}
+                        </StatusBadge>
+                        {event.is_archived && <StatusBadge tone="neutral">Archived</StatusBadge>}
+                        {!event.is_archived && event.is_past && event.status === 'scheduled' && (
+                            <StatusBadge tone="neutral">Past</StatusBadge>
+                        )}
                         <StatusBadge
                             tone={event.priority === 'urgent' ? 'danger' : event.priority === 'high' ? 'warn' : 'neutral'}
                         >
@@ -113,6 +123,11 @@ export default function CalendarEventDetails({
                     )}
                     {event.department && (
                         <p className="text-xs font-semibold text-[var(--ink-secondary)]">Office: {event.department.name}</p>
+                    )}
+                    {event.archived_at && (
+                        <p className="text-xs text-[var(--ink-secondary)]">
+                            Archived on {format(event.archived_at)} (original status preserved: {humanizeSlug(event.status)}).
+                        </p>
                     )}
                     {!event.is_manual && (
                         <p className="text-xs text-[var(--ink-secondary)]">

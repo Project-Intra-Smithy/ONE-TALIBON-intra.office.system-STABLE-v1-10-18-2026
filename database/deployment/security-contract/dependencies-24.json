@@ -1,5 +1,270 @@
 [
   {
+    "object": "trigger n03_public_link_complete on table public.document_links",
+    "reference": "table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operation_gates",
+    "reference": "function legacy_custody.reservation_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operation_gates",
+    "reference": "table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operation_items",
+    "reference": "function legacy_custody.reservation_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operation_items",
+    "reference": "table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operations",
+    "reference": "function legacy_custody.reservation_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_reservation_complete on table legacy_custody.operations",
+    "reference": "table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
+    "reference": "column action of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
+    "reference": "column custody_operation_id of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
+    "reference": "column entity_type of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
+    "reference": "function public.ops009_verify_close_audit()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
+    "reference": "table public.audit_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_delivery_action_guard on table public.ops009_origin_delivery_exception_actions",
+    "reference": "function public.ops009_guard_delivery_action()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_delivery_action_guard on table public.ops009_origin_delivery_exception_actions",
+    "reference": "table public.ops009_origin_delivery_exception_actions",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_delivery_exception_guard on table public.ops009_origin_delivery_exceptions",
+    "reference": "function public.ops009_guard_delivery_exception()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_delivery_exception_guard on table public.ops009_origin_delivery_exceptions",
+    "reference": "table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_exception_action_append_only on table public.ops009_origin_delivery_exception_actions",
+    "reference": "function public.ops009_deny_exception_mutation()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_exception_action_append_only on table public.ops009_origin_delivery_exception_actions",
+    "reference": "table public.ops009_origin_delivery_exception_actions",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_exception_append_only on table public.ops009_origin_delivery_exceptions",
+    "reference": "function public.ops009_deny_exception_mutation()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_exception_append_only on table public.ops009_origin_delivery_exceptions",
+    "reference": "table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger ops009_origin_close_notice_guard on table public.platform_notifications",
+    "reference": "function public.ops009_guard_close_notice()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger ops009_origin_close_notice_guard on table public.platform_notifications",
+    "reference": "table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger planning_ppa_identifiers_immutable on table public.planning_ppa_identifiers",
+    "reference": "function public.planning_ppa_identifiers_immutable()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger planning_ppa_identifiers_immutable on table public.planning_ppa_identifiers",
+    "reference": "table public.planning_ppa_identifiers",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger planning_ppa_identifiers_no_truncate on table public.planning_ppa_identifiers",
+    "reference": "function public.planning_ppa_identifiers_immutable()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger planning_ppa_identifiers_no_truncate on table public.planning_ppa_identifiers",
+    "reference": "table public.planning_ppa_identifiers",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger planning_reconciliation_immutable on table public.planning_attachment_reconciliations",
+    "reference": "function public.planning_reconciliation_immutable()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger planning_reconciliation_immutable on table public.planning_attachment_reconciliations",
+    "reference": "table public.planning_attachment_reconciliations",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger planning_reconciliation_no_truncate on table public.planning_attachment_reconciliations",
+    "reference": "function public.planning_reconciliation_immutable()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger planning_reconciliation_no_truncate on table public.planning_attachment_reconciliations",
+    "reference": "table public.planning_attachment_reconciliations",
+    "deptype": "a"
+  },
+  {
+    "object": "type deployment_control.installations",
+    "reference": "table deployment_control.installations",
+    "deptype": "i"
+  },
+  {
+    "object": "type deployment_control.installations[]",
+    "reference": "type deployment_control.installations",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.bindings",
+    "reference": "table legacy_custody.bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.bindings[]",
+    "reference": "type legacy_custody.bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.classification_events",
+    "reference": "table legacy_custody.classification_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.classification_events[]",
+    "reference": "type legacy_custody.classification_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.command_results",
+    "reference": "table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.command_results[]",
+    "reference": "type legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.compensation_outcomes",
+    "reference": "table legacy_custody.compensation_outcomes",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.compensation_outcomes[]",
+    "reference": "type legacy_custody.compensation_outcomes",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.compensation_tombstones",
+    "reference": "table legacy_custody.compensation_tombstones",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.compensation_tombstones[]",
+    "reference": "type legacy_custody.compensation_tombstones",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.generations",
+    "reference": "table legacy_custody.generations",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.generations[]",
+    "reference": "type legacy_custody.generations",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.namespaces",
+    "reference": "table legacy_custody.namespaces",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.namespaces[]",
+    "reference": "type legacy_custody.namespaces",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_events",
+    "reference": "table legacy_custody.operation_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_events[]",
+    "reference": "type legacy_custody.operation_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_gates",
+    "reference": "table legacy_custody.operation_gates",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_gates[]",
+    "reference": "type legacy_custody.operation_gates",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_items",
+    "reference": "table legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operation_items[]",
+    "reference": "type legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type legacy_custody.operations",
+    "reference": "table legacy_custody.operations",
+    "deptype": "i"
+  },
+  {
     "object": "type legacy_custody.operations[]",
     "reference": "type legacy_custody.operations",
     "deptype": "i"
@@ -135,6 +400,16 @@
     "deptype": "i"
   },
   {
+    "object": "type public.calendar_authorities",
+    "reference": "table public.calendar_authorities",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.calendar_authorities[]",
+    "reference": "type public.calendar_authorities",
+    "deptype": "i"
+  },
+  {
     "object": "type public.calendar_events",
     "reference": "table public.calendar_events",
     "deptype": "i"
@@ -222,281 +497,6 @@
   {
     "object": "type public.documents[]",
     "reference": "type public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dtr_daily_summaries",
-    "reference": "table public.dtr_daily_summaries",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dtr_daily_summaries[]",
-    "reference": "type public.dtr_daily_summaries",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dtr_periods",
-    "reference": "table public.dtr_periods",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dtr_periods[]",
-    "reference": "type public.dtr_periods",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_development_records",
-    "reference": "table public.employee_development_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_development_records[]",
-    "reference": "type public.employee_development_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_health_access_grants",
-    "reference": "table public.employee_health_access_grants",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_health_access_grants[]",
-    "reference": "type public.employee_health_access_grants",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_health_records",
-    "reference": "table public.employee_health_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_health_records[]",
-    "reference": "type public.employee_health_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_movement_tasks",
-    "reference": "table public.employee_movement_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_movement_tasks[]",
-    "reference": "type public.employee_movement_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_movements",
-    "reference": "table public.employee_movements",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employee_movements[]",
-    "reference": "type public.employee_movements",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employees",
-    "reference": "table public.employees",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.employees[]",
-    "reference": "type public.employees",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.initial_admin_bootstraps",
-    "reference": "table public.initial_admin_bootstraps",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.initial_admin_bootstraps[]",
-    "reference": "type public.initial_admin_bootstraps",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_client_credentials",
-    "reference": "table public.integration_client_credentials",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_client_credentials[]",
-    "reference": "type public.integration_client_credentials",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_clients",
-    "reference": "table public.integration_clients",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_clients[]",
-    "reference": "type public.integration_clients",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_idempotency_records",
-    "reference": "table public.integration_idempotency_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_idempotency_records[]",
-    "reference": "type public.integration_idempotency_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_proof_writes",
-    "reference": "table public.integration_proof_writes",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.integration_proof_writes[]",
-    "reference": "type public.integration_proof_writes",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_credit_accounts",
-    "reference": "table public.leave_credit_accounts",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_credit_accounts[]",
-    "reference": "type public.leave_credit_accounts",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_credit_transactions",
-    "reference": "table public.leave_credit_transactions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_credit_transactions[]",
-    "reference": "type public.leave_credit_transactions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_requests",
-    "reference": "table public.leave_requests",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_requests[]",
-    "reference": "type public.leave_requests",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_types",
-    "reference": "table public.leave_types",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.leave_types[]",
-    "reference": "type public.leave_types",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_agenda_items",
-    "reference": "table public.legislative_agenda_items",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_agenda_items[]",
-    "reference": "type public.legislative_agenda_items",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_records",
-    "reference": "table public.legislative_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_records[]",
-    "reference": "type public.legislative_records",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_sessions",
-    "reference": "table public.legislative_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.legislative_sessions[]",
-    "reference": "type public.legislative_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.memo_recipients",
-    "reference": "table public.memo_recipients",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.memo_recipients[]",
-    "reference": "type public.memo_recipients",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.memoranda",
-    "reference": "table public.memoranda",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.memoranda[]",
-    "reference": "type public.memoranda",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.migrations",
-    "reference": "table public.migrations",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.migrations[]",
-    "reference": "type public.migrations",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.offboarding_cases",
-    "reference": "table public.offboarding_cases",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.offboarding_cases[]",
-    "reference": "type public.offboarding_cases",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.offboarding_tasks",
-    "reference": "table public.offboarding_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.offboarding_tasks[]",
-    "reference": "type public.offboarding_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.onboarding_cases",
-    "reference": "table public.onboarding_cases",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.onboarding_cases[]",
-    "reference": "type public.onboarding_cases",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.onboarding_tasks",
-    "reference": "table public.onboarding_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.onboarding_tasks[]",
-    "reference": "type public.onboarding_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.operational_items",
-    "reference": "table public.operational_items",
     "deptype": "i"
   }
 ]

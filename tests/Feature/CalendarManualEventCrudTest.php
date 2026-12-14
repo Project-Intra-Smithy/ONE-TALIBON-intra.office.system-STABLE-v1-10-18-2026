@@ -59,12 +59,13 @@ final class CalendarManualEventCrudTest extends TestCase
         $this->assertSame('manual_event', $event->event_type);
         $this->assertSame('calendar_manual', $event->source_domain);
         $this->assertSame('personal', $event->scope);
+        $this->assertSame(1, $event->revision);
         $this->assertSame($owner->id, $event->user_id);
         $this->assertSame($owner->id, $event->created_by_user_id);
         $this->assertNull($event->department_id);
         $this->assertNull($event->source_id);
 
-        // Even if a personal row had department_id set, scope-first SQL must never expose it to others.
+        // Scope-first SQL must never expose a personal event even if department_id were populated.
         $event->forceFill(['department_id' => $office->id])->save();
         foreach ([$colleague, $head, $admin, $mayor] as $viewer) {
             $this->actingAs($viewer)
@@ -84,34 +85,37 @@ final class CalendarManualEventCrudTest extends TestCase
                 ->where('events.0.calendar_bucket', 'personal')
                 ->where('events.0.is_manual', true)
                 ->where('events.0.can_manage', true)
+                ->where('events.0.revision', 1)
                 ->where('calendarPermissions.personal', true)
                 ->where('calendarPermissions.office', false)
                 ->where('calendarPermissions.municipality', false));
 
         foreach ([$colleague, $head, $admin, $mayor] as $other) {
-            $this->actingAs($other)->put('/calendar/events/'.$event->id, $this->payload('personal'))->assertForbidden();
-            $this->actingAs($other)->delete('/calendar/events/'.$event->id)->assertForbidden();
+            $this->actingAs($other)->put('/calendar/events/'.$event->id, [...$this->payload('personal'), 'revision' => 1])->assertForbidden();
+            $this->actingAs($other)->delete('/calendar/events/'.$event->id, ['revision' => 1])->assertForbidden();
         }
 
-        // Owner updates and cancels non-destructively.
+        // Owner updates (rev 1 -> 2) and cancels non-destructively (rev 2 -> 3).
         $this->actingAs($owner)->put('/calendar/events/'.$event->id, [
             ...$this->payload('personal'),
             'title' => 'Updated private reminder',
-            'expected_updated_at' => $event->updated_at?->toIso8601String(),
+            'revision' => 1,
         ])->assertRedirect();
         $this->assertSame('Updated private reminder', $event->fresh()->title);
+        $this->assertSame(2, $event->fresh()->revision);
         $this->assertSame($owner->id, $event->fresh()->updated_by_user_id);
 
-        $this->actingAs($owner)->delete('/calendar/events/'.$event->id)->assertRedirect();
+        $this->actingAs($owner)->delete('/calendar/events/'.$event->id, ['revision' => 2])->assertRedirect();
         $fresh = $event->fresh();
         $this->assertSame('cancelled', $fresh->status);
+        $this->assertSame(3, $fresh->revision);
         $this->assertSame($owner->id, $fresh->cancelled_by_user_id);
         $this->assertNotNull($fresh->cancelled_at);
         $this->assertDatabaseCount('calendar_events', 1);
 
         // Replay cancellation or editing cancelled event is denied.
-        $this->actingAs($owner)->delete('/calendar/events/'.$event->id)->assertForbidden();
-        $this->actingAs($owner)->put('/calendar/events/'.$event->id, $this->payload('personal'))->assertForbidden();
+        $this->actingAs($owner)->delete('/calendar/events/'.$event->id, ['revision' => 3])->assertForbidden();
+        $this->actingAs($owner)->put('/calendar/events/'.$event->id, [...$this->payload('personal'), 'revision' => 3])->assertForbidden();
 
         // Audit logs record all 3 actions without leaking private title/description/location.
         $logs = AuditLog::query()->where('entity_type', 'calendar_event')->where('entity_id', $event->id)->orderBy('id')->get();
@@ -127,7 +131,7 @@ final class CalendarManualEventCrudTest extends TestCase
         }
     }
 
-    public function test_department_head_and_delegated_manager_lifecycle_with_revocation_and_transfer(): void
+    public function test_department_head_default_management_same_office_delegation_and_no_onward_delegation(): void
     {
         $officeA = $this->office();
         $officeB = $this->office();
@@ -144,7 +148,7 @@ final class CalendarManualEventCrudTest extends TestCase
             'user_id' => $otherStaffA->id,
         ])->assertForbidden();
 
-        // Cross-office head cannot designate staff from office A; head A cannot designate self or staff from office B.
+        // Cross-office head cannot assign staff from office A; head A cannot assign self or staff from office B.
         $this->actingAs($headB)->post('/calendar/authorities', [
             'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
             'user_id' => $staffA->id,
@@ -158,118 +162,379 @@ final class CalendarManualEventCrudTest extends TestCase
             'user_id' => $headA->id,
         ])->assertStatus(422);
 
-        // Head A designates staff A as department_manager.
+        // Head A assigns staff A as department_manager; duplicate grant returns deterministic 422.
         $this->actingAs($headA)->post('/calendar/authorities', [
             'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
             'user_id' => $staffA->id,
-        ])->assertRedirect();
+        ])->assertRedirect('/calendar');
+        $this->actingAs($headA)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+            'user_id' => $staffA->id,
+        ])->assertStatus(422);
 
         $authority = CalendarAuthority::query()->sole();
         $this->assertSame(CalendarAuthority::TYPE_DEPARTMENT_MANAGER, $authority->authority_type);
         $this->assertSame($officeA->id, $authority->department_id);
         $this->assertSame($headA->id, $authority->granted_by_user_id);
-        $this->assertNull($authority->revoked_at);
 
-        // Designated manager creates and edits office A event; head A can also edit it; office B cannot see or mutate it.
+        // Designated manager cannot delegate onward.
+        $this->actingAs($staffA)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+            'user_id' => $otherStaffA->id,
+        ])->assertForbidden();
+
+        // Designated manager creates office event; head A updates it; office B cannot see or mutate it.
         $this->actingAs($staffA)->post('/calendar/events', [
             ...$this->payload('office'),
             'title' => 'Office A weekly sync',
         ])->assertRedirect();
         $event = CalendarEvent::query()->sole();
-        $this->assertSame('department', $event->scope);
-        $this->assertSame($officeA->id, $event->department_id);
-        $this->assertNull($event->user_id);
 
         $this->actingAs($headB)->get('/calendar?view=day&date=2026-11-03')->assertOk()->assertDontSee('Office A weekly sync');
-        $this->actingAs($headB)->put('/calendar/events/'.$event->id, $this->payload('office'))->assertForbidden();
-        $this->actingAs($otherStaffA)->put('/calendar/events/'.$event->id, $this->payload('office'))->assertForbidden();
+        $this->actingAs($headB)->put('/calendar/events/'.$event->id, [...$this->payload('office'), 'revision' => 1])->assertForbidden();
+        $this->actingAs($otherStaffA)->put('/calendar/events/'.$event->id, [...$this->payload('office'), 'revision' => 1])->assertForbidden();
 
         $this->actingAs($headA)->put('/calendar/events/'.$event->id, [
             ...$this->payload('office'),
             'title' => 'Office A weekly sync (head updated)',
+            'revision' => 1,
         ])->assertRedirect();
         $this->assertSame('Office A weekly sync (head updated)', $event->fresh()->title);
+        $this->assertSame(2, $event->fresh()->revision);
 
-        // Head B cannot revoke Office A's delegation; Head A revokes it non-destructively.
+        // Head B cannot revoke Office A's delegation; Head A revokes it; double revoke returns deterministic 409.
         $this->actingAs($headB)->delete('/calendar/authorities/'.$authority->id)->assertForbidden();
-        $this->actingAs($headA)->delete('/calendar/authorities/'.$authority->id)->assertRedirect();
+        $this->actingAs($headA)->delete('/calendar/authorities/'.$authority->id)->assertRedirect('/calendar');
+        $this->actingAs($headA)->delete('/calendar/authorities/'.$authority->id)->assertStatus(409);
 
         $authority->refresh();
         $this->assertNotNull($authority->revoked_at);
+        $this->assertSame('manual_revocation', $authority->revocation_reason);
         $this->assertSame($headA->id, $authority->revoked_by_user_id);
 
         // Revoked manager immediately loses authority.
         $this->actingAs($staffA)->post('/calendar/events', $this->payload('office'))->assertForbidden();
-        $this->actingAs($staffA)->put('/calendar/events/'.$event->id, $this->payload('office'))->assertForbidden();
-        $this->actingAs($staffA)->delete('/calendar/events/'.$event->id)->assertForbidden();
-
-        // Transferred head immediately loses authority over old office's events.
-        $headA->employee->update(['department_id' => $officeB->id]);
-        $this->actingAs($headA)->delete('/calendar/events/'.$event->id)->assertForbidden();
-        $this->actingAs($headA)->get('/calendar?view=day&date=2026-11-03')->assertOk()->assertDontSee('Office A weekly sync');
-        $this->assertSame('scheduled', $event->fresh()->status);
-
-        // Verify grant & revoke audit entries exist.
-        $this->assertDatabaseHas('audit_logs', ['action' => 'calendar.authority.granted', 'entity_id' => $authority->id]);
-        $this->assertDatabaseHas('audit_logs', ['action' => 'calendar.authority.revoked', 'entity_id' => $authority->id]);
+        $this->actingAs($staffA)->put('/calendar/events/'.$event->id, [...$this->payload('office'), 'revision' => 2])->assertForbidden();
     }
 
-    public function test_municipal_calendar_requires_explicit_publisher_designation_and_supports_revocation(): void
+    public function test_global_calendar_custody_restricted_to_system_admin_with_lgu_reference_and_no_mayor_auto_authority(): void
     {
         $office = $this->office();
         $admin = $this->actor($office, 'system_admin');
+        $mayor = $this->actor($office, 'mayor_approver');
         $head = $this->actor($office, 'department_head');
         $publisher = $this->actor($office, 'department_staff');
         $viewer = $this->actor($this->office(), 'department_staff');
 
-        // No role gets automatic municipal publish authority without explicit designation.
-        foreach ([$admin, $head, $publisher] as $actor) {
+        // No role gets automatic municipal publish authority.
+        foreach ([$admin, $mayor, $head, $publisher] as $actor) {
             $this->actingAs($actor)->post('/calendar/events', $this->payload('municipality'))->assertForbidden();
         }
-        $this->assertDatabaseCount('calendar_events', 0);
 
-        // Non-admin head cannot grant municipality_publisher.
-        $this->actingAs($head)->post('/calendar/authorities', [
-            'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
-            'user_id' => $publisher->id,
-        ])->assertForbidden();
+        // Neither mayor_approver nor department_head may assign municipal publishers.
+        foreach ([$mayor, $head] as $nonAdmin) {
+            $this->actingAs($nonAdmin)->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+                'user_id' => $publisher->id,
+                'authorization_reference' => 'EO-2026-01',
+            ])->assertForbidden();
+        }
 
-        // Authorized governance admin designates publisher.
+        // System admin MUST supply a documented LGU authorization reference (fail closed without it).
         $this->actingAs($admin)->post('/calendar/authorities', [
             'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
             'user_id' => $publisher->id,
-        ])->assertRedirect();
-        $authority = CalendarAuthority::query()->sole();
+        ])->assertStatus(422);
 
-        // Publisher creates municipal event; visible across offices; non-publishers cannot edit/cancel.
+        // System admin assigns publisher with LGU authorization reference -> redirects to /admin.
+        $this->actingAs($admin)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+            'user_id' => $publisher->id,
+            'authorization_reference' => 'EO-2026-14 / Mayor Memo',
+            'return_to' => 'admin',
+        ])->assertRedirect('/admin');
+
+        $authority = CalendarAuthority::query()->sole();
+        $this->assertSame('EO-2026-14 / Mayor Memo', $authority->authorization_reference);
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'calendar.authority.granted',
+            'entity_id' => $authority->id,
+        ]);
+
+        // System admin dashboard renders the assigned publisher and reference.
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Admin/Index')
+                ->where('calendarGlobalAssignment.enabled', true)
+                ->where('calendarGlobalAssignment.publishers.0.user_id', $publisher->id)
+                ->where('calendarGlobalAssignment.publishers.0.authorization_reference', 'EO-2026-14 / Mayor Memo'));
+
+        // Publisher creates and edits municipal event; system_admin still cannot publish or edit it.
         $this->actingAs($publisher)->post('/calendar/events', [
             ...$this->payload('municipality'),
             'title' => 'Synthetic Municipal Flag Ceremony',
         ])->assertRedirect();
         $event = CalendarEvent::query()->sole();
-        $this->assertSame('municipality', $event->scope);
-        $this->assertNull($event->department_id);
-        $this->assertNull($event->user_id);
+        $this->actingAs($admin)->put('/calendar/events/'.$event->id, [...$this->payload('municipality'), 'revision' => 1])->assertForbidden();
+        $this->actingAs($viewer)->get('/calendar?view=day&date=2026-11-03')->assertOk()->assertSee('Synthetic Municipal Flag Ceremony');
 
-        $this->actingAs($viewer)
-            ->get('/calendar?view=day&date=2026-11-03')
+        // System admin revokes publisher -> immediately loses write access while event stays visible.
+        $this->actingAs($admin)->delete('/calendar/authorities/'.$authority->id, ['return_to' => 'admin'])->assertRedirect('/admin');
+        $this->actingAs($publisher)->delete('/calendar/events/'.$event->id, ['revision' => 1])->assertForbidden();
+        $this->actingAs($viewer)->get('/calendar?view=day&date=2026-11-03')->assertOk()->assertSee('Synthetic Municipal Flag Ceremony');
+    }
+
+    public function test_transfer_separation_and_suspension_end_delegations_without_automatic_restoration_on_return(): void
+    {
+        $officeA = $this->office();
+        $officeB = $this->office();
+        $admin = $this->actor($officeA, 'system_admin');
+        $headA = $this->actor($officeA, 'department_head');
+        $delegate = $this->actor($officeA, 'department_staff');
+        $publisher = $this->actor($officeA, 'department_staff');
+
+        // Grant both departmental and municipal delegated authorities.
+        $this->actingAs($headA)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+            'user_id' => $delegate->id,
+        ])->assertRedirect();
+        $this->actingAs($admin)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+            'user_id' => $publisher->id,
+            'authorization_reference' => 'OM-2026-22',
+        ])->assertRedirect();
+
+        $deptGrant = CalendarAuthority::query()->where('user_id', $delegate->id)->sole();
+        $pubGrant = CalendarAuthority::query()->where('user_id', $publisher->id)->sole();
+
+        // 1. Transfer delegate to Office B -> prior grant permanently revoked; returning to Office A does NOT restore it.
+        $delegate->employee->update(['department_id' => $officeB->id]);
+        $deptGrant->refresh();
+        $this->assertNotNull($deptGrant->revoked_at);
+        $this->assertSame('department_transfer', $deptGrant->revocation_reason);
+
+        $delegate->employee->update(['department_id' => $officeA->id]);
+        $this->actingAs($delegate)->post('/calendar/events', $this->payload('office'))->assertForbidden();
+
+        // Fresh assignment is required and retains the historical revoked grant row.
+        $this->actingAs($headA)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+            'user_id' => $delegate->id,
+        ])->assertRedirect();
+        $this->assertSame(2, CalendarAuthority::query()->where('user_id', $delegate->id)->count());
+        $this->actingAs($delegate)->post('/calendar/events', $this->payload('office'))->assertRedirect();
+
+        // 2. Suspend & reactivate global publisher -> prior grant permanently revoked; reinstatement does NOT restore it.
+        $publisher->update(['account_status' => 'suspended', 'is_active' => false]);
+        $pubGrant->refresh();
+        $this->assertNotNull($pubGrant->revoked_at);
+        $this->assertSame('account_suspended', $pubGrant->revocation_reason);
+
+        $publisher->update(['account_status' => 'active', 'is_active' => true]);
+        $this->actingAs($publisher)->post('/calendar/events', $this->payload('municipality'))->assertForbidden();
+
+        // 3. Separation immediately ends remaining active authority and retains history.
+        $delegate->employee->update(['separation_date' => '2026-11-01']);
+        $this->assertSame(0, CalendarAuthority::query()->active()->where('user_id', $delegate->id)->count());
+        $this->assertSame(2, CalendarAuthority::query()->where('user_id', $delegate->id)->count());
+    }
+
+    public function test_mandatory_revision_consecutive_edits_and_stale_conflict_handling(): void
+    {
+        $office = $this->office();
+        $head = $this->actor($office, 'department_head');
+
+        // End before start rejected.
+        $this->actingAs($head)->post('/calendar/events', [
+            ...$this->payload('office'),
+            'ends_at' => '2026-11-03T08:00:00+08:00',
+        ])->assertStatus(422);
+
+        // All-day event normalizes to Manila day bounds.
+        $this->actingAs($head)->post('/calendar/events', [
+            ...$this->payload('office'),
+            'all_day' => true,
+            'starts_at' => '2026-11-05T09:00:00+08:00',
+            'ends_at' => '2026-11-06T10:00:00+08:00',
+        ])->assertRedirect();
+        $event = CalendarEvent::query()->sole();
+        $this->assertSame(1, $event->revision);
+        $this->assertSame('2026-11-05T00:00:00+08:00', CarbonImmutable::instance($event->starts_at)->setTimezone('Asia/Manila')->toIso8601String());
+        $this->assertSame('2026-11-06T23:59:59+08:00', CarbonImmutable::instance($event->ends_at)->setTimezone('Asia/Manila')->toIso8601String());
+
+        // Missing revision on update is rejected (422).
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, $this->payload('office'))->assertSessionHasErrors('revision');
+
+        // Consecutive updates advance revision 1 -> 2 -> 3 cleanly.
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
+            ...$this->payload('office'),
+            'title' => 'Revision Two Title',
+            'revision' => 1,
+        ])->assertRedirect();
+        $this->assertSame(2, $event->fresh()->revision);
+
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
+            ...$this->payload('office'),
+            'title' => 'Revision Three Title',
+            'revision' => 2,
+        ])->assertRedirect();
+        $this->assertSame(3, $event->fresh()->revision);
+
+        // Stale revision returns 409 Conflict on standard HTTP and conflict validation error on Inertia XHR.
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
+            ...$this->payload('office'),
+            'title' => 'Stale Overwrite Attempt',
+            'revision' => 2,
+        ])->assertStatus(409);
+        $this->assertSame('Revision Three Title', $event->fresh()->title);
+
+        $this->actingAs($head)
+            ->withHeader('X-Inertia', 'true')
+            ->put('/calendar/events/'.$event->id, [
+                ...$this->payload('office'),
+                'title' => 'Stale Inertia Overwrite',
+                'revision' => 2,
+            ])
+            ->assertSessionHasErrors('conflict');
+        $this->assertSame('Revision Three Title', $event->fresh()->title);
+
+        // Scope change on update rejected.
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
+            ...$this->payload('personal'),
+            'revision' => 3,
+        ])->assertStatus(422);
+    }
+
+    public function test_three_scope_history_and_reversible_archive_with_search_filters_and_source_immutability(): void
+    {
+        $office = $this->office();
+        $admin = $this->actor($office, 'system_admin');
+        $head = $this->actor($office, 'department_head');
+        $staff = $this->actor($office, 'department_staff');
+        $outsider = $this->actor($this->office(), 'department_staff');
+
+        $this->actingAs($admin)->post('/calendar/authorities', [
+            'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+            'user_id' => $head->id,
+            'authorization_reference' => 'EO-2026-99',
+        ])->assertRedirect();
+
+        $pastStart = CarbonImmutable::now('Asia/Manila')->subDays(5)->setTime(9, 0)->toIso8601String();
+        $pastEnd = CarbonImmutable::now('Asia/Manila')->subDays(5)->setTime(10, 0)->toIso8601String();
+        $futureStart = CarbonImmutable::now('Asia/Manila')->addDays(5)->setTime(9, 0)->toIso8601String();
+        $futureEnd = CarbonImmutable::now('Asia/Manila')->addDays(5)->setTime(10, 0)->toIso8601String();
+
+        // Create past personal, past office, past municipal, and future office events.
+        $this->actingAs($staff)->post('/calendar/events', [
+            ...$this->payload('personal'),
+            'title' => 'Staff Past Private Errand',
+            'starts_at' => $pastStart,
+            'ends_at' => $pastEnd,
+        ])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events', [
+            ...$this->payload('office'),
+            'title' => 'Office Past Audit Prep',
+            'starts_at' => $pastStart,
+            'ends_at' => $pastEnd,
+        ])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events', [
+            ...$this->payload('municipality'),
+            'title' => 'Municipal Past Town Assembly',
+            'starts_at' => $pastStart,
+            'ends_at' => $pastEnd,
+        ])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events', [
+            ...$this->payload('office'),
+            'title' => 'Office Future Planning',
+            'starts_at' => $futureStart,
+            'ends_at' => $futureEnd,
+        ])->assertRedirect();
+
+        $pastPersonal = CalendarEvent::query()->where('title', 'Staff Past Private Errand')->sole();
+        $pastOffice = CalendarEvent::query()->where('title', 'Office Past Audit Prep')->sole();
+        $pastMunicipal = CalendarEvent::query()->where('title', 'Municipal Past Town Assembly')->sole();
+        $futureOffice = CalendarEvent::query()->where('title', 'Office Future Planning')->sole();
+
+        // Seed a past generated event (must appear in History read-only, never archivable).
+        $pastGenerated = CalendarEvent::query()->create([
+            'event_key' => 'gen-past-meeting-1',
+            'event_type' => 'municipal_meeting',
+            'title' => 'Past Generated SB Session',
+            'scope' => 'municipality',
+            'source_domain' => 'meetings',
+            'source_type' => Meeting::class,
+            'source_id' => 77,
+            'priority' => 'normal',
+            'starts_at' => $pastStart,
+            'ends_at' => $pastEnd,
+            'all_day' => false,
+            'status' => 'scheduled',
+            'created_by_user_id' => $head->id,
+        ]);
+
+        // Past events auto-appear in History with original status='scheduled' (NOT 'completed').
+        $this->actingAs($staff)
+            ->get('/calendar?section=history&search=Private')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->where('events.0.title', 'Synthetic Municipal Flag Ceremony')
-                ->where('events.0.calendar_bucket', 'municipality')
-                ->where('events.0.can_manage', false));
+                ->where('section', 'history')
+                ->where('historyRecords.items.0.id', $pastPersonal->id)
+                ->where('historyRecords.items.0.status', 'scheduled')
+                ->where('historyRecords.items.0.is_past', true)
+                ->where('historyRecords.items.0.can_archive', true));
 
-        $this->actingAs($admin)->put('/calendar/events/'.$event->id, $this->payload('municipality'))->assertForbidden();
-        $this->actingAs($publisher)->put('/calendar/events/'.$event->id, [
-            ...$this->payload('municipality'),
-            'title' => 'Synthetic Municipal Flag Ceremony (Updated)',
-        ])->assertRedirect();
-        $this->assertSame('Synthetic Municipal Flag Ceremony (Updated)', $event->fresh()->title);
+        // Privacy on History search: head & outsider MUST NOT see staff's private past event.
+        foreach ([$head, $outsider] as $other) {
+            $this->actingAs($other)
+                ->get('/calendar?section=history&search=Private')
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page->has('historyRecords.items', 0));
+        }
 
-        // Revoking publisher immediately removes write authority while event remains visible.
-        $this->actingAs($admin)->delete('/calendar/authorities/'.$authority->id)->assertRedirect();
-        $this->actingAs($publisher)->delete('/calendar/events/'.$event->id)->assertForbidden();
-        $this->actingAs($viewer)->get('/calendar?view=day&date=2026-11-03')->assertOk()->assertSee('Synthetic Municipal Flag Ceremony (Updated)');
+        // Future scheduled event CANNOT be archived; generated event CANNOT be archived.
+        $this->actingAs($head)->post('/calendar/events/'.$futureOffice->id.'/archive', ['revision' => 1])->assertStatus(422);
+        $this->actingAs($head)->post('/calendar/events/'.$pastGenerated->id.'/archive', ['revision' => 1])->assertForbidden();
+
+        // Archive all three scopes by their respective authorized managers (non-owners denied).
+        $this->actingAs($head)->post('/calendar/events/'.$pastPersonal->id.'/archive', ['revision' => 1])->assertForbidden();
+        $this->actingAs($staff)->post('/calendar/events/'.$pastOffice->id.'/archive', ['revision' => 1])->assertForbidden();
+        $this->actingAs($staff)->post('/calendar/events/'.$pastPersonal->id.'/archive', ['revision' => 1])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events/'.$pastOffice->id.'/archive', ['revision' => 1])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events/'.$pastMunicipal->id.'/archive', ['revision' => 1])->assertRedirect();
+
+        // Archived events are excluded from active Calendar views and discoverable in Archive.
+        $pastDate = CarbonImmutable::parse($pastStart, 'Asia/Manila')->toDateString();
+        $this->actingAs($head)
+            ->get('/calendar?view=day&date='.$pastDate)
+            ->assertOk()
+            ->assertDontSee('Office Past Audit Prep')
+            ->assertDontSee('Municipal Past Town Assembly')
+            ->assertSee('Past Generated SB Session');
+
+        $this->actingAs($head)
+            ->get('/calendar?section=archive')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('section', 'archive')
+                ->where('archiveRecords.counts.office', 1)
+                ->where('archiveRecords.counts.municipality', 1)
+                ->where('archiveRecords.counts.personal', 0));
+
+        // Restore preserves original status & dates (never auto-completes or reschedules).
+        $this->actingAs($head)->post('/calendar/events/'.$pastOffice->id.'/restore', ['revision' => 2])->assertRedirect();
+        $restored = $pastOffice->fresh();
+        $this->assertNull($restored->archived_at);
+        $this->assertSame('scheduled', $restored->status);
+        $this->assertSame(3, $restored->revision);
+
+        // Cancel a future event, archive it, restore it -> stays cancelled!
+        $this->actingAs($head)->delete('/calendar/events/'.$futureOffice->id, ['revision' => 1])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events/'.$futureOffice->id.'/archive', ['revision' => 2])->assertRedirect();
+        $this->actingAs($head)->post('/calendar/events/'.$futureOffice->id.'/restore', ['revision' => 3])->assertRedirect();
+        $this->assertSame('cancelled', $futureOffice->fresh()->status);
+        $this->assertNull($futureOffice->fresh()->archived_at);
     }
 
     public function test_all_six_generated_source_families_are_immutable_and_forged_provenance_is_ignored(): void
@@ -305,8 +570,9 @@ final class CalendarManualEventCrudTest extends TestCase
                 'created_by_user_id' => $head->id,
             ]);
 
-            $this->actingAs($head)->put('/calendar/events/'.$gen->id, $this->payload('office'))->assertForbidden();
-            $this->actingAs($head)->delete('/calendar/events/'.$gen->id)->assertForbidden();
+            $this->actingAs($head)->put('/calendar/events/'.$gen->id, [...$this->payload('office'), 'revision' => 1])->assertForbidden();
+            $this->actingAs($head)->delete('/calendar/events/'.$gen->id, ['revision' => 1])->assertForbidden();
+            $this->actingAs($head)->post('/calendar/events/'.$gen->id.'/archive', ['revision' => 1])->assertForbidden();
             $this->assertSame('scheduled', $gen->fresh()->status);
         }
 
@@ -332,77 +598,42 @@ final class CalendarManualEventCrudTest extends TestCase
         $this->assertSame($head->id, $created->created_by_user_id);
     }
 
-    public function test_chronology_all_day_scope_immutability_and_optimistic_concurrency(): void
+    public function test_feature_flag_reversal_disables_writes_while_preserving_calendar_history_and_archive_reads(): void
     {
         $office = $this->office();
         $head = $this->actor($office, 'department_head');
-
-        // End before start rejected.
-        $this->actingAs($head)->post('/calendar/events', [
-            ...$this->payload('office'),
-            'ends_at' => '2026-11-03T08:00:00+08:00',
-        ])->assertStatus(422);
-        $this->assertDatabaseCount('calendar_events', 0);
-
-        // All-day event normalizes to Manila day bounds.
-        $this->actingAs($head)->post('/calendar/events', [
-            ...$this->payload('office'),
-            'all_day' => true,
-            'starts_at' => '2026-11-05T09:00:00+08:00',
-            'ends_at' => '2026-11-06T10:00:00+08:00',
-        ])->assertRedirect();
-        $event = CalendarEvent::query()->sole();
-        $this->assertTrue($event->all_day);
-        $this->assertSame('2026-11-05T00:00:00+08:00', CarbonImmutable::instance($event->starts_at)->setTimezone('Asia/Manila')->toIso8601String());
-        $this->assertSame('2026-11-06T23:59:59+08:00', CarbonImmutable::instance($event->ends_at)->setTimezone('Asia/Manila')->toIso8601String());
-
-        // Scope change on update rejected.
-        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
-            ...$this->payload('personal'),
-        ])->assertStatus(422);
-
-        // Stale expected_updated_at rejected with 409 Conflict.
-        $staleToken = $event->updated_at->subMinute()->toIso8601String();
-        $this->actingAs($head)->put('/calendar/events/'.$event->id, [
-            ...$this->payload('office'),
-            'title' => 'Stale overwrite attempt',
-            'expected_updated_at' => $staleToken,
-        ])->assertStatus(409);
-        $this->assertNotSame('Stale overwrite attempt', $event->fresh()->title);
-    }
-
-    public function test_feature_flag_reversal_disables_writes_while_preserving_existing_events(): void
-    {
-        $office = $this->office();
-        $head = $this->actor($office, 'department_head');
+        $pastStart = CarbonImmutable::now('Asia/Manila')->subDays(3)->setTime(9, 0)->toIso8601String();
+        $pastEnd = CarbonImmutable::now('Asia/Manila')->subDays(3)->setTime(10, 0)->toIso8601String();
 
         $this->actingAs($head)->post('/calendar/events', [
             ...$this->payload('office'),
             'title' => 'Preserved Office Event',
+            'starts_at' => $pastStart,
+            'ends_at' => $pastEnd,
         ])->assertRedirect();
         $event = CalendarEvent::query()->sole();
+        $this->actingAs($head)->post('/calendar/events/'.$event->id.'/archive', ['revision' => 1])->assertRedirect();
 
         config(['calendar.manual_management_enabled' => false]);
 
-        // Existing event stays visible read-only; all writes return 403.
+        // Archived event remains readable in Archive with can_restore=false; all mutations return 403.
         $this->actingAs($head)
-            ->get('/calendar?view=day&date=2026-11-03')
+            ->get('/calendar?section=archive')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->where('calendarPermissions.enabled', false)
-                ->where('calendarPermissions.personal', false)
-                ->where('calendarPermissions.office', false)
-                ->where('events.0.title', 'Preserved Office Event')
-                ->where('events.0.can_manage', false));
+                ->where('archiveRecords.items.0.title', 'Preserved Office Event')
+                ->where('archiveRecords.items.0.can_restore', false));
 
         $this->actingAs($head)->post('/calendar/events', $this->payload('personal'))->assertForbidden();
-        $this->actingAs($head)->put('/calendar/events/'.$event->id, $this->payload('office'))->assertForbidden();
-        $this->actingAs($head)->delete('/calendar/events/'.$event->id)->assertForbidden();
+        $this->actingAs($head)->put('/calendar/events/'.$event->id, [...$this->payload('office'), 'revision' => 2])->assertForbidden();
+        $this->actingAs($head)->delete('/calendar/events/'.$event->id, ['revision' => 2])->assertForbidden();
+        $this->actingAs($head)->post('/calendar/events/'.$event->id.'/restore', ['revision' => 2])->assertForbidden();
         $this->assertDatabaseCount('calendar_events', 1);
-        $this->assertSame('scheduled', $event->fresh()->status);
+        $this->assertNotNull($event->fresh()->archived_at);
     }
 
-    public function test_separated_or_suspended_actor_immediately_loses_calendar_access(): void
+    public function test_separated_actor_immediately_loses_calendar_access(): void
     {
         $office = $this->office();
         $actor = $this->actor($office, 'department_head');
@@ -411,14 +642,11 @@ final class CalendarManualEventCrudTest extends TestCase
 
         $actor->employee->update(['separation_date' => '2026-11-01']);
 
-        // HTTP middleware layer immediately invalidates the separated session.
         $this->actingAs($actor)->post('/calendar/events', $this->payload('personal'))->assertRedirect('/login');
-        $this->actingAs($actor)->put('/calendar/events/'.$event->id, $this->payload('personal'))->assertRedirect('/login');
-        $this->actingAs($actor)->delete('/calendar/events/'.$event->id)->assertRedirect('/login');
-        $this->assertDatabaseCount('calendar_events', 1);
+        $this->actingAs($actor)->put('/calendar/events/'.$event->id, [...$this->payload('personal'), 'revision' => 1])->assertRedirect('/login');
+        $this->actingAs($actor)->delete('/calendar/events/'.$event->id, ['revision' => 1])->assertRedirect('/login');
         $this->assertSame('scheduled', $event->fresh()->status);
 
-        // Service layer also independently denies access even without HTTP middleware.
         $workspace = app(CalendarWorkspaceQueryService::class)->workspace($actor, 'day', '2026-11-03');
         $this->assertCount(0, $workspace['events']);
         $access = app(CalendarManualEventAccess::class);

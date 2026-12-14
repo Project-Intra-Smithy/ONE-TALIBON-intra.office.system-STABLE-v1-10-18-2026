@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\AccountRegistryQuery;
 use App\Services\ActivationCredentialBroker;
+use App\Services\CalendarManualEventAccess;
 use App\Services\SensitiveInertiaResponse;
 use App\Services\StaffActivationService;
 use App\Services\SystemAdministrationAccess;
@@ -23,6 +24,7 @@ final class AdminDashboardController extends Controller
         AccountRegistryQuery $registry,
         ActivationCredentialBroker $broker,
         SensitiveInertiaResponse $sensitiveResponse,
+        CalendarManualEventAccess $calendarAccess,
     ): Response|HttpResponse {
         $actor = $request->user();
         $access->authorize($actor);
@@ -49,6 +51,7 @@ final class AdminDashboardController extends Controller
             'invitableRoles' => StaffActivationService::INVITABLE_ROLES,
             'eligibleEmployees' => $registry->eligibleEmployees(),
             'pendingInvitations' => $registry->pendingInvitations(),
+            'calendarGlobalAssignment' => $calendarAccess->globalAssignmentWorkspace($actor),
         ];
 
         $credential = $broker->take($request, $actor);

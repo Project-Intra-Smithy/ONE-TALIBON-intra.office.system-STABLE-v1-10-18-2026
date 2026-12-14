@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('calendar_authorities', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
             $table->string('authority_type', 32)->index();
-            $table->foreignId('department_id')->nullable()->constrained('departments')->nullOnDelete();
-            $table->foreignId('granted_by_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('department_id')->nullable()->constrained('departments')->restrictOnDelete();
+            $table->foreignId('granted_by_user_id')->constrained('users')->restrictOnDelete();
             $table->timestampTz('granted_at');
-            $table->foreignId('revoked_by_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('authorization_reference', 255)->nullable();
+            $table->foreignId('revoked_by_user_id')->nullable()->constrained('users')->restrictOnDelete();
             $table->timestampTz('revoked_at')->nullable();
+            $table->string('revocation_reason', 255)->nullable();
             $table->string('notes', 255)->nullable();
             $table->timestampsTz();
 
@@ -28,12 +30,41 @@ return new class extends Migration
         });
 
         Schema::table('calendar_events', function (Blueprint $table): void {
-            $table->foreignId('updated_by_user_id')->nullable()->after('created_by_user_id')->constrained('users')->nullOnDelete();
-            $table->foreignId('cancelled_by_user_id')->nullable()->after('updated_by_user_id')->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('revision')->default(1)->after('status');
+            $table->foreignId('updated_by_user_id')->nullable()->after('created_by_user_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('cancelled_by_user_id')->nullable()->after('updated_by_user_id')->constrained('users')->restrictOnDelete();
             $table->timestampTz('cancelled_at')->nullable()->after('cancelled_by_user_id');
+            $table->timestampTz('archived_at')->nullable()->index()->after('cancelled_at');
+            $table->foreignId('archived_by_user_id')->nullable()->after('archived_at')->constrained('users')->restrictOnDelete();
         });
 
         if (DB::getDriverName() === 'pgsql') {
+            DB::statement(<<<'SQL'
+                ALTER TABLE public.calendar_authorities
+                    ADD CONSTRAINT calendar_authorities_type_scope_chk
+                    CHECK (
+                        (authority_type = 'department_manager' AND department_id IS NOT NULL)
+                        OR (
+                            authority_type = 'municipality_publisher'
+                            AND department_id IS NULL
+                            AND authorization_reference IS NOT NULL
+                            AND length(btrim(authorization_reference)) >= 3
+                        )
+                    )
+            SQL);
+
+            DB::statement(<<<'SQL'
+                ALTER TABLE public.calendar_authorities
+                    ADD CONSTRAINT calendar_authorities_revocation_chronology_chk
+                    CHECK (revoked_at IS NULL OR revoked_at >= granted_at)
+            SQL);
+
+            DB::statement(<<<'SQL'
+                ALTER TABLE public.calendar_events
+                    ADD CONSTRAINT calendar_events_revision_positive_chk
+                    CHECK (revision >= 1)
+            SQL);
+
             DB::statement(<<<'SQL'
                 CREATE UNIQUE INDEX calendar_authorities_active_unique_idx
                 ON public.calendar_authorities (user_id, authority_type, COALESCE(department_id, 0))
@@ -44,7 +75,9 @@ return new class extends Migration
                 DO $$
                 BEGIN
                     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'kirion_g1b_app') THEN
-                        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.calendar_authorities TO kirion_g1b_app;
+                        REVOKE ALL ON TABLE public.calendar_authorities FROM PUBLIC, kirion_g1b_app;
+                        GRANT SELECT, INSERT ON TABLE public.calendar_authorities TO kirion_g1b_app;
+                        GRANT UPDATE (revoked_by_user_id, revoked_at, revocation_reason, updated_at) ON TABLE public.calendar_authorities TO kirion_g1b_app;
                         GRANT USAGE, SELECT ON SEQUENCE public.calendar_authorities_id_seq TO kirion_g1b_app;
                     END IF;
                 END $$;
@@ -56,12 +89,16 @@ return new class extends Migration
     {
         if (DB::getDriverName() === 'pgsql') {
             DB::statement('DROP INDEX IF EXISTS public.calendar_authorities_active_unique_idx');
+            DB::statement('ALTER TABLE public.calendar_events DROP CONSTRAINT IF EXISTS calendar_events_revision_positive_chk');
         }
 
         Schema::table('calendar_events', function (Blueprint $table): void {
+            $table->dropConstrainedForeignId('archived_by_user_id');
+            $table->dropIndex(['archived_at']);
+            $table->dropColumn('archived_at');
             $table->dropConstrainedForeignId('cancelled_by_user_id');
             $table->dropConstrainedForeignId('updated_by_user_id');
-            $table->dropColumn('cancelled_at');
+            $table->dropColumn(['cancelled_at', 'revision']);
         });
 
         Schema::dropIfExists('calendar_authorities');

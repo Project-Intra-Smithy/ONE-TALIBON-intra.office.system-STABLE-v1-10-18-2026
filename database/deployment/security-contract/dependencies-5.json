@@ -1,5 +1,175 @@
 [
   {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column operation_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column operation_id of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column ordinal of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column ordinal of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column sha256 of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column sha256 of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column size_bytes of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "column size_bytes of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
+    "reference": "index legacy_custody.operation_items_operation_id_ordinal_generation_id_namespac_key",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_pkey on table legacy_custody.generations",
+    "reference": "column generation_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_provider_object_identity_check on table legacy_custody.generations",
+    "reference": "column provider_object_identity of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_provider_object_identity_check on table legacy_custody.generations",
+    "reference": "column provider_object_identity of table legacy_custody.generations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_staged_fence_check on table legacy_custody.generations",
+    "reference": "column staged_fence of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint generations_staged_fence_check on table legacy_custody.generations",
+    "reference": "column staged_fence of table legacy_custody.generations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint generations_staging_receipt_id_key on table legacy_custody.generations",
+    "reference": "column staging_receipt_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
+    "reference": "column id of table public.initial_admin_bootstraps",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
+    "reference": "column user_id of table public.initial_admin_bootstraps",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_authority_check on table deployment_control.installations",
+    "reference": "column authority of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_authority_check on table deployment_control.installations",
+    "reference": "column authority of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_format_check on table deployment_control.installations",
+    "reference": "column format of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_format_check on table deployment_control.installations",
+    "reference": "column format of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_installation_id_key on table deployment_control.installations",
+    "reference": "column installation_id of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_ledger_sha256_check on table deployment_control.installations",
+    "reference": "column ledger_sha256 of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_ledger_sha256_check on table deployment_control.installations",
+    "reference": "column ledger_sha256 of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_package_sha256_check on table deployment_control.installations",
+    "reference": "column package_sha256 of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_package_sha256_check on table deployment_control.installations",
+    "reference": "column package_sha256 of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_pkey on table deployment_control.installations",
+    "reference": "column singleton of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_singleton_check on table deployment_control.installations",
+    "reference": "column singleton of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_singleton_check on table deployment_control.installations",
+    "reference": "column singleton of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_source_sha_check on table deployment_control.installations",
+    "reference": "column source_sha of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint installations_source_sha_check on table deployment_control.installations",
+    "reference": "column source_sha of table deployment_control.installations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint installations_tree_sha_check on table deployment_control.installations",
+    "reference": "column tree_sha of table deployment_control.installations",
+    "deptype": "a"
+  },
+  {
     "object": "constraint installations_tree_sha_check on table deployment_control.installations",
     "reference": "column tree_sha of table deployment_control.installations",
     "deptype": "n"
@@ -327,176 +497,6 @@
   {
     "object": "constraint legislative_agenda_items_legislative_session_id_foreign on table public.legislative_agenda_items",
     "reference": "column legislative_session_id of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_agenda_items_legislative_session_id_foreign on table public.legislative_agenda_items",
-    "reference": "index public.legislative_sessions_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_agenda_items_pkey on table public.legislative_agenda_items",
-    "reference": "column id of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_agenda_items_transaction_id_foreign on table public.legislative_agenda_items",
-    "reference": "column id of table public.transactions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_agenda_items_transaction_id_foreign on table public.legislative_agenda_items",
-    "reference": "column transaction_id of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_agenda_items_transaction_id_foreign on table public.legislative_agenda_items",
-    "reference": "index public.transactions_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_agenda_sequence_unique on table public.legislative_agenda_items",
-    "reference": "column legislative_session_id of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_agenda_sequence_unique on table public.legislative_agenda_items",
-    "reference": "column sequence_no of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_records_created_by_user_id_foreign on table public.legislative_records",
-    "reference": "column created_by_user_id of table public.legislative_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_records_created_by_user_id_foreign on table public.legislative_records",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_records_created_by_user_id_foreign on table public.legislative_records",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_records_pkey on table public.legislative_records",
-    "reference": "column id of table public.legislative_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_records_record_number_unique on table public.legislative_records",
-    "reference": "column record_number of table public.legislative_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_sessions_created_by_user_id_foreign on table public.legislative_sessions",
-    "reference": "column created_by_user_id of table public.legislative_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_sessions_created_by_user_id_foreign on table public.legislative_sessions",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_sessions_created_by_user_id_foreign on table public.legislative_sessions",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint legislative_sessions_pkey on table public.legislative_sessions",
-    "reference": "column id of table public.legislative_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint legislative_sessions_session_code_unique on table public.legislative_sessions",
-    "reference": "column session_code of table public.legislative_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_memorandum_id_foreign on table public.memo_recipients",
-    "reference": "column id of table public.memoranda",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memo_recipients_memorandum_id_foreign on table public.memo_recipients",
-    "reference": "column memorandum_id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_memorandum_id_foreign on table public.memo_recipients",
-    "reference": "index public.memoranda_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memo_recipients_memorandum_id_user_id_unique on table public.memo_recipients",
-    "reference": "column memorandum_id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_memorandum_id_user_id_unique on table public.memo_recipients",
-    "reference": "column user_id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_pkey on table public.memo_recipients",
-    "reference": "column id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_user_id_foreign on table public.memo_recipients",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memo_recipients_user_id_foreign on table public.memo_recipients",
-    "reference": "column user_id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memo_recipients_user_id_foreign on table public.memo_recipients",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memoranda_issued_by_department_id_foreign on table public.memoranda",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memoranda_issued_by_department_id_foreign on table public.memoranda",
-    "reference": "column issued_by_department_id of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memoranda_issued_by_department_id_foreign on table public.memoranda",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memoranda_issued_by_user_id_foreign on table public.memoranda",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memoranda_issued_by_user_id_foreign on table public.memoranda",
-    "reference": "column issued_by_user_id of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memoranda_issued_by_user_id_foreign on table public.memoranda",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint memoranda_memo_number_unique on table public.memoranda",
-    "reference": "column memo_number of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint memoranda_pkey on table public.memoranda",
-    "reference": "column id of table public.memoranda",
     "deptype": "a"
   }
 ]

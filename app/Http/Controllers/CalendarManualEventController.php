@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 final class CalendarManualEventController extends Controller
 {
@@ -23,8 +24,7 @@ final class CalendarManualEventController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $this->validated($request);
-        $actor = $this->access->authorizeCreate($request->user(), $data['scope']);
+        $data = $this->validated($request, requireRevision: false);
         [$startsAt, $endsAt, $allDay] = $this->normalizeSchedule($data);
 
         $scope = match ($data['scope']) {
@@ -33,7 +33,9 @@ final class CalendarManualEventController extends Controller
             default => 'personal',
         };
 
-        $event = DB::transaction(function () use ($actor, $data, $scope, $startsAt, $endsAt, $allDay): CalendarEvent {
+        DB::transaction(function () use ($request, $data, $scope, $startsAt, $endsAt, $allDay): void {
+            $actor = $this->access->authorizeCreate($request->user(), $data['scope'], lock: true);
+
             $event = CalendarEvent::query()->create([
                 'event_key' => 'manual-'.Str::uuid(),
                 'event_type' => 'manual_event',
@@ -52,6 +54,7 @@ final class CalendarManualEventController extends Controller
                 'all_day' => $allDay,
                 'action_url' => null,
                 'status' => 'scheduled',
+                'revision' => 1,
                 'created_by_user_id' => $actor['user_id'],
                 'updated_by_user_id' => $actor['user_id'],
             ]);
@@ -64,8 +67,6 @@ final class CalendarManualEventController extends Controller
                 'calendar_event',
                 $event->id,
             );
-
-            return $event;
         });
 
         return redirect()->route('calendar.index', [
@@ -76,12 +77,12 @@ final class CalendarManualEventController extends Controller
 
     public function update(Request $request, CalendarEvent $event): RedirectResponse
     {
-        $data = $this->validated($request, allowConcurrencyToken: true);
+        $data = $this->validated($request, requireRevision: true);
         [$startsAt, $endsAt, $allDay] = $this->normalizeSchedule($data);
 
         DB::transaction(function () use ($request, $event, $data, $startsAt, $endsAt, $allDay): void {
             $locked = CalendarEvent::query()->lockForUpdate()->findOrFail($event->getKey());
-            $actor = $this->access->authorizeMutation($request->user(), $locked);
+            $actor = $this->access->authorizeMutation($request->user(), $locked, lock: true);
 
             $expectedScope = match ($locked->scope) {
                 'department' => 'office',
@@ -90,12 +91,7 @@ final class CalendarManualEventController extends Controller
             };
             abort_unless($data['scope'] === $expectedScope, 422, 'Calendar scope cannot be changed.');
 
-            if (isset($data['expected_updated_at']) && $data['expected_updated_at'] !== '') {
-                $currentUpdatedAt = $locked->updated_at?->toIso8601String();
-                if ($currentUpdatedAt !== null && $currentUpdatedAt !== $data['expected_updated_at']) {
-                    abort(409, 'This calendar event was updated by another session. Reload and try again.');
-                }
-            }
+            $this->assertRevisionMatch($request, $locked, (int) $data['revision']);
 
             $locked->update([
                 'title' => trim($data['title']),
@@ -105,6 +101,7 @@ final class CalendarManualEventController extends Controller
                 'starts_at' => $startsAt,
                 'ends_at' => $endsAt,
                 'all_day' => $allDay,
+                'revision' => ((int) $locked->revision) + 1,
                 'updated_by_user_id' => $actor['user_id'],
             ]);
 
@@ -126,17 +123,24 @@ final class CalendarManualEventController extends Controller
 
     public function destroy(Request $request, CalendarEvent $event): RedirectResponse
     {
+        $data = $request->validate([
+            'revision' => ['required', 'integer', 'min:1'],
+            'view' => ['nullable', Rule::in(['month', 'week', 'day', 'schedule'])],
+        ]);
+
         $anchorDate = $event->starts_at
             ? CarbonImmutable::instance($event->starts_at)->setTimezone($this->timezone())->toDateString()
             : CarbonImmutable::now($this->timezone())->toDateString();
 
-        DB::transaction(function () use ($request, $event): void {
+        DB::transaction(function () use ($request, $event, $data): void {
             $locked = CalendarEvent::query()->lockForUpdate()->findOrFail($event->getKey());
-            $actor = $this->access->authorizeMutation($request->user(), $locked);
+            $actor = $this->access->authorizeMutation($request->user(), $locked, lock: true);
+            $this->assertRevisionMatch($request, $locked, (int) $data['revision']);
 
             // Preserve the event record for auditability; never hard-delete.
             $locked->update([
                 'status' => 'cancelled',
+                'revision' => ((int) $locked->revision) + 1,
                 'cancelled_by_user_id' => $actor['user_id'],
                 'cancelled_at' => now(),
                 'updated_by_user_id' => $actor['user_id'],
@@ -158,10 +162,94 @@ final class CalendarManualEventController extends Controller
         ])->with('success', 'Calendar event cancelled.');
     }
 
+    public function archive(Request $request, CalendarEvent $event): RedirectResponse
+    {
+        $data = $request->validate([
+            'revision' => ['required', 'integer', 'min:1'],
+            'section' => ['nullable', Rule::in(['calendar', 'history', 'archive'])],
+        ]);
+
+        DB::transaction(function () use ($request, $event, $data): void {
+            $locked = CalendarEvent::query()->lockForUpdate()->findOrFail($event->getKey());
+            $actor = $this->access->authorizeArchive($request->user(), $locked, lock: true);
+            $this->assertRevisionMatch($request, $locked, (int) $data['revision']);
+
+            $locked->update([
+                'archived_at' => now(),
+                'archived_by_user_id' => $actor['user_id'],
+                'updated_by_user_id' => $actor['user_id'],
+                'revision' => ((int) $locked->revision) + 1,
+            ]);
+
+            $this->audit->record(
+                $actor['user'],
+                'calendar.manual.archived',
+                $this->auditSummary('Archived', $locked, $actor['office_code']),
+                'allowed',
+                'calendar_event',
+                $locked->id,
+            );
+        });
+
+        return redirect()->route('calendar.index', [
+            'section' => $data['section'] ?? 'history',
+        ])->with('success', 'Calendar event archived.');
+    }
+
+    public function restore(Request $request, CalendarEvent $event): RedirectResponse
+    {
+        $data = $request->validate([
+            'revision' => ['required', 'integer', 'min:1'],
+            'section' => ['nullable', Rule::in(['calendar', 'history', 'archive'])],
+        ]);
+
+        DB::transaction(function () use ($request, $event, $data): void {
+            $locked = CalendarEvent::query()->lockForUpdate()->findOrFail($event->getKey());
+            $actor = $this->access->authorizeRestore($request->user(), $locked, lock: true);
+            $this->assertRevisionMatch($request, $locked, (int) $data['revision']);
+
+            // Restore preserves original status, dates, ownership, and cancellation state.
+            $locked->update([
+                'archived_at' => null,
+                'archived_by_user_id' => null,
+                'updated_by_user_id' => $actor['user_id'],
+                'revision' => ((int) $locked->revision) + 1,
+            ]);
+
+            $this->audit->record(
+                $actor['user'],
+                'calendar.manual.restored',
+                $this->auditSummary('Restored', $locked, $actor['office_code']),
+                'allowed',
+                'calendar_event',
+                $locked->id,
+            );
+        });
+
+        return redirect()->route('calendar.index', [
+            'section' => $data['section'] ?? 'archive',
+        ])->with('success', 'Calendar event restored.');
+    }
+
+    private function assertRevisionMatch(Request $request, CalendarEvent $locked, int $expectedRevision): void
+    {
+        $currentRevision = (int) $locked->revision;
+        if ($currentRevision === $expectedRevision) {
+            return;
+        }
+
+        $message = "This calendar event was updated in another session (current revision {$currentRevision}). Reload the calendar to review the latest version before saving.";
+        if ($request->header('X-Inertia')) {
+            throw ValidationException::withMessages(['conflict' => $message]);
+        }
+
+        abort(409, $message);
+    }
+
     /**
      * @return array<string, mixed>
      */
-    private function validated(Request $request, bool $allowConcurrencyToken = false): array
+    private function validated(Request $request, bool $requireRevision): array
     {
         $rules = [
             'scope' => ['required', Rule::in(['personal', 'office', 'municipality'])],
@@ -175,8 +263,8 @@ final class CalendarManualEventController extends Controller
             'view' => ['nullable', Rule::in(['month', 'week', 'day', 'schedule'])],
         ];
 
-        if ($allowConcurrencyToken) {
-            $rules['expected_updated_at'] = ['nullable', 'string', 'max:64'];
+        if ($requireRevision) {
+            $rules['revision'] = ['required', 'integer', 'min:1'];
         }
 
         return $request->validate($rules);

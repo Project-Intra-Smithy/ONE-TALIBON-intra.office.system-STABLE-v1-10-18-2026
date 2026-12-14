@@ -1,7 +1,7 @@
 import { Link, router, useForm, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Activity, Ban, Building2, Copy, KeyRound, LockKeyhole, RotateCcw, Search, ShieldCheck, UserCheck, UserPlus, Users } from 'lucide-react';
+import { Activity, Ban, Building2, CalendarDays, Copy, KeyRound, LockKeyhole, RotateCcw, Search, ShieldCheck, UserCheck, UserPlus, Users } from 'lucide-react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import PageFrame from '../../components/PageFrame';
 import PageHeader from '../../components/PageHeader';
@@ -33,14 +33,19 @@ type DepartmentWorkload = { id: number; code: string; name: string; shortName: s
 type SecurityEvent = { actor: string | null; action: string; outcome: string; summary: string; createdAt: string | null };
 type Security = { privilegedAccounts: number; mfaEnrolled: number; inactiveAccounts: number; recentEvents: SecurityEvent[] };
 type Filters = { search: string; department_id: string; role: string; status: string };
-type Props = { overview: Overview; registry: Registry; registryFilters: { search: string; department_id: number | null; role: string; status: string }; departmentOptions: Department[]; roleOptions: string[]; invitableRoles: string[]; eligibleEmployees: EligibleEmployee[]; pendingInvitations: PendingInvitation[]; officeIdentities: OfficeIdentity[]; operations: { summary: OperationSummary; departmentWorkload: DepartmentWorkload[] }; security: Security };
+type GlobalCalendarPublisher = { id: number; user_id: number; name: string; position_title?: string | null; department?: string | null; authorization_reference?: string | null; granted_by?: string | null; granted_at?: string | null; is_currently_eligible: boolean };
+type GlobalCalendarCandidate = { user_id: number; name: string; position_title?: string | null; department?: string | null };
+type CalendarGlobalAssignment = { enabled: boolean; publishers: GlobalCalendarPublisher[]; candidates: GlobalCalendarCandidate[] };
+type Props = { overview: Overview; registry: Registry; registryFilters: { search: string; department_id: number | null; role: string; status: string }; departmentOptions: Department[]; roleOptions: string[]; invitableRoles: string[]; eligibleEmployees: EligibleEmployee[]; pendingInvitations: PendingInvitation[]; officeIdentities: OfficeIdentity[]; operations: { summary: OperationSummary; departmentWorkload: DepartmentWorkload[] }; security: Security; calendarGlobalAssignment?: CalendarGlobalAssignment };
 
 const label = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 const fieldClass = 'tcds-input';
 const insetSurface = 'border-[var(--border-default)] bg-[var(--surface-card)]';
 
-export default function AdminIndex({ overview, registry, registryFilters, departmentOptions, roleOptions, invitableRoles, eligibleEmployees, pendingInvitations, officeIdentities, operations, security }: Props) {
-    const flash = usePage().flash as ActivationFlash | undefined;
+export default function AdminIndex({ overview, registry, registryFilters, departmentOptions, roleOptions, invitableRoles, eligibleEmployees, pendingInvitations, officeIdentities, operations, security, calendarGlobalAssignment }: Props) {
+    const page = usePage<{ flash?: { success?: string | null; error?: string | null } }>();
+    const flash = page.flash as ActivationFlash | undefined;
+    const flashSuccess = page.props.flash?.success ?? null;
     const credential = flash?.activationCredential;
     const [dismissedId, setDismissedId] = useState<number | null>(null);
     const activationCredential = credential && credential.invitationId !== dismissedId ? credential : null;
@@ -68,11 +73,31 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
     const registerEmployee = (event: FormEvent) => { event.preventDefault(); registration.post('/admin/employees', { preserveScroll: true, onSuccess: () => registration.reset() }); };
     const create = useForm({ employee_id: '', username: '', contact_email: '', role: 'employee' });
     const submitAccount = (event: FormEvent) => { event.preventDefault(); create.post('/admin/accounts', { preserveScroll: true, onSuccess: () => create.reset() }); };
+    const globalCalendar = useForm({ authority_type: 'municipality_publisher', user_id: '', authorization_reference: '', return_to: 'admin' });
+    const assignGlobalCalendar = (event: FormEvent) => {
+        event.preventDefault();
+        globalCalendar.post('/calendar/authorities', {
+            preserveScroll: true,
+            onSuccess: () => globalCalendar.reset('user_id', 'authorization_reference'),
+        });
+    };
+    const revokeGlobalCalendar = (authorityId: number) => {
+        router.delete(`/calendar/authorities/${authorityId}`, {
+            data: { return_to: 'admin' },
+            preserveScroll: true,
+        });
+    };
 
     return (
         <AppLayout title="Accounts & Access">
             <PageFrame>
                 <PageHeader eyebrow="System administration" title="Accounts & Access" description="Review portal identities, role assignment, account state, MFA enrollment, office digital identity, and authorized security metadata. Administrative access does not expand access to confidential municipal content." icon={ShieldCheck} />
+
+                {flashSuccess && (
+                    <div role="status" className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+                        {flashSuccess}
+                    </div>
+                )}
 
                 {activationCredential && (
                     <section role="status" className="mb-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100">
@@ -159,6 +184,93 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                         <div className="mt-3 divide-y divide-[var(--border-default)] rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]">{security.recentEvents.length === 0 ? <div className="px-4 py-7 text-center text-xs text-[var(--ink-secondary)]">No recent authentication or security activity.</div> : security.recentEvents.map((event, index) => <div key={`${event.action}-${event.createdAt}-${index}`} className="px-4 py-3"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="break-words text-xs font-semibold text-[var(--ink-primary)]">{event.actor || 'System'} · {label(event.action)}</div><div className="mt-1 break-words text-xs leading-5 text-[var(--ink-secondary)]">{event.summary}</div></div><Status ok={event.outcome === 'allowed' || event.outcome === 'success'} yes={event.outcome === 'success' ? 'Recorded' : 'Allowed'} no={label(event.outcome)} neutral /></div>{event.createdAt && <time className="mt-1 block text-xs text-[var(--ink-secondary)]" dateTime={event.createdAt}>{formatDateTimePH(event.createdAt)}</time>}</div>)}</div>
                     </Section>
                 </div>
+
+                <Section title="Calendar Management — Global Publishers" icon={<CalendarDays size={17} />} description="Assign or revoke Global (Municipal) Calendar publishers strictly under documented LGU authorization. System Administrators act as technical custodians only and do not automatically publish to the global calendar.">
+                    {!calendarGlobalAssignment?.enabled ? (
+                        <p className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3 text-sm text-[var(--ink-secondary)]">
+                            Manual Calendar management is currently disabled. Existing records remain preserved read-only.
+                        </p>
+                    ) : (
+                        <div id="calendar-management" className="space-y-4">
+                            <div>
+                                <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Assigned global calendar managers ({calendarGlobalAssignment.publishers.length})</h3>
+                                {calendarGlobalAssignment.publishers.length === 0 ? (
+                                    <p className="mt-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3 text-xs text-[var(--ink-secondary)]">
+                                        No global calendar managers are currently assigned. Global calendar publishing remains closed until an authorized assignment is recorded.
+                                    </p>
+                                ) : (
+                                    <div className="mt-2 divide-y divide-[var(--border-default)] rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]">
+                                        {calendarGlobalAssignment.publishers.map((pub) => (
+                                            <div key={pub.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                                                <div className="min-w-0">
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <span className="text-sm font-bold text-[var(--ink-primary)]">{pub.name}</span>
+                                                        <Status ok={pub.is_currently_eligible} yes="Active" no="Ineligible" />
+                                                    </div>
+                                                    <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                                                        {[pub.department, pub.position_title].filter(Boolean).join(' · ') || 'Active municipal personnel'}
+                                                    </div>
+                                                    <div className="mt-1 text-xs font-medium text-[var(--ink-primary)]">
+                                                        LGU authorization ref: <span className="font-mono">{pub.authorization_reference || '—'}</span>
+                                                    </div>
+                                                    {pub.granted_at && (
+                                                        <div className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                                                            Recorded {formatDateTimePH(pub.granted_at)}{pub.granted_by ? ` by ${pub.granted_by}` : ''}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => revokeGlobalCalendar(pub.id)}
+                                                    className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 text-xs font-semibold text-[var(--status-danger-fg)]"
+                                                >
+                                                    Revoke
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <form onSubmit={assignGlobalCalendar} aria-label="Assign global calendar manager" className="grid gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3.5 sm:grid-cols-2">
+                                <Filter label="Eligible municipal personnel" value={globalCalendar.data.user_id} onChange={(value) => globalCalendar.setData('user_id', value)}>
+                                    <option value="">Select eligible employee…</option>
+                                    {calendarGlobalAssignment.candidates.map((candidate) => (
+                                        <option key={candidate.user_id} value={candidate.user_id}>
+                                            {candidate.name}{candidate.department ? ` (${candidate.department})` : ''}
+                                        </option>
+                                    ))}
+                                </Filter>
+                                <label className="text-xs font-semibold text-[var(--ink-secondary)]">
+                                    Documented LGU authorization reference
+                                    <input
+                                        type="text"
+                                        required
+                                        minLength={3}
+                                        maxLength={255}
+                                        placeholder="e.g., EO-2026-14 / Office Order No. 2026-08"
+                                        value={globalCalendar.data.authorization_reference}
+                                        onChange={(e) => globalCalendar.setData('authorization_reference', e.target.value)}
+                                        className={`mt-1.5 ${fieldClass}`}
+                                    />
+                                </label>
+                                <div className="sm:col-span-2">
+                                    {Object.entries(globalCalendar.errors).map(([field, error]) => (
+                                        <p key={field} role="alert" className="mb-1 text-xs font-semibold text-[var(--status-danger-fg)]">{error}</p>
+                                    ))}
+                                    <button
+                                        type="submit"
+                                        disabled={globalCalendar.processing || !globalCalendar.data.user_id || globalCalendar.data.authorization_reference.trim().length < 3}
+                                        className="municipal-primary-button disabled:opacity-60"
+                                    >
+                                        <UserCheck size={16} />
+                                        {globalCalendar.processing ? 'Assigning…' : 'Assign Global Calendar Manager'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    )}
+                </Section>
 
                 <Section title="Municipal operations context" icon={<Activity size={17} />} description="Bounded transaction aggregates for platform context. This does not grant access to restricted correspondence or private records.">
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{operationCards.map(([name, value]) => <Metric key={name} label={name} value={value} />)}</div>

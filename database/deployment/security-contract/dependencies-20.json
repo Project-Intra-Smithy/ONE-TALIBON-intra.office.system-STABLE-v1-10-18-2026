@@ -1,5 +1,255 @@
 [
   {
+    "object": "index public.platform_notifications_user_id_event_key_unique",
+    "reference": "constraint platform_notifications_user_id_event_key_unique on table public.platform_notifications",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.portal_presence_sessions_pkey",
+    "reference": "constraint portal_presence_sessions_pkey on table public.portal_presence_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.portal_presence_sessions_user_id_last_seen_at_index",
+    "reference": "column last_seen_at of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.portal_presence_sessions_user_id_last_seen_at_index",
+    "reference": "column user_id of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.portal_presence_sessions_user_id_session_hash_unique",
+    "reference": "constraint portal_presence_sessions_user_id_session_hash_unique on table public.portal_presence_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ppa_records_pkey",
+    "reference": "constraint ppa_records_pkey on table public.ppa_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ppa_records_ppa_code_unique",
+    "reference": "constraint ppa_records_ppa_code_unique on table public.ppa_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.prototype_messages_channel_id_index",
+    "reference": "column channel of table public.prototype_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.prototype_messages_channel_id_index",
+    "reference": "column id of table public.prototype_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.prototype_messages_pkey",
+    "reference": "constraint prototype_messages_pkey on table public.prototype_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.prototype_messages_public_id_unique",
+    "reference": "constraint prototype_messages_public_id_unique on table public.prototype_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.staff_activation_invitations_code_digest_unique",
+    "reference": "constraint staff_activation_invitations_code_digest_unique on table public.staff_activation_invitations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.staff_activation_invitations_employee_id_created_at_index",
+    "reference": "column created_at of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_invitations_employee_id_created_at_index",
+    "reference": "column employee_id of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_invitations_pkey",
+    "reference": "constraint staff_activation_invitations_pkey on table public.staff_activation_invitations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.staff_activation_invitations_user_id_consumed_at_revoked_at_ind",
+    "reference": "column consumed_at of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_invitations_user_id_consumed_at_revoked_at_ind",
+    "reference": "column revoked_at of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_invitations_user_id_consumed_at_revoked_at_ind",
+    "reference": "column user_id of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_one_outstanding_per_user",
+    "reference": "column consumed_at of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_one_outstanding_per_user",
+    "reference": "column revoked_at of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.staff_activation_one_outstanding_per_user",
+    "reference": "column user_id of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.task_events_pkey",
+    "reference": "constraint task_events_pkey on table public.task_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.task_events_task_id_id_index",
+    "reference": "column id of table public.task_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.task_events_task_id_id_index",
+    "reference": "column task_id of table public.task_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_assigned_to_user_id_state_index",
+    "reference": "column assigned_to_user_id of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_assigned_to_user_id_state_index",
+    "reference": "column state of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_completed_at_index",
+    "reference": "column completed_at of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_due_at_index",
+    "reference": "column due_at of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_kind_creator_state_index",
+    "reference": "column created_by_user_id of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_kind_creator_state_index",
+    "reference": "column state of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_kind_creator_state_index",
+    "reference": "column task_kind of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_pkey",
+    "reference": "constraint tasks_pkey on table public.tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.tasks_source_domain_source_id_index",
+    "reference": "column source_domain of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_source_domain_source_id_index",
+    "reference": "column source_id of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_state_index",
+    "reference": "column state of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.tasks_task_kind_index",
+    "reference": "column task_kind of table public.tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_action_index",
+    "reference": "column action of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_created_at_index",
+    "reference": "column created_at of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_new_status_index",
+    "reference": "column new_status of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_pkey",
+    "reference": "constraint transaction_events_pkey on table public.transaction_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.transactions_action_required_index",
+    "reference": "column action_required of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_assignee_status_due_idx",
+    "reference": "column assigned_employee_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_assignee_status_due_idx",
+    "reference": "column due_at of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_assignee_status_due_idx",
+    "reference": "column status of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_completed_at_index",
+    "reference": "column completed_at of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_current_department_id_status_index",
+    "reference": "column current_department_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_current_department_id_status_index",
+    "reference": "column status of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_due_at_index",
+    "reference": "column due_at of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_office_status_due_idx",
+    "reference": "column current_department_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_office_status_due_idx",
+    "reference": "column due_at of table public.transactions",
+    "deptype": "a"
+  },
+  {
     "object": "index public.transactions_office_status_due_idx",
     "reference": "column status of table public.transactions",
     "deptype": "a"
@@ -246,256 +496,6 @@
   },
   {
     "object": "sequence public.asset_reconciliations_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.assets_id_seq",
-    "reference": "column id of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.assets_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.attendance_logs_id_seq",
-    "reference": "column id of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.attendance_logs_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.audit_logs_id_seq",
-    "reference": "column id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.audit_logs_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.calendar_events_id_seq",
-    "reference": "column id of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.calendar_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.correspondence_events_id_seq",
-    "reference": "column id of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.correspondence_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.correspondence_records_id_seq",
-    "reference": "column id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.correspondence_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.departments_id_seq",
-    "reference": "column id of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.departments_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.designated_planning_staff_id_seq",
-    "reference": "column id of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.designated_planning_staff_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.development_plans_id_seq",
-    "reference": "column id of table public.development_plans",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.development_plans_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.document_links_id_seq",
-    "reference": "column id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.document_links_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.documents_id_seq",
-    "reference": "column id of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.documents_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.dtr_daily_summaries_id_seq",
-    "reference": "column id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.dtr_daily_summaries_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.dtr_periods_id_seq",
-    "reference": "column id of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.dtr_periods_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_development_records_id_seq",
-    "reference": "column id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employee_development_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_health_access_grants_id_seq",
-    "reference": "column id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employee_health_access_grants_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_health_records_id_seq",
-    "reference": "column id of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employee_health_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_movement_tasks_id_seq",
-    "reference": "column id of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employee_movement_tasks_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_movements_id_seq",
-    "reference": "column id of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employee_movements_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employees_id_seq",
-    "reference": "column id of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.employees_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_client_credentials_id_seq",
-    "reference": "column id of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.integration_client_credentials_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_clients_id_seq",
-    "reference": "column id of table public.integration_clients",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.integration_clients_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_idempotency_records_id_seq",
-    "reference": "column id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.integration_idempotency_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_proof_writes_id_seq",
-    "reference": "column id of table public.integration_proof_writes",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.integration_proof_writes_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.leave_credit_accounts_id_seq",
-    "reference": "column id of table public.leave_credit_accounts",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.leave_credit_accounts_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.leave_credit_transactions_id_seq",
-    "reference": "column id of table public.leave_credit_transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.leave_credit_transactions_id_seq",
     "reference": "schema public",
     "deptype": "n"
   }

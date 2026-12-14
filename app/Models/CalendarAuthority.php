@@ -20,8 +20,10 @@ class CalendarAuthority extends Model
         'department_id',
         'granted_by_user_id',
         'granted_at',
+        'authorization_reference',
         'revoked_by_user_id',
         'revoked_at',
+        'revocation_reason',
         'notes',
     ];
 

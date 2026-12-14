@@ -112,11 +112,13 @@ export default function CalendarManualEventDialog({
     const [draft, setDraft] = useState<Draft>(() => buildDraft(event, permissions, anchorDate));
     const [busy, setBusy] = useState(false);
     const [errors, setErrors] = useState<string[]>([]);
+    const [conflictMessage, setConflictMessage] = useState<string | null>(null);
 
     useEffect(() => {
         if (open) {
             setDraft(buildDraft(event, permissions, anchorDate));
             setErrors([]);
+            setConflictMessage(null);
             setBusy(false);
         }
     }, [open, event, anchorDate, permissions.personal, permissions.office, permissions.municipality]);
@@ -125,9 +127,17 @@ export default function CalendarManualEventDialog({
         (scope) => permissions[scope],
     );
 
+    const handleReloadLatest = () => {
+        setConflictMessage(null);
+        router.reload({
+            onFinish: () => onClose(),
+        });
+    };
+
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
         setErrors([]);
+        setConflictMessage(null);
 
         const startsAt = draft.all_day
             ? (draft.startDate ? `${draft.startDate}T00:00:00+08:00` : '')
@@ -149,7 +159,7 @@ export default function CalendarManualEventDialog({
             return;
         }
 
-        const payload: Record<string, string | boolean | null> = {
+        const payload: Record<string, string | number | boolean | null> = {
             scope: draft.scope,
             title: draft.title.trim(),
             description: draft.description.trim() || null,
@@ -161,8 +171,8 @@ export default function CalendarManualEventDialog({
             view: activeView,
         };
 
-        if (event?.updated_at) {
-            payload.expected_updated_at = event.updated_at;
+        if (event) {
+            payload.revision = event.revision ?? 1;
         }
 
         setBusy(true);
@@ -174,6 +184,10 @@ export default function CalendarManualEventDialog({
             },
             onError: (serverErrors: Record<string, string>) => {
                 setBusy(false);
+                if (serverErrors.conflict) {
+                    setConflictMessage(serverErrors.conflict);
+                    return;
+                }
                 const list = Object.values(serverErrors).filter(Boolean);
                 setErrors(list.length ? list : ['Unable to save calendar event. Please check your inputs.']);
             },
@@ -198,13 +212,30 @@ export default function CalendarManualEventDialog({
                     <Button variant="secondary" type="button" onClick={onClose} disabled={busy}>
                         Close
                     </Button>
-                    <Button variant="primary" type="submit" form="calendar-manual-event-form" disabled={busy}>
-                        {busy ? 'Saving…' : event ? 'Save Changes' : 'Create Event'}
-                    </Button>
+                    {conflictMessage ? (
+                        <Button variant="primary" type="button" onClick={handleReloadLatest}>
+                            Reload Latest Event
+                        </Button>
+                    ) : (
+                        <Button variant="primary" type="submit" form="calendar-manual-event-form" disabled={busy}>
+                            {busy ? 'Saving…' : event ? 'Save Changes' : 'Create Event'}
+                        </Button>
+                    )}
                 </div>
             }
         >
             <form id="calendar-manual-event-form" onSubmit={handleSubmit} className="space-y-4 text-sm">
+                {conflictMessage && (
+                    <div
+                        role="alert"
+                        data-conflict-banner="true"
+                        className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
+                    >
+                        <p className="font-bold">Edit conflict detected</p>
+                        <p className="mt-1">{conflictMessage}</p>
+                    </div>
+                )}
+
                 {errors.length > 0 && (
                     <div
                         role="alert"

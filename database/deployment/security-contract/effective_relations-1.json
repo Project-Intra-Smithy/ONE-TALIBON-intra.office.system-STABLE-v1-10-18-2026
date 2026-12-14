@@ -1,6 +1,16 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_cases_id_seq",
+    "rights": "{t,t,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks",
+    "rights": "{t,t,t,t,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.offboarding_tasks_id_seq",
     "rights": "{t,t,f,f,f,f}"
   },
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.asset_reconciliations_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.assets",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.assets_id_seq",
     "rights": "{f,f,f,f,f,f}"
   }
 ]

@@ -16,6 +16,10 @@ END $owners$;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 REVOKE ALL ON public.migrations FROM PUBLIC,kirion_g1b_app,kirion_g1b_custody,n03_stage,n03_command,n03_reconcile,n03_reader;
 REVOKE UPDATE,DELETE,TRUNCATE ON public.audit_logs FROM PUBLIC,kirion_g1b_app;
+REVOKE ALL ON TABLE public.calendar_authorities FROM PUBLIC,kirion_g1b_app,kirion_g1b_custody,n03_stage,n03_command,n03_reconcile,n03_reader;
+GRANT SELECT,INSERT ON TABLE public.calendar_authorities TO kirion_g1b_app;
+GRANT UPDATE (revoked_by_user_id,revoked_at,revocation_reason,updated_at) ON TABLE public.calendar_authorities TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.calendar_authorities_id_seq TO kirion_g1b_app;
 DO $functions$
 DECLARE obj record;
 BEGIN
@@ -40,6 +44,10 @@ BEGIN
  OR EXISTS(SELECT 1 FROM pg_auth_members m JOIN pg_roles r ON r.oid=m.member
  WHERE r.rolname IN ('kirion_g1b_app','kirion_g1b_custody','n03_stage','n03_command','n03_reconcile','n03_reader'))
  OR has_table_privilege('kirion_g1b_app','public.audit_logs','UPDATE')
+ OR has_table_privilege('kirion_g1b_app','public.calendar_authorities','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.calendar_authorities','TRUNCATE')
+ OR has_column_privilege('kirion_g1b_app','public.calendar_authorities','user_id','UPDATE')
+ OR has_column_privilege('kirion_g1b_app','public.calendar_authorities','authorization_reference','UPDATE')
  OR has_table_privilege('kirion_g1b_app','legacy_custody.operations','INSERT')
  OR has_table_privilege('n03_reader','public.users','UPDATE')
  OR has_table_privilege('n03_stage','public.audit_logs','UPDATE')

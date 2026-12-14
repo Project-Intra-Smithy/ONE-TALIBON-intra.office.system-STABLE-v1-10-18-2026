@@ -1,6 +1,66 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public.correspondence_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.correspondence_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.correspondence_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.departments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.designated_planning_staff",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.development_plans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.document_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.dtr_daily_summaries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.dtr_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public.employee_development_records",
     "usage": true,
     "grantable": false
@@ -536,66 +596,6 @@
   {
     "rolname": "n03_command",
     "name": "legacy_custody.watermark_checkpoints",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_assignments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_disposals",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_inventory_scans",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_inventory_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_maintenance_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._asset_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._assets",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._attendance_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._audit_logs",
     "usage": true,
     "grantable": false
   }

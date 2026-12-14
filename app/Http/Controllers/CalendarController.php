@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Services\CalendarManualEventAccess;
@@ -17,6 +19,21 @@ class CalendarController extends Controller
     ): Response {
         $requestedView = $request->query('view');
         $requestedDate = $request->query('date');
+        $requestedSection = $request->query('section');
+        $section = is_string($requestedSection) && in_array($requestedSection, ['calendar', 'history', 'archive'], true)
+            ? $requestedSection
+            : 'calendar';
+
+        $search = is_string($request->query('search')) ? trim((string) $request->query('search')) : '';
+        $from = is_string($request->query('from')) ? trim((string) $request->query('from')) : '';
+        $to = is_string($request->query('to')) ? trim((string) $request->query('to')) : '';
+        $rawScopes = $request->query('scopes');
+        $scopes = is_string($rawScopes) && $rawScopes !== ''
+            ? array_values(array_intersect(explode(',', $rawScopes), ['municipality', 'office', 'personal']))
+            : ['municipality', 'office', 'personal'];
+        $historyPage = max(1, (int) $request->query('history_page', 1));
+        $archivePage = max(1, (int) $request->query('archive_page', 1));
+
         $user = $request->user();
         $workspace = $calendar->workspace(
             $user,
@@ -24,10 +41,21 @@ class CalendarController extends Controller
             is_string($requestedDate) ? $requestedDate : null,
         );
 
+        $recordFilters = [
+            'search' => $search,
+            'from' => $from,
+            'to' => $to,
+            'scopes' => $scopes,
+        ];
+
         return Inertia::render('Calendar/Index', [
             ...$workspace,
+            'section' => $section,
+            'recordFilters' => $recordFilters,
+            'historyRecords' => $calendar->records($user, 'history', [...$recordFilters, 'page' => $historyPage], includeItems: $section === 'history'),
+            'archiveRecords' => $calendar->records($user, 'archive', [...$recordFilters, 'page' => $archivePage], includeItems: $section === 'archive'),
             'calendarPermissions' => $manualAccess->abilities($user),
-            'calendarDelegations' => $manualAccess->delegationWorkspace($user),
+            'calendarDelegations' => $manualAccess->departmentDelegationWorkspace($user),
         ]);
     }
 }

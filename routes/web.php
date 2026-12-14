@@ -108,6 +108,8 @@ Route::middleware(['auth', 'active', 'mfa.assured'])->group(function (): void {
         Route::post('/events', [CalendarManualEventController::class, 'store'])->name('events.store');
         Route::put('/events/{event}', [CalendarManualEventController::class, 'update'])->whereNumber('event')->name('events.update');
         Route::delete('/events/{event}', [CalendarManualEventController::class, 'destroy'])->whereNumber('event')->name('events.destroy');
+        Route::post('/events/{event}/archive', [CalendarManualEventController::class, 'archive'])->whereNumber('event')->name('events.archive');
+        Route::post('/events/{event}/restore', [CalendarManualEventController::class, 'restore'])->whereNumber('event')->name('events.restore');
         Route::post('/authorities', [CalendarAuthorityController::class, 'store'])->name('authorities.store');
         Route::delete('/authorities/{authority}', [CalendarAuthorityController::class, 'destroy'])->whereNumber('authority')->name('authorities.destroy');
     });
