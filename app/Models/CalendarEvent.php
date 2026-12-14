@@ -29,6 +29,9 @@ class CalendarEvent extends Model
         'action_url',
         'status',
         'created_by_user_id',
+        'updated_by_user_id',
+        'cancelled_by_user_id',
+        'cancelled_at',
     ];
 
     protected function casts(): array
@@ -37,6 +40,7 @@ class CalendarEvent extends Model
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
             'all_day' => 'boolean',
+            'cancelled_at' => 'datetime',
         ];
     }
 

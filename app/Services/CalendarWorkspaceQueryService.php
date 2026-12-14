@@ -16,6 +16,7 @@ final class CalendarWorkspaceQueryService
     public function __construct(
         private readonly TransactionVisibilityQuery $workRequests,
         private readonly TransactionActorEligibility $eligibility,
+        private readonly CalendarManualEventAccess $manualAccess,
     ) {}
 
     private const VIEWS = ['month', 'week', 'day', 'schedule'];
@@ -44,14 +45,27 @@ final class CalendarWorkspaceQueryService
             ];
         }
 
+        $userId = (int) $current['user_id'];
+        $authorityFlags = $this->manualAccess->activeAuthorityFlags($userId, (int) $departmentId);
+
         $events = CalendarEvent::query()
             ->with('department:id,code,name,short_name')
-            ->where(function (Builder $query) use ($user, $departmentId): void {
+            ->where(function (Builder $query) use ($userId, $departmentId): void {
                 $query->where('scope', 'municipality')
-                    ->orWhere('user_id', $user->id);
+                    ->orWhere(function (Builder $personal) use ($userId): void {
+                        $personal->where('scope', 'personal')
+                            ->where('user_id', $userId);
+                    })
+                    ->orWhere(function (Builder $sourcePersonal) use ($userId): void {
+                        $sourcePersonal->where('source_domain', '<>', 'calendar_manual')
+                            ->where('user_id', $userId);
+                    });
 
                 if ($departmentId) {
-                    $query->orWhere('department_id', $departmentId);
+                    $query->orWhere(function (Builder $department) use ($departmentId): void {
+                        $department->where('scope', 'department')
+                            ->where('department_id', $departmentId);
+                    });
                 }
             })
             // Source-specific authorization still applies when a calendar
@@ -87,7 +101,7 @@ final class CalendarWorkspaceQueryService
             ->orderBy('starts_at')
             ->orderBy('id')
             ->get()
-            ->map(fn (CalendarEvent $event): array => $this->project($event, $user->id, $departmentId, $timezone))
+            ->map(fn (CalendarEvent $event): array => $this->project($event, $current, $authorityFlags, $timezone))
             ->values();
 
         return [
@@ -136,13 +150,19 @@ final class CalendarWorkspaceQueryService
         return [$start, $start->addDays(41)->endOfDay()];
     }
 
-    private function project(CalendarEvent $event, int $userId, ?int $departmentId, string $timezone): array
+    /**
+     * @param  array{user_id:int,employee_id:int,office_id:int,office_code:?string,role:?string}  $current
+     * @param  array{department_manager:bool,municipality_publisher:bool}  $authorityFlags
+     */
+    private function project(CalendarEvent $event, array $current, array $authorityFlags, string $timezone): array
     {
+        $userId = $current['user_id'];
+        $departmentId = $current['office_id'];
         $start = CarbonImmutable::instance($event->starts_at)->setTimezone($timezone);
         $end = $event->ends_at ? CarbonImmutable::instance($event->ends_at)->setTimezone($timezone) : null;
-        $bucket = $event->user_id === $userId
+        $bucket = $event->scope === 'personal' || ($event->source_domain !== 'calendar_manual' && (int) $event->user_id === $userId)
             ? 'personal'
-            : ($departmentId && $event->department_id === $departmentId ? 'office' : 'municipality');
+            : ($event->scope === 'department' && $departmentId && (int) $event->department_id === $departmentId ? 'office' : 'municipality');
 
         return [
             'id' => $event->id,
@@ -170,6 +190,9 @@ final class CalendarWorkspaceQueryService
                 'short_name' => $event->department->short_name,
             ] : null,
             'calendar_bucket' => $bucket,
+            'is_manual' => $this->manualAccess->isManualEvent($event),
+            'can_manage' => $this->manualAccess->canManageEvent($current, $event, $authorityFlags),
+            'updated_at' => $event->updated_at?->toIso8601String(),
         ];
     }
 }

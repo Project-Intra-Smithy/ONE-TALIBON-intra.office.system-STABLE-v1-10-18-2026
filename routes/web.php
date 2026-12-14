@@ -9,7 +9,9 @@ use App\Http\Controllers\Auth\MfaChallengeController;
 use App\Http\Controllers\Auth\MfaEnrollmentController;
 use App\Http\Controllers\Auth\MfaSecurityController;
 use App\Http\Controllers\Auth\PasswordChangeController;
+use App\Http\Controllers\CalendarAuthorityController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\CalendarManualEventController;
 use App\Http\Controllers\CorrespondenceLifecycleController;
 use App\Http\Controllers\CorrespondenceWorkspaceActionController;
 use App\Http\Controllers\CorrespondenceWorkspaceController;
@@ -102,6 +104,13 @@ Route::middleware(['auth', 'active', 'mfa.assured'])->group(function (): void {
     Route::get('/employees', EmployeeDirectoryController::class)->name('employees.index');
     Route::get('/employees/{employee}', EmployeeDirectoryProfileController::class)->name('employees.show');
     Route::get('/calendar', CalendarController::class)->name('calendar.index');
+    Route::prefix('calendar')->name('calendar.')->middleware('throttle:60,1')->group(function (): void {
+        Route::post('/events', [CalendarManualEventController::class, 'store'])->name('events.store');
+        Route::put('/events/{event}', [CalendarManualEventController::class, 'update'])->whereNumber('event')->name('events.update');
+        Route::delete('/events/{event}', [CalendarManualEventController::class, 'destroy'])->whereNumber('event')->name('events.destroy');
+        Route::post('/authorities', [CalendarAuthorityController::class, 'store'])->name('authorities.store');
+        Route::delete('/authorities/{authority}', [CalendarAuthorityController::class, 'destroy'])->whereNumber('authority')->name('authorities.destroy');
+    });
 
     // W03: same-origin session-authenticated *individual* Task JSON surface.
     // This group already enforces auth, active account and MFA assurance.

@@ -1,24 +1,23 @@
 import CalendarMonthView from '../../components/calendar/CalendarMonthView';
 import CalendarToolbar from '../../components/calendar/CalendarDateToolbar';
 import CalendarEventDetails from '../../components/calendar/CalendarEventDetails';
-import { Link, router } from '@inertiajs/react';
+import CalendarManualEventDialog from '../../components/calendar/CalendarManualEventDialog';
+import CalendarAuthorityDialog from '../../components/calendar/CalendarAuthorityDialog';
+import { Link, router, usePage } from '@inertiajs/react';
 import {
     CalendarDays,
-    ChevronLeft,
-    ChevronRight,
-    Clock,
     ExternalLink,
-    MapPin,
-    Tag,
-    X,
+    Plus,
+    ShieldCheck,
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import PageFrame from '../../components/PageFrame';
 import PageHeader from '../../components/PageHeader';
 import { calendarAnchor } from '../../compat/uiContracts';
 import { dateKey, monthDays } from '../../components/dashboard/schedulePresentation';
 import AppLayout from '../../layouts/AppLayout';
 import WorkspaceUnavailable from '../../components/WorkspaceUnavailable';
+import type { CalendarBucket, CalendarFilters } from '../../components/calendar/calendarTypes';
 
 export type CalendarEvent = {
     id: number;
@@ -34,7 +33,66 @@ export type CalendarEvent = {
     action_url?: string | null;
     status: string;
     department?: { code: string; name: string; short_name?: string | null } | null;
+    calendar_bucket?: CalendarBucket;
+    is_manual?: boolean;
+    can_manage?: boolean;
+    updated_at?: string | null;
 };
+
+export type CalendarPermissions = {
+    enabled: boolean;
+    personal: boolean;
+    office: boolean;
+    municipality: boolean;
+    can_delegate_office: boolean;
+    can_delegate_municipality: boolean;
+};
+
+export type CalendarDelegationEntry = {
+    id: number;
+    user_id: number;
+    name: string;
+    position_title?: string | null;
+    department?: string | null;
+    granted_at?: string | null;
+    is_currently_eligible: boolean;
+};
+
+export type CalendarDelegationCandidate = {
+    user_id: number;
+    name: string;
+    position_title?: string | null;
+    department?: string | null;
+};
+
+export type CalendarDelegations = {
+    office_managers: CalendarDelegationEntry[];
+    office_candidates: CalendarDelegationCandidate[];
+    municipal_publishers: CalendarDelegationEntry[];
+    municipal_candidates: CalendarDelegationCandidate[];
+};
+
+const defaultPermissions: CalendarPermissions = {
+    enabled: false,
+    personal: false,
+    office: false,
+    municipality: false,
+    can_delegate_office: false,
+    can_delegate_municipality: false,
+};
+
+const defaultDelegations: CalendarDelegations = {
+    office_managers: [],
+    office_candidates: [],
+    municipal_publishers: [],
+    municipal_candidates: [],
+};
+
+const calendarFilterMeta: { key: CalendarBucket; label: string; accent: string }[] = [
+    { key: 'municipality', label: 'Municipality', accent: 'accent-[#145a43]' },
+    { key: 'office', label: 'My Office', accent: 'accent-sky-700' },
+    { key: 'personal', label: 'My Events', accent: 'accent-amber-700' },
+];
 
 export type Calendar = {
     view: 'month' | 'week' | 'day' | 'schedule';
@@ -131,16 +189,39 @@ function EventButton({
 export default function CalendarIndex({
     events,
     calendar,
+    calendarPermissions,
+    calendarDelegations,
 }: {
     events: CalendarEvent[];
     calendar: Calendar;
+    calendarPermissions?: CalendarPermissions;
+    calendarDelegations?: CalendarDelegations;
 }) {
     if (!Array.isArray(events) || !calendar) return <WorkspaceUnavailable title="Calendar" />;
 
-    return <CalendarWorkspace events={events} calendar={calendar} />;
+    return (
+        <CalendarWorkspace
+            events={events}
+            calendar={calendar}
+            permissions={calendarPermissions ?? defaultPermissions}
+            delegations={calendarDelegations ?? defaultDelegations}
+        />
+    );
 }
 
-function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; calendar: Calendar }) {
+function CalendarWorkspace({
+    events,
+    calendar,
+    permissions,
+    delegations,
+}: {
+    events: CalendarEvent[];
+    calendar: Calendar;
+    permissions: CalendarPermissions;
+    delegations: CalendarDelegations;
+}) {
+    const page = usePage<{ flash?: { success?: string | null; error?: string | null } }>();
+    const flashStatus = page.props.flash?.success ?? null;
     const view = ['month', 'week', 'day', 'schedule'].includes(calendar?.view)
         ? calendar.view
         : 'month';
@@ -151,6 +232,60 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
 
     const [selectedDate, setSelectedDate] = useState<string>(anchor);
     const [activeEvent, setActiveEvent] = useState<CalendarEvent | null>(null);
+    const [filters, setFilters] = useState<CalendarFilters>({
+        municipality: true,
+        office: true,
+        personal: true,
+    });
+    const [editorOpen, setEditorOpen] = useState(false);
+    const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+    const [authorityOpen, setAuthorityOpen] = useState(false);
+    const [cancelling, setCancelling] = useState(false);
+
+    const canCreateAny = permissions.enabled && (permissions.personal || permissions.office || permissions.municipality);
+    const canDelegateAny = permissions.enabled && (permissions.can_delegate_office || permissions.can_delegate_municipality);
+
+    const bucketCounts = useMemo(() => {
+        const counts: Record<CalendarBucket, number> = { municipality: 0, office: 0, personal: 0 };
+        for (const event of safeEvents) {
+            const bucket: CalendarBucket = event.calendar_bucket ?? 'municipality';
+            counts[bucket] = (counts[bucket] ?? 0) + 1;
+        }
+        return counts;
+    }, [safeEvents]);
+
+    const filteredEvents = useMemo(
+        () => safeEvents.filter((event) => filters[event.calendar_bucket ?? 'municipality'] !== false),
+        [safeEvents, filters],
+    );
+
+    const toggleFilter = (bucket: CalendarBucket) => {
+        setFilters((prev) => ({ ...prev, [bucket]: !prev[bucket] }));
+    };
+
+    const openCreateDialog = () => {
+        setEditingEvent(null);
+        setEditorOpen(true);
+    };
+
+    const openEditDialog = (event: CalendarEvent) => {
+        setActiveEvent(null);
+        setEditingEvent(event);
+        setEditorOpen(true);
+    };
+
+    const handleCancelEvent = (event: CalendarEvent) => {
+        setCancelling(true);
+        router.delete(`/calendar/events/${event.id}`, {
+            data: { view },
+            preserveScroll: true,
+            onSuccess: () => {
+                setCancelling(false);
+                setActiveEvent(null);
+            },
+            onFinish: () => setCancelling(false),
+        });
+    };
 
 
     useEffect(() => {
@@ -208,9 +343,9 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
           : `${dateHeading(rangeStart, { month: 'short', day: 'numeric', year: 'numeric' })} – ${dateHeading(rangeEnd, { month: 'short', day: 'numeric', year: 'numeric' })}`;
     const periodName = view === 'month' ? 'calendar month' : view === 'schedule' ? 'schedule window' : view;
 
-    // Group events by YYYY-MM-DD
+    // Group visible filtered events by YYYY-MM-DD
     const eventsByDate = new Map<string, CalendarEvent[]>();
-    for (const event of safeEvents) {
+    for (const event of filteredEvents) {
         const startKey = dateKey(event.starts_at, timezone);
         if (startKey) {
             const list = eventsByDate.get(startKey) ?? [];
@@ -249,22 +384,87 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                 <PageHeader
                     eyebrow="Shared municipal calendar"
                     title="Events, deadlines & schedules"
-                    description="A single operational view of visible office events, routed-work deadlines, and schedules available within your current access."
+                    description="A single operational view of visible municipal, office, and private personal schedules available within your current access."
                     icon={CalendarDays}
+                    aside={
+                        (canCreateAny || canDelegateAny) ? (
+                            <div className="flex flex-wrap items-center gap-2">
+                                {canDelegateAny && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setAuthorityOpen(true)}
+                                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-100"
+                                    >
+                                        <ShieldCheck size={16} aria-hidden="true" />
+                                        Manage Access
+                                    </button>
+                                )}
+                                {canCreateAny && (
+                                    <button
+                                        type="button"
+                                        onClick={openCreateDialog}
+                                        className="municipal-primary-button inline-flex min-h-[44px] items-center gap-2"
+                                    >
+                                        <Plus size={16} aria-hidden="true" />
+                                        New Event
+                                    </button>
+                                )}
+                            </div>
+                        ) : undefined
+                    }
                 />
 
-                {/* Range summary */}
-                <section aria-label="Calendar range" className="municipal-panel hidden p-4 sm:block sm:p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div>
+                {flashStatus && (
+                    <div
+                        role="status"
+                        className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                    >
+                        {flashStatus}
+                    </div>
+                )}
+
+                {/* Calendar filters & view switcher (desktop + mobile) */}
+                <section aria-label="Calendar range and filters" className="municipal-panel p-4 sm:p-5">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                        <div className="space-y-2">
                             <div className="text-base font-semibold">
-                                {safeEvents.length} visible event{safeEvents.length === 1 ? '' : 's'} in this range
+                                {filteredEvents.length} visible event{filteredEvents.length === 1 ? '' : 's'} in this range
+                                {filteredEvents.length !== safeEvents.length ? ` (${safeEvents.length} total)` : ''}
                             </div>
-                            <div className="text-sm text-slate-500 dark:text-slate-400">
+                            <div className="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                                 {calendar?.range_start ? formatDate(calendar.range_start, timezone) : 'Range unavailable'} —{' '}
                                 {calendar?.range_end ? formatDate(calendar.range_end, timezone) : 'Range unavailable'} •{' '}
                                 {timezone}
                             </div>
+                            <fieldset className="flex flex-wrap items-center gap-2 pt-1">
+                                <legend className="sr-only">Filter calendars</legend>
+                                {calendarFilterMeta.map((item) => (
+                                    <label
+                                        key={item.key}
+                                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200 sm:text-sm"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={filters[item.key]}
+                                            onChange={() => toggleFilter(item.key)}
+                                            className={`h-4 w-4 rounded ${item.accent}`}
+                                        />
+                                        <span>{item.label}</span>
+                                        <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                                            {bucketCounts[item.key]}
+                                        </span>
+                                    </label>
+                                ))}
+                                {(!filters.municipality || !filters.office || !filters.personal) && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setFilters({ municipality: true, office: true, personal: true })}
+                                        className="min-h-[44px] px-2 text-xs font-bold text-[#145a43] underline underline-offset-2 dark:text-emerald-300"
+                                    >
+                                        Show all
+                                    </button>
+                                )}
+                            </fieldset>
                         </div>
                         <nav aria-label="Calendar views" className="flex flex-wrap gap-2">
                             {(['month', 'week', 'day', 'schedule'] as const).map((option) => (
@@ -290,13 +490,13 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                     <CalendarToolbar view={periodName} title={periodTitle} date={selectedDate} onDate={date => { setSelectedDate(date); navigateTo(view, date); }} onToday={() => { setSelectedDate(today); navigateTo(view, today); }} onPrevious={() => navigatePeriod(-1)} onNext={() => navigatePeriod(1)} />
 
                     {/* View: Month View Grid (Desktop) / Compact List (Mobile) */}
-                    {view === 'month' && <CalendarMonthView events={safeEvents} calendar={calendar} anchor={selectedDate} selectedDay={selectedDate} onSelectDay={setSelectedDate} onSelectEvent={setActiveEvent} onNavigate={navigateTo} />}
+                    {view === 'month' && <CalendarMonthView events={filteredEvents} calendar={calendar} anchor={selectedDate} selectedDay={selectedDate} onSelectDay={setSelectedDate} onSelectEvent={setActiveEvent} onNavigate={navigateTo} />}
 
                     {view === 'week' && (
                         <section aria-label={`Week of ${rangeStart}`} data-calendar-view="week" className="overflow-x-auto p-3 sm:p-5">
                             <div className="grid min-w-[760px] grid-cols-7 divide-x divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
                                 {rangeDays.map((day) => {
-                                    const dayEvents = safeEvents.filter((event) => eventOccursOn(event, day, timezone));
+                                    const dayEvents = filteredEvents.filter((event) => eventOccursOn(event, day, timezone));
                                     const allDay = dayEvents.filter((event) => event.all_day);
                                     const timed = dayEvents.filter((event) => !event.all_day);
                                     return <section key={day} aria-label={`${day}, ${dayEvents.length} events`} className={day === today ? 'bg-emerald-50/60 dark:bg-emerald-950/20' : ''}>
@@ -322,7 +522,7 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                     {view === 'day' && (
                         <section aria-label={`Day agenda for ${anchor}`} data-calendar-view="day" className="p-4 sm:p-6">
                             {(() => {
-                                const dayEvents = safeEvents.filter((event) => eventOccursOn(event, anchor, timezone));
+                                const dayEvents = filteredEvents.filter((event) => eventOccursOn(event, anchor, timezone));
                                 const allDay = dayEvents.filter((event) => event.all_day);
                                 const timed = dayEvents.filter((event) => !event.all_day);
                                 return <div className="space-y-5">
@@ -342,14 +542,14 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                     {view === 'schedule' && (
                         <section aria-label={`${rangeStart} through ${rangeEnd} schedule`} data-calendar-view="schedule" className="p-4 sm:p-6">
                             <div className="space-y-6">
-                                {rangeDays.filter((day) => safeEvents.some((event) => eventOccursOn(event, day, timezone))).map((day) => {
-                                    const dayEvents = safeEvents.filter((event) => eventOccursOn(event, day, timezone));
+                                {rangeDays.filter((day) => filteredEvents.some((event) => eventOccursOn(event, day, timezone))).map((day) => {
+                                    const dayEvents = filteredEvents.filter((event) => eventOccursOn(event, day, timezone));
                                     return <section key={day} aria-labelledby={`schedule-${day}`} className="grid gap-3 sm:grid-cols-[11rem_1fr]">
                                         <h3 id={`schedule-${day}`} className="text-sm font-extrabold text-slate-900 dark:text-white">{dateHeading(day, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</h3>
                                         <div className="space-y-2">{dayEvents.map((event) => <EventButton key={event.id} event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />)}</div>
                                     </section>;
                                 })}
-                                {!safeEvents.length && <p className="py-8 text-center text-base text-slate-500">No calendar events are visible in this 31-day schedule.</p>}
+                                {!filteredEvents.length && <p className="py-8 text-center text-base text-slate-500">No calendar events are visible in this 31-day schedule.</p>}
                             </div>
                         </section>
                     )}
@@ -430,7 +630,7 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                         <h2 className="font-bold text-slate-950 dark:text-slate-100">Schedule</h2>
                     </div>
                     <div className="divide-y divide-slate-100 dark:divide-slate-700">
-                        {safeEvents.map((event) => (
+                        {filteredEvents.map((event) => (
                             <article
                                 key={event.id}
                                 className="flex min-w-0 flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -479,26 +679,65 @@ function CalendarWorkspace({ events, calendar }: { events: CalendarEvent[]; cale
                                         </div>
                                     )}
                                 </div>
-                                {event.action_url && (
-                                    <Link
-                                        href={event.action_url}
-                                        className="shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
-                                    >
-                                        Open
-                                    </Link>
-                                )}
+                                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                                    {event.can_manage && (
+                                        <button
+                                            type="button"
+                                            onClick={() => openEditDialog(event)}
+                                            className="inline-flex min-h-[40px] items-center rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                                        >
+                                            Edit
+                                        </button>
+                                    )}
+                                    {event.action_url && (
+                                        <Link
+                                            href={event.action_url}
+                                            className="rounded-xl border border-slate-300 px-4 py-2 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                                        >
+                                            Open
+                                        </Link>
+                                    )}
+                                </div>
                             </article>
                         ))}
-                        {safeEvents.length === 0 && (
+                        {filteredEvents.length === 0 && (
                             <div className="municipal-empty m-4 text-base">
-                                No calendar events are visible in this range.
+                                {safeEvents.length > 0
+                                    ? 'All events in this range are hidden by your active calendar filters.'
+                                    : 'No calendar events are visible in this range.'}
                             </div>
                         )}
                     </div>
                 </section>
             </PageFrame>
 
-            <CalendarEventDetails event={activeEvent} timezone={timezone} onClose={() => setActiveEvent(null)} />
+            <CalendarEventDetails
+                event={activeEvent}
+                timezone={timezone}
+                onClose={() => setActiveEvent(null)}
+                onEdit={openEditDialog}
+                onCancelEvent={handleCancelEvent}
+                cancelling={cancelling}
+            />
+
+            <CalendarManualEventDialog
+                open={editorOpen}
+                event={editingEvent}
+                permissions={permissions}
+                anchorDate={selectedDate}
+                activeView={view}
+                onClose={() => {
+                    setEditorOpen(false);
+                    setEditingEvent(null);
+                }}
+            />
+
+            <CalendarAuthorityDialog
+                open={authorityOpen}
+                permissions={permissions}
+                delegations={delegations}
+                onClose={() => setAuthorityOpen(false)}
+            />
         </AppLayout>
     );
 }
