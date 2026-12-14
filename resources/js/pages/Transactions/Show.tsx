@@ -165,18 +165,16 @@ export function createLiveEvidenceReconciler(options: {
             if (result.status === 'expired') {
                 expired = true;
                 options.onExpired();
-                return;
-            }
-            if (result.status === 'ok') {
+            } else if (result.status === 'ok') {
                 syncedEventId = Math.max(syncedEventId, targetEventId);
                 options.onApply(result.payload);
                 succeeded = true;
                 if (latestEventId <= syncedEventId) {
                     options.onSynced?.();
                 }
-                return;
+            } else {
+                options.onStale();
             }
-            options.onStale();
         } catch (error) {
             if (
                 disposed
