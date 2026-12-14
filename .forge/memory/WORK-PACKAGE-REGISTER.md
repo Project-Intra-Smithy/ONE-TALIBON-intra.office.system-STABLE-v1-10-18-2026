@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## OT-POST-UAT0-CAPABILITY-ARCHITECTURE-R1 — planning checkpoint
+
+[Architecture decision record](https://github.com/Project-Intra-Smithy/engineering-hub/issues/203) | [Paired architecture memory](OT-POST-UAT0-CAPABILITY-ARCHITECTURE-R1.md). 7/7 Technical Authority business decisions adopted. Four prospective cycles; baseline `2e05e0d136b51c5a794d89deed2870974fd59510` preserved. Historical donor records #137/#136 recovered. Next: targeted Nox architecture review preparation; implementation/release not authorized; canonical START index pending (not START_SYNCED). No application change.
+
 ## OT-UAT0 targeted acceptance closure — 15 December 2026
 
 [Closure](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7709790539). Technical Authority-supplied Nox ACCEPT for `2e05e0d136b51c5a794d89deed2870974fd59510`; zero remaining findings, 14/14 hosted checks, 928/13176 backend, 142/142 frontend, prior engineering 21/21 retained. Separate Sir Gerry 21/21 milestone. Formal PR approval absent; release decision pending. No source change/merge/deployment; main unchanged.
