@@ -1,5 +1,45 @@
 [
   {
+    "object": "index public.documents_public_id_unique",
+    "reference": "constraint documents_public_id_unique on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dtr_daily_employee_date_unique",
+    "reference": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dtr_daily_summaries_employee_id_work_date_index",
+    "reference": "column employee_id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dtr_daily_summaries_employee_id_work_date_index",
+    "reference": "column work_date of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dtr_daily_summaries_pkey",
+    "reference": "constraint dtr_daily_summaries_pkey on table public.dtr_daily_summaries",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dtr_daily_summaries_source_status_index",
+    "reference": "column source_status of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dtr_daily_summaries_work_date_index",
+    "reference": "column work_date of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dtr_periods_period_end_index",
+    "reference": "column period_end of table public.dtr_periods",
+    "deptype": "a"
+  },
+  {
     "object": "index public.dtr_periods_period_start_index",
     "reference": "column period_start of table public.dtr_periods",
     "deptype": "a"
@@ -458,45 +498,5 @@
     "object": "index public.memoranda_published_at_index",
     "reference": "column published_at of table public.memoranda",
     "deptype": "a"
-  },
-  {
-    "object": "index public.memoranda_status_index",
-    "reference": "column status of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.migrations_pkey",
-    "reference": "constraint migrations_pkey on table public.migrations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_audit_tuple",
-    "reference": "constraint n03_audit_tuple on table public.audit_logs",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_correspondence_event_tuple",
-    "reference": "constraint n03_correspondence_event_tuple on table public.correspondence_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_document_binding_tuple",
-    "reference": "constraint n03_document_binding_tuple on table public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_document_item_unique",
-    "reference": "constraint n03_document_item_unique on table public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_document_op_unique",
-    "reference": "constraint n03_document_op_unique on table public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.n03_link_tuple",
-    "reference": "constraint n03_link_tuple on table public.document_links",
-    "deptype": "i"
   }
 ]

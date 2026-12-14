@@ -109,6 +109,7 @@ AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
 CALENDAR_MANAGEMENT_PATHS = frozenset({
     'app/Deployment/PersistentInstaller.php',
     'app/Deployment/PersistentSecurity.php',
+    'app/Deployment/SecurityCatalog.php',
     'app/Http/Controllers/AdminDashboardController.php',
     'app/Http/Controllers/CalendarAuthorityController.php',
     'app/Http/Controllers/CalendarController.php',

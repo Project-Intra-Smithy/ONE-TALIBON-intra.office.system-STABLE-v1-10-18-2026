@@ -97,7 +97,9 @@ final class PersistentSecurity
             }
         }
         if ($installed) {
-            if (! $forwardUpgrade) {
+            if ($forwardUpgrade) {
+                app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $this->restrictiveDefaults($target, true));
+            } else {
                 app(SecurityCatalog::class)->verify($target['bootstrap_role'], $this->restrictiveDefaults($target, true));
             }
             $this->verifyRetired($legacy, $target);

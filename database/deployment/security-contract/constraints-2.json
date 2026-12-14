@@ -1,5 +1,10 @@
 [
   {
+    "name": "public.correspondence_records.correspondence_records_external_reference_no_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (external_reference_no)"
+  },
+  {
     "name": "public.correspondence_records.correspondence_records_municipal_reference_no_unique",
     "convalidated": true,
     "definition": "UNIQUE (municipal_reference_no)"
@@ -493,10 +498,5 @@
     "name": "public.leave_credit_accounts.leave_credit_accounts_employee_id_leave_type_id_unique",
     "convalidated": true,
     "definition": "UNIQUE (employee_id, leave_type_id)"
-  },
-  {
-    "name": "public.leave_credit_accounts.leave_credit_accounts_leave_type_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
   }
 ]

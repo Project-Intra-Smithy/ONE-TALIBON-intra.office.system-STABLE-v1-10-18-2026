@@ -1,5 +1,45 @@
 [
   {
+    "object": "sequence public.plan_custody_generations_id_seq",
+    "reference": "column id of table public.plan_custody_generations",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.plan_custody_generations_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.plan_custody_scan_evidence_id_seq",
+    "reference": "column id of table public.plan_custody_scan_evidence",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.plan_custody_scan_evidence_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.plan_document_bindings_id_seq",
+    "reference": "column id of table public.plan_document_bindings",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.plan_document_bindings_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.plan_editions_id_seq",
+    "reference": "column id of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.plan_editions_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
     "object": "sequence public.plan_families_id_seq",
     "reference": "column id of table public.plan_families",
     "deptype": "a"
@@ -456,46 +496,6 @@
   },
   {
     "object": "table public.migrations",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.offboarding_cases",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.offboarding_tasks",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.onboarding_cases",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.onboarding_tasks",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.operational_items",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.ops009_close_audit_bindings",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.ops009_origin_delivery_exception_actions",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.ops009_origin_delivery_exceptions",
     "reference": "schema public",
     "deptype": "n"
   }

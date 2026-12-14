@@ -1,5 +1,55 @@
 [
   {
+    "object": "type public.departments",
+    "reference": "table public.departments",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.departments[]",
+    "reference": "type public.departments",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.designated_planning_staff",
+    "reference": "table public.designated_planning_staff",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.designated_planning_staff[]",
+    "reference": "type public.designated_planning_staff",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.development_plans",
+    "reference": "table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.development_plans[]",
+    "reference": "type public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.document_links",
+    "reference": "table public.document_links",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.document_links[]",
+    "reference": "type public.document_links",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.documents",
+    "reference": "table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.documents[]",
+    "reference": "type public.documents",
+    "deptype": "i"
+  },
+  {
     "object": "type public.dtr_daily_summaries",
     "reference": "table public.dtr_daily_summaries",
     "deptype": "i"
@@ -447,56 +497,6 @@
   {
     "object": "type public.planning_attachments[]",
     "reference": "type public.planning_attachments",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_maps",
-    "reference": "table public.planning_maps",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_maps[]",
-    "reference": "type public.planning_maps",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_plan_map_links",
-    "reference": "table public.planning_plan_map_links",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_plan_map_links[]",
-    "reference": "type public.planning_plan_map_links",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_ppa_identifiers",
-    "reference": "table public.planning_ppa_identifiers",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_ppa_identifiers[]",
-    "reference": "type public.planning_ppa_identifiers",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_reference_counters",
-    "reference": "table public.planning_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.planning_reference_counters[]",
-    "reference": "type public.planning_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.platform_notifications",
-    "reference": "table public.platform_notifications",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.platform_notifications[]",
-    "reference": "type public.platform_notifications",
     "deptype": "i"
   }
 ]

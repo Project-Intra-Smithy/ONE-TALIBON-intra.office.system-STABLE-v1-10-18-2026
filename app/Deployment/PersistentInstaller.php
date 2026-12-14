@@ -27,6 +27,10 @@ final class PersistentInstaller
         '2026_11_23_020000_ops009_origin_delivery_exception_queue',
     ];
 
+    private const REGISTERED_FORWARD_MIGRATIONS = [
+        '2026_12_15_000001_create_calendar_authorities_table',
+    ];
+
     public static function active(): bool
     {
         if (self::$target === null) {
@@ -139,9 +143,10 @@ final class PersistentInstaller
                         && $row['source_sha'] === $package['source_sha']
                         && $row['tree_sha'] === $package['tree_sha']
                         && $row['package_sha256'] === $package['package_sha256'];
+                    $pending = array_values(array_diff(array_keys($files), $existing));
                     $isForwardUpgrade = ($target['registered_successor_upgrade'] ?? false) === true
                         && ! $samePackage
-                        && count($existing) < count($files)
+                        && $pending === self::REGISTERED_FORWARD_MIGRATIONS
                         && array_diff($existing, array_keys($files)) === []
                         && array_diff(self::GUARDED, $existing) === [];
 
@@ -150,7 +155,9 @@ final class PersistentInstaller
                         || $row['ledger_sha256'] !== hash('sha256', json_encode($existing, JSON_THROW_ON_ERROR))) {
                         throw new RuntimeException('Untrusted installation identity, package or ledger lineage.');
                     }
-                    if (! $isForwardUpgrade) {
+                    if ($isForwardUpgrade) {
+                        app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
+                    } else {
                         app(SecurityCatalog::class)->verify($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
                     }
                     foreach ($roles as $role) {

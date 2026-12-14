@@ -1,5 +1,35 @@
 [
   {
+    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
+    "reference": "column namespace_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
+    "reference": "column operation_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
+    "reference": "column provider_object_identity of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_link_tuple on table public.document_links",
+    "reference": "column created_by_user_id of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_link_tuple on table public.document_links",
+    "reference": "column document_id of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_link_tuple on table public.document_links",
+    "reference": "column id of table public.document_links",
+    "deptype": "a"
+  },
+  {
     "object": "constraint n03_link_tuple on table public.document_links",
     "reference": "column linkable_id of table public.document_links",
     "deptype": "a"
@@ -467,36 +497,6 @@
   {
     "object": "constraint onboarding_cases_target_department_id_foreign on table public.onboarding_cases",
     "reference": "column target_department_id of table public.onboarding_cases",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint onboarding_cases_target_department_id_foreign on table public.onboarding_cases",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
-    "reference": "column completed_by_user_id of table public.onboarding_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint onboarding_tasks_onboarding_case_id_foreign on table public.onboarding_tasks",
-    "reference": "column id of table public.onboarding_cases",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint onboarding_tasks_onboarding_case_id_foreign on table public.onboarding_tasks",
-    "reference": "column onboarding_case_id of table public.onboarding_tasks",
     "deptype": "a"
   }
 ]

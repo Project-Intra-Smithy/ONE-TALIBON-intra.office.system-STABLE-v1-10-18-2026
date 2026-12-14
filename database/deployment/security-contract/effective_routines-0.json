@@ -1,6 +1,12 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -145,6 +151,12 @@
   },
   {
     "rolname": "kirion_g1b_custody",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -289,6 +301,12 @@
   },
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -433,6 +451,12 @@
   },
   {
     "rolname": "kirion_g1b_owner",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": true,
     "grantable": true
@@ -574,29 +598,5 @@
     "name": "planning_reconciliation_immutable()",
     "execute": true,
     "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "kirion_plan_custody_append_only_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "kirion_plan_custody_generation_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "kirion_plan_custody_scan_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "kirion_plan_document_guard()",
-    "execute": false,
-    "grantable": false
   }
 ]

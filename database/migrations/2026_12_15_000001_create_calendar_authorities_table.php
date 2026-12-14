@@ -60,6 +60,35 @@ return new class extends Migration
             SQL);
 
             DB::statement(<<<'SQL'
+                ALTER TABLE public.calendar_authorities
+                    ADD CONSTRAINT calendar_authorities_revocation_attribution_chk
+                    CHECK (revoked_at IS NOT NULL OR (revoked_by_user_id IS NULL AND revocation_reason IS NULL))
+            SQL);
+
+            DB::unprepared(<<<'SQL'
+                CREATE OR REPLACE FUNCTION public.calendar_authorities_terminal_revocation_guard() RETURNS trigger
+                LANGUAGE plpgsql SET search_path = pg_catalog, public AS $$
+                BEGIN
+                    IF OLD.revoked_at IS NOT NULL THEN
+                        RAISE EXCEPTION 'Revoked calendar authority records are terminal and cannot be reactivated or modified'
+                            USING ERRCODE = '23514';
+                    END IF;
+                    IF NEW.revoked_at IS NULL THEN
+                        RAISE EXCEPTION 'Active calendar authority updates must record a terminal revocation timestamp'
+                            USING ERRCODE = '23514';
+                    END IF;
+                    RETURN NEW;
+                END;
+                $$;
+
+                REVOKE ALL ON FUNCTION public.calendar_authorities_terminal_revocation_guard() FROM PUBLIC;
+
+                CREATE TRIGGER calendar_authorities_terminal_revocation_trigger
+                BEFORE UPDATE ON public.calendar_authorities
+                FOR EACH ROW EXECUTE FUNCTION public.calendar_authorities_terminal_revocation_guard();
+            SQL);
+
+            DB::statement(<<<'SQL'
                 ALTER TABLE public.calendar_events
                     ADD CONSTRAINT calendar_events_revision_positive_chk
                     CHECK (revision >= 1)
@@ -88,6 +117,8 @@ return new class extends Migration
     public function down(): void
     {
         if (DB::getDriverName() === 'pgsql') {
+            DB::statement('DROP TRIGGER IF EXISTS calendar_authorities_terminal_revocation_trigger ON public.calendar_authorities');
+            DB::statement('DROP FUNCTION IF EXISTS public.calendar_authorities_terminal_revocation_guard()');
             DB::statement('DROP INDEX IF EXISTS public.calendar_authorities_active_unique_idx');
             DB::statement('ALTER TABLE public.calendar_events DROP CONSTRAINT IF EXISTS calendar_events_revision_positive_chk');
         }

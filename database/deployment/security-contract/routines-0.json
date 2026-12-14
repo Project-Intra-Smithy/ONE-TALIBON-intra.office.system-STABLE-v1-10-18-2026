@@ -192,6 +192,24 @@
     ]
   },
   {
+    "name": "public.calendar_authorities_terminal_revocation_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.calendar_authorities_terminal_revocation_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    BEGIN\n        IF OLD.revoked_at IS NOT NULL THEN\n            RAISE EXCEPTION 'Revoked calendar authority records are terminal and cannot be reactivated or modified'\n                USING ERRCODE = '23514';\n        END IF;\n        IF NEW.revoked_at IS NULL THEN\n            RAISE EXCEPTION 'Active calendar authority updates must record a terminal revocation timestamp'\n                USING ERRCODE = '23514';\n        END IF;\n        RETURN NEW;\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.kirion_plan_custody_append_only_guard()",
     "owner": "kirion_g1b_owner",
     "prosecdef": false,

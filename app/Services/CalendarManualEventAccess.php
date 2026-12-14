@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Domain\Workflow\Authorization\TransactionActorEligibility;
 use App\Models\CalendarAuthority;
 use App\Models\CalendarEvent;
+use App\Models\Department;
 use App\Models\Employee;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -329,7 +330,10 @@ final class CalendarManualEventAccess
         }
         $targetUser = $targetQuery->first();
         if ($lock && $targetUser !== null) {
-            Employee::query()->where('user_id', $targetUser->id)->lockForUpdate()->first();
+            $targetEmployee = Employee::query()->where('user_id', $targetUser->id)->lockForUpdate()->first();
+            if ($targetEmployee !== null && $targetEmployee->department_id !== null) {
+                Department::query()->whereKey($targetEmployee->department_id)->lockForUpdate()->first();
+            }
         }
         $target = $targetUser ? $this->eligibility->resolve($targetUser) : null;
 
@@ -609,7 +613,10 @@ final class CalendarManualEventAccess
 
         if ($lock) {
             User::query()->whereKey($claimed->getKey())->lockForUpdate()->first();
-            Employee::query()->where('user_id', $claimed->getKey())->lockForUpdate()->first();
+            $lockedEmployee = Employee::query()->where('user_id', $claimed->getKey())->lockForUpdate()->first();
+            if ($lockedEmployee !== null && $lockedEmployee->department_id !== null) {
+                Department::query()->whereKey($lockedEmployee->department_id)->lockForUpdate()->first();
+            }
         }
 
         $resolved = $this->eligibility->resolve($claimed);

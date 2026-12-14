@@ -1,5 +1,35 @@
 [
   {
+    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
+    "reference": "column created_by_user_id of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
+    "reference": "column employee_id of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
     "object": "constraint performance_records_evaluator_user_id_foreign on table public.performance_records",
     "reference": "column evaluator_user_id of table public.performance_records",
     "deptype": "a"
@@ -468,35 +498,5 @@
     "object": "constraint planning_maps_lead_department_id_foreign on table public.planning_maps",
     "reference": "column lead_department_id of table public.planning_maps",
     "deptype": "a"
-  },
-  {
-    "object": "constraint planning_maps_lead_department_id_foreign on table public.planning_maps",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint planning_maps_map_code_unique on table public.planning_maps",
-    "reference": "column map_code of table public.planning_maps",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint planning_maps_pkey on table public.planning_maps",
-    "reference": "column id of table public.planning_maps",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
-    "reference": "column id of table public.planning_attachments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
-    "reference": "column plate_attachment_id of table public.planning_maps",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
-    "reference": "index public.planning_attachments_pkey",
-    "deptype": "n"
   }
 ]

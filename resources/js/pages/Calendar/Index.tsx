@@ -324,16 +324,36 @@ function CalendarWorkspace({
     const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
     const [authorityOpen, setAuthorityOpen] = useState(false);
     const [mutating, setMutating] = useState(false);
+    const [lifecycleConflict, setLifecycleConflict] = useState<string | null>(null);
 
     useEffect(() => {
         setSelectedDate(anchor);
     }, [anchor]);
 
     useEffect(() => {
+        setFilters({
+            municipality: recordFilters.scopes.includes('municipality'),
+            office: recordFilters.scopes.includes('office'),
+            personal: recordFilters.scopes.includes('personal'),
+        });
+    }, [recordFilters.scopes.join(',')]);
+
+    useEffect(() => {
         setSearchText(recordFilters.search);
         setFromDate(recordFilters.from);
         setToDate(recordFilters.to);
     }, [recordFilters.search, recordFilters.from, recordFilters.to]);
+
+    useEffect(() => {
+        if (!activeEvent) return;
+        const pool = [...safeEvents, ...historyRecords.items, ...archiveRecords.items];
+        const fresh = pool.find((item) => item.id === activeEvent.id);
+        if (fresh) {
+            if (fresh.revision !== activeEvent.revision || fresh.status !== activeEvent.status || fresh.archived_at !== activeEvent.archived_at) {
+                setActiveEvent(fresh);
+            }
+        }
+    }, [safeEvents, historyRecords.items, archiveRecords.items]);
 
     const canCreateAny = permissions.enabled && (permissions.personal || permissions.office || permissions.municipality);
     const canDelegateOffice = permissions.enabled && permissions.can_delegate_office;
@@ -361,8 +381,13 @@ function CalendarWorkspace({
             view: String(overrides.view ?? view),
             date: String(overrides.date ?? selectedDate),
         };
-        const scopesVal = overrides.scopes !== undefined ? String(overrides.scopes) : activeScopes.join(',');
-        if (scopesVal && scopesVal !== 'municipality,office,personal') {
+        const scopesVal =
+            overrides.scopes !== undefined
+                ? String(overrides.scopes)
+                : activeScopes.length === 0
+                  ? 'none'
+                  : activeScopes.join(',');
+        if (scopesVal !== 'municipality,office,personal') {
             params.scopes = scopesVal;
         }
         const s = overrides.search !== undefined ? String(overrides.search) : searchText;
@@ -377,6 +402,7 @@ function CalendarWorkspace({
     };
 
     const navigateSection = (nextSection: CalendarSection) => {
+        setLifecycleConflict(null);
         router.get('/calendar', buildQuery({ section: nextSection, history_page: undefined, archive_page: undefined }), {
             preserveState: true,
             preserveScroll: true,
@@ -390,7 +416,11 @@ function CalendarWorkspace({
             const activeScopes = (['municipality', 'office', 'personal'] as const).filter((k) => next[k]);
             router.get(
                 '/calendar',
-                buildQuery({ scopes: activeScopes.join(','), history_page: 1, archive_page: 1 }),
+                buildQuery({
+                    scopes: activeScopes.length === 0 ? 'none' : activeScopes.join(','),
+                    history_page: 1,
+                    archive_page: 1,
+                }),
                 { preserveState: true, preserveScroll: true, replace: true },
             );
         }
@@ -414,7 +444,7 @@ function CalendarWorkspace({
     };
 
     const navigateTo = (newView: string, newDate: string) => {
-        router.get(`/calendar?view=${newView}&date=${encodeURIComponent(newDate)}`, {}, {
+        router.get('/calendar', buildQuery({ view: newView, date: newDate }), {
             preserveState: true,
             preserveScroll: true,
         });
@@ -451,20 +481,40 @@ function CalendarWorkspace({
         setEditorOpen(true);
     };
 
+    const handleLifecycleError = (errors: Record<string, string>) => {
+        const message = errors.conflict || Object.values(errors)[0];
+        if (message) {
+            setLifecycleConflict(String(message));
+        }
+    };
+
+    const reloadLatestCalendar = () => {
+        setLifecycleConflict(null);
+        router.reload({
+            onSuccess: () => {
+                setActiveEvent(null);
+            },
+        });
+    };
+
     const handleCancelEvent = (event: CalendarEvent) => {
+        setLifecycleConflict(null);
         setMutating(true);
         router.delete(`/calendar/events/${event.id}`, {
             data: { view, revision: event.revision ?? 1 },
             preserveScroll: true,
             onSuccess: () => {
                 setMutating(false);
+                setLifecycleConflict(null);
                 setActiveEvent(null);
             },
+            onError: handleLifecycleError,
             onFinish: () => setMutating(false),
         });
     };
 
     const handleArchiveEvent = (event: CalendarEvent) => {
+        setLifecycleConflict(null);
         setMutating(true);
         router.post(
             `/calendar/events/${event.id}/archive`,
@@ -473,14 +523,17 @@ function CalendarWorkspace({
                 preserveScroll: true,
                 onSuccess: () => {
                     setMutating(false);
+                    setLifecycleConflict(null);
                     setActiveEvent(null);
                 },
+                onError: handleLifecycleError,
                 onFinish: () => setMutating(false),
             },
         );
     };
 
     const handleRestoreEvent = (event: CalendarEvent) => {
+        setLifecycleConflict(null);
         setMutating(true);
         router.post(
             `/calendar/events/${event.id}/restore`,
@@ -489,8 +542,10 @@ function CalendarWorkspace({
                 preserveScroll: true,
                 onSuccess: () => {
                     setMutating(false);
+                    setLifecycleConflict(null);
                     setActiveEvent(null);
                 },
+                onError: handleLifecycleError,
                 onFinish: () => setMutating(false),
             },
         );
@@ -602,6 +657,23 @@ function CalendarWorkspace({
                         className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
                     >
                         {flashStatus}
+                    </div>
+                )}
+
+                {lifecycleConflict && !activeEvent && (
+                    <div
+                        role="alert"
+                        data-conflict-banner="true"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                    >
+                        <span>{lifecycleConflict}</span>
+                        <button
+                            type="button"
+                            onClick={reloadLatestCalendar}
+                            className="inline-flex min-h-[38px] items-center rounded-lg border border-amber-400 bg-white px-3 py-1.5 text-xs font-bold text-amber-950 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+                        >
+                            Reload Latest
+                        </button>
                     </div>
                 )}
 
@@ -1273,11 +1345,16 @@ function CalendarWorkspace({
             <CalendarEventDetails
                 event={activeEvent}
                 timezone={timezone}
-                onClose={() => setActiveEvent(null)}
+                onClose={() => {
+                    setLifecycleConflict(null);
+                    setActiveEvent(null);
+                }}
                 onEdit={openEditDialog}
                 onCancelEvent={handleCancelEvent}
                 onArchiveEvent={handleArchiveEvent}
                 onRestoreEvent={handleRestoreEvent}
+                conflictError={lifecycleConflict}
+                onReloadLatest={reloadLatestCalendar}
                 busy={mutating}
             />
 

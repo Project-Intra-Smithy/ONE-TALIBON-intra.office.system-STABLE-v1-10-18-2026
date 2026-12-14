@@ -1,5 +1,45 @@
 [
   {
+    "object": "index public.memoranda_status_index",
+    "reference": "column status of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.migrations_pkey",
+    "reference": "constraint migrations_pkey on table public.migrations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_audit_tuple",
+    "reference": "constraint n03_audit_tuple on table public.audit_logs",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_correspondence_event_tuple",
+    "reference": "constraint n03_correspondence_event_tuple on table public.correspondence_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_binding_tuple",
+    "reference": "constraint n03_document_binding_tuple on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_item_unique",
+    "reference": "constraint n03_document_item_unique on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_op_unique",
+    "reference": "constraint n03_document_op_unique on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_link_tuple",
+    "reference": "constraint n03_link_tuple on table public.document_links",
+    "deptype": "i"
+  },
+  {
     "object": "index public.n03_marked_audit_operation",
     "reference": "column custody_operation_id of table public.audit_logs",
     "deptype": "a"
@@ -457,46 +497,6 @@
   {
     "object": "index public.planning_staff_one_active_user",
     "reference": "column user_id of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_acknowledged_at_index",
-    "reference": "column acknowledged_at of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_expires_at_index",
-    "reference": "column expires_at of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_pkey",
-    "reference": "constraint platform_notifications_pkey on table public.platform_notifications",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.platform_notifications_priority_index",
-    "reference": "column priority of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_read_at_index",
-    "reference": "column read_at of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_source_domain_index",
-    "reference": "column source_domain of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_source_domain_source_id_index",
-    "reference": "column source_domain of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.platform_notifications_source_domain_source_id_index",
-    "reference": "column source_id of table public.platform_notifications",
     "deptype": "a"
   }
 ]

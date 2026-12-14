@@ -27,10 +27,15 @@ class CalendarController extends Controller
         $search = is_string($request->query('search')) ? trim((string) $request->query('search')) : '';
         $from = is_string($request->query('from')) ? trim((string) $request->query('from')) : '';
         $to = is_string($request->query('to')) ? trim((string) $request->query('to')) : '';
+        $hasScopesParam = $request->query->has('scopes');
         $rawScopes = $request->query('scopes');
-        $scopes = is_string($rawScopes) && $rawScopes !== ''
-            ? array_values(array_intersect(explode(',', $rawScopes), ['municipality', 'office', 'personal']))
-            : ['municipality', 'office', 'personal'];
+        if (! $hasScopesParam) {
+            $scopes = ['municipality', 'office', 'personal'];
+        } elseif (! is_string($rawScopes) || $rawScopes === '' || $rawScopes === 'none') {
+            $scopes = [];
+        } else {
+            $scopes = array_values(array_intersect(explode(',', $rawScopes), ['municipality', 'office', 'personal']));
+        }
         $historyPage = max(1, (int) $request->query('history_page', 1));
         $archivePage = max(1, (int) $request->query('archive_page', 1));
 

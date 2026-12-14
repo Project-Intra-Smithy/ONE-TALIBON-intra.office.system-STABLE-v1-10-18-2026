@@ -1,5 +1,35 @@
 [
   {
+    "object": "default value for column calculation_mode of table public.payroll_periods",
+    "reference": "column calculation_mode of table public.payroll_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage of table public.employee_health_access_grants",
+    "reference": "column can_manage of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_maps of table public.designated_planning_staff",
+    "reference": "column can_manage_maps of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_plans of table public.designated_planning_staff",
+    "reference": "column can_manage_plans of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_ppas of table public.designated_planning_staff",
+    "reference": "column can_manage_ppas of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_view of table public.employee_health_access_grants",
+    "reference": "column can_view of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column category of table public.planning_attachments",
     "reference": "column category of table public.planning_attachments",
     "deptype": "a"
@@ -467,36 +497,6 @@
   {
     "object": "default value for column id of table public.employees",
     "reference": "column id of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employees",
-    "reference": "sequence public.employees_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.integration_client_credentials",
-    "reference": "column id of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.integration_client_credentials",
-    "reference": "sequence public.integration_client_credentials_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.integration_clients",
-    "reference": "column id of table public.integration_clients",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.integration_clients",
-    "reference": "sequence public.integration_clients_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.integration_idempotency_records",
-    "reference": "column id of table public.integration_idempotency_records",
     "deptype": "a"
   }
 ]

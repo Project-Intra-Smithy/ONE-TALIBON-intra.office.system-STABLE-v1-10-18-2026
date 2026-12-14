@@ -1,5 +1,45 @@
 [
   {
+    "object": "index public.asset_assignments_pkey",
+    "reference": "constraint asset_assignments_pkey on table public.asset_assignments",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_assignments_returned_at_index",
+    "reference": "column returned_at of table public.asset_assignments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.asset_disposals_pkey",
+    "reference": "constraint asset_disposals_pkey on table public.asset_disposals",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_events_event_type_index",
+    "reference": "column event_type of table public.asset_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.asset_events_pkey",
+    "reference": "constraint asset_events_pkey on table public.asset_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_inventory_scan_unique",
+    "reference": "constraint asset_inventory_scan_unique on table public.asset_inventory_scans",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_inventory_scans_pkey",
+    "reference": "constraint asset_inventory_scans_pkey on table public.asset_inventory_scans",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_inventory_sessions_pkey",
+    "reference": "constraint asset_inventory_sessions_pkey on table public.asset_inventory_sessions",
+    "deptype": "i"
+  },
+  {
     "object": "index public.asset_inventory_sessions_session_code_unique",
     "reference": "constraint asset_inventory_sessions_session_code_unique on table public.asset_inventory_sessions",
     "deptype": "i"
@@ -458,45 +498,5 @@
     "object": "index public.documents_pkey",
     "reference": "constraint documents_pkey on table public.documents",
     "deptype": "i"
-  },
-  {
-    "object": "index public.documents_public_id_unique",
-    "reference": "constraint documents_public_id_unique on table public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.dtr_daily_employee_date_unique",
-    "reference": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.dtr_daily_summaries_employee_id_work_date_index",
-    "reference": "column employee_id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dtr_daily_summaries_employee_id_work_date_index",
-    "reference": "column work_date of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dtr_daily_summaries_pkey",
-    "reference": "constraint dtr_daily_summaries_pkey on table public.dtr_daily_summaries",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.dtr_daily_summaries_source_status_index",
-    "reference": "column source_status of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dtr_daily_summaries_work_date_index",
-    "reference": "column work_date of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dtr_periods_period_end_index",
-    "reference": "column period_end of table public.dtr_periods",
-    "deptype": "a"
   }
 ]

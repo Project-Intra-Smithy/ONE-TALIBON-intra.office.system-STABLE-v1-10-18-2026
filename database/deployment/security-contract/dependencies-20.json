@@ -1,5 +1,45 @@
 [
   {
+    "object": "index public.platform_notifications_acknowledged_at_index",
+    "reference": "column acknowledged_at of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_expires_at_index",
+    "reference": "column expires_at of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_pkey",
+    "reference": "constraint platform_notifications_pkey on table public.platform_notifications",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.platform_notifications_priority_index",
+    "reference": "column priority of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_read_at_index",
+    "reference": "column read_at of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_source_domain_index",
+    "reference": "column source_domain of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_source_domain_source_id_index",
+    "reference": "column source_domain of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.platform_notifications_source_domain_source_id_index",
+    "reference": "column source_id of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
     "object": "index public.platform_notifications_user_id_event_key_unique",
     "reference": "constraint platform_notifications_user_id_event_key_unique on table public.platform_notifications",
     "deptype": "i"
@@ -456,46 +496,6 @@
   },
   {
     "object": "sequence public.asset_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_inventory_scans_id_seq",
-    "reference": "column id of table public.asset_inventory_scans",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_inventory_scans_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_inventory_sessions_id_seq",
-    "reference": "column id of table public.asset_inventory_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_inventory_sessions_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_maintenance_records_id_seq",
-    "reference": "column id of table public.asset_maintenance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_maintenance_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_reconciliations_id_seq",
-    "reference": "column id of table public.asset_reconciliations",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_reconciliations_id_seq",
     "reference": "schema public",
     "deptype": "n"
   }

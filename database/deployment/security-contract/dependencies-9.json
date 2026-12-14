@@ -1,5 +1,35 @@
 [
   {
+    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
+    "reference": "column correlation_id of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
+    "reference": "column office_id of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
+    "reference": "column operation_id of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
+    "reference": "column epoch of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
+    "reference": "column namespace_id of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
+    "reference": "column operation_id of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
     "object": "constraint operations_pkey on table legacy_custody.operations",
     "reference": "column operation_id of table legacy_custody.operations",
     "deptype": "a"
@@ -468,35 +498,5 @@
     "object": "constraint payroll_periods_pkey on table public.payroll_periods",
     "reference": "column id of table public.payroll_periods",
     "deptype": "a"
-  },
-  {
-    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
-    "reference": "column created_by_user_id of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint performance_records_created_by_user_id_foreign on table public.performance_records",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
-    "reference": "column employee_id of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint performance_records_employee_id_foreign on table public.performance_records",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
   }
 ]

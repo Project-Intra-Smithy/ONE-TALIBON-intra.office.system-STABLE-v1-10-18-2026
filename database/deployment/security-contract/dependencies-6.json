@@ -1,5 +1,35 @@
 [
   {
+    "object": "constraint leave_types_pkey on table public.leave_types",
+    "reference": "column id of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint legislative_agenda_items_legislative_record_id_foreign on table public.legislative_agenda_items",
+    "reference": "column id of table public.legislative_records",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint legislative_agenda_items_legislative_record_id_foreign on table public.legislative_agenda_items",
+    "reference": "column legislative_record_id of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint legislative_agenda_items_legislative_record_id_foreign on table public.legislative_agenda_items",
+    "reference": "index public.legislative_records_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint legislative_agenda_items_legislative_session_id_foreign on table public.legislative_agenda_items",
+    "reference": "column id of table public.legislative_sessions",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint legislative_agenda_items_legislative_session_id_foreign on table public.legislative_agenda_items",
+    "reference": "column legislative_session_id of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
     "object": "constraint legislative_agenda_items_legislative_session_id_foreign on table public.legislative_agenda_items",
     "reference": "index public.legislative_sessions_pkey",
     "deptype": "n"
@@ -467,36 +497,6 @@
   {
     "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
     "reference": "column locator of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
-    "reference": "column namespace_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
-    "reference": "column operation_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
-    "reference": "column provider_object_identity of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_link_tuple on table public.document_links",
-    "reference": "column created_by_user_id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_link_tuple on table public.document_links",
-    "reference": "column document_id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_link_tuple on table public.document_links",
-    "reference": "column id of table public.document_links",
     "deptype": "a"
   }
 ]

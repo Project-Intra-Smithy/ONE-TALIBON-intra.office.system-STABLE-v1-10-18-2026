@@ -1,5 +1,35 @@
 [
   {
+    "object": "default value for column is_required of table public.employee_movement_tasks",
+    "reference": "column is_required of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column is_required of table public.offboarding_tasks",
+    "reference": "column is_required of table public.offboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column is_required of table public.onboarding_tasks",
+    "reference": "column is_required of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column is_routable of table public.departments",
+    "reference": "column is_routable of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column issued_at of table public.integration_client_credentials",
+    "reference": "column issued_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column issuing_body of table public.legislative_records",
+    "reference": "column issuing_body of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column last_number of table public.planning_reference_counters",
     "reference": "column last_number of table public.planning_reference_counters",
     "deptype": "a"
@@ -468,35 +498,5 @@
     "object": "default value for column verification_status of table public.asset_inventory_scans",
     "reference": "column verification_status of table public.asset_inventory_scans",
     "deptype": "a"
-  },
-  {
-    "object": "default value for column verified_at of table legacy_custody.generations",
-    "reference": "column verified_at of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column visibility of table public.planning_attachments",
-    "reference": "column visibility of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column withholding_tax of table public.payroll_entries",
-    "reference": "column withholding_tax of table public.payroll_entries",
-    "deptype": "a"
-  },
-  {
-    "object": "function legacy_custody.command_complete()",
-    "reference": "language plpgsql",
-    "deptype": "n"
-  },
-  {
-    "object": "function legacy_custody.command_complete()",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "function legacy_custody.expected_links(uuid)",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
   }
 ]

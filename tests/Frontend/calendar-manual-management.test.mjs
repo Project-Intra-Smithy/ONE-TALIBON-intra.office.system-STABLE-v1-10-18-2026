@@ -53,3 +53,19 @@ test('office delegation dialog stays department-scoped and global assignment liv
     assert.match(adminSource, /authorization_reference/);
     assert.match(adminSource, /Documented LGU authorization reference/);
 });
+
+test('cancel, archive, and restore actions surface actionable conflict banners and reload recovery', () => {
+    assert.match(indexSource, /handleLifecycleError/);
+    assert.match(indexSource, /onError:\s*handleLifecycleError/);
+    assert.match(indexSource, /reloadLatestCalendar/);
+    assert.match(indexSource, /data-conflict-banner="true"/);
+    assert.match(detailsSource, /conflictError/);
+    assert.match(detailsSource, /data-conflict-banner="true"/);
+    assert.match(detailsSource, /Reload Latest Event/);
+});
+
+test('history and archive scope filters distinguish explicit empty selection and preserve filters across navigation', () => {
+    assert.match(indexSource, /activeScopes\.length === 0 \? 'none'/);
+    assert.match(indexSource, /scopes:\s*activeScopes\.length === 0 \? 'none'/);
+    assert.match(indexSource, /navigateTo[\s\S]*buildQuery\(\{\s*view:\s*newView,\s*date:\s*newDate\s*\}\)/);
+});

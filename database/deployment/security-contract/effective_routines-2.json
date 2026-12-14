@@ -1,6 +1,60 @@
 [
   {
     "rolname": "n03_stage",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_custody_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_custody_generation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_custody_scan_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_document_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_generic_link_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_origin_receipt_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_stamp_origin()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "kirion_plan_typed_binding_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
     "name": "legacy_custody.command_complete()",
     "execute": false,
     "grantable": false

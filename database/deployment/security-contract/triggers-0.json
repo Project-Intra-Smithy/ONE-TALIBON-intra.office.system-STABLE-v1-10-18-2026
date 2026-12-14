@@ -120,6 +120,11 @@
     "definition": "CREATE CONSTRAINT TRIGGER ops009_close_audit_integrity AFTER INSERT ON public.audit_logs DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (new.custody_operation_id IS NULL AND new.entity_type::text = 'App\\Models\\WorkflowTransaction'::text AND new.action::text = 'transaction.close'::text) EXECUTE FUNCTION public.ops009_verify_close_audit()"
   },
   {
+    "name": "public.calendar_authorities.calendar_authorities_terminal_revocation_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER calendar_authorities_terminal_revocation_trigger BEFORE UPDATE ON public.calendar_authorities FOR EACH ROW EXECUTE FUNCTION public.calendar_authorities_terminal_revocation_guard()"
+  },
+  {
     "name": "public.document_links.a_n03_public_guard",
     "tgenabled": "O",
     "definition": "CREATE TRIGGER a_n03_public_guard BEFORE INSERT OR DELETE OR UPDATE ON public.document_links FOR EACH ROW EXECUTE FUNCTION legacy_custody.public_guard()"

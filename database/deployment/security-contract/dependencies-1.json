@@ -210,6 +210,36 @@
     "deptype": "a"
   },
   {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revocation_reason of table public.calendar_authorities",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revocation_reason of table public.calendar_authorities",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revoked_at of table public.calendar_authorities",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revoked_at of table public.calendar_authorities",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revoked_by_user_id of table public.calendar_authorities",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint calendar_authorities_revocation_attribution_chk on table public.calendar_authorities",
+    "reference": "column revoked_by_user_id of table public.calendar_authorities",
+    "deptype": "n"
+  },
+  {
     "object": "constraint calendar_authorities_revocation_chronology_chk on table public.calendar_authorities",
     "reference": "column granted_at of table public.calendar_authorities",
     "deptype": "a"
@@ -468,35 +498,5 @@
     "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
     "reference": "column document_id of table legacy_custody.bindings",
     "deptype": "n"
-  },
-  {
-    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
-    "reference": "column document_id of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
-    "reference": "index legacy_custody.bindings_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint classification_events_new_classification_check on table legacy_custody.classification_events",
-    "reference": "column new_classification of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint classification_events_new_classification_check on table legacy_custody.classification_events",
-    "reference": "column new_classification of table legacy_custody.classification_events",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint classification_events_office_id_fkey on table legacy_custody.classification_events",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint classification_events_office_id_fkey on table legacy_custody.classification_events",
-    "reference": "column office_id of table legacy_custody.classification_events",
-    "deptype": "a"
   }
 ]

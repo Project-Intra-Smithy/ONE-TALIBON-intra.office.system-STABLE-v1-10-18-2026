@@ -9,15 +9,19 @@ use App\Models\CalendarAuthority;
 use App\Models\CalendarEvent;
 use App\Models\Department;
 use App\Models\Employee;
+use App\Models\IntegrationClient;
 use App\Models\LeaveRequest;
 use App\Models\Meeting;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
+use App\Services\AuditLogger;
 use App\Services\CalendarManualEventAccess;
 use App\Services\CalendarWorkspaceQueryService;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -653,6 +657,251 @@ final class CalendarManualEventCrudTest extends TestCase
         $this->assertFalse($access->abilities($actor)['personal']);
         $this->expectException(AuthorizationException::class);
         $access->authorizeMutation($actor, $event);
+    }
+
+    public function test_explicit_empty_scope_selection_returns_zero_history_and_archive_items_while_default_omission_returns_all(): void
+    {
+        $office = $this->office();
+        $head = $this->actor($office, 'department_head');
+
+        $pastOffice = CalendarEvent::query()->create([
+            'event_key' => 'manual-past-filter-'.Str::uuid(),
+            'event_type' => 'manual_event',
+            'source_domain' => 'calendar_manual',
+            'scope' => 'department',
+            'department_id' => $office->id,
+            'title' => 'Filter Scope Past Office Event',
+            'starts_at' => now()->subDays(4),
+            'ends_at' => now()->subDays(4)->addHour(),
+            'status' => 'scheduled',
+            'revision' => 1,
+            'created_by_user_id' => $head->id,
+            'updated_by_user_id' => $head->id,
+        ]);
+
+        $archivedPersonal = CalendarEvent::query()->create([
+            'event_key' => 'manual-arch-filter-'.Str::uuid(),
+            'event_type' => 'manual_event',
+            'source_domain' => 'calendar_manual',
+            'scope' => 'personal',
+            'user_id' => $head->id,
+            'title' => 'Filter Scope Archived Personal Event',
+            'starts_at' => now()->subDays(5),
+            'ends_at' => now()->subDays(5)->addHour(),
+            'status' => 'scheduled',
+            'revision' => 2,
+            'archived_at' => now()->subDay(),
+            'archived_by_user_id' => $head->id,
+            'created_by_user_id' => $head->id,
+            'updated_by_user_id' => $head->id,
+        ]);
+
+        // Omitted scopes defaults to all three scopes.
+        $this->actingAs($head)
+            ->get('/calendar?section=history')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Calendar/Index')
+                ->where('recordFilters.scopes', ['municipality', 'office', 'personal'])
+                ->has('historyRecords.items', 1)
+                ->where('historyRecords.items.0.title', $pastOffice->title)
+            );
+
+        // Explicit scopes=none in History returns zero items and preserves empty scope selection.
+        $this->actingAs($head)
+            ->get('/calendar?section=history&scopes=none')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Calendar/Index')
+                ->where('recordFilters.scopes', [])
+                ->has('historyRecords.items', 0)
+                ->where('historyRecords.pagination.total', 0)
+                ->where('historyRecords.counts.office', 1)
+            );
+
+        // Explicit scopes=none and scopes= in Archive return zero items as well.
+        foreach (['/calendar?section=archive&scopes=none', '/calendar?section=archive&scopes='] as $url) {
+            $this->actingAs($head)
+                ->get($url)
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('Calendar/Index')
+                    ->where('recordFilters.scopes', [])
+                    ->has('archiveRecords.items', 0)
+                    ->where('archiveRecords.pagination.total', 0)
+                    ->where('archiveRecords.counts.personal', 1)
+                );
+        }
+
+        // Single-scope filter persists and shows matching item only.
+        $this->actingAs($head)
+            ->get('/calendar?section=archive&scopes=personal')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Calendar/Index')
+                ->where('recordFilters.scopes', ['personal'])
+                ->has('archiveRecords.items', 1)
+                ->where('archiveRecords.items.0.title', $archivedPersonal->title)
+            );
+    }
+
+    public function test_department_deactivation_and_employee_unlinking_permanently_revoke_both_delegated_scopes(): void
+    {
+        $office = $this->office();
+        $head = $this->actor($office, 'department_head');
+        $staff = $this->actor($office, 'department_staff');
+        $admin = $this->actor($office, 'system_admin');
+
+        // Grant BOTH department_manager and municipality_publisher to staff.
+        $this->actingAs($head)
+            ->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+                'user_id' => $staff->id,
+            ])
+            ->assertRedirect();
+
+        $this->actingAs($admin)
+            ->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+                'user_id' => $staff->id,
+                'authorization_reference' => 'EO-2026-44 / Office Deactivation Policy Test',
+            ])
+            ->assertRedirect();
+
+        $deptGrant = CalendarAuthority::query()->where('user_id', $staff->id)->where('authority_type', CalendarAuthority::TYPE_DEPARTMENT_MANAGER)->sole();
+        $muniGrant = CalendarAuthority::query()->where('user_id', $staff->id)->where('authority_type', CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER)->sole();
+
+        // Deactivating the employee's department permanently revokes BOTH scopes.
+        $office->update(['is_active' => false]);
+
+        $deptGrant->refresh();
+        $muniGrant->refresh();
+        $this->assertNotNull($deptGrant->revoked_at);
+        $this->assertSame('department_deactivated', $deptGrant->revocation_reason);
+        $this->assertNotNull($muniGrant->revoked_at);
+        $this->assertSame('department_deactivated', $muniGrant->revocation_reason);
+
+        // Reactivating the department NEVER restores prior designations.
+        $office->update(['is_active' => true]);
+        $this->actingAs($staff)->post('/calendar/events', $this->payload('office'))->assertForbidden();
+        $this->actingAs($staff)->post('/calendar/events', $this->payload('municipality'))->assertForbidden();
+
+        // Fresh designation works, then unlinking employee.user_id permanently revokes both scopes too.
+        $this->actingAs($admin)
+            ->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+                'user_id' => $staff->id,
+                'authorization_reference' => 'EO-2026-45 / Fresh Municipal Designation',
+            ])
+            ->assertRedirect();
+        $freshMuni = CalendarAuthority::query()->active()->where('user_id', $staff->id)->where('authority_type', CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER)->sole();
+
+        $employee = $staff->employee;
+        $employee->update(['user_id' => null]);
+
+        $freshMuni->refresh();
+        $this->assertNotNull($freshMuni->revoked_at);
+        $this->assertSame('employee_unlinked', $freshMuni->revocation_reason);
+
+        // Re-linking the employee does NOT restore the revoked designation.
+        $employee->update(['user_id' => $staff->id]);
+        $this->actingAs($staff)->post('/calendar/events', $this->payload('municipality'))->assertForbidden();
+    }
+
+    public function test_revoked_calendar_authority_is_terminal_at_database_level_and_failed_invalidation_rolls_back_transition(): void
+    {
+        $officeA = $this->office();
+        $officeB = $this->office();
+        $headA = $this->actor($officeA, 'department_head');
+        $staff = $this->actor($officeA, 'department_staff');
+        $admin = $this->actor($officeA, 'system_admin');
+
+        $this->actingAs($admin)
+            ->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
+                'user_id' => $staff->id,
+                'authorization_reference' => 'EO-2026-50 / Terminal Revocation Test',
+            ])
+            ->assertRedirect();
+
+        $grant = CalendarAuthority::query()->active()->where('user_id', $staff->id)->sole();
+
+        // Active grant cannot be mutated without recording a terminal revocation timestamp.
+        try {
+            DB::transaction(function () use ($grant): void {
+                DB::table('calendar_authorities')
+                    ->where('id', $grant->id)
+                    ->update(['updated_at' => now()]);
+            });
+            $this->fail('Expected terminal revocation trigger to reject non-revocation update.');
+        } catch (QueryException $e) {
+            $this->assertStringContainsString('terminal revocation', strtolower($e->getMessage()));
+        }
+
+        // Terminal revocation succeeds once and preserves attribution.
+        $this->actingAs($admin)->delete('/calendar/authorities/'.$grant->id)->assertRedirect();
+        $revoked = $grant->fresh();
+        $this->assertNotNull($revoked->revoked_at);
+        $this->assertSame($admin->id, (int) $revoked->revoked_by_user_id);
+
+        // Attempting to reactivate (revoked_at = NULL) or tamper with revocation attribution is rejected by PostgreSQL.
+        foreach ([
+            ['revoked_at' => null, 'revoked_by_user_id' => null, 'revocation_reason' => null],
+            ['revocation_reason' => 'tampered_reason', 'updated_at' => now()],
+        ] as $tamperUpdate) {
+            try {
+                DB::transaction(function () use ($grant, $tamperUpdate): void {
+                    DB::table('calendar_authorities')
+                        ->where('id', $grant->id)
+                        ->update($tamperUpdate);
+                });
+                $this->fail('Expected terminal revocation trigger to reject post-revocation mutation.');
+            } catch (QueryException $e) {
+                $this->assertStringContainsString('terminal', strtolower($e->getMessage()));
+            }
+        }
+
+        $this->assertSame($admin->id, (int) $grant->fresh()->revoked_by_user_id);
+        $this->assertSame('manual_revocation', $grant->fresh()->revocation_reason);
+
+        // Fail-closed transactionality: if invalidation throws during a transfer, the transfer rolls back cleanly.
+        $this->actingAs($headA)
+            ->post('/calendar/authorities', [
+                'authority_type' => CalendarAuthority::TYPE_DEPARTMENT_MANAGER,
+                'user_id' => $staff->id,
+            ])
+            ->assertRedirect();
+        $activeOfficeGrant = CalendarAuthority::query()->active()->where('user_id', $staff->id)->sole();
+
+        $failingAudit = new class extends AuditLogger
+        {
+            public function record(
+                ?User $actor,
+                string $action,
+                string $summary,
+                string $outcome = 'allowed',
+                ?string $entityType = null,
+                ?int $entityId = null,
+                ?IntegrationClient $integrationClient = null,
+            ): AuditLog {
+                throw new \RuntimeException('Simulated audit failure during lifecycle invalidation.');
+            }
+        };
+
+        $this->app->instance(AuditLogger::class, $failingAudit);
+
+        try {
+            DB::transaction(function () use ($staff, $officeB): void {
+                $staff->employee->update(['department_id' => $officeB->id]);
+            });
+            $this->fail('Expected identity transition to fail closed when invalidation fails.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString('Simulated audit failure', $e->getMessage());
+        }
+
+        // Neither the employee transfer nor a partial revocation committed.
+        $this->assertSame($officeA->id, (int) $staff->employee->fresh()->department_id);
+        $this->assertNull($activeOfficeGrant->fresh()->revoked_at);
     }
 
     /**

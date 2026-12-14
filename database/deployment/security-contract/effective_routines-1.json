@@ -1,6 +1,36 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "kirion_plan_custody_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "kirion_plan_custody_generation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "kirion_plan_custody_scan_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "kirion_plan_document_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "kirion_plan_generic_link_guard()",
     "execute": false,
     "grantable": false
@@ -116,6 +146,12 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
   },
@@ -265,6 +301,12 @@
   },
   {
     "rolname": "n03_reader",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -409,6 +451,12 @@
   },
   {
     "rolname": "n03_reconcile",
+    "name": "calendar_authorities_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -548,54 +596,6 @@
   {
     "rolname": "n03_reconcile",
     "name": "planning_reconciliation_immutable()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_custody_append_only_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_custody_generation_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_custody_scan_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_document_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_generic_link_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_origin_receipt_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_stamp_origin()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "kirion_plan_typed_binding_guard()",
     "execute": false,
     "grantable": false
   }

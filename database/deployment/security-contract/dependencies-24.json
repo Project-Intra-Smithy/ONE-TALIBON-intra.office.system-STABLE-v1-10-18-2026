@@ -1,5 +1,55 @@
 [
   {
+    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_outcomes",
+    "reference": "table legacy_custody.compensation_outcomes",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
+    "reference": "function legacy_custody.k2_compensation_guard()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
+    "reference": "table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.audit_logs",
+    "reference": "column custody_operation_id of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.audit_logs",
+    "reference": "function legacy_custody.command_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.audit_logs",
+    "reference": "table public.audit_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "column custody_operation_id of table public.documents",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "function legacy_custody.command_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_public_link_complete on table public.document_links",
+    "reference": "function legacy_custody.command_complete()",
+    "deptype": "n"
+  },
+  {
     "object": "trigger n03_public_link_complete on table public.document_links",
     "reference": "table public.document_links",
     "deptype": "a"
@@ -447,56 +497,6 @@
   {
     "object": "type public.correspondence_reference_counters[]",
     "reference": "type public.correspondence_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.departments",
-    "reference": "table public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.departments[]",
-    "reference": "type public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.designated_planning_staff",
-    "reference": "table public.designated_planning_staff",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.designated_planning_staff[]",
-    "reference": "type public.designated_planning_staff",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.development_plans",
-    "reference": "table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.development_plans[]",
-    "reference": "type public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.document_links",
-    "reference": "table public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.document_links[]",
-    "reference": "type public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.documents",
-    "reference": "table public.documents",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.documents[]",
-    "reference": "type public.documents",
     "deptype": "i"
   }
 ]

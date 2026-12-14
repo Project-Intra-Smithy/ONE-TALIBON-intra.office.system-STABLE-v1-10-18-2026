@@ -1,5 +1,35 @@
 [
   {
+    "object": "constraint compensation_tombstones_pkey on table legacy_custody.compensation_tombstones",
+    "reference": "column tombstone_id of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint compensation_tombstones_provider_object_identity_check on table legacy_custody.compensation_tombstones",
+    "reference": "column provider_object_identity of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint compensation_tombstones_provider_object_identity_check on table legacy_custody.compensation_tombstones",
+    "reference": "column provider_object_identity of table legacy_custody.compensation_tombstones",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_actor_user_id_foreign on table public.correspondence_events",
+    "reference": "column actor_user_id of table public.correspondence_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint correspondence_events_actor_user_id_foreign on table public.correspondence_events",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint correspondence_events_actor_user_id_foreign on table public.correspondence_events",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
     "object": "constraint correspondence_events_correspondence_record_id_foreign on table public.correspondence_events",
     "reference": "column correspondence_record_id of table public.correspondence_events",
     "deptype": "a"
@@ -467,36 +497,6 @@
   {
     "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
     "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
-    "reference": "column dtr_period_id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
-    "reference": "column employee_id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
-    "reference": "column work_date of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
-    "reference": "column dtr_period_id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
-    "reference": "column id of table public.dtr_periods",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
-    "reference": "index public.dtr_periods_pkey",
     "deptype": "n"
   }
 ]

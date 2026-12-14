@@ -1,5 +1,10 @@
 [
   {
+    "name": "public.plan_custody_generations.plan_custody_generation_size_check",
+    "convalidated": true,
+    "definition": "CHECK (size_bytes > 0)"
+  },
+  {
     "name": "public.plan_custody_generations.plan_custody_generation_state_check",
     "convalidated": true,
     "definition": "CHECK (custody_state::text = 'QUARANTINED'::text)"
@@ -493,10 +498,5 @@
     "name": "public.travel_order_employee.travel_order_employee_travel_order_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (travel_order_id) REFERENCES public.travel_orders(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.travel_order_events.n03_travel_event_tuple",
-    "convalidated": true,
-    "definition": "UNIQUE (id, travel_order_id, actor_user_id, event)"
   }
 ]

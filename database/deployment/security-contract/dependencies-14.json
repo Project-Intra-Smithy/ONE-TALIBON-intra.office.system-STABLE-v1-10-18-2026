@@ -1,5 +1,35 @@
 [
   {
+    "object": "default value for column id of table public.employees",
+    "reference": "sequence public.employees_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.integration_client_credentials",
+    "reference": "column id of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.integration_client_credentials",
+    "reference": "sequence public.integration_client_credentials_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.integration_clients",
+    "reference": "column id of table public.integration_clients",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.integration_clients",
+    "reference": "sequence public.integration_clients_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.integration_idempotency_records",
+    "reference": "column id of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column id of table public.integration_idempotency_records",
     "reference": "sequence public.integration_idempotency_records_id_seq",
     "deptype": "n"
@@ -467,36 +497,6 @@
   {
     "object": "default value for column is_active of table public.users",
     "reference": "column is_active of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_required of table public.employee_movement_tasks",
-    "reference": "column is_required of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_required of table public.offboarding_tasks",
-    "reference": "column is_required of table public.offboarding_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_required of table public.onboarding_tasks",
-    "reference": "column is_required of table public.onboarding_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_routable of table public.departments",
-    "reference": "column is_routable of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column issued_at of table public.integration_client_credentials",
-    "reference": "column issued_at of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column issuing_body of table public.legislative_records",
-    "reference": "column issuing_body of table public.legislative_records",
     "deptype": "a"
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "name": "public.leave_credit_accounts.leave_credit_accounts_leave_type_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
+  },
+  {
     "name": "public.leave_credit_accounts.leave_credit_accounts_pkey",
     "convalidated": true,
     "definition": "PRIMARY KEY (id)"
@@ -493,10 +498,5 @@
     "name": "public.plan_custody_generations.plan_custody_generation_sha_check",
     "convalidated": true,
     "definition": "CHECK (sha256 ~ '^[0-9a-f]{64}$'::text)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_size_check",
-    "convalidated": true,
-    "definition": "CHECK (size_bytes > 0)"
   }
 ]
