@@ -123,6 +123,7 @@ CALENDAR_MANAGEMENT_PATHS = frozenset({
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/CalendarManualEventCrudTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Frontend/calendar-manual-management.test.mjs',
 })
 
