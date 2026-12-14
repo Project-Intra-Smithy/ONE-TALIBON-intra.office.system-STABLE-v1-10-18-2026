@@ -8,19 +8,19 @@ import ts from 'typescript';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (relativePath) => fs.readFileSync(path.join(dir, relativePath), 'utf8');
 
-function loadLiveEvidenceReconciler() {
+function loadTransactionLiveHelpers() {
     const showPage = read('../../resources/js/pages/Transactions/Show.tsx');
     const start = showPage.indexOf('export function createLiveEvidenceReconciler');
     const end = showPage.indexOf('function isValidEvidencePayload');
-    assert.ok(start > -1 && end > start, 'Expected createLiveEvidenceReconciler in Show.tsx');
-    const slice = showPage.slice(start, end).replace(/^export function /m, 'function ');
+    assert.ok(start > -1 && end > start, 'Expected createLiveEvidenceReconciler and createTransactionLiveLifecycle in Show.tsx');
+    const slice = showPage.slice(start, end).replace(/^export function /gm, 'function ');
     const js = ts.transpileModule(slice, {
         compilerOptions: {
             target: ts.ScriptTarget.ES2022,
             module: ts.ModuleKind.ESNext,
         },
     }).outputText;
-    const factory = new Function(`${js}\nreturn createLiveEvidenceReconciler;`);
+    const factory = new Function(`${js}\nreturn { createLiveEvidenceReconciler, createTransactionLiveLifecycle };`);
     return factory();
 }
 
@@ -28,14 +28,19 @@ test('Transactions/Show refreshes authorized evidence via dedicated JSON endpoin
     const showPage = read('../../resources/js/pages/Transactions/Show.tsx');
 
     assert.doesNotMatch(showPage, /router\.reload/);
+    assert.match(showPage, /createTransactionLiveLifecycle\(/);
     assert.match(showPage, /createLiveEvidenceReconciler\(/);
     assert.match(showPage, /fetch\(`\/transactions\/\$\{transactionId\}\/evidence`/);
+    assert.match(showPage, /!form\.processing && liveState !== 'expired'/);
+    assert.match(showPage, /const liveLifecycleActive: boolean = liveState !== 'expired';/);
+    assert.match(showPage, /hasWorkflowActions && liveLifecycleActive/);
+    assert.match(showPage, /data-lifecycle-state="expired"/);
     assert.match(showPage, /Workflow &amp; completion evidence/);
     assert.match(showPage, /evidenceState\.record\.length === 0 && workflowEventEvidence\.length === 0/);
 });
 
 test('Live evidence reconciler retries failed refreshes, catches up overlapping arrivals, preserves idle efficiency, and honors expiry/reset', async () => {
-    const createLiveEvidenceReconciler = loadLiveEvidenceReconciler();
+    const { createLiveEvidenceReconciler } = loadTransactionLiveHelpers();
 
     // 1. Idle polling makes zero evidence fetches; failed refresh retries on next poll even with no new events.
     let calls = 0;
@@ -186,6 +191,191 @@ test('Live evidence reconciler retries failed refreshes, catches up overlapping 
     await r4.reconcile(300);
     assert.equal(expCalls, 1, 'Expired auth status must stop subsequent evidence retries');
     assert.equal(expiredCount, 1);
+});
+
+test('Transaction live lifecycle treats authorization expiry as dominant across polling and evidence reconciliation, cancels obsolete work, suppresses stale settlements, and recovers only on authenticated reset', async () => {
+    const { createTransactionLiveLifecycle } = loadTransactionLiveHelpers();
+
+    const makeLivePayload = (eventIds) => ({
+        transaction: {
+            status: 'for_acceptance',
+            current_department: { id: 2, code: 'MPDO', name: 'Planning' },
+        },
+        accountability: { dueState: 'on_track', timeInCurrentOffice: '1 minute' },
+        permissions: { canTransition: true, canMayorDecision: false, canAssign: true, canClose: true },
+        assignableEmployees: [],
+        events: eventIds.map((id) => ({
+            id,
+            action: 'submit_output',
+            created_at: '2026-12-15T00:00:00+08:00',
+            actor: { name: 'Engineering Head' },
+        })),
+    });
+
+    // Scenario A: /live expires (401/403/419) while /evidence is in flight -> cancels /evidence, suppresses late settlement, blocks further polls.
+    let evidenceAbortedA = false;
+    let resolveLateEvidenceA;
+    let liveCallsA = 0;
+    let evidenceCallsA = 0;
+    const statesA = [];
+    const appliedLiveA = [];
+    const appliedEvidenceA = [];
+
+    const lcA = createTransactionLiveLifecycle({
+        initialTransactionId: 10,
+        initialMaxEventId: 1,
+        fetchLive: async () => {
+            liveCallsA += 1;
+            if (liveCallsA === 1) {
+                return { status: 'ok', payload: makeLivePayload([2]) };
+            }
+            return { status: 'expired' };
+        },
+        fetchEvidence: (_txId, signal) => {
+            evidenceCallsA += 1;
+            signal.addEventListener('abort', () => {
+                evidenceAbortedA = true;
+            });
+            return new Promise((resolve) => {
+                resolveLateEvidenceA = resolve;
+            });
+        },
+        onApplyLive: (payload) => appliedLiveA.push(payload),
+        onApplyEvidence: (payload) => appliedEvidenceA.push(payload),
+        onLiveStateChange: (state) => statesA.push(state),
+    });
+
+    await lcA.pollLive(10);
+    assert.equal(liveCallsA, 1);
+    assert.equal(evidenceCallsA, 1);
+    assert.equal(lcA.getState().evidenceInFlight, true);
+
+    await lcA.pollLive(10);
+    assert.equal(liveCallsA, 2);
+    assert.equal(evidenceAbortedA, true, '/live expiry must immediately abort in-flight /evidence fetch');
+    assert.equal(lcA.getState().liveState, 'expired');
+    assert.equal(lcA.getState().expired, true);
+
+    // Late resolution from aborted /evidence (even 200 ok or 500 error) must be suppressed completely.
+    resolveLateEvidenceA({ status: 'ok', payload: { record: [{ id: 99 }], events: {} } });
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(appliedEvidenceA.length, 0, 'Late /evidence payload after /live expiry must never apply');
+    assert.equal(lcA.getState().liveState, 'expired', 'Late /evidence settlement must never overwrite expired state');
+
+    // Further poll attempts while expired must be no-ops.
+    await lcA.pollLive(10);
+    assert.equal(liveCallsA, 2, 'Expired lifecycle must not issue additional /live fetches');
+    assert.equal(evidenceCallsA, 1, 'Expired lifecycle must not issue additional /evidence fetches');
+
+    // Scenario B: /evidence expires (401/403/419) while a newer /live poll is in flight -> aborts /live, suppresses late 200/error settlement.
+    let liveAbortedB = false;
+    let resolveLive2B;
+    let resolveEvidence1B;
+    let liveCallsB = 0;
+    const appliedLiveB = [];
+    const statesB = [];
+
+    const lcB = createTransactionLiveLifecycle({
+        initialTransactionId: 20,
+        initialMaxEventId: 1,
+        fetchLive: (_txId, _after, signal) => {
+            liveCallsB += 1;
+            if (liveCallsB === 1) {
+                return Promise.resolve({ status: 'ok', payload: makeLivePayload([2]) });
+            }
+            signal.addEventListener('abort', () => {
+                liveAbortedB = true;
+            });
+            return new Promise((resolve) => {
+                resolveLive2B = resolve;
+            });
+        },
+        fetchEvidence: () =>
+            new Promise((resolve) => {
+                resolveEvidence1B = resolve;
+            }),
+        onApplyLive: (payload) => appliedLiveB.push(payload),
+        onApplyEvidence: () => {},
+        onLiveStateChange: (state) => statesB.push(state),
+    });
+
+    await lcB.pollLive(20);
+    assert.equal(appliedLiveB.length, 1);
+    const live2Promise = lcB.pollLive(20);
+    assert.equal(lcB.getState().pollInFlight, true);
+
+    // /evidence returns expired while /live #2 is still in flight.
+    resolveEvidence1B({ status: 'expired' });
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(liveAbortedB, true, '/evidence expiry must immediately abort in-flight /live fetch');
+    assert.equal(lcB.getState().liveState, 'expired');
+
+    // Even if /live #2 settles late with 200 ok (idle, no new events), it must NOT overwrite expired -> current or apply state.
+    resolveLive2B({ status: 'ok', payload: makeLivePayload([]) });
+    await live2Promise;
+    assert.equal(appliedLiveB.length, 1, 'Late /live settlement after /evidence expiry must be suppressed');
+    assert.equal(lcB.getState().liveState, 'expired', 'Late /live 200 must never clear expired state');
+
+    // Subsequent poll while expired is blocked.
+    await lcB.pollLive(20);
+    assert.equal(liveCallsB, 2);
+
+    // Scenario C: Authenticated reset clears expiry, suppresses late pre-reset expiry settlement, and resumes normal idle-efficient polling.
+    let liveCallsC = 0;
+    let evidenceCallsC = 0;
+    let resolvePreResetLiveC;
+    let preResetAbortedC = false;
+    const statesC = [];
+
+    const lcC = createTransactionLiveLifecycle({
+        initialTransactionId: 30,
+        initialMaxEventId: 5,
+        fetchLive: (_txId, _after, signal) => {
+            liveCallsC += 1;
+            if (liveCallsC === 1) {
+                signal.addEventListener('abort', () => {
+                    preResetAbortedC = true;
+                });
+                return new Promise((resolve) => {
+                    resolvePreResetLiveC = resolve;
+                });
+            }
+            return Promise.resolve({ status: 'ok', payload: makeLivePayload([]) });
+        },
+        fetchEvidence: async () => {
+            evidenceCallsC += 1;
+            return { status: 'ok', payload: { record: [], events: {} } };
+        },
+        onApplyLive: () => {},
+        onApplyEvidence: () => {},
+        onLiveStateChange: (state) => statesC.push(state),
+    });
+
+    const preResetPoll = lcC.pollLive(30);
+    lcC.reset(30, 5);
+    assert.equal(preResetAbortedC, true, 'Authenticated reset must abort obsolete in-flight /live fetch');
+
+    // Late pre-reset 401/403/419 must NOT poison the freshly authenticated lifecycle!
+    resolvePreResetLiveC({ status: 'expired' });
+    await preResetPoll;
+    assert.equal(lcC.getState().liveState, 'checking');
+    assert.equal(lcC.getState().expired, false);
+
+    // Authenticated poll succeeds -> transitions cleanly to current with zero idle /evidence calls.
+    await lcC.pollLive(30);
+    assert.equal(lcC.getState().liveState, 'current');
+    assert.equal(evidenceCallsC, 0, 'Authenticated idle poll must make zero /evidence fetches');
+
+    // Expire and verify authenticated reset restores polling cleanly.
+    lcC.expire();
+    assert.equal(lcC.getState().liveState, 'expired');
+    lcC.reset(30, 5);
+    assert.equal(lcC.getState().liveState, 'checking');
+    assert.equal(lcC.getState().expired, false);
+    await lcC.pollLive(30);
+    assert.equal(lcC.getState().liveState, 'current');
 });
 
 test('Transactions/Index renders Work Overview previews on bare /transactions and never advertises Assign on terminal work requests', () => {

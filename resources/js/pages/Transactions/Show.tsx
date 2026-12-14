@@ -99,20 +99,46 @@ type WorkflowForm = {
 
 const MARK_REVIEW_ELIGIBLE_STATES = ['submitted', 'returned', 'information_requested'];
 
+export type LiveLifecycleState = 'checking' | 'current' | 'stale' | 'expired';
+
 type EvidenceFetchResult =
     | { status: 'ok'; payload: EvidencePayload }
     | { status: 'expired' }
     | { status: 'error' };
 
+type LiveFetchResult =
+    | { status: 'ok'; payload: LivePayload }
+    | { status: 'expired' }
+    | { status: 'error' };
+
 export type LiveEvidenceReconciler = {
+    activate: () => void;
     reset: (transactionId: number, initialMaxEventId: number) => void;
     noteLatestEvent: (eventId: number) => void;
     reconcile: (transactionId: number) => Promise<void>;
+    expire: () => void;
     dispose: () => void;
     getState: () => {
         latestEventId: number;
         syncedEventId: number;
         inFlight: boolean;
+        expired: boolean;
+    };
+};
+
+export type TransactionLiveLifecycle = {
+    activate: () => void;
+    reset: (transactionId: number, initialMaxEventId: number) => void;
+    pollLive: (transactionId: number, externalSignal?: AbortSignal) => Promise<void>;
+    expire: () => void;
+    dispose: () => void;
+    getState: () => {
+        transactionId: number;
+        latestEventId: number;
+        syncedEventId: number;
+        liveState: LiveLifecycleState;
+        pollInFlight: boolean;
+        evidenceInFlight: boolean;
         expired: boolean;
     };
 };
@@ -159,17 +185,18 @@ export function createLiveEvidenceReconciler(options: {
         let succeeded = false;
         try {
             const result = await options.fetchEvidence(transactionId, controller.signal);
-            if (disposed || seq !== requestSeq || transactionId !== activeTransactionId) {
+            if (disposed || expired || seq !== requestSeq || transactionId !== activeTransactionId) {
                 return;
             }
             if (result.status === 'expired') {
                 expired = true;
+                abortInFlight();
                 options.onExpired();
             } else if (result.status === 'ok') {
                 syncedEventId = Math.max(syncedEventId, targetEventId);
                 options.onApply(result.payload);
                 succeeded = true;
-                if (latestEventId <= syncedEventId) {
+                if (!expired && latestEventId <= syncedEventId) {
                     options.onSynced?.();
                 }
             } else {
@@ -178,8 +205,10 @@ export function createLiveEvidenceReconciler(options: {
         } catch (error) {
             if (
                 disposed
+                || expired
                 || seq !== requestSeq
                 || transactionId !== activeTransactionId
+                || controller.signal.aborted
                 || (error instanceof DOMException && error.name === 'AbortError')
             ) {
                 return;
@@ -201,6 +230,9 @@ export function createLiveEvidenceReconciler(options: {
     };
 
     return {
+        activate() {
+            disposed = false;
+        },
         reset(transactionId: number, initialMaxEventId: number) {
             abortInFlight();
             activeTransactionId = transactionId;
@@ -209,12 +241,24 @@ export function createLiveEvidenceReconciler(options: {
             expired = false;
         },
         noteLatestEvent(eventId: number) {
+            if (disposed || expired) {
+                return;
+            }
             if (eventId > latestEventId) {
                 latestEventId = eventId;
             }
         },
         async reconcile(transactionId: number) {
             await runSync(transactionId);
+        },
+        expire() {
+            if (expired) {
+                abortInFlight();
+                return;
+            }
+            expired = true;
+            abortInFlight();
+            options.onExpired();
         },
         dispose() {
             disposed = true;
@@ -224,6 +268,201 @@ export function createLiveEvidenceReconciler(options: {
             return { latestEventId, syncedEventId, inFlight, expired };
         },
     };
+}
+
+export function createTransactionLiveLifecycle(options: {
+    initialTransactionId: number;
+    initialMaxEventId: number;
+    fetchLive: (transactionId: number, afterEventId: number, signal: AbortSignal) => Promise<LiveFetchResult>;
+    fetchEvidence: (transactionId: number, signal: AbortSignal) => Promise<EvidenceFetchResult>;
+    onApplyLive: (payload: LivePayload) => void;
+    onApplyEvidence: (payload: EvidencePayload) => void;
+    onLiveStateChange: (state: LiveLifecycleState) => void;
+}): TransactionLiveLifecycle {
+    let activeTransactionId = options.initialTransactionId;
+    let latestEventId = options.initialMaxEventId;
+    let liveState: LiveLifecycleState = 'checking';
+    let epoch = 0;
+    let pollSeq = 0;
+    let pollInFlight = false;
+    let disposed = false;
+    let activePollController: AbortController | null = null;
+
+    const abortPollInFlight = () => {
+        pollSeq += 1;
+        activePollController?.abort();
+        activePollController = null;
+        pollInFlight = false;
+    };
+
+    const isExpired = () => liveState === 'expired';
+
+    const setNonExpiredStatus = (next: Exclude<LiveLifecycleState, 'expired'>) => {
+        if (disposed || isExpired()) {
+            return;
+        }
+        if (liveState !== next) {
+            liveState = next;
+            options.onLiveStateChange(next);
+        }
+    };
+
+    const markExpired = () => {
+        if (disposed) {
+            return;
+        }
+        const wasExpired = isExpired();
+        liveState = 'expired';
+        abortPollInFlight();
+        evidenceReconciler.expire();
+        if (!wasExpired) {
+            options.onLiveStateChange('expired');
+        }
+    };
+
+    const evidenceReconciler = createLiveEvidenceReconciler({
+        initialTransactionId: options.initialTransactionId,
+        initialMaxEventId: options.initialMaxEventId,
+        fetchEvidence: options.fetchEvidence,
+        onApply: (payload) => {
+            if (disposed || isExpired()) {
+                return;
+            }
+            options.onApplyEvidence(payload);
+        },
+        onStale: () => setNonExpiredStatus('stale'),
+        onExpired: () => markExpired(),
+        onSynced: () => setNonExpiredStatus('current'),
+    });
+
+    return {
+        activate() {
+            disposed = false;
+            evidenceReconciler.activate();
+        },
+        reset(transactionId: number, initialMaxEventId: number) {
+            epoch += 1;
+            abortPollInFlight();
+            activeTransactionId = transactionId;
+            latestEventId = initialMaxEventId;
+            liveState = 'checking';
+            evidenceReconciler.reset(transactionId, initialMaxEventId);
+            options.onLiveStateChange('checking');
+        },
+        async pollLive(transactionId: number, externalSignal?: AbortSignal) {
+            if (disposed || isExpired() || pollInFlight || transactionId !== activeTransactionId) {
+                return;
+            }
+
+            const pollEpoch = epoch;
+            const seq = ++pollSeq;
+            const controller = new AbortController();
+            const forwardAbort = () => controller.abort();
+            if (externalSignal) {
+                if (externalSignal.aborted) {
+                    return;
+                }
+                externalSignal.addEventListener('abort', forwardAbort, { once: true });
+            }
+
+            activePollController = controller;
+            pollInFlight = true;
+
+            let result: LiveFetchResult;
+            try {
+                result = await options.fetchLive(transactionId, latestEventId, controller.signal);
+            } catch (error) {
+                if (
+                    disposed
+                    || pollEpoch !== epoch
+                    || seq !== pollSeq
+                    || isExpired()
+                    || transactionId !== activeTransactionId
+                    || controller.signal.aborted
+                    || (error instanceof DOMException && error.name === 'AbortError')
+                ) {
+                    return;
+                }
+                setNonExpiredStatus('stale');
+                return;
+            } finally {
+                externalSignal?.removeEventListener('abort', forwardAbort);
+                if (seq === pollSeq) {
+                    activePollController = null;
+                    pollInFlight = false;
+                }
+            }
+
+            if (
+                disposed
+                || pollEpoch !== epoch
+                || seq !== pollSeq
+                || isExpired()
+                || transactionId !== activeTransactionId
+            ) {
+                return;
+            }
+
+            if (result.status === 'expired') {
+                markExpired();
+                return;
+            }
+            if (result.status === 'error') {
+                setNonExpiredStatus('stale');
+                return;
+            }
+
+            const payload = result.payload;
+            if (payload.events.length > 0) {
+                latestEventId = Math.max(latestEventId, ...payload.events.map((event) => event.id));
+                evidenceReconciler.noteLatestEvent(latestEventId);
+            }
+
+            options.onApplyLive(payload);
+
+            const evidenceState = evidenceReconciler.getState();
+            if (evidenceState.latestEventId > evidenceState.syncedEventId) {
+                void evidenceReconciler.reconcile(transactionId);
+            } else {
+                setNonExpiredStatus('current');
+            }
+        },
+        expire() {
+            markExpired();
+        },
+        dispose() {
+            disposed = true;
+            epoch += 1;
+            abortPollInFlight();
+            evidenceReconciler.dispose();
+        },
+        getState() {
+            const evidenceState = evidenceReconciler.getState();
+            return {
+                transactionId: activeTransactionId,
+                latestEventId,
+                syncedEventId: evidenceState.syncedEventId,
+                liveState,
+                pollInFlight,
+                evidenceInFlight: evidenceState.inFlight,
+                expired: liveState === 'expired' || evidenceState.expired,
+            };
+        },
+    };
+}
+
+function isValidLivePayload(value: unknown): value is LivePayload {
+    if (!value || typeof value !== 'object') {
+        return false;
+    }
+    const candidate = value as Partial<LivePayload>;
+    return (
+        Array.isArray(candidate.events)
+        && Boolean(candidate.transaction)
+        && Boolean(candidate.accountability)
+        && Boolean(candidate.permissions)
+        && Array.isArray(candidate.assignableEmployees)
+    );
 }
 
 function isValidEvidencePayload(value: unknown): value is EvidencePayload {
@@ -259,13 +498,32 @@ export default function Show({
     const [permissions, setPermissions] = useState(initialPermissions);
     const [allowedActions, setAllowedActions] = useState<AllowedActions | undefined>(initialAllowedActions);
     const [evidenceState, setEvidenceState] = useState<EvidencePayload>(initialEvidence);
-    const [liveState, setLiveState] = useState<'checking' | 'current' | 'stale' | 'expired'>('checking');
-    const latestEventId = useRef(initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0));
-    const evidenceReconcilerRef = useRef<LiveEvidenceReconciler | null>(null);
-    if (evidenceReconcilerRef.current === null) {
-        evidenceReconcilerRef.current = createLiveEvidenceReconciler({
+    const [liveState, setLiveState] = useState<LiveLifecycleState>('checking');
+    const liveLifecycleRef = useRef<TransactionLiveLifecycle | null>(null);
+    if (liveLifecycleRef.current === null) {
+        const initialMaxEventId = initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0);
+        liveLifecycleRef.current = createTransactionLiveLifecycle({
             initialTransactionId: initialTx.id,
-            initialMaxEventId: latestEventId.current,
+            initialMaxEventId,
+            fetchLive: async (transactionId, afterEventId, signal) => {
+                const response = await fetch(`/transactions/${transactionId}/live?after_event_id=${afterEventId}`, {
+                    credentials: 'same-origin',
+                    headers: { Accept: 'application/json' },
+                    signal,
+                });
+                if ([401, 403, 419].includes(response.status)) {
+                    return { status: 'expired' };
+                }
+                if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+                    return { status: 'error' };
+                }
+                try {
+                    const parsed: unknown = await response.json();
+                    return isValidLivePayload(parsed) ? { status: 'ok', payload: parsed } : { status: 'error' };
+                } catch {
+                    return { status: 'error' };
+                }
+            },
             fetchEvidence: async (transactionId, signal) => {
                 const res = await fetch(`/transactions/${transactionId}/evidence`, {
                     credentials: 'same-origin',
@@ -285,10 +543,31 @@ export default function Show({
                     return { status: 'error' };
                 }
             },
-            onApply: (nextEvidence) => setEvidenceState(nextEvidence),
-            onStale: () => setLiveState('stale'),
-            onExpired: () => setLiveState('expired'),
-            onSynced: () => setLiveState((current) => (current === 'expired' ? 'expired' : 'current')),
+            onApplyLive: (payload) => {
+                setTx((current) => {
+                    const knownEventIds = new Set(current.events.map((event) => event.id));
+                    const newEvents = payload.events.filter((event) => !knownEventIds.has(event.id));
+
+                    return {
+                        ...current,
+                        status: payload.transaction.status,
+                        current_department: payload.transaction.current_department,
+                        assigned_employee: payload.transaction.assigned_employee,
+                        received_at: payload.transaction.received_at ?? undefined,
+                        due_at: payload.transaction.due_at ?? undefined,
+                        completed_at: payload.transaction.completed_at ?? undefined,
+                        events: [...current.events, ...newEvents],
+                    };
+                });
+                setAssignableEmployees(payload.assignableEmployees);
+                setAccountability(payload.accountability);
+                setPermissions(payload.permissions);
+                if (payload.allowedActions) {
+                    setAllowedActions(payload.allowedActions);
+                }
+            },
+            onApplyEvidence: (nextEvidence) => setEvidenceState(nextEvidence),
+            onLiveStateChange: (nextState) => setLiveState(nextState),
         });
     }
     const form = useForm<WorkflowForm>({
@@ -307,88 +586,23 @@ export default function Show({
         setPermissions(initialPermissions);
         setAllowedActions(initialAllowedActions);
         setEvidenceState(initialEvidence);
-        setLiveState('checking');
-        latestEventId.current = initialMaxEventId;
-        evidenceReconcilerRef.current?.reset(initialTx.id, initialMaxEventId);
+        liveLifecycleRef.current?.reset(initialTx.id, initialMaxEventId);
     }, [initialTx, initialAssignableEmployees, initialAccountability, initialPermissions, initialAllowedActions, initialEvidence]);
 
-    useEffect(() => () => {
-        evidenceReconcilerRef.current?.dispose();
+    useEffect(() => {
+        liveLifecycleRef.current?.activate();
+        return () => {
+            liveLifecycleRef.current?.dispose();
+        };
     }, []);
 
     useVisiblePolling(
         async (signal) => {
-            const response = await fetch(`/transactions/${tx.id}/live?after_event_id=${latestEventId.current}`, {
-                credentials: 'same-origin',
-                headers: { Accept: 'application/json' },
-                signal,
-            });
-
-            if ([401, 403, 419].includes(response.status)) {
-                setLiveState('expired');
-                return;
-            }
-            if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-                setLiveState('stale');
-                return;
-            }
-
-            let payload: LivePayload;
-            try {
-                payload = (await response.json()) as LivePayload;
-            } catch {
-                setLiveState('stale');
-                return;
-            }
-            if (
-                !Array.isArray(payload?.events)
-                || !payload.transaction
-                || !payload.accountability
-                || !payload.permissions
-                || !Array.isArray(payload.assignableEmployees)
-            ) {
-                setLiveState('stale');
-                return;
-            }
-            if (payload.events.length > 0) {
-                latestEventId.current = Math.max(latestEventId.current, ...payload.events.map((event) => event.id));
-                evidenceReconcilerRef.current?.noteLatestEvent(latestEventId.current);
-            }
-
-            setTx((current) => {
-                const knownEventIds = new Set(current.events.map((event) => event.id));
-                const newEvents = payload.events.filter((event) => !knownEventIds.has(event.id));
-
-                return {
-                    ...current,
-                    status: payload.transaction.status,
-                    current_department: payload.transaction.current_department,
-                    assigned_employee: payload.transaction.assigned_employee,
-                    received_at: payload.transaction.received_at ?? undefined,
-                    due_at: payload.transaction.due_at ?? undefined,
-                    completed_at: payload.transaction.completed_at ?? undefined,
-                    events: [...current.events, ...newEvents],
-                };
-            });
-            setAssignableEmployees(payload.assignableEmployees);
-            setAccountability(payload.accountability);
-            setPermissions(payload.permissions);
-            if (payload.allowedActions) {
-                setAllowedActions(payload.allowedActions);
-            }
-
-            const reconciler = evidenceReconcilerRef.current;
-            const beforeState = reconciler?.getState();
-            const needsEvidenceSync = Boolean(beforeState && beforeState.latestEventId > beforeState.syncedEventId);
-            if (!needsEvidenceSync) {
-                setLiveState('current');
-            } else if (reconciler) {
-                void reconciler.reconcile(tx.id);
-            }
+            await liveLifecycleRef.current?.pollLive(tx.id, signal);
         },
         4000,
-        !form.processing,
-        () => setLiveState('stale'),
+        !form.processing && liveState !== 'expired',
+        () => setLiveState((current) => (current === 'expired' ? 'expired' : 'stale')),
     );
 
     useEffect(() => {
@@ -396,6 +610,9 @@ export default function Show({
     }, [tx.assigned_employee?.id]);
 
     const transition = (action: string) => {
+        if (liveState === 'expired' || liveLifecycleRef.current?.getState().expired) {
+            return;
+        }
         form.transform((data) => ({ ...data, action }));
         form.post(`/transactions/${tx.id}/transition`, {
             preserveScroll: true,
@@ -423,6 +640,15 @@ export default function Show({
     const canReturnForRevision = allowedActions?.return_for_revision
         ? allowedActions.return_for_revision.allowed
         : Boolean(permissions.canReturnForRevision) && tx.status === 'for_acceptance';
+
+    const liveLifecycleActive: boolean = liveState !== 'expired';
+    const hasWorkflowActions =
+        permissions.canTransition
+        || permissions.canMayorDecision
+        || permissions.canClose
+        || canSubmitOutput
+        || canReturnForRevision
+        || permissions.canAssign;
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
@@ -514,7 +740,22 @@ export default function Show({
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_290px] xl:grid-cols-[minmax(0,1.45fr)_320px] lg:items-start">
                     <div className="min-w-0 space-y-4">
-                        {(permissions.canTransition || permissions.canMayorDecision || permissions.canClose || canSubmitOutput || canReturnForRevision) && (
+                        {hasWorkflowActions && !liveLifecycleActive && (
+                            <section
+                                role="alert"
+                                data-lifecycle-state="expired"
+                                className="tcds-card border-l-4 border-l-[var(--status-warn-border)] p-4 sm:p-5"
+                            >
+                                <div className="flex items-center gap-2 text-sm font-bold text-[var(--status-warn-fg)]">
+                                    <Radio size={16} aria-hidden="true" />
+                                    <span>Session expired — sign in again</span>
+                                </div>
+                                <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                                    Live updates and workflow actions are paused until your authenticated session is restored.
+                                </p>
+                            </section>
+                        )}
+                        {hasWorkflowActions && liveLifecycleActive && (
                             <section className="tcds-card border-l-4 border-l-[var(--brand-primary)] p-4 sm:p-5">
                                 <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink-primary)]">
                                     <Send size={16} aria-hidden="true" className="text-[var(--brand-ink)]" />
