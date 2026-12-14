@@ -1,5 +1,9 @@
 # KIRION FORGE — WORK PACKAGE MEMORY REGISTER
 
+## OT-UAT0 targeted acceptance closure — 15 December 2026
+
+[Closure](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7709790539). Technical Authority-supplied Nox ACCEPT for `2e05e0d136b51c5a794d89deed2870974fd59510`; zero remaining findings, 14/14 hosted checks, 928/13176 backend, 142/142 frontend, prior engineering 21/21 retained. Separate Sir Gerry 21/21 milestone. Formal PR approval absent; release decision pending. No source change/merge/deployment; main unchanged.
+
 ## OT-UAT0 NX-02-R1 final bounded correction — 14 December 2026
 
 [Handoff](https://github.com/Project-Intra-Smithy/engineering-hub/issues/202#issuecomment-7697790247). Supplied Nox report: NX-01 ACCEPT, NX-02 core PASS, sole residual lifecycle finding FIX_REQUIRED at `396003b4c83f30d9c8dcb265061dd5e4f7ed53c5`. Verified 14/14 prior hosted checks and source-level inconsistency; no formal PR review recorded. Existing writer frontend-only correction, integrated regression, targeted recheck. Preserve prior evidence and Sir Gerry's separate 21/21 milestone. No merge/deploy or main change.
