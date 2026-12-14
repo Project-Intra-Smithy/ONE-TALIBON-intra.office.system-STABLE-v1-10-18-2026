@@ -11,6 +11,7 @@ HOTFIX = '06a0ff154a163a8a8b9c91bc3d52171df92595d2'
 MAIN_PR84 = 'd6fd1747084e46bdbbf249de7efd770c6a2d5805'
 MAIN_PR85 = '5468c804aa5d710aba7e5ba1faa24d3f3b22872c'
 MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'
+MAIN_PR89 = '4472bf980bac4504f7da1deabbca6086bf707ac0'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -64,6 +65,36 @@ PILOT_READINESS_PATHS = frozenset({
     'tests/Frontend/office-directory-status.test.mjs',
 })
 
+OPERATIONAL_UX_PATHS = frozenset({
+    'app/Console/Commands/SendWorkRequestDueRemindersCommand.php',
+    'app/Domain/Workflow/Authorization/TransactionAccessDecider.php',
+    'app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php',
+    'app/Domain/Workflow/WorkflowDefinitionResolver.php',
+    'app/Http/Controllers/TransactionLiveController.php',
+    'app/Http/Requests/TransitionWorkRequestRequest.php',
+    'app/Policies/TransactionPolicy.php',
+    'app/Services/TransactionEvidenceService.php',
+    'app/Services/TransactionLiveQuery.php',
+    'app/Services/TransactionWorkflowService.php',
+    'config/workflow.php',
+    'resources/js/components/shell/CommandPalette.tsx',
+    'resources/js/components/shell/PortalTools.tsx',
+    'resources/js/components/ui/StatusBadge.tsx',
+    'resources/js/layouts/AppLayout.tsx',
+    'resources/js/lib/format.ts',
+    'resources/js/pages/Dashboard.tsx',
+    'resources/js/pages/PlanningMaps/Index.tsx',
+    'resources/js/pages/Reports/Index.tsx',
+    'resources/js/pages/Transactions/Index.tsx',
+    'resources/js/pages/Transactions/Show.tsx',
+    'routes/web.php',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/WorkRequestOverdueAndReminderTest.php',
+    'tests/Feature/WorkRequests/WorkRequestOperationalUxNotificationTest.php',
+    'tests/Feature/WorkRequests/WorkRequestOriginAcceptanceD01Test.php',
+    'tests/Frontend/work-request-live-evidence-and-shell-ux.test.mjs',
+})
+
 
 def git(*args):
     return subprocess.check_output(['git', *args])
@@ -84,10 +115,16 @@ def assert_post_pr86_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr89_bounded(paths: set[str]) -> None:
+    unexpected = paths - OPERATIONAL_UX_PATHS
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
     assert_post_pr86_bounded(set(PILOT_READINESS_PATHS))
+    assert_post_pr89_bounded(set(OPERATIONAL_UX_PATHS))
     for rejected in (
         {'app/Models/User.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
@@ -101,6 +138,7 @@ def run_self_test() -> None:
             (assert_post_pr84_bounded, PLANNING_MAPS_PATHS),
             (assert_post_pr85_bounded, PARITY_PATHS),
             (assert_post_pr86_bounded, PILOT_READINESS_PATHS),
+            (assert_post_pr89_bounded, OPERATIONAL_UX_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -115,8 +153,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> bounded pilot-readiness successor
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> bounded operational UX successor
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -139,8 +177,11 @@ assert_post_pr84_bounded(pr85_changed)
 pr86_changed = set(git('diff', '--name-only', MAIN_PR85, MAIN_PR86).decode().splitlines())
 assert_post_pr85_bounded(pr86_changed)
 
-post_pr86_changed = set(git('diff', '--name-only', MAIN_PR86, 'HEAD').decode().splitlines())
-assert_post_pr86_bounded(post_pr86_changed)
+pr89_changed = set(git('diff', '--name-only', MAIN_PR86, MAIN_PR89).decode().splitlines())
+assert_post_pr86_bounded(pr89_changed)
+
+post_pr89_changed = set(git('diff', '--name-only', MAIN_PR89, 'HEAD').decode().splitlines())
+assert_post_pr89_bounded(post_pr89_changed)
 
 
 allowed = {
@@ -197,7 +238,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

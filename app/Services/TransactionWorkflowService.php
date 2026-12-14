@@ -330,7 +330,7 @@ class TransactionWorkflowService
             $action,
         );
 
-        $definition = $this->definitions->resolve((string) $locked->transaction_type);
+        $definition = $this->definitions->resolve((string) $locked->transaction_type, (string) $locked->status);
         $currentStatus = (string) $locked->status;
         if ($definition->isTerminal($currentStatus)) {
             throw ValidationException::withMessages([
@@ -347,6 +347,19 @@ class TransactionWorkflowService
 
         $fromDepartmentId = (int) $locked->current_department_id;
         $previousAssignment = $locked->assigned_employee_id !== null ? (int) $locked->assigned_employee_id : null;
+        if ($action === 'return_for_revision') {
+            $latestOutputFrom = $connection->table('transaction_events')
+                ->where('transaction_id', $transactionId)
+                ->where('action', 'submit_output')
+                ->orderByDesc('id')
+                ->limit(1)
+                ->value('from_department_id');
+            $targetDepartmentId = $this->resolveAuthoritativeRevisionTargetDepartment(
+                $latestOutputFrom !== null ? (int) $latestOutputFrom : null,
+                $targetDepartmentId,
+                $fromDepartmentId,
+            );
+        }
         $assignment = $this->resolveAssignmentOnConnection(
             $connection,
             $rule,
@@ -454,6 +467,8 @@ class TransactionWorkflowService
 
         $allowed = match ($action) {
             'close' => $access->allows($buildContext(TransactionAccessDecider::CLOSE)),
+            'submit_output' => $access->allows($buildContext(TransactionAccessDecider::SUBMIT_OUTPUT)),
+            'return_for_revision' => $access->allows($buildContext(TransactionAccessDecider::RETURN_FOR_REVISION)),
             'assign' => $access->allows($buildContext(TransactionAccessDecider::ASSIGN)),
             'approve', 'disapprove' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION)),
             'request_information' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION))
@@ -591,16 +606,42 @@ class TransactionWorkflowService
         return trim(($remarks ? $remarks.' ' : '')."Assigned to {$employee->full_name}.");
     }
 
+    private function resolveAuthoritativeRevisionTargetDepartment(
+        ?int $latestSubmittingDepartmentId,
+        ?int $requestedTargetDepartmentId,
+        int $currentDepartmentId,
+    ): int {
+        if ($latestSubmittingDepartmentId === null || $latestSubmittingDepartmentId === $currentDepartmentId) {
+            throw ValidationException::withMessages([
+                'target_department_id' => 'Unable to determine the submitting receiving office for revision.',
+            ]);
+        }
+
+        if ($requestedTargetDepartmentId !== null && $requestedTargetDepartmentId !== $latestSubmittingDepartmentId) {
+            throw ValidationException::withMessages([
+                'target_department_id' => 'Revisions must be returned to the submitting receiving office.',
+            ]);
+        }
+
+        return $latestSubmittingDepartmentId;
+    }
+
     private function validateCompletionRemarks(string $action, ?string $remarks): ?string
     {
-        if ($action !== 'close') {
+        if (! in_array($action, ['close', 'submit_output', 'return_for_revision'], true)) {
             return $remarks;
         }
 
         $outcome = trim($remarks ?? '');
         if ($outcome === '' || mb_strlen($outcome) > 2000) {
+            $message = match ($action) {
+                'submit_output' => 'Enter an output summary of 1 to 2000 characters.',
+                'return_for_revision' => 'Enter a revision reason of 1 to 2000 characters.',
+                default => 'Enter a completion outcome of 1 to 2000 characters.',
+            };
+
             throw ValidationException::withMessages([
-                'remarks' => 'Enter a completion outcome of 1 to 2000 characters.',
+                'remarks' => $message,
             ]);
         }
 
@@ -614,6 +655,8 @@ class TransactionWorkflowService
     ): void {
         $ability = match ($action) {
             'close' => 'close',
+            'submit_output' => 'submitOutput',
+            'return_for_revision' => 'returnForRevision',
             'assign' => 'assign',
             'approve', 'disapprove' => 'mayorDecision',
             'request_information' => Gate::forUser($actor)->allows('mayorDecision', $transaction)
@@ -694,6 +737,18 @@ class TransactionWorkflowService
         }
 
         $remarks = $this->validateCompletionRemarks($action, $remarks);
+        if ($action === 'return_for_revision') {
+            $latestOutputFrom = TransactionEvent::query()
+                ->where('transaction_id', $locked->id)
+                ->where('action', 'submit_output')
+                ->latest('id')
+                ->value('from_department_id');
+            $targetDepartmentId = $this->resolveAuthoritativeRevisionTargetDepartment(
+                $latestOutputFrom !== null ? (int) $latestOutputFrom : null,
+                $targetDepartmentId,
+                (int) $locked->current_department_id,
+            );
+        }
         $resolved = $this->resolveTransition(
             $locked,
             $rule,

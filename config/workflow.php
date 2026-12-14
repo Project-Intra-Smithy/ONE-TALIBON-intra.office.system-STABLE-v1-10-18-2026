@@ -82,6 +82,17 @@ return [
         // Add transaction-type-specific transition overrides here.
     ],
 
+    'origin_acceptance' => [
+        // Provisional UAT0 D01 toggle: when true, receiving office submits completed
+        // output (`submit_output` -> `for_acceptance` at origin) and authorized
+        // originating-office head validates & closes via N03 custody (`close`) or
+        // returns for revision (`return_for_revision` with required reason).
+        // Reversal: set WORK_REQUEST_ORIGIN_ACCEPTANCE_ENABLED=false to stop new
+        // `submit_output` transitions while keeping in-flight `for_acceptance` items
+        // explicitly reconcilable by the originating-office head.
+        'enabled' => filter_var(env('WORK_REQUEST_ORIGIN_ACCEPTANCE_ENABLED', false), FILTER_VALIDATE_BOOL),
+    ],
+
     'sla' => [
         'priority_days' => [
             'normal' => 5,
@@ -99,6 +110,10 @@ return [
         'overdue_enabled' => filter_var(env('WORK_REQUEST_REMINDERS_OVERDUE_ENABLED', true), FILTER_VALIDATE_BOOL),
         'due_soon_hours' => max(1, (int) env('WORK_REQUEST_REMINDERS_DUE_SOON_HOURS', 24)),
         'unassigned_audience' => (string) env('WORK_REQUEST_REMINDERS_UNASSIGNED_AUDIENCE', 'department_all'),
+        'overdue_include_department_heads' => filter_var(
+            env('WORK_REQUEST_REMINDERS_OVERDUE_INCLUDE_HEADS', true),
+            FILTER_VALIDATE_BOOL,
+        ),
     ],
 
     'executive_attention_office_codes' => [

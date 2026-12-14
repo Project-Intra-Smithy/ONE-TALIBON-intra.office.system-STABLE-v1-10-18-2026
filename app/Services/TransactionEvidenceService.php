@@ -116,6 +116,8 @@ final class TransactionEvidenceService
             'send_to_mayor',
             'return_origin',
             'request_information',
+            'submit_output',
+            'return_for_revision',
         ], true) ? 'route_evidence' : 'action_evidence';
     }
 }

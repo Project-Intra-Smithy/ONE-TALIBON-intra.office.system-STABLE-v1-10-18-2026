@@ -4,7 +4,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { ArrowRight, FileText, Plus, RotateCcw, Search } from 'lucide-react';
 import { type FormEvent, useEffect, useId, useState } from 'react';
 import StaffWorkloadTable from '../../components/work-queue/StaffWorkloadTable';
-import type { Filters, Office, Paginator, ScopeGroup, StaffWorkload } from '../../components/work-queue/types';
+import type { Filters, Office, Paginator, ScopeGroup, StaffWorkload, WorkItem, WorkOverview } from '../../components/work-queue/types';
 import { EmptyState, PageHeader, StatusBadge, toneForWorkState } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
 import { formatDatePH, humanizeSlug } from '../../lib/format';
@@ -21,14 +21,17 @@ type Props = {
         hasOfficeScope: boolean;
     };
     staffWorkload: StaffWorkload[];
+    overview?: WorkOverview;
     originDeliveryQueueAvailable?: boolean;
     creationOptions?: Pick<WorkRequestCreateProps, 'departments' | 'assignableEmployees' | 'requestCategories' | 'actionOptions'> | null;
 };
 
-export default function Index({ records, filters, scopeGroups, filterOptions, experience, staffWorkload, originDeliveryQueueAvailable = false, creationOptions }: Props) {
+const TERMINAL_WORK_STATUSES = new Set(['closed', 'completed', 'cancelled', 'rejected', 'archived', 'disapproved', 'released']);
+
+export default function Index({ records, filters, scopeGroups, filterOptions, experience, staffWorkload, overview, originDeliveryQueueAvailable = false, creationOptions }: Props) {
     const page = usePage();
     const [showCreate, setShowCreate] = useState(false);
-    const currentView = filters.view || 'all';
+    const currentView = filters.view || 'overview';
     const [search, setSearch] = useState(filters.search);
     const [status, setStatus] = useState(filters.status);
     const [priority, setPriority] = useState(filters.priority);
@@ -41,8 +44,20 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
 
     const allQueues = scopeGroups.flatMap((group) => group.views);
     const currentQueue = allQueues.find((view) => view.key === currentView);
-    const currentTitle = currentQueue?.label || 'Work Requests';
+    const currentTitle = currentView === 'overview' ? 'Work Overview' : currentQueue?.label || 'Work Requests';
     const hasActiveFilters = Boolean(search || status || priority || officeId);
+    const overviewSections = Object.entries(overview?.previews ?? {})
+        .map(([key, items]) => {
+            const queue = allQueues.find((view) => view.key === key);
+            return {
+                key,
+                label: queue?.label || humanizeSlug(key),
+                count: queue?.count ?? items.length,
+                items,
+            };
+        })
+        .filter((section) => section.items.length > 0);
+    const completedQueue = allQueues.find((view) => view.key === 'recently_completed');
 
     useEffect(() => {
         setSearch(filters.search);
@@ -66,7 +81,10 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
 
     const applyFilters = (event: FormEvent) => {
         event.preventDefault();
-        router.get('/transactions', queryData(), { preserveState: true, preserveScroll: true, replace: true });
+        const targetView = currentView === 'overview'
+            ? (experience.hasOfficeScope ? 'office_queue' : 'all')
+            : currentView;
+        router.get('/transactions', queryData({ view: targetView }), { preserveState: true, preserveScroll: true, replace: true });
     };
 
     const selectView = (view: string) => {
@@ -111,6 +129,18 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                     aria-label="Work Request queues"
                     className="flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-[var(--border-default)] pb-2.5 sm:flex-wrap sm:overflow-visible"
                 >
+                    <button
+                        type="button"
+                        aria-pressed={currentView === 'overview'}
+                        onClick={() => selectView('overview')}
+                        className={`inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
+                            currentView === 'overview'
+                                ? 'border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--ink-primary)]'
+                                : 'border-transparent bg-transparent text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
+                        }`}
+                    >
+                        <span>Overview</span>
+                    </button>
                     {allQueues.map((view) => {
                         const active = currentView === view.key;
                         const pillTone = view.key === 'overdue'
@@ -233,6 +263,43 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                 {/* Live operational register visible above the fold */}
                 {currentView === 'staff_workload' ? (
                     <StaffWorkloadTable rows={staffWorkload} />
+                ) : currentView === 'overview' ? (
+                    overviewSections.length === 0 ? (
+                        <EmptyState
+                            icon={<FileText size={24} aria-hidden="true" />}
+                            title="No active work requests right now"
+                            description="Active office arrivals, assigned items, and pending requests appear here automatically."
+                            action={
+                                completedQueue && completedQueue.count > 0 ? (
+                                    <button type="button" onClick={() => selectView('recently_completed')} className="municipal-secondary-button">
+                                        <span>View Completed ({completedQueue.count})</span>
+                                        <ArrowRight size={14} aria-hidden="true" />
+                                    </button>
+                                ) : undefined
+                            }
+                        />
+                    ) : (
+                        <div className="space-y-4">
+                            {overviewSections.map((section) => (
+                                <section key={section.key} aria-labelledby={`work-overview-${section.key}`}>
+                                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium text-[var(--ink-secondary)]">
+                                        <h2 id={`work-overview-${section.key}`} className="text-sm font-bold text-[var(--ink-primary)]">
+                                            {section.label}
+                                        </h2>
+                                        <button
+                                            type="button"
+                                            onClick={() => selectView(section.key)}
+                                            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--brand-ink)] hover:underline"
+                                        >
+                                            <span>View all ({section.count})</span>
+                                            <ArrowRight size={13} aria-hidden="true" />
+                                        </button>
+                                    </div>
+                                    <WorkRequestTable items={section.items} pageUrl={page.url} labelId={`work-overview-${section.key}`} />
+                                </section>
+                            ))}
+                        </div>
+                    )
                 ) : records.data.length === 0 ? (
                     <EmptyState
                         icon={<FileText size={24} aria-hidden="true" />}
@@ -260,74 +327,7 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                                 Showing {records.from ?? 1}–{records.to ?? records.data.length} of {records.total}
                             </span>
                         </div>
-
-                        <div tabIndex={0} role="region" aria-labelledby="work-queue-caption" className="tcds-table-region">
-                            <table className="tcds-table" data-stack-mobile="true">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Reference &amp; Subject</th>
-                                        <th scope="col">Office / Assignee</th>
-                                        <th scope="col">Priority</th>
-                                        <th scope="col">Due</th>
-                                        <th scope="col">Status</th>
-                                        <th scope="col" className="text-right">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {records.data.map((item) => {
-                                        const href = withReturnContext(`/transactions/${item.id}`, page.url, '/transactions');
-                                        const isOverdue = item.dueState === 'overdue';
-                                        return (
-                                            <tr key={item.reference}>
-                                                <th scope="row" className="max-w-xs font-normal xl:max-w-md">
-                                                    <div className="font-mono text-xs font-bold text-[var(--brand-ink)]">
-                                                        {item.reference}
-                                                    </div>
-                                                    <Link
-                                                        href={href}
-                                                        className="mt-0.5 block text-sm font-semibold leading-snug text-[var(--ink-primary)] hover:text-[var(--brand-primary)] hover:underline"
-                                                    >
-                                                        {item.title}
-                                                    </Link>
-                                                </th>
-                                                <td data-label="Assignee" className="whitespace-nowrap">
-                                                    <div className="min-w-0">
-                                                        <div className="text-sm font-medium text-[var(--ink-primary)]">
-                                                            {item.assignedEmployee?.name || 'Unassigned'}
-                                                        </div>
-                                                        <div className="text-xs text-[var(--ink-secondary)]">
-                                                            {item.currentOffice?.shortName || item.currentOffice?.name || '—'}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td data-label="Priority" className="whitespace-nowrap">
-                                                    <StatusBadge tone={toneForWorkState(item.priority)}>
-                                                        {humanizeSlug(item.priority)}
-                                                    </StatusBadge>
-                                                </td>
-                                                <td data-label="Due" className={`whitespace-nowrap text-xs font-medium xl:text-sm ${isOverdue ? 'font-bold text-[var(--status-danger-fg)]' : 'text-[var(--ink-secondary)]'}`}>
-                                                    {isOverdue ? `Overdue · ${formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}` : formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}
-                                                </td>
-                                                <td data-label="Status" className="whitespace-nowrap">
-                                                    <StatusBadge tone={toneForWorkState(item.status)}>
-                                                        {humanizeSlug(item.status)}
-                                                    </StatusBadge>
-                                                </td>
-                                                <td data-label="Action" className="whitespace-nowrap text-right">
-                                                    <Link
-                                                        href={href}
-                                                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[var(--border-control)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] xl:min-h-11 xl:px-3 xl:text-sm"
-                                                    >
-                                                        <span>{item.assignedEmployee ? 'Open' : 'Assign'}</span>
-                                                        <ArrowRight size={14} aria-hidden="true" />
-                                                    </Link>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
+                        <WorkRequestTable items={records.data} pageUrl={page.url} labelId="work-queue-caption" />
                     </section>
                 )}
 
@@ -336,5 +336,78 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                 <WorkRequestCreateForm {...creationOptions} compact onCancel={() => setShowCreate(false)} />
             </Dialog>}
         </AppLayout>
+    );
+}
+
+function WorkRequestTable({ items, pageUrl, labelId }: { items: WorkItem[]; pageUrl: string; labelId: string }) {
+    return (
+        <div tabIndex={0} role="region" aria-labelledby={labelId} className="tcds-table-region">
+            <table className="tcds-table" data-stack-mobile="true">
+                <thead>
+                    <tr>
+                        <th scope="col">Reference &amp; Subject</th>
+                        <th scope="col">Office / Assignee</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Due</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" className="text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {items.map((item) => {
+                        const href = withReturnContext(`/transactions/${item.id}`, pageUrl, '/transactions');
+                        const isOverdue = item.dueState === 'overdue';
+                        const isTerminal = TERMINAL_WORK_STATUSES.has(item.status);
+                        return (
+                            <tr key={item.reference}>
+                                <th scope="row" className="max-w-xs font-normal xl:max-w-md">
+                                    <div className="font-mono text-xs font-bold text-[var(--brand-ink)]">
+                                        {item.reference}
+                                    </div>
+                                    <Link
+                                        href={href}
+                                        className="mt-0.5 block text-sm font-semibold leading-snug text-[var(--ink-primary)] hover:text-[var(--brand-primary)] hover:underline"
+                                    >
+                                        {item.title}
+                                    </Link>
+                                </th>
+                                <td data-label="Assignee" className="whitespace-nowrap">
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-medium text-[var(--ink-primary)]">
+                                            {item.assignedEmployee?.name || 'Unassigned'}
+                                        </div>
+                                        <div className="text-xs text-[var(--ink-secondary)]">
+                                            {item.currentOffice?.shortName || item.currentOffice?.name || '—'}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="Priority" className="whitespace-nowrap">
+                                    <StatusBadge tone={toneForWorkState(item.priority)}>
+                                        {humanizeSlug(item.priority)}
+                                    </StatusBadge>
+                                </td>
+                                <td data-label="Due" className={`whitespace-nowrap text-xs font-medium xl:text-sm ${isOverdue ? 'font-bold text-[var(--status-danger-fg)]' : 'text-[var(--ink-secondary)]'}`}>
+                                    {isOverdue ? `Overdue · ${formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}` : formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}
+                                </td>
+                                <td data-label="Status" className="whitespace-nowrap">
+                                    <StatusBadge tone={toneForWorkState(item.status)}>
+                                        {humanizeSlug(item.status)}
+                                    </StatusBadge>
+                                </td>
+                                <td data-label="Action" className="whitespace-nowrap text-right">
+                                    <Link
+                                        href={href}
+                                        className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[var(--border-control)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)] xl:min-h-11 xl:px-3 xl:text-sm"
+                                    >
+                                        <span>{isTerminal || item.assignedEmployee ? 'Open' : 'Assign'}</span>
+                                        <ArrowRight size={14} aria-hidden="true" />
+                                    </Link>
+                                </td>
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </div>
     );
 }

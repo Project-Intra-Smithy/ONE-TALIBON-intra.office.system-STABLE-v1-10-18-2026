@@ -141,17 +141,17 @@ class WorkRequestOverdueAndReminderTest extends TestCase
                 ->where('result.data.0.overdue', 1)
                 ->where('result.data.0.active', 1));
 
-        // 5. Day 2 overdue reminder delivers once to assigned ENG staff, zero to MPDO/suspended, zero duplicates.
+        // 5. Day 2 D04 overdue reminder delivers once to eligible assigned ENG staff PLUS eligible ENG head, zero to MPDO/suspended, zero duplicates.
         $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
         $overdueKey = "work-request-reminder-overdue-{$transaction->id}-2026-12-11";
-        $overdueRows = PlatformNotification::query()->where('event_key', $overdueKey)->get();
-        $this->assertCount(1, $overdueRows);
-        $this->assertSame($engStaff->id, $overdueRows->first()->user_id);
+        $overdueRows = PlatformNotification::query()->where('event_key', $overdueKey)->orderBy('user_id')->get();
+        $this->assertCount(2, $overdueRows);
+        $this->assertEqualsCanonicalizing([$engStaff->id, $engHead->id], $overdueRows->pluck('user_id')->all());
         $this->assertSame(0, PlatformNotification::query()->where('user_id', $mpdoHead->id)->where('event_key', $overdueKey)->count());
         $this->assertSame(0, PlatformNotification::query()->where('user_id', $suspendedStaff->id)->where('event_key', $overdueKey)->count());
 
         $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
-        $this->assertSame(1, PlatformNotification::query()->where('event_key', $overdueKey)->count());
+        $this->assertSame(2, PlatformNotification::query()->where('event_key', $overdueKey)->count());
 
         // 6. Verify notification appears in assigned staff's real /notifications/feed.
         $feed = $this->actingAsAssured($engStaff)->getJson('/notifications/feed');
@@ -321,6 +321,76 @@ class WorkRequestOverdueAndReminderTest extends TestCase
         config(['workflow.reminders.overdue_enabled' => true, 'workflow.reminders.unassigned_audience' => 'none']);
         $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
         $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-overdue-{$transaction->id}-2026-12-11")->count());
+    }
+
+    public function test_d04_overdue_deduplicates_when_assignee_is_head_blocks_cross_office_leaks_and_reverses_cleanly(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 10, 10, 0, 0, 'Asia/Manila'));
+
+        $mpdo = $this->makeOffice('MPDO', 'Municipal Planning and Development Office', 'Planning');
+        $eng = $this->makeOffice('ENG', 'Municipal Engineering Office', 'Engineering');
+        $budget = $this->makeOffice('MBO', 'Municipal Budget Office', 'Budget');
+
+        $mpdoHead = $this->makeActor('department_head', $mpdo, 'D04-MPDO-1', 'MPDO Head');
+        $engHead = $this->makeActor('department_head', $eng, 'D04-ENG-1', 'ENG Head');
+        $engStaff = $this->makeActor('department_staff', $eng, 'D04-ENG-2', 'ENG Staff');
+        $budgetHead = $this->makeActor('department_head', $budget, 'D04-MBO-1', 'Budget Head');
+
+        // 1. Overdue item assigned directly to ENG Head -> exactly ONE deduplicated reminder (not 2), zero to MPDO/Budget.
+        $this->actingAsAssured($mpdoHead)
+            ->post('/transactions', [
+                'transaction_type' => 'internal_request',
+                'title' => 'D04 Head Assignee Deduplication Check',
+                'priority' => 'high',
+                'target_department_id' => $eng->id,
+                'assigned_employee_id' => $engHead->employee->id,
+                'due_at' => '2026-12-10',
+            ])
+            ->assertRedirect();
+        $headTx = WorkflowTransaction::query()->latest('id')->firstOrFail();
+
+        // 2. Overdue item assigned to ENG Staff -> BOTH ENG Staff AND ENG Head receive reminder, zero to MPDO/Budget.
+        $this->actingAsAssured($mpdoHead)
+            ->post('/transactions', [
+                'transaction_type' => 'internal_request',
+                'title' => 'D04 Staff Plus Head Audience Check',
+                'priority' => 'high',
+                'target_department_id' => $eng->id,
+                'assigned_employee_id' => $engStaff->employee->id,
+                'due_at' => '2026-12-10',
+            ])
+            ->assertRedirect();
+        $staffTx = WorkflowTransaction::query()->latest('id')->firstOrFail();
+
+        Carbon::setTestNow(Carbon::create(2026, 12, 11, 9, 0, 0, 'Asia/Manila'));
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+
+        $headKey = "work-request-reminder-overdue-{$headTx->id}-2026-12-11";
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $headKey)->count());
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $headKey)->where('user_id', $engHead->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $headKey)->whereIn('user_id', [$mpdoHead->id, $budgetHead->id])->count());
+
+        $staffKey = "work-request-reminder-overdue-{$staffTx->id}-2026-12-11";
+        $staffRows = PlatformNotification::query()->where('event_key', $staffKey)->get();
+        $this->assertCount(2, $staffRows);
+        $this->assertEqualsCanonicalizing([$engStaff->id, $engHead->id], $staffRows->pluck('user_id')->all());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $staffKey)->whereIn('user_id', [$mpdoHead->id, $budgetHead->id])->count());
+
+        // 3. Reversal toggle: disabling overdue_include_department_heads reverts to assignee-only without erasing prior records.
+        Carbon::setTestNow(Carbon::create(2026, 12, 12, 9, 0, 0, 'Asia/Manila'));
+        config(['workflow.reminders.overdue_include_department_heads' => false]);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $day3Key = "work-request-reminder-overdue-{$staffTx->id}-2026-12-12";
+        $this->assertSame(1, PlatformNotification::query()->where('event_key', $day3Key)->where('user_id', $engStaff->id)->count());
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', $day3Key)->where('user_id', $engHead->id)->count());
+        $this->assertCount(2, PlatformNotification::query()->where('event_key', $staffKey)->get());
+
+        // 4. Full D04 reversal: disabling reminders stops all future delivery while preserving previously issued notifications.
+        Carbon::setTestNow(Carbon::create(2026, 12, 13, 9, 0, 0, 'Asia/Manila'));
+        config(['workflow.reminders.enabled' => false]);
+        $this->assertSame(0, Artisan::call('work-requests:send-due-reminders'));
+        $this->assertSame(0, PlatformNotification::query()->where('event_key', "work-request-reminder-overdue-{$staffTx->id}-2026-12-13")->count());
+        $this->assertCount(2, PlatformNotification::query()->where('event_key', $staffKey)->get());
     }
 
     public function test_audit_summary_single_aggregate_query_matches_24h_and_7d_windows(): void

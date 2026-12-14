@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { ArrowRight, Globe, Moon, Plus, Search, Sun } from 'lucide-react';
+import { ArrowRight, FileBarChart, Globe, Moon, Plus, Search, Sun } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { LOCALE_OPTIONS, useLocale } from '../../lib/i18n';
 import type { PortalNavigationGroup } from '../../navigation/portalNavigation';
@@ -20,9 +20,10 @@ type Props = {
     open: boolean;
     onClose: () => void;
     navigationGroups: PortalNavigationGroup[];
+    canViewReports?: boolean;
 };
 
-export default function CommandPalette({ open, onClose, navigationGroups }: Props) {
+export default function CommandPalette({ open, onClose, navigationGroups, canViewReports = false }: Props) {
     const [query, setQuery] = useState('');
     const [activeIndex, setActiveIndex] = useState(0);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -38,20 +39,38 @@ export default function CommandPalette({ open, onClose, navigationGroups }: Prop
     }, [open]);
 
     const items = useMemo<CommandItem[]>(() => {
-        const workspaceItems: CommandItem[] = navigationGroups.flatMap((group) =>
-            group.items.map((item) => ({
-                id: `nav-${item.key}`,
-                group: 'workspaces' as const,
-                label: item.label,
-                subtitle: group.label,
-                keywords: `${item.label} ${group.label} ${item.href}`,
-                icon: item.icon,
-                run: () => {
-                    onClose();
-                    router.get(item.href);
-                },
-            })),
-        );
+        const workspaceItems: CommandItem[] = [
+            ...navigationGroups.flatMap((group) =>
+                group.items.map((item) => ({
+                    id: `nav-${item.key}`,
+                    group: 'workspaces' as const,
+                    label: item.label,
+                    subtitle: group.label,
+                    keywords: `${item.label} ${group.label} ${item.href}`,
+                    icon: item.icon,
+                    run: () => {
+                        onClose();
+                        router.get(item.href);
+                    },
+                })),
+            ),
+            ...(canViewReports
+                ? [
+                      {
+                          id: 'nav-reports',
+                          group: 'workspaces' as const,
+                          label: 'Operational Reports',
+                          subtitle: 'Reporting & CSV exports',
+                          keywords: 'operational reports export csv workload completed overdue aging /reports',
+                          icon: FileBarChart,
+                          run: () => {
+                              onClose();
+                              router.get('/reports');
+                          },
+                      },
+                  ]
+                : []),
+        ];
 
         const hasWorkRequests = workspaceItems.some((item) => item.id === 'nav-myWork');
         const nextLocale = LOCALE_OPTIONS[(LOCALE_OPTIONS.findIndex((o) => o.value === locale) + 1) % LOCALE_OPTIONS.length];
@@ -101,7 +120,7 @@ export default function CommandPalette({ open, onClose, navigationGroups }: Prop
         ];
 
         return [...workspaceItems, ...actionItems];
-    }, [navigationGroups, resolved, choose, locale, setLocale, onClose, t]);
+    }, [navigationGroups, canViewReports, resolved, choose, locale, setLocale, onClose, t]);
 
     const filtered = useMemo(() => {
         const needle = query.trim().toLowerCase();

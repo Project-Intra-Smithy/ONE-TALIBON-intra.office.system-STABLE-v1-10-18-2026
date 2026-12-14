@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { Grid3X3, Search, X } from 'lucide-react';
+import { FileBarChart, Grid3X3, Search, X } from 'lucide-react';
 import { type FormEvent, useId } from 'react';
 import { useLocale } from '../../lib/i18n';
 import { getUserInitials } from '../../lib/userIdentity';
@@ -63,9 +63,18 @@ export function RecordsSearch({ onOpenCommandPalette }: { onOpenCommandPalette?:
     );
 }
 
-export function PortalLauncher({ groups }: { groups: PortalNavigationGroup[] }) {
+export function PortalLauncher({
+    groups,
+    canViewReports = false,
+}: {
+    groups: PortalNavigationGroup[];
+    canViewReports?: boolean;
+}) {
     const popoverId = useId();
-    const items = groups.flatMap((group) => group.items);
+    const items = [
+        ...groups.flatMap((group) => group.items.map(({ href, label, icon }) => ({ href, label, icon }))),
+        ...(canViewReports ? [{ href: '/reports', label: 'Operational Reports', icon: FileBarChart }] : []),
+    ];
 
     return (
         <>
@@ -84,7 +93,7 @@ export function PortalLauncher({ groups }: { groups: PortalNavigationGroup[] }) 
                 data-placement="bottom-end"
                 style={{ positionAnchor: '--tcds-launcher-anchor' } as React.CSSProperties}
                 aria-label="Portal applications"
-                className="tcds-popover w-80 p-3.5"
+                className="tcds-popover w-[min(28rem,calc(100vw-2rem))] p-3.5"
             >
                 <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--border-default)] pb-2">
                     <span className="text-sm font-bold text-[var(--ink-primary)]">Portal applications</span>
@@ -98,15 +107,16 @@ export function PortalLauncher({ groups }: { groups: PortalNavigationGroup[] }) 
                         <X size={16} aria-hidden="true" />
                     </button>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {items.map(({ href, label, icon: Icon }) => (
                         <Link
                             key={href}
                             href={href}
-                            className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] px-3 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                            title={label}
+                            className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] px-3 py-2 text-sm font-semibold leading-snug text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
                         >
                             <Icon size={16} aria-hidden="true" className="shrink-0 text-[var(--brand-ink)]" />
-                            <span className="truncate">{label}</span>
+                            <span className="line-clamp-2">{label}</span>
                         </Link>
                     ))}
                 </div>

@@ -207,6 +207,7 @@ Route::middleware(['auth', 'active', 'mfa.assured'])->group(function (): void {
     Route::get('/transactions/create', [TransactionController::class, 'create'])->name('transactions.create');
     Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
     Route::get('/transactions/{transaction}/live', TransactionLiveController::class)->name('transactions.live');
+    Route::get('/transactions/{transaction}/evidence', [TransactionLiveController::class, 'evidence'])->name('transactions.evidence');
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
     Route::post('/transactions/{transaction}/transition', [TransactionController::class, 'transition'])->name('transactions.transition');
 
