@@ -12,6 +12,7 @@ MAIN_PR84 = 'd6fd1747084e46bdbbf249de7efd770c6a2d5805'
 MAIN_PR85 = '5468c804aa5d710aba7e5ba1faa24d3f3b22872c'
 MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'
 MAIN_PR89 = '4472bf980bac4504f7da1deabbca6086bf707ac0'
+MAIN_PR90 = '5f42f9c01950271d9e12ae79e2aab048b9e470ea'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -95,6 +96,11 @@ OPERATIONAL_UX_PATHS = frozenset({
     'tests/Frontend/work-request-live-evidence-and-shell-ux.test.mjs',
 })
 
+CALENDAR_START_SYNC_PATHS = frozenset({
+    '.forge/memory/WORK-PACKAGE-REGISTER.md',
+    'scripts/ci/verify-persistent-successor.py',
+})
+
 
 def git(*args):
     return subprocess.check_output(['git', *args])
@@ -120,13 +126,20 @@ def assert_post_pr89_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr90_bounded(paths: set[str]) -> None:
+    unexpected = paths - CALENDAR_START_SYNC_PATHS
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
     assert_post_pr86_bounded(set(PILOT_READINESS_PATHS))
     assert_post_pr89_bounded(set(OPERATIONAL_UX_PATHS))
+    assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS))
     for rejected in (
         {'app/Models/User.php'},
+        {'app/Http/Controllers/CalendarController.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
         {'.github/workflows/functional-completion-pg16.yml'},
@@ -139,6 +152,7 @@ def run_self_test() -> None:
             (assert_post_pr85_bounded, PARITY_PATHS),
             (assert_post_pr86_bounded, PILOT_READINESS_PATHS),
             (assert_post_pr89_bounded, OPERATIONAL_UX_PATHS),
+            (assert_post_pr90_bounded, CALENDAR_START_SYNC_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -153,8 +167,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> bounded operational UX successor
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> bounded Calendar START sync
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -180,8 +194,11 @@ assert_post_pr85_bounded(pr86_changed)
 pr89_changed = set(git('diff', '--name-only', MAIN_PR86, MAIN_PR89).decode().splitlines())
 assert_post_pr86_bounded(pr89_changed)
 
-post_pr89_changed = set(git('diff', '--name-only', MAIN_PR89, 'HEAD').decode().splitlines())
-assert_post_pr89_bounded(post_pr89_changed)
+pr90_changed = set(git('diff', '--name-only', MAIN_PR89, MAIN_PR90).decode().splitlines())
+assert_post_pr89_bounded(pr90_changed)
+
+post_pr90_changed = set(git('diff', '--name-only', MAIN_PR90, 'HEAD').decode().splitlines())
+assert_post_pr90_bounded(post_pr90_changed)
 
 
 allowed = {
@@ -238,7 +255,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
