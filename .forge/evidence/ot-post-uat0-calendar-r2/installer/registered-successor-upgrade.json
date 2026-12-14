@@ -1,0 +1,109 @@
+{
+  "base_source_sha": "97b9bcdbabcc2a961211b6b140faf370667ef943",
+  "r2_source_sha": "7547c28ec7932256a4e054bf59bc5259d8bad54a",
+  "server_version_num": "160015",
+  "base_install": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "450735ca-6ce6-4cee-9cec-c8d180b8c686",
+      "format": 3,
+      "source_sha": "97b9bcdbabcc2a961211b6b140faf370667ef943",
+      "tree_sha": "003f71d222588fa0cff8ecf41fefdd0b1c9903e1",
+      "package_sha256": "cab9c7085b9ad8a84441130de04c3c0d3b86d91a04d14181f0da9f4e7c0468eb",
+      "ledger_sha256": "d2dd20108232ae050a6d6b14d9bf5ad4d61f77152bcbad5c1413f949bdd26eea",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "61954",
+        "target": {
+          "cluster": "7719295653639487376",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 68,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "refused_without_explicit_upgrade_flag": true,
+  "registered_forward_upgrade": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "450735ca-6ce6-4cee-9cec-c8d180b8c686",
+      "format": 3,
+      "source_sha": "7547c28ec7932256a4e054bf59bc5259d8bad54a",
+      "tree_sha": "feb24f57028976e85816547ab14e9304c25756a4",
+      "package_sha256": "0db58e566453d0e49a7602e7387e127074d8e13a0e3d264db20b5ddd585a2876",
+      "ledger_sha256": "3a2fdb5913f09e6ed508ccbd887671b70584cdf2a5d1d711abe9ede0a33e4b73",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "61954",
+        "target": {
+          "cluster": "7719295653639487376",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 69,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "idempotent_r2_rerun": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "450735ca-6ce6-4cee-9cec-c8d180b8c686",
+      "format": 3,
+      "source_sha": "7547c28ec7932256a4e054bf59bc5259d8bad54a",
+      "tree_sha": "feb24f57028976e85816547ab14e9304c25756a4",
+      "package_sha256": "0db58e566453d0e49a7602e7387e127074d8e13a0e3d264db20b5ddd585a2876",
+      "ledger_sha256": "3a2fdb5913f09e6ed508ccbd887671b70584cdf2a5d1d711abe9ede0a33e4b73",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "61954",
+        "target": {
+          "cluster": "7719295653639487376",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 69,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "assertions": {
+    "single_registry_row": true,
+    "installation_id_preserved": true,
+    "source_sha_updated_to_r2": true,
+    "migration_count_68_to_69": true,
+    "preserved_calendar_event_intact_with_revision_1": true,
+    "preserved_user_intact": true,
+    "kirion_g1b_app_calendar_authorities_least_privilege": true,
+    "idempotent_rerun_installed": true
+  }
+}
