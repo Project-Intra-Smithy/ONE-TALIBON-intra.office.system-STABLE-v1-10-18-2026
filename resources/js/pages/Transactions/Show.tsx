@@ -99,6 +99,143 @@ type WorkflowForm = {
 
 const MARK_REVIEW_ELIGIBLE_STATES = ['submitted', 'returned', 'information_requested'];
 
+type EvidenceFetchResult =
+    | { status: 'ok'; payload: EvidencePayload }
+    | { status: 'expired' }
+    | { status: 'error' };
+
+export type LiveEvidenceReconciler = {
+    reset: (transactionId: number, initialMaxEventId: number) => void;
+    noteLatestEvent: (eventId: number) => void;
+    reconcile: (transactionId: number) => Promise<void>;
+    dispose: () => void;
+    getState: () => {
+        latestEventId: number;
+        syncedEventId: number;
+        inFlight: boolean;
+        expired: boolean;
+    };
+};
+
+export function createLiveEvidenceReconciler(options: {
+    initialTransactionId: number;
+    initialMaxEventId: number;
+    fetchEvidence: (transactionId: number, signal: AbortSignal) => Promise<EvidenceFetchResult>;
+    onApply: (payload: EvidencePayload) => void;
+    onStale: () => void;
+    onExpired: () => void;
+    onSynced?: () => void;
+}): LiveEvidenceReconciler {
+    let activeTransactionId = options.initialTransactionId;
+    let latestEventId = options.initialMaxEventId;
+    let syncedEventId = options.initialMaxEventId;
+    let inFlight = false;
+    let expired = false;
+    let disposed = false;
+    let requestSeq = 0;
+    let activeController: AbortController | null = null;
+
+    const abortInFlight = () => {
+        requestSeq += 1;
+        activeController?.abort();
+        activeController = null;
+        inFlight = false;
+    };
+
+    const runSync = async (transactionId: number): Promise<void> => {
+        if (disposed || expired || inFlight || transactionId !== activeTransactionId) {
+            return;
+        }
+        if (latestEventId <= syncedEventId) {
+            return;
+        }
+
+        const targetEventId = latestEventId;
+        const seq = ++requestSeq;
+        const controller = new AbortController();
+        activeController = controller;
+        inFlight = true;
+
+        let succeeded = false;
+        try {
+            const result = await options.fetchEvidence(transactionId, controller.signal);
+            if (disposed || seq !== requestSeq || transactionId !== activeTransactionId) {
+                return;
+            }
+            if (result.status === 'expired') {
+                expired = true;
+                options.onExpired();
+                return;
+            }
+            if (result.status === 'ok') {
+                syncedEventId = Math.max(syncedEventId, targetEventId);
+                options.onApply(result.payload);
+                succeeded = true;
+                if (latestEventId <= syncedEventId) {
+                    options.onSynced?.();
+                }
+                return;
+            }
+            options.onStale();
+        } catch (error) {
+            if (
+                disposed
+                || seq !== requestSeq
+                || transactionId !== activeTransactionId
+                || (error instanceof DOMException && error.name === 'AbortError')
+            ) {
+                return;
+            }
+            options.onStale();
+        } finally {
+            if (seq === requestSeq) {
+                activeController = null;
+                inFlight = false;
+            }
+        }
+
+        // If newer events arrived while this refresh was in flight, immediately
+        // catch up with one follow-up fetch; failed refreshes wait for the next
+        // polling tick so transient errors back off naturally.
+        if (succeeded && !disposed && !expired && transactionId === activeTransactionId && latestEventId > syncedEventId) {
+            await runSync(transactionId);
+        }
+    };
+
+    return {
+        reset(transactionId: number, initialMaxEventId: number) {
+            abortInFlight();
+            activeTransactionId = transactionId;
+            latestEventId = initialMaxEventId;
+            syncedEventId = initialMaxEventId;
+            expired = false;
+        },
+        noteLatestEvent(eventId: number) {
+            if (eventId > latestEventId) {
+                latestEventId = eventId;
+            }
+        },
+        async reconcile(transactionId: number) {
+            await runSync(transactionId);
+        },
+        dispose() {
+            disposed = true;
+            abortInFlight();
+        },
+        getState() {
+            return { latestEventId, syncedEventId, inFlight, expired };
+        },
+    };
+}
+
+function isValidEvidencePayload(value: unknown): value is EvidencePayload {
+    if (!value || typeof value !== 'object') {
+        return false;
+    }
+    const candidate = value as Partial<EvidencePayload>;
+    return Array.isArray(candidate.record) && Boolean(candidate.events) && typeof candidate.events === 'object';
+}
+
 export default function Show({
     transaction: initialTx,
     departments,
@@ -126,7 +263,36 @@ export default function Show({
     const [evidenceState, setEvidenceState] = useState<EvidencePayload>(initialEvidence);
     const [liveState, setLiveState] = useState<'checking' | 'current' | 'stale' | 'expired'>('checking');
     const latestEventId = useRef(initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0));
-    const evidenceFetchInFlight = useRef(false);
+    const evidenceReconcilerRef = useRef<LiveEvidenceReconciler | null>(null);
+    if (evidenceReconcilerRef.current === null) {
+        evidenceReconcilerRef.current = createLiveEvidenceReconciler({
+            initialTransactionId: initialTx.id,
+            initialMaxEventId: latestEventId.current,
+            fetchEvidence: async (transactionId, signal) => {
+                const res = await fetch(`/transactions/${transactionId}/evidence`, {
+                    credentials: 'same-origin',
+                    headers: { Accept: 'application/json' },
+                    signal,
+                });
+                if ([401, 403, 419].includes(res.status)) {
+                    return { status: 'expired' };
+                }
+                if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) {
+                    return { status: 'error' };
+                }
+                try {
+                    const parsed: unknown = await res.json();
+                    return isValidEvidencePayload(parsed) ? { status: 'ok', payload: parsed } : { status: 'error' };
+                } catch {
+                    return { status: 'error' };
+                }
+            },
+            onApply: (nextEvidence) => setEvidenceState(nextEvidence),
+            onStale: () => setLiveState('stale'),
+            onExpired: () => setLiveState('expired'),
+            onSynced: () => setLiveState((current) => (current === 'expired' ? 'expired' : 'current')),
+        });
+    }
     const form = useForm<WorkflowForm>({
         action: 'mark_review',
         target_department_id: '',
@@ -136,6 +302,7 @@ export default function Show({
     });
 
     useEffect(() => {
+        const initialMaxEventId = initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0);
         setTx(initialTx);
         setAssignableEmployees(initialAssignableEmployees);
         setAccountability(initialAccountability);
@@ -143,8 +310,13 @@ export default function Show({
         setAllowedActions(initialAllowedActions);
         setEvidenceState(initialEvidence);
         setLiveState('checking');
-        latestEventId.current = initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0);
+        latestEventId.current = initialMaxEventId;
+        evidenceReconcilerRef.current?.reset(initialTx.id, initialMaxEventId);
     }, [initialTx, initialAssignableEmployees, initialAccountability, initialPermissions, initialAllowedActions, initialEvidence]);
+
+    useEffect(() => () => {
+        evidenceReconcilerRef.current?.dispose();
+    }, []);
 
     useVisiblePolling(
         async (signal) => {
@@ -182,24 +354,7 @@ export default function Show({
             }
             if (payload.events.length > 0) {
                 latestEventId.current = Math.max(latestEventId.current, ...payload.events.map((event) => event.id));
-                if (!evidenceFetchInFlight.current) {
-                    evidenceFetchInFlight.current = true;
-                    void fetch(`/transactions/${tx.id}/evidence`, {
-                        credentials: 'same-origin',
-                        headers: { Accept: 'application/json' },
-                        signal,
-                    })
-                        .then((res) => (res.ok && res.headers.get('content-type')?.includes('application/json') ? res.json() : null))
-                        .then((nextEvidence: EvidencePayload | null) => {
-                            if (nextEvidence && Array.isArray(nextEvidence.record) && nextEvidence.events && typeof nextEvidence.events === 'object') {
-                                setEvidenceState(nextEvidence);
-                            }
-                        })
-                        .catch(() => {})
-                        .finally(() => {
-                            evidenceFetchInFlight.current = false;
-                        });
-                }
+                evidenceReconcilerRef.current?.noteLatestEvent(latestEventId.current);
             }
 
             setTx((current) => {
@@ -223,7 +378,15 @@ export default function Show({
             if (payload.allowedActions) {
                 setAllowedActions(payload.allowedActions);
             }
-            setLiveState('current');
+
+            const reconciler = evidenceReconcilerRef.current;
+            const beforeState = reconciler?.getState();
+            const needsEvidenceSync = Boolean(beforeState && beforeState.latestEventId > beforeState.syncedEventId);
+            if (!needsEvidenceSync) {
+                setLiveState('current');
+            } else if (reconciler) {
+                void reconciler.reconcile(tx.id);
+            }
         },
         4000,
         !form.processing,

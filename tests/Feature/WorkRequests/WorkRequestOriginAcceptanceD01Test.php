@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\WorkRequests;
 
+use App\Domain\Custody\VerifiedCommandActor;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\PlatformNotification;
+use App\Models\TransactionEvent;
 use App\Models\User;
 use App\Services\Custody\Broker\BrokerRootAttestation;
 use App\Services\Custody\Broker\ProcessStorageBrokerClient;
@@ -16,6 +18,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 final class WorkRequestOriginAcceptanceD01Test extends TestCase
@@ -395,6 +398,188 @@ final class WorkRequestOriginAcceptanceD01Test extends TestCase
             ->where('user_id', $receivingHead->id)
             ->where('title', 'Returned for revision')
             ->count());
+    }
+
+    public function test_return_for_revision_enforces_authoritative_submitting_office_across_both_persistence_paths(): void
+    {
+        $mpdo = $this->makeOffice('MPDO', 'Municipal Planning Office', 'Planning');
+        $eng = $this->makeOffice('ENG', 'Municipal Engineering Office', 'Engineering');
+        $budget = $this->makeOffice('MBO', 'Municipal Budget Office', 'Budget');
+
+        $originHead = $this->makeActor('department_head', $mpdo, 'D01T-MPDO-H', 'D01T Planning Head');
+        $engHead = $this->makeActor('department_head', $eng, 'D01T-ENG-H', 'D01T Engineering Head');
+        $budgetHead = $this->makeActor('department_head', $budget, 'D01T-MBO-H', 'D01T Budget Head');
+        $workflow = app(TransactionWorkflowService::class);
+
+        config(['workflow.origin_acceptance.enabled' => true]);
+
+        // 1. Eloquent / HTTP path: reject tampered third-party or origin target_department_id.
+        $tx = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Authoritative revision destination check',
+            'priority' => 'normal',
+            'target_department_id' => $eng->id,
+            'action_required' => 'For Information',
+        ]);
+        $this->createdTxIds[] = (int) $tx->id;
+        $tx = $workflow->transition($engHead, $tx, 'mark_review');
+        $tx = $workflow->transition($engHead, $tx, 'submit_output', remarks: 'ENG submitted output.');
+        $this->assertSame('for_acceptance', $tx->status);
+
+        $eventCountBefore = TransactionEvent::query()->where('transaction_id', $tx->id)->count();
+
+        $this->actingAs($originHead)
+            ->postJson("/transactions/{$tx->id}/transition", [
+                'action' => 'return_for_revision',
+                'target_department_id' => $budget->id,
+                'remarks' => 'Attempted redirect to unrelated office.',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['target_department_id']);
+
+        $this->actingAs($originHead)
+            ->postJson("/transactions/{$tx->id}/transition", [
+                'action' => 'return_for_revision',
+                'target_department_id' => $mpdo->id,
+                'remarks' => 'Attempted redirect back to origin office.',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['target_department_id']);
+
+        $this->assertSame('for_acceptance', $tx->fresh()->status);
+        $this->assertSame($mpdo->id, (int) $tx->fresh()->current_department_id);
+        $this->assertSame($eventCountBefore, TransactionEvent::query()->where('transaction_id', $tx->id)->count());
+
+        // Matching explicit submitting office is accepted and routes strictly to ENG.
+        $this->actingAs($originHead)
+            ->post("/transactions/{$tx->id}/transition", [
+                'action' => 'return_for_revision',
+                'target_department_id' => $eng->id,
+                'remarks' => 'Returned to submitting ENG office.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+        $this->assertSame('returned', $tx->fresh()->status);
+        $this->assertSame($eng->id, (int) $tx->fresh()->current_department_id);
+
+        // 2. Latest submit_output wins after forwarding (ENG -> MBO -> submit_output):
+        // stale ENG target must be rejected, and reversed in-flight reconciliation still enforces MBO.
+        $tx = $workflow->transition($engHead, $tx->fresh(), 'forward', targetDepartmentId: $budget->id, remarks: 'Forwarded to Budget.');
+        $tx = $workflow->transition($budgetHead, $tx, 'mark_review');
+        $tx = $workflow->transition($budgetHead, $tx, 'submit_output', remarks: 'Budget submitted final output.');
+
+        config(['workflow.origin_acceptance.enabled' => false]);
+
+        $this->actingAs($originHead)
+            ->postJson("/transactions/{$tx->id}/transition", [
+                'action' => 'return_for_revision',
+                'target_department_id' => $eng->id,
+                'remarks' => 'Stale prior office must be rejected even after reversal.',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['target_department_id']);
+
+        $this->actingAs($originHead)
+            ->post("/transactions/{$tx->id}/transition", [
+                'action' => 'return_for_revision',
+                'remarks' => 'Omitted target resolves to latest submitting Budget office.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+        $this->assertSame('returned', $tx->fresh()->status);
+        $this->assertSame($budget->id, (int) $tx->fresh()->current_department_id);
+
+        // 3. Connection / custody persistence path enforces identical authoritative destination.
+        config(['workflow.origin_acceptance.enabled' => true]);
+        $connTx = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Connection path authoritative revision check',
+            'priority' => 'normal',
+            'target_department_id' => $eng->id,
+            'action_required' => 'For Information',
+        ]);
+        $this->createdTxIds[] = (int) $connTx->id;
+        $connTx = $workflow->transition($engHead, $connTx, 'mark_review');
+        $connTx = $workflow->transition($engHead, $connTx, 'submit_output', remarks: 'ENG submitted output for connection test.');
+
+        $conn = DB::connection();
+        $this->be($originHead);
+
+        try {
+            $conn->transaction(function () use ($conn, $workflow, $originHead, $mpdo, $connTx, $budget): void {
+                $verified = VerifiedCommandActor::verifyOnConnection($conn, (int) $originHead->id, (int) $mpdo->id, expectedRole: 'department_head');
+                $workflow->transitionWithEventOnConnection(
+                    connection: $conn,
+                    actor: $verified,
+                    transactionId: (int) $connTx->id,
+                    action: 'return_for_revision',
+                    correlationId: (string) Str::uuid(),
+                    targetDepartmentId: (int) $budget->id,
+                    remarks: 'Tampered target on connection path must fail closed.',
+                );
+            });
+            $this->fail('Expected ValidationException for mismatched target_department_id on connection path.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('target_department_id', $e->errors());
+        }
+        $this->assertSame('for_acceptance', $connTx->fresh()->status);
+
+        $conn->transaction(function () use ($conn, $workflow, $originHead, $mpdo, $connTx): void {
+            $verified = VerifiedCommandActor::verifyOnConnection($conn, (int) $originHead->id, (int) $mpdo->id, expectedRole: 'department_head');
+            $workflow->transitionWithEventOnConnection(
+                connection: $conn,
+                actor: $verified,
+                transactionId: (int) $connTx->id,
+                action: 'return_for_revision',
+                correlationId: (string) Str::uuid(),
+                targetDepartmentId: null,
+                remarks: 'Authoritative connection-path return to ENG.',
+            );
+        });
+        $this->assertSame('returned', $connTx->fresh()->status);
+        $this->assertSame($eng->id, (int) $connTx->fresh()->current_department_id);
+
+        // 4. Malformed for_acceptance record with no prior submit_output fails closed on both paths
+        // even if the caller supplies a target_department_id.
+        $orphanTx = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Malformed for_acceptance without submit_output',
+            'priority' => 'normal',
+            'target_department_id' => $eng->id,
+            'action_required' => 'For Information',
+        ]);
+        $this->createdTxIds[] = (int) $orphanTx->id;
+        DB::table('transactions')->where('id', $orphanTx->id)->update([
+            'status' => 'for_acceptance',
+            'current_department_id' => $mpdo->id,
+        ]);
+
+        try {
+            $workflow->transition($originHead, $orphanTx->fresh(), 'return_for_revision', targetDepartmentId: $budget->id, remarks: 'Must fail closed without submit_output.');
+            $this->fail('Expected ValidationException when no prior submit_output exists.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('target_department_id', $e->errors());
+        }
+        $this->assertSame('for_acceptance', $orphanTx->fresh()->status);
+
+        try {
+            $conn->transaction(function () use ($conn, $workflow, $originHead, $mpdo, $orphanTx, $budget): void {
+                $verified = VerifiedCommandActor::verifyOnConnection($conn, (int) $originHead->id, (int) $mpdo->id, expectedRole: 'department_head');
+                $workflow->transitionWithEventOnConnection(
+                    connection: $conn,
+                    actor: $verified,
+                    transactionId: (int) $orphanTx->id,
+                    action: 'return_for_revision',
+                    correlationId: (string) Str::uuid(),
+                    targetDepartmentId: (int) $budget->id,
+                    remarks: 'Must fail closed on connection path without submit_output.',
+                );
+            });
+            $this->fail('Expected ValidationException on connection path when no prior submit_output exists.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('target_department_id', $e->errors());
+        }
+        $this->assertSame('for_acceptance', $orphanTx->fresh()->status);
     }
 
     private function makeOffice(string $codePrefix, string $name, string $shortName): Department

@@ -347,16 +347,18 @@ class TransactionWorkflowService
 
         $fromDepartmentId = (int) $locked->current_department_id;
         $previousAssignment = $locked->assigned_employee_id !== null ? (int) $locked->assigned_employee_id : null;
-        if ($action === 'return_for_revision' && $targetDepartmentId === null) {
+        if ($action === 'return_for_revision') {
             $latestOutputFrom = $connection->table('transaction_events')
                 ->where('transaction_id', $transactionId)
                 ->where('action', 'submit_output')
                 ->orderByDesc('id')
                 ->limit(1)
                 ->value('from_department_id');
-            if ($latestOutputFrom !== null) {
-                $targetDepartmentId = (int) $latestOutputFrom;
-            }
+            $targetDepartmentId = $this->resolveAuthoritativeRevisionTargetDepartment(
+                $latestOutputFrom !== null ? (int) $latestOutputFrom : null,
+                $targetDepartmentId,
+                $fromDepartmentId,
+            );
         }
         $assignment = $this->resolveAssignmentOnConnection(
             $connection,
@@ -604,6 +606,26 @@ class TransactionWorkflowService
         return trim(($remarks ? $remarks.' ' : '')."Assigned to {$employee->full_name}.");
     }
 
+    private function resolveAuthoritativeRevisionTargetDepartment(
+        ?int $latestSubmittingDepartmentId,
+        ?int $requestedTargetDepartmentId,
+        int $currentDepartmentId,
+    ): int {
+        if ($latestSubmittingDepartmentId === null || $latestSubmittingDepartmentId === $currentDepartmentId) {
+            throw ValidationException::withMessages([
+                'target_department_id' => 'Unable to determine the submitting receiving office for revision.',
+            ]);
+        }
+
+        if ($requestedTargetDepartmentId !== null && $requestedTargetDepartmentId !== $latestSubmittingDepartmentId) {
+            throw ValidationException::withMessages([
+                'target_department_id' => 'Revisions must be returned to the submitting receiving office.',
+            ]);
+        }
+
+        return $latestSubmittingDepartmentId;
+    }
+
     private function validateCompletionRemarks(string $action, ?string $remarks): ?string
     {
         if (! in_array($action, ['close', 'submit_output', 'return_for_revision'], true)) {
@@ -715,15 +737,17 @@ class TransactionWorkflowService
         }
 
         $remarks = $this->validateCompletionRemarks($action, $remarks);
-        if ($action === 'return_for_revision' && $targetDepartmentId === null) {
+        if ($action === 'return_for_revision') {
             $latestOutputFrom = TransactionEvent::query()
                 ->where('transaction_id', $locked->id)
                 ->where('action', 'submit_output')
                 ->latest('id')
                 ->value('from_department_id');
-            if ($latestOutputFrom !== null) {
-                $targetDepartmentId = (int) $latestOutputFrom;
-            }
+            $targetDepartmentId = $this->resolveAuthoritativeRevisionTargetDepartment(
+                $latestOutputFrom !== null ? (int) $latestOutputFrom : null,
+                $targetDepartmentId,
+                (int) $locked->current_department_id,
+            );
         }
         $resolved = $this->resolveTransition(
             $locked,
