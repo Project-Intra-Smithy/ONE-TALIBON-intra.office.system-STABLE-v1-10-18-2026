@@ -1,0 +1,119 @@
+{
+  "base_source_sha": "97b9bcdbabcc2a961211b6b140faf370667ef943",
+  "r3_source_sha": "d1c3f466872741025fe9d09ad84120a7bbdd314a",
+  "server_version_num": "160015",
+  "base_install": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "efa43840-3f81-4d39-a2d6-424fff9f4446",
+      "format": 3,
+      "source_sha": "97b9bcdbabcc2a961211b6b140faf370667ef943",
+      "tree_sha": "003f71d222588fa0cff8ecf41fefdd0b1c9903e1",
+      "package_sha256": "4598c141050d4d5bdf3505bb57b09e4c54a25136e1c61c5ae74c0467d8e5d5db",
+      "ledger_sha256": "d2dd20108232ae050a6d6b14d9bf5ad4d61f77152bcbad5c1413f949bdd26eea",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "50468",
+        "target": {
+          "cluster": "7719310271319852124",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 68,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "refused_without_explicit_upgrade_flag": true,
+  "predecessor_drift_refused_before_mutation": {
+    "refused": true,
+    "still_68_migrations": true,
+    "registry_unchanged_at_base_sha": true,
+    "calendar_authorities_not_created": true,
+    "finalize_did_not_normalize_drift": true
+  },
+  "registered_forward_upgrade": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "efa43840-3f81-4d39-a2d6-424fff9f4446",
+      "format": 3,
+      "source_sha": "d1c3f466872741025fe9d09ad84120a7bbdd314a",
+      "tree_sha": "b8eb6aaa9d5dda0458c3ce4f1a8a4b69c3ea3c54",
+      "package_sha256": "29a4ebca65628d0b79fa2d855546f7d183606bd3c8f4eb4577d961f869e35c87",
+      "ledger_sha256": "3a2fdb5913f09e6ed508ccbd887671b70584cdf2a5d1d711abe9ede0a33e4b73",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "50468",
+        "target": {
+          "cluster": "7719310271319852124",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 69,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "idempotent_r3_rerun": {
+    "status": "INSTALLED",
+    "installation": {
+      "singleton": true,
+      "installation_id": "efa43840-3f81-4d39-a2d6-424fff9f4446",
+      "format": 3,
+      "source_sha": "d1c3f466872741025fe9d09ad84120a7bbdd314a",
+      "tree_sha": "b8eb6aaa9d5dda0458c3ce4f1a8a4b69c3ea3c54",
+      "package_sha256": "29a4ebca65628d0b79fa2d855546f7d183606bd3c8f4eb4577d961f869e35c87",
+      "ledger_sha256": "3a2fdb5913f09e6ed508ccbd887671b70584cdf2a5d1d711abe9ede0a33e4b73",
+      "authority": {
+        "host": "127.0.0.1",
+        "port": "50468",
+        "target": {
+          "cluster": "7719310271319852124",
+          "database": "ot_registered_upgrade",
+          "database_oid": "16384",
+          "bootstrap_oid": "10",
+          "bootstrap_role": "postgres"
+        },
+        "retirement": {
+          "legacy_owner_roles": [],
+          "retired_runtime_roles": []
+        },
+        "restrictive_routine_default_owners": []
+      }
+    },
+    "migration_count": 69,
+    "existing_identity_preserved": true,
+    "app_key_preserved": true
+  },
+  "assertions": {
+    "single_registry_row": true,
+    "installation_id_preserved": true,
+    "source_sha_updated_to_r3": true,
+    "migration_count_68_to_69": true,
+    "preserved_calendar_event_intact_with_revision_1": true,
+    "preserved_user_intact": true,
+    "kirion_g1b_app_calendar_authorities_least_privilege": true,
+    "terminal_revocation_trigger_installed": true,
+    "kirion_g1b_app_cannot_unrevoke_or_tamper_revoked_grant": true,
+    "predecessor_drift_refused_atomically_before_mutation": true,
+    "idempotent_rerun_installed": true
+  }
+}
