@@ -45,3 +45,35 @@ Receipt: [`browser/browser-receipt.json`](./browser/browser-receipt.json) — **
 ## 4. Non-Destructive Feature Reversal
 
 - Setting `WORK_REQUEST_INTRA_OFFICE_DIRECT_ENABLED=false` stops creation of new same-department colleague requests (and hides own office from `WorkRequestCreationOptions`) while preserving 100% visibility, acknowledgment, reassignment, output submission, revision, and N03 closure for all in-flight `intra_office_direct` records. No destructive schema rollback is required or permitted.
+
+---
+
+## 5. Bounded Corrective Successor (`NX-100-01` & `NX-100-02`)
+
+- **Governing Corrective Directive:** https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/pull/100#issuecomment-7724583085 (addressing Kirion-Nox review [`#pullrequestreview-6344928945`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/pull/100#pullrequestreview-6344928945))
+- **Preserved Prior Candidate:** `38e6ac85bca5b64cc3fec5560d170b59d98f248a` (tree `54d032b18653ab3f9089b31fc9800e1b2656b8aa`, evidence `aa1603000086012e9f99b4a93f8d9acbead2cc12`)
+- **Successor Commit SHA:** `b7c721d98d0eb4bed65d74e25e899d2f3f78e61d`
+- **Successor Tree SHA:** `80095de5f4a93b1efaec696b0a5dcb141cf7ad31`
+- **Exact Corrective Changed Paths (7 files; zero schema/migration/security-contract/N03/Calendar-architecture churn):**
+  - Added `app/Services/WorkRequestCalendarProjectionReconciler.php`
+  - Added `app/Console/Commands/ReconcileWorkRequestCalendarProjectionsCommand.php`
+  - Modified `app/Services/TransactionEvidenceService.php`
+  - Modified `routes/console.php`
+  - Modified `scripts/ci/verify-persistent-successor.py`
+  - Renamed `tests/Feature/WorkRequests/WorkRequestCycle2AssignmentAndPeerTest.php` → `tests/Feature/WorkRequests/WorkRequestDirectAssignmentAndValidationTest.php`
+  - Renamed `tests/Frontend/work-request-cycle2-peer-and-validation.test.mjs` → `tests/Frontend/work-request-direct-assignment-and-validation.test.mjs`
+
+### Exact-Head Hosted CI on `b7c721d98d0eb4bed65d74e25e899d2f3f78e61d` (`15/15 PASS`, First Try, Zero Reruns)
+
+| Workflow | Run ID | Result | Observed Evidence |
+| --- | --- | --- | --- |
+| **Functional completion - Protected PG16** | [`49471591523`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49471591523) | **12/12 PASS** | `full`: `OK (946 tests, 13766 assertions)` (includes new `NX-100-01` outage/recovery/idempotency test), `M3_PINT_FORMAT=PASS`, `FEATURE_CORE_WITH_PROTECTED_REGISTRY=PASS`; all 12 jobs green |
+| **TCDS Phase A presentation evidence** | [`49471591551`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49471591551) | **2/2 PASS** | `canonical-runtime` PASS; `presentation` PASS (`152/152` frontend contracts discovering renamed `work-request-direct-assignment-and-validation.test.mjs`) |
+| **Persistent installation - PG16 fresh and upgrade** | [`49471583197`](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/actions/runs/49471583197) | **1/1 PASS** | `Persistent fresh/upgrade qualification PASS: 548 checks` + `Persistent successor: ... PASS` |
+
+### Local Isolated PG16 Requalification (`b7c721d98d0eb4bed65d74e25e899d2f3f78e61d`)
+- Real 9-role N03 PHPUnit (`WorkRequestDirectAssignmentAndValidationTest` + `WorkRequestOriginAcceptanceD01Test`): **8/8 PASS (246 assertions)** — verifies simulated Calendar outage during real N03 closure returns HTTP `302` + accurate completion flash (no 500), preserves committed N03 receipt & `transactions.status = 'closed'`, observes durable PG drift (`calendar_events.status = 'scheduled'`), reports failure honestly via `work-requests:reconcile-calendar-projections` while outage persists, heals to `completed` once healthy, and confirms repeat reconciliation is strictly idempotent (`checked=0 reconciled=0 failed=0`, 1 row).
+- Least-privilege `kirion_g1b_app` runtime execution of `php artisan work-requests:reconcile-calendar-projections`: **PASS** (`checked=0 reconciled=0 failed=0`).
+- Local Pint, PHP lint, `node --test tests/Frontend/*.test.mjs` (**152/152 PASS**), and `verify-persistent-successor.py` + `--self-test`: **PASS**.
+- Browser screenshots (`01..06-*.png`), `kirion-g1b-app-lifecycle-proof.json` (`6/6`), and `registered-69-to-70-upgrade-receipt.json` (`10/10`) remain valid from preserved predecessor `38e6ac85` (zero UI, migration, role-grant, or security-catalog changes in `b7c721d9`).
+
