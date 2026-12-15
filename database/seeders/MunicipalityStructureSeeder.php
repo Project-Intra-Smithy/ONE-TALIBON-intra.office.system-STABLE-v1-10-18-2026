@@ -10,7 +10,7 @@ class MunicipalityStructureSeeder extends Seeder
     public function run(): void
     {
         $departments = [
-            ['code' => 'MAYOR', 'name' => "Office of the Municipal Mayor", 'short_name' => 'Mayor', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 10],
+            ['code' => 'MAYOR', 'name' => 'Office of the Municipal Mayor', 'short_name' => 'Mayor', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 10],
             ['code' => 'ADMIN', 'name' => 'System Administration', 'short_name' => 'Administrator', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 20],
             ['code' => 'MUNICIPAL_ADMIN', 'name' => 'Municipal Administrator’s Office', 'short_name' => 'Municipal Administrator', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 25],
             ['code' => 'MPDO', 'name' => 'Municipal Planning and Development Office', 'short_name' => 'Planning', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 30],
