@@ -103,7 +103,7 @@ class OfficeDirectoryCatalogTest extends TestCase
             $this->assertNull($entry['recordsHref']);
         }
 
-        $this->assertSameCanonicalizing(
+        $this->assertEqualsCanonicalizing(
             array_column(config('office_directory.entries'), 'backendCode'),
             Department::query()->activeRoutable()->where('code', '!=', 'ADMIN')->pluck('code')->all(),
         );

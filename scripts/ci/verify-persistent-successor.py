@@ -149,6 +149,7 @@ OFFICE_ENROLLMENT_PATHS = frozenset({
     'config/office_directory.php',
     'database/seeders/MunicipalityStructureSeeder.php',
     'tests/Feature/OfficeDirectoryCatalogTest.php',
+    'tests/Feature/Phase1OrganizationRoutingTest.php',
     'tests/office-directory-emergency-ui.test.mjs',
 })
 
