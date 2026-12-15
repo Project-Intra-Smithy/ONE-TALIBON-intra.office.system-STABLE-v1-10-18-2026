@@ -440,6 +440,7 @@ final class LegacyCustodyFoundationTest extends TestCase
             '2026_11_27_000003_complete_planning_persistence',
             '2026_11_27_000004_reserve_issued_ppa_identifiers',
             '2026_12_15_000001_create_calendar_authorities_table',
+            '2026_12_15_020001_create_institutional_dms_tables',
         ];
         $actual = $this->root->query('SELECT migration FROM public.migrations')->fetchAll(PDO::FETCH_COLUMN);
         sort($actual, SORT_STRING);

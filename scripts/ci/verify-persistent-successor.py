@@ -176,6 +176,7 @@ INSTITUTIONAL_DMS_PATHS = frozenset({
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/InstitutionalDmsTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Frontend/institutional-dms-workspace.test.mjs',
 })
 

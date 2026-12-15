@@ -286,7 +286,16 @@ final class InstitutionalDmsWorkspaceQuery
     {
         return [
             'enabled' => $this->access->isEnabled(),
-            'abilities' => $this->access->abilities($claimed),
+            'abilities' => [
+                'enabled' => $this->access->isEnabled(),
+                'eligible' => false,
+                'can_create_department_collection' => false,
+                'can_create_municipal_collection' => false,
+                'can_designate_department_custodian' => false,
+                'can_designate_municipal_custodian' => false,
+                'office_id' => null,
+                'office_code' => null,
+            ],
             'collections' => [],
             'selectedCollection' => null,
             'selectedFolder' => null,
