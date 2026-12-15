@@ -761,6 +761,66 @@
   },
   {
     "relation": "public.departments",
+    "constraint_relation": "public.dms_collections",
+    "conname": "dms_collections_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.dms_collections",
+    "conname": "dms_collections_department_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.dms_custodians",
+    "conname": "dms_custodians_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.dms_custodians",
+    "conname": "dms_custodians_department_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.dms_documents",
+    "conname": "dms_documents_owner_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.dms_documents",
+    "conname": "dms_documents_owner_department_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
     "constraint_relation": "public.documents",
     "conname": "documents_owner_department_id_foreign",
     "tgtype": 17,
@@ -935,66 +995,6 @@
     "conname": "onboarding_tasks_owner_department_id_foreign",
     "tgtype": 9,
     "function": "\"RI_FKey_setnull_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.operational_items",
-    "conname": "operational_items_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.operational_items",
-    "conname": "operational_items_department_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
-    "conname": "ops009_origin_delivery_exception_actio_actor_department_id_fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
-    "conname": "ops009_origin_delivery_exception_actio_actor_department_id_fkey",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.ops009_origin_delivery_exceptions",
-    "conname": "ops009_origin_delivery_exceptions_origin_department_id_fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.departments",
-    "constraint_relation": "public.ops009_origin_delivery_exceptions",
-    "conname": "ops009_origin_delivery_exceptions_origin_department_id_fkey",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

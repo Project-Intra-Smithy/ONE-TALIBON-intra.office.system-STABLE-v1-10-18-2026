@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "n03_command",
-    "name": "public.dtr_periods.period_end",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_order_events.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.dtr_periods.period_start",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_order_events.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.dtr_periods.status",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_order_events.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.dtr_periods.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_order_events.to_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.attained_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_order_events.travel_order_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.created_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.employee_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.destination",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.expires_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.issuance_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.notes",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.provider",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.purpose",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.record_type",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.recorded_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.reference_no",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.reference_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.status",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.title",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.status_updated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_development_records.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.travel_end_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.can_manage",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.travel_start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.can_view",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.travel_orders.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.account_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.employee_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.expires_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.email",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.granted_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.email_verified_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.granted_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.is_active",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.purpose",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.last_seen_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.revoked_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.mfa_confirmed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.revoked_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.mfa_recovery_codes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.mfa_recovery_codes_generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_access_grants.user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.mfa_secret",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.mfa_version",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.created_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.employee_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.password",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.remember_token",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.issued_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.record_type",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.session_version",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.restriction_notes",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.suspended_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.status",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.suspended_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.summary",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.employee_health_records.title",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.users.username",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_health_records.updated_at",
+    "name": "deployment_control.installations.authority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_health_records.valid_until",
+    "name": "deployment_control.installations.format",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.completed_at",
+    "name": "deployment_control.installations.installation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.completed_by_user_id",
+    "name": "deployment_control.installations.ledger_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.created_at",
+    "name": "deployment_control.installations.package_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.due_at",
+    "name": "deployment_control.installations.singleton",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.employee_movement_id",
+    "name": "deployment_control.installations.source_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.id",
+    "name": "deployment_control.installations.tree_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.is_required",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.document_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.notes",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.document_public_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.owner_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.fence_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.generation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.task_key",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.ordinal",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movement_tasks.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.bindings.upload_audit_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.applied_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.audit_log_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.effective_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.classification_event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.correlation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.from_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.correspondence_event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.from_position_title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.correspondence_record_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.document_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.initiated_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.new_classification",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.metadata",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.classification_events.occurred_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.classification_events.office_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.classification_events.prior_classification",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.correlation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.correspondence_event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.correspondence_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.event_action",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.fence_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.municipal_actor",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.office_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.source_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.source_kind",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.transaction_event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.transaction_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.travel_event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.command_results.travel_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.movement_type",
+    "name": "legacy_custody.compensation_outcomes.broker_receipt_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.new_supervisor_employee_id",
+    "name": "legacy_custody.compensation_outcomes.disposition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.previous_supervisor_employee_id",
+    "name": "legacy_custody.compensation_outcomes.outcome_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.reason",
+    "name": "legacy_custody.compensation_outcomes.recorded_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.status",
+    "name": "legacy_custody.compensation_outcomes.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.to_department_id",
+    "name": "legacy_custody.compensation_tombstones.close_ack_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.to_position_title",
+    "name": "legacy_custody.compensation_tombstones.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employee_movements.updated_at",
+    "name": "legacy_custody.compensation_tombstones.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.appointment_date",
+    "name": "legacy_custody.compensation_tombstones.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.biometric_external_id",
+    "name": "legacy_custody.compensation_tombstones.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.contract_end_date",
+    "name": "legacy_custody.compensation_tombstones.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.created_at",
+    "name": "legacy_custody.compensation_tombstones.provider_object_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.date_of_birth",
+    "name": "legacy_custody.compensation_tombstones.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.department_id",
+    "name": "legacy_custody.generations.epoch",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.emergency_contact_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.emergency_contact_phone",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.emergency_contact_relationship",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.employee_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.employment_start_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.employment_status",
+    "name": "legacy_custody.generations.generation_id",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.employment_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.full_name",
+    "name": "legacy_custody.generations.locator",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.employees.gsis_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.home_address",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.id",
+    "name": "legacy_custody.generations.mime_type",
     "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.mobile_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.pagibig_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.personal_email",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.philhealth_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.position_title",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.separation_date",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.supervisor_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.tin_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.user_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.employees.work_email",
-    "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

@@ -912,6 +912,120 @@
     ]
   },
   {
+    "name": "public._dms_collections",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public._dms_custodians",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public._dms_document_versions",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public._dms_documents",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public._dms_folders",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public._dms_storage_operations",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public._document_links",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
@@ -1768,120 +1882,6 @@
   },
   {
     "name": "public._planning_attachment_reconciliations",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._planning_attachments",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._planning_maps",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._planning_plan_map_links",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._planning_ppa_identifiers",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._planning_reference_counters",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._platform_notifications",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
     "acl": [

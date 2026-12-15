@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.actor_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.correlation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.instructions",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.correspondence_record_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.owning_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.event",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.source_domain",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.source_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.integration_client_actor_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.source_type",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.metadata",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.state",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.n03_municipal_actor",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.task_kind",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.new_lifecycle_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.title",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.occurred_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.tasks.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.office_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.action",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.previous_lifecycle_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.actor_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_events.remarks",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.action_started_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.from_assigned_employee_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.action_started_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.from_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.channel",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.classification",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.new_status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.classified_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.previous_status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.classified_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.remarks",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.to_assigned_employee_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.external_reference_no",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.to_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_events.transaction_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.lifecycle_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.action_required",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.municipal_reference_no",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.assigned_employee_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.originating_external_reference",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.assigned_to_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.public_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.closed_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.received_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.completed_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.received_source_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.receiving_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.created_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.receiving_integration_client_credential_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.current_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.receiving_integration_client_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.description",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.registered_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.due_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.registered_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.routed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.origin_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.routed_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.priority",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.sender_contact",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.received_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.sender_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.reference_no",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.sender_organization",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.request_category",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.source",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.request_type",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.subject",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.summary",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.title",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.transaction_type",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_records.workflow_transaction_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transactions.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_reference_counters.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_employee.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_reference_counters.last_value",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_employee.employee_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_reference_counters.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_employee.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.correspondence_reference_counters.year",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_employee.travel_order_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.branch",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_employee.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.code",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.actor_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.event",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.is_active",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.from_status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.is_routable",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.name",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.occurred_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.office_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.remarks",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.parent_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.to_status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.short_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_order_events.travel_order_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.sort_order",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.departments.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.can_manage_maps",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.destination",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.can_manage_plans",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.can_manage_ppas",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.issuance_date",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.public_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.purpose",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.designated_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.recorded_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.reference_number",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.revoked_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.status_updated_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.revoked_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.travel_end_date",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.travel_start_date",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.designated_planning_staff.user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.travel_orders.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.adoption_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.account_status",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.adoption_reference",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.authority",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.email",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.chapters",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.email_verified_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.code",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.coordinating_offices",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.is_active",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.coverage_end",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.last_seen_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.coverage_start",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.mfa_confirmed_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.mfa_recovery_codes",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.created_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.mfa_recovery_codes_generated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.document_ref",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.mfa_secret",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.higher_review_reference",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.mfa_version",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.horizon",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.name",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.password",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.last_action",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.remember_token",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.last_action_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.role",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.lead_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.session_version",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.lead_office",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.suspended_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.mdc_reference",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.suspended_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.next_milestone",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.next_milestone_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "rolname": "kirion_g1b_owner",
+    "name": "public.users.username",
+    "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.plan_key",
+    "name": "deployment_control.installations.authority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.provenance_status",
+    "name": "deployment_control.installations.format",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.required_action",
+    "name": "deployment_control.installations.installation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.sections_complete",
+    "name": "deployment_control.installations.ledger_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.sections_total",
+    "name": "deployment_control.installations.package_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.status",
+    "name": "deployment_control.installations.singleton",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.title",
+    "name": "deployment_control.installations.source_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.development_plans.updated_at",
+    "name": "deployment_control.installations.tree_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

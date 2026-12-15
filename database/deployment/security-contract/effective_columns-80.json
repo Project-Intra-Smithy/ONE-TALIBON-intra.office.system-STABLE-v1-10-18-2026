@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reader",
-    "name": "public.transactions.received_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.reference_no",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.request_category",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.request_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.title",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.transaction_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.transactions.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_employee.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_employee.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_employee.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_employee.travel_order_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_employee.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.actor_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.event",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.from_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.occurred_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.remarks",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.to_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_order_events.travel_order_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.destination",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.issuance_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.public_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.purpose",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.recorded_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.reference_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.status_updated_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.travel_end_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.travel_start_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.travel_orders.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.account_status",
+    "name": "public.documents.original_name",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.email",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.email_verified_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.id",
+    "name": "public.documents.owner_department_id",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.is_active",
+    "name": "public.documents.public_id",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.last_seen_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.mfa_confirmed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.mfa_recovery_codes",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.mfa_recovery_codes_generated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.mfa_secret",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.mfa_version",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.name",
+    "name": "public.documents.retention_code",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.password",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.remember_token",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.users.role",
+    "name": "public.documents.security_domain",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.session_version",
+    "name": "public.documents.size_bytes",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.suspended_at",
+    "name": "public.documents.storage_disk",
     "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.suspended_by_user_id",
+    "name": "public.documents.storage_path",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.documents.title",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.documents.updated_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.documents.uploaded_by_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.updated_at",
+    "name": "public.dtr_daily_summaries.dtr_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.users.username",
+    "name": "public.dtr_daily_summaries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.authority",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.first_in_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.format",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.installation_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.ledger_sha256",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.last_out_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.package_sha256",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.leave_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.singleton",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.raw_event_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.source_sha",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.source_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "deployment_control.installations.tree_sha",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.document_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.document_public_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.fence_no",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.generation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.operation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.ordinal",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.bindings.upload_audit_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.actor_user_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries.work_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.audit_log_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.classification_event_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.correlation_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.generated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.correspondence_event_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.correspondence_record_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.document_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.locked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.new_classification",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.locked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.occurred_at",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.office_id",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.classification_events.prior_classification",
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.actor_user_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.correlation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.attained_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.correspondence_event_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.correspondence_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.created_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.event_action",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.expires_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.event_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.fence_no",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.municipal_actor",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.provider",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.office_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.record_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.operation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.reference_no",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.source_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.source_kind",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.title",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.transaction_event_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.transaction_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.can_manage",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.travel_event_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.can_view",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "legacy_custody.command_results.travel_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.expires_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.granted_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.granted_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.purpose",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.revoked_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.revoked_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants.user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.created_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.issued_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.record_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.restriction_notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.summary",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.title",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records.valid_until",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.completed_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.completed_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.due_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.employee_movement_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.is_required",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.owner_department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.task_key",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.title",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.applied_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.effective_date",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.from_department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.from_position_title",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.initiated_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.metadata",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.movement_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.new_supervisor_employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.previous_supervisor_employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.reason",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements.to_department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

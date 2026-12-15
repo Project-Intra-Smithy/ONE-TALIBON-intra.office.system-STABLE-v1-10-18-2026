@@ -8,6 +8,7 @@ use App\Http\Requests\RecordsIndexRequest;
 use App\Models\Document;
 use App\Services\CommonEvidence\DocumentTraceabilityQuery;
 use App\Services\DocumentArchiveQuery;
+use App\Services\InstitutionalDms\InstitutionalDmsWorkspaceQuery;
 use App\Services\RecordsSearchQuery;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -19,12 +20,17 @@ final class DocumentCenterController extends Controller
         RecordsSearchQuery $records,
         DocumentArchiveQuery $archive,
         DocumentTraceabilityQuery $traceability,
+        InstitutionalDmsWorkspaceQuery $managedDms,
     ): Response {
         $filters = $request->validated();
         $mode = (string) ($filters['mode'] ?? 'records');
         $archiveWorkspace = $mode === 'files'
             ? $archive->workspace($request->user(), $filters)
             : $this->emptyArchiveWorkspace($filters);
+
+        $managedWorkspace = $mode === 'managed'
+            ? $managedDms->workspace($request->user(), $filters)
+            : $managedDms->emptyWorkspace($request->user(), $filters);
 
         $selectedTraceability = null;
         if ($mode === 'files' && isset($archiveWorkspace['selected']['publicId']) && is_string($archiveWorkspace['selected']['publicId'])) {
@@ -40,6 +46,7 @@ final class DocumentCenterController extends Controller
             ...$records->workspace($request->user(), $filters),
             'mode' => $mode,
             'archive' => $archiveWorkspace,
+            'managed' => $managedWorkspace,
             'selectedTraceability' => $selectedTraceability,
         ]);
     }

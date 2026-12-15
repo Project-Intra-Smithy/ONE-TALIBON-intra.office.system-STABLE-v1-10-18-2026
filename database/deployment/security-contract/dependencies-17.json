@@ -1,502 +1,502 @@
 [
   {
-    "object": "index public.asset_assignments_pkey",
-    "reference": "constraint asset_assignments_pkey on table public.asset_assignments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_assignments_returned_at_index",
-    "reference": "column returned_at of table public.asset_assignments",
+    "object": "default value for column revision of table public.calendar_events",
+    "reference": "column revision of table public.calendar_events",
     "deptype": "a"
   },
   {
-    "object": "index public.asset_disposals_pkey",
-    "reference": "constraint asset_disposals_pkey on table public.asset_disposals",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_events_event_type_index",
-    "reference": "column event_type of table public.asset_events",
+    "object": "default value for column role of table public.users",
+    "reference": "column role of table public.users",
     "deptype": "a"
   },
   {
-    "object": "index public.asset_events_pkey",
-    "reference": "constraint asset_events_pkey on table public.asset_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_scan_unique",
-    "reference": "constraint asset_inventory_scan_unique on table public.asset_inventory_scans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_scans_pkey",
-    "reference": "constraint asset_inventory_scans_pkey on table public.asset_inventory_scans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_sessions_pkey",
-    "reference": "constraint asset_inventory_sessions_pkey on table public.asset_inventory_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_sessions_session_code_unique",
-    "reference": "constraint asset_inventory_sessions_session_code_unique on table public.asset_inventory_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_maintenance_records_pkey",
-    "reference": "constraint asset_maintenance_records_pkey on table public.asset_maintenance_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_reconciliations_pkey",
-    "reference": "constraint asset_reconciliations_pkey on table public.asset_reconciliations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_category_index",
-    "reference": "column category of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_condition_index",
-    "reference": "column condition of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_pkey",
-    "reference": "constraint assets_pkey on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_property_number_unique",
-    "reference": "constraint assets_property_number_unique on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_qr_value_unique",
-    "reference": "constraint assets_qr_value_unique on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_reconciliation_status_index",
-    "reference": "column reconciliation_status of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_serial_number_index",
-    "reference": "column serial_number of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_status_index",
-    "reference": "column status of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_warranty_until_index",
-    "reference": "column warranty_until of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_employee_id_occurred_at_index",
-    "reference": "column employee_id of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_employee_id_occurred_at_index",
-    "reference": "column occurred_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_event_type_index",
-    "reference": "column event_type of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_external_reference_index",
-    "reference": "column external_reference of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_occurred_at_index",
-    "reference": "column occurred_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_pkey",
-    "reference": "constraint attendance_logs_pkey on table public.attendance_logs",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.audit_logs_action_index",
-    "reference": "column action of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_correlation_id_index",
-    "reference": "column correlation_id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_created_at_index",
-    "reference": "column created_at of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_entity_id_index",
-    "reference": "column entity_id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_entity_type_index",
-    "reference": "column entity_type of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_outcome_index",
-    "reference": "column outcome of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_pkey",
-    "reference": "constraint audit_logs_pkey on table public.audit_logs",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.calendar_authorities_active_unique_idx",
-    "reference": "column authority_type of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_active_unique_idx",
-    "reference": "column department_id of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_active_unique_idx",
-    "reference": "column revoked_at of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_active_unique_idx",
-    "reference": "column user_id of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_authority_type_index",
-    "reference": "column authority_type of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_dept_active_idx",
-    "reference": "column authority_type of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_dept_active_idx",
-    "reference": "column department_id of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_dept_active_idx",
-    "reference": "column revoked_at of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_pkey",
-    "reference": "constraint calendar_authorities_pkey on table public.calendar_authorities",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.calendar_authorities_user_active_idx",
-    "reference": "column authority_type of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_user_active_idx",
-    "reference": "column revoked_at of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_authorities_user_active_idx",
-    "reference": "column user_id of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_archived_at_index",
-    "reference": "column archived_at of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_department_id_starts_at_index",
-    "reference": "column department_id of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_department_id_starts_at_index",
-    "reference": "column starts_at of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_event_key_unique",
-    "reference": "constraint calendar_events_event_key_unique on table public.calendar_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.calendar_events_event_type_index",
-    "reference": "column event_type of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_pkey",
-    "reference": "constraint calendar_events_pkey on table public.calendar_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.calendar_events_priority_index",
-    "reference": "column priority of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_scope_index",
+    "object": "default value for column scope of table public.calendar_events",
     "reference": "column scope of table public.calendar_events",
     "deptype": "a"
   },
   {
-    "object": "index public.calendar_events_source_domain_index",
-    "reference": "column source_domain of table public.calendar_events",
+    "object": "default value for column sealed_at of table public.plan_document_origin_receipts",
+    "reference": "column sealed_at of table public.plan_document_origin_receipts",
     "deptype": "a"
   },
   {
-    "object": "index public.calendar_events_source_domain_source_id_index",
-    "reference": "column source_domain of table public.calendar_events",
+    "object": "default value for column sections_complete of table public.development_plans",
+    "reference": "column sections_complete of table public.development_plans",
     "deptype": "a"
   },
   {
-    "object": "index public.calendar_events_source_domain_source_id_index",
-    "reference": "column source_id of table public.calendar_events",
+    "object": "default value for column sections_total of table public.development_plans",
+    "reference": "column sections_total of table public.development_plans",
     "deptype": "a"
   },
   {
-    "object": "index public.calendar_events_starts_at_index",
-    "reference": "column starts_at of table public.calendar_events",
+    "object": "default value for column session_version of table public.users",
+    "reference": "column session_version of table public.users",
     "deptype": "a"
   },
   {
-    "object": "index public.calendar_events_status_index",
-    "reference": "column status of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_user_id_starts_at_index",
-    "reference": "column starts_at of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.calendar_events_user_id_starts_at_index",
-    "reference": "column user_id of table public.calendar_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_correlation_id_index",
-    "reference": "column correlation_id of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_correspondence_record_id_occurred_at_inde",
-    "reference": "column correspondence_record_id of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_correspondence_record_id_occurred_at_inde",
-    "reference": "column occurred_at of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_event_index",
-    "reference": "column event of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_occurred_at_index",
-    "reference": "column occurred_at of table public.correspondence_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_events_pkey",
-    "reference": "constraint correspondence_events_pkey on table public.correspondence_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_classification_index",
-    "reference": "column classification of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_external_reference_no_unique",
-    "reference": "constraint correspondence_records_external_reference_no_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_lifecycle_state_index",
-    "reference": "column lifecycle_state of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_municipal_reference_no_unique",
-    "reference": "constraint correspondence_records_municipal_reference_no_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_originating_external_reference_index",
-    "reference": "column originating_external_reference of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_pkey",
-    "reference": "constraint correspondence_records_pkey on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_public_id_unique",
-    "reference": "constraint correspondence_records_public_id_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_received_at_index",
-    "reference": "column received_at of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
-    "reference": "column lifecycle_state of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
-    "reference": "column receiving_department_id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
-    "reference": "column lifecycle_state of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
-    "reference": "column receiving_integration_client_id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_workflow_transaction_id_unique",
-    "reference": "constraint correspondence_records_workflow_transaction_id_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_reference_counters_pkey",
-    "reference": "constraint correspondence_reference_counters_pkey on table public.correspondence_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_branch_index",
-    "reference": "column branch of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_code_unique",
-    "reference": "constraint departments_code_unique on table public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_is_active_index",
-    "reference": "column is_active of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_is_routable_index",
-    "reference": "column is_routable of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_office_type_index",
-    "reference": "column office_type of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_pkey",
-    "reference": "constraint departments_pkey on table public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_sort_order_index",
+    "object": "default value for column sort_order of table public.departments",
     "reference": "column sort_order of table public.departments",
     "deptype": "a"
   },
   {
-    "object": "index public.designated_planning_staff_pkey",
-    "reference": "constraint designated_planning_staff_pkey on table public.designated_planning_staff",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
-    "reference": "column revoked_at of table public.designated_planning_staff",
+    "object": "default value for column source of table public.attendance_logs",
+    "reference": "column source of table public.attendance_logs",
     "deptype": "a"
   },
   {
-    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
-    "reference": "column user_id of table public.designated_planning_staff",
+    "object": "default value for column state of table legacy_custody.operation_gates",
+    "reference": "column state of table legacy_custody.operation_gates",
     "deptype": "a"
   },
   {
-    "object": "index public.development_plans_code_unique",
-    "reference": "constraint development_plans_code_unique on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.development_plans_pkey",
-    "reference": "constraint development_plans_pkey on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.development_plans_plan_key_unique",
-    "reference": "constraint development_plans_plan_key_unique on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.document_links_linkable_type_linkable_id_index",
-    "reference": "column linkable_id of table public.document_links",
+    "object": "default value for column status of table public.asset_disposals",
+    "reference": "column status of table public.asset_disposals",
     "deptype": "a"
   },
   {
-    "object": "index public.document_links_linkable_type_linkable_id_index",
-    "reference": "column linkable_type of table public.document_links",
+    "object": "default value for column status of table public.asset_inventory_sessions",
+    "reference": "column status of table public.asset_inventory_sessions",
     "deptype": "a"
   },
   {
-    "object": "index public.document_links_pkey",
-    "reference": "constraint document_links_pkey on table public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.document_links_unique",
-    "reference": "constraint document_links_unique on table public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.documents_classification_index",
-    "reference": "column classification of table public.documents",
+    "object": "default value for column status of table public.asset_maintenance_records",
+    "reference": "column status of table public.asset_maintenance_records",
     "deptype": "a"
   },
   {
-    "object": "index public.documents_document_type_index",
-    "reference": "column document_type of table public.documents",
+    "object": "default value for column status of table public.assets",
+    "reference": "column status of table public.assets",
     "deptype": "a"
   },
   {
-    "object": "index public.documents_pkey",
-    "reference": "constraint documents_pkey on table public.documents",
+    "object": "default value for column status of table public.calendar_events",
+    "reference": "column status of table public.calendar_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.development_plans",
+    "reference": "column status of table public.development_plans",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.dtr_periods",
+    "reference": "column status of table public.dtr_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.employee_development_records",
+    "reference": "column status of table public.employee_development_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.employee_health_records",
+    "reference": "column status of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.employee_movement_tasks",
+    "reference": "column status of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.employee_movements",
+    "reference": "column status of table public.employee_movements",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.leave_requests",
+    "reference": "column status of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.legislative_agenda_items",
+    "reference": "column status of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.legislative_records",
+    "reference": "column status of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.legislative_sessions",
+    "reference": "column status of table public.legislative_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.memoranda",
+    "reference": "column status of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.offboarding_cases",
+    "reference": "column status of table public.offboarding_cases",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.offboarding_tasks",
+    "reference": "column status of table public.offboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.onboarding_cases",
+    "reference": "column status of table public.onboarding_cases",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.onboarding_tasks",
+    "reference": "column status of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.payroll_entries",
+    "reference": "column status of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.payroll_periods",
+    "reference": "column status of table public.payroll_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.performance_records",
+    "reference": "column status of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.planning_maps",
+    "reference": "column status of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.ppa_records",
+    "reference": "column status of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.transactions",
+    "reference": "column status of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.travel_orders",
+    "reference": "column status of table public.travel_orders",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column storage_disk of table public.documents",
+    "reference": "column storage_disk of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column storage_disk of table public.planning_attachments",
+    "reference": "column storage_disk of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column thematic_tags of table public.dms_documents",
+    "reference": "column thematic_tags of table public.dms_documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column tracks_balance of table public.leave_types",
+    "reference": "column tracks_balance of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column event_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column transaction_event_id of table legacy_custody.command_results",
     "deptype": "i"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column source_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column transaction_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column transaction_type of table public.transactions",
+    "reference": "column transaction_type of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column event_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column travel_event_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column source_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column travel_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column trusted of table public.plan_custody_scan_evidence",
+    "reference": "column trusted of table public.plan_custody_scan_evidence",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column verification_status of table public.asset_inventory_scans",
+    "reference": "column verification_status of table public.asset_inventory_scans",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column verified_at of table legacy_custody.generations",
+    "reference": "column verified_at of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column version_lock of table public.dms_folders",
+    "reference": "column version_lock of table public.dms_folders",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column visibility of table public.planning_attachments",
+    "reference": "column visibility of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column withholding_tax of table public.payroll_entries",
+    "reference": "column withholding_tax of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "function legacy_custody.command_complete()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.command_complete()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.expected_links(uuid)",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.g3_extensions_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.g3_extensions_guard()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.k2_compensation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.k2_compensation_guard()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.lock_pending(uuid,bigint,text)",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.lock_pending(uuid,bigint,text)",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.private_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.private_guard()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.public_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.public_guard()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.reservation_complete()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.reservation_complete()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.zero_artifacts(uuid)",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.calendar_authorities_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.calendar_authorities_terminal_revocation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_custodians_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_custodians_terminal_revocation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_document_versions_immutable_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_document_versions_immutable_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_documents_collection_folder_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_documents_collection_folder_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_folders_hierarchy_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_folders_hierarchy_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_storage_operations_terminal_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_storage_operations_terminal_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_append_only_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_append_only_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_generation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_generation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_scan_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_scan_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_document_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_document_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_generic_link_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_generic_link_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_origin_receipt_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_origin_receipt_guard()",
+    "reference": "schema public",
+    "deptype": "n"
   }
 ]

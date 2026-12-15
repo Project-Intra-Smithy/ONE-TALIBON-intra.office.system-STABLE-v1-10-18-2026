@@ -16,6 +16,13 @@ return [
             'serve' => false,
             'throw' => true,
         ],
+        'institutional_documents' => [
+            'driver' => 'local',
+            'root' => storage_path('app/institutional-documents'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
         'plan_custody' => [
             'driver' => 'local',
             'root' => storage_path('app/plan-custody-quarantine'),

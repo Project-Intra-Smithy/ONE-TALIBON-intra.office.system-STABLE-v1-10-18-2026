@@ -1,5 +1,280 @@
 [
   {
+    "name": "public.dtr_daily_summaries.dtr_daily_summaries_dtr_period_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (dtr_period_id) REFERENCES public.dtr_periods(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.dtr_daily_summaries.dtr_daily_summaries_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.dtr_daily_summaries.dtr_daily_summaries_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.dtr_periods.dtr_periods_generated_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (generated_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.dtr_periods.dtr_periods_locked_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (locked_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.dtr_periods.dtr_periods_period_start_period_end_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (period_start, period_end)"
+  },
+  {
+    "name": "public.dtr_periods.dtr_periods_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_development_records.employee_development_records_created_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (created_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employee_development_records.employee_development_records_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_development_records.employee_development_records_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_health_access_grants.employee_health_access_grants_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_health_access_grants.employee_health_access_grants_granted_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (granted_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employee_health_access_grants.employee_health_access_grants_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_health_access_grants.employee_health_access_grants_revoked_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (revoked_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_health_access_grants.employee_health_access_grants_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_health_records.employee_health_records_created_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (created_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employee_health_records.employee_health_records_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_health_records.employee_health_records_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_tasks_completed_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (completed_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_tasks_employee_movement_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_movement_id) REFERENCES public.employee_movements(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_tasks_employee_movement_id_task_key_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (employee_movement_id, task_key)"
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_tasks_owner_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (owner_department_id) REFERENCES public.departments(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_tasks_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_from_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (from_department_id) REFERENCES public.departments(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_initiated_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (initiated_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_new_supervisor_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (new_supervisor_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_previous_supervisor_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (previous_supervisor_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employee_movements.employee_movements_to_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (to_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employees.employees_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.employees.employees_employee_number_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (employee_number)"
+  },
+  {
+    "name": "public.employees.employees_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.employees.employees_supervisor_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (supervisor_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employees.employees_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.employees.employees_user_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (user_id)"
+  },
+  {
+    "name": "public.initial_admin_bootstraps.initial_admin_bootstraps_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.initial_admin_bootstraps.initial_admin_bootstraps_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.integration_client_credentials.integration_client_credentials_integration_client_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (integration_client_id) REFERENCES public.integration_clients(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.integration_client_credentials.integration_client_credentials_issued_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (issued_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.integration_client_credentials.integration_client_credentials_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.integration_client_credentials.integration_client_credentials_public_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (public_id)"
+  },
+  {
+    "name": "public.integration_clients.integration_clients_created_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (created_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.integration_clients.integration_clients_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.integration_clients.integration_clients_public_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (public_id)"
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_idempotency_records_integration_client_credential_i",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (integration_client_credential_id) REFERENCES public.integration_client_credentials(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_idempotency_records_integration_client_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (integration_client_id) REFERENCES public.integration_clients(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_idempotency_records_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_idempotency_scope_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (integration_client_id, integration_client_credential_id, operation, idempotency_key_hash)"
+  },
+  {
+    "name": "public.integration_proof_writes.integration_proof_writes_integration_client_credential_id_forei",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (integration_client_credential_id) REFERENCES public.integration_client_credentials(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.integration_proof_writes.integration_proof_writes_integration_client_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (integration_client_id) REFERENCES public.integration_clients(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.integration_proof_writes.integration_proof_writes_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.integration_proof_writes.integration_proof_writes_public_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (public_id)"
+  },
+  {
+    "name": "public.leave_credit_accounts.leave_credit_accounts_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.leave_credit_accounts.leave_credit_accounts_employee_id_leave_type_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (employee_id, leave_type_id)"
+  },
+  {
     "name": "public.leave_credit_accounts.leave_credit_accounts_leave_type_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
@@ -223,280 +498,5 @@
     "name": "public.onboarding_cases.onboarding_cases_started_by_user_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (started_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.onboarding_cases.onboarding_cases_supervisor_employee_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (supervisor_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.onboarding_cases.onboarding_cases_target_department_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (target_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.onboarding_tasks.onboarding_tasks_completed_by_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (completed_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.onboarding_tasks.onboarding_tasks_onboarding_case_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (onboarding_case_id) REFERENCES public.onboarding_cases(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.onboarding_tasks.onboarding_tasks_onboarding_case_id_task_key_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (onboarding_case_id, task_key)"
-  },
-  {
-    "name": "public.onboarding_tasks.onboarding_tasks_owner_department_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (owner_department_id) REFERENCES public.departments(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.onboarding_tasks.onboarding_tasks_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.operational_items.operational_items_department_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.operational_items.operational_items_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.operational_items.operational_items_reference_no_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (reference_no)"
-  },
-  {
-    "name": "public.operational_items.operational_items_responsible_employee_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (responsible_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_audit_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (audit_id) REFERENCES public.audit_logs(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_operation_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (operation_id) REFERENCES legacy_custody.operations(operation_id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_operation_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (operation_id)"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (audit_id)"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_transaction_event_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (transaction_event_id) REFERENCES public.transaction_events(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_transaction_event_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (transaction_event_id)"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_transaction_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (transaction_id) REFERENCES public.transactions(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_close_audit_bindings.ops009_close_audit_bindings_transaction_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (transaction_id)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actio_actor_department_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (actor_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_action_exception_id_action_key",
-    "convalidated": true,
-    "definition": "UNIQUE (exception_id, action)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actions_action_check",
-    "convalidated": true,
-    "definition": "CHECK (action = ANY (ARRAY['acknowledge'::text, 'resolve'::text]))"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actions_actor_user_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (actor_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actions_exception_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (exception_id) REFERENCES public.ops009_origin_delivery_exceptions(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actions_note_check",
-    "convalidated": true,
-    "definition": "CHECK (length(btrim(note)) >= 1 AND length(btrim(note)) <= 2000)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exception_actions.ops009_origin_delivery_exception_actions_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_custodian_role_check",
-    "convalidated": true,
-    "definition": "CHECK (custodian_role = 'department_head'::text)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_operation_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (operation_id) REFERENCES legacy_custody.operations(operation_id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_operation_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (operation_id)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_origin_department_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (origin_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_reason_check",
-    "convalidated": true,
-    "definition": "CHECK (reason = 'NO_ELIGIBLE_ORIGIN_RECIPIENT'::text)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_transaction_event_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (transaction_event_id) REFERENCES public.transaction_events(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_transaction_event_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (transaction_event_id)"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_transaction_id_fkey",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (transaction_id) REFERENCES public.transactions(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.ops009_origin_delivery_exceptions.ops009_origin_delivery_exceptions_transaction_id_key",
-    "convalidated": true,
-    "definition": "UNIQUE (transaction_id)"
-  },
-  {
-    "name": "public.outbox_messages.outbox_messages_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.outbox_messages.outbox_messages_public_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (public_id)"
-  },
-  {
-    "name": "public.password_reset_tokens.password_reset_tokens_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (email)"
-  },
-  {
-    "name": "public.payroll_entries.payroll_entries_employee_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.payroll_entries.payroll_entries_payroll_period_id_employee_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (payroll_period_id, employee_id)"
-  },
-  {
-    "name": "public.payroll_entries.payroll_entries_payroll_period_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (payroll_period_id) REFERENCES public.payroll_periods(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.payroll_entries.payroll_entries_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.payroll_periods.payroll_periods_dtr_period_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (dtr_period_id) REFERENCES public.dtr_periods(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.payroll_periods.payroll_periods_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.performance_records.performance_records_created_by_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (created_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.performance_records.performance_records_employee_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.performance_records.performance_records_evaluator_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (evaluator_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.performance_records.performance_records_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.plan_custody_events.plan_custody_events_event_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (event_id)"
-  },
-  {
-    "name": "public.plan_custody_events.plan_custody_events_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.plan_custody_events.plan_custody_events_plan_custody_generation_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (plan_custody_generation_id) REFERENCES public.plan_custody_generations(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_integrity_check",
-    "convalidated": true,
-    "definition": "CHECK (integrity_status::text = 'VERIFIED'::text)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_media_check",
-    "convalidated": true,
-    "definition": "CHECK (media_type::text = 'application/pdf'::text)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_sha_check",
-    "convalidated": true,
-    "definition": "CHECK (sha256 ~ '^[0-9a-f]{64}$'::text)"
   }
 ]

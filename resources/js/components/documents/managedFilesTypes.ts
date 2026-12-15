@@ -1,0 +1,181 @@
+export type ManagedCollectionItem = {
+    id: number;
+    publicId: string;
+    scopeType: 'department' | 'municipal';
+    departmentId: number | null;
+    departmentName: string | null;
+    departmentCode: string | null;
+    name: string;
+    description: string | null;
+    defaultConfidentiality: string;
+    archivedAt: string | null;
+    archiveReason: string | null;
+    canManage: boolean;
+    canViewArchived: boolean;
+};
+
+export type ManagedFolderItem = {
+    id: number;
+    publicId: string;
+    parentFolderId: number | null;
+    name: string;
+    depth: number;
+    archivedAt: string | null;
+    archiveReason?: string | null;
+    updatedAt?: string | null;
+};
+
+export type ManagedBreadcrumbItem = {
+    id: number;
+    publicId: string;
+    name: string;
+};
+
+export type ManagedVersionItem = {
+    id?: number;
+    publicId: string;
+    versionNumber: number;
+    originalName: string;
+    mimeType: string;
+    extension: string;
+    sizeBytes: number;
+    checksumSha256: string;
+    changeSummary?: string | null;
+    uploadedByName?: string | null;
+    createdAt: string | null;
+    downloadUrl: string;
+};
+
+export type ManagedDocumentItem = {
+    id: number;
+    publicId: string;
+    collectionId: number;
+    folderId: number | null;
+    folderName: string | null;
+    title: string;
+    description: string | null;
+    documentTypeCode: string | null;
+    functionalClassificationCode: string | null;
+    confidentiality: string;
+    externalReference: string | null;
+    thematicTags: string[];
+    currentVersionNumber: number;
+    ownerDepartment: {
+        id: number;
+        code: string | null;
+        name: string;
+    } | null;
+    createdByName: string | null;
+    archivedAt: string | null;
+    archiveReason: string | null;
+    updatedAt: string | null;
+    currentVersion: ManagedVersionItem | null;
+};
+
+export type ManagedAuditItem = {
+    id: number;
+    action: string;
+    description: string;
+    actorName: string;
+    createdAt: string | null;
+};
+
+export type ManagedDocumentDetail = Omit<ManagedDocumentItem, 'currentVersion'> & {
+    archivedByName: string | null;
+    createdAt: string | null;
+    versions: ManagedVersionItem[];
+    auditHistory: ManagedAuditItem[];
+};
+
+export type ManagedCustodianRecord = {
+    id: number;
+    userId: number;
+    userName: string | null;
+    userEmail: string | null;
+    scopeType: 'department' | 'municipal';
+    departmentCode: string | null;
+    collectionName: string | null;
+    authorizationReference: string | null;
+    grantedByName: string | null;
+    grantedAt: string | null;
+    revokedAt: string | null;
+    revokedByName: string | null;
+    revocationReason: string | null;
+    notes: string | null;
+};
+
+export type ManagedFilesAbilities = {
+    enabled: boolean;
+    eligible: boolean;
+    can_create_department_collection: boolean;
+    can_create_municipal_collection: boolean;
+    can_designate_department_custodian: boolean;
+    can_designate_municipal_custodian: boolean;
+    office_id: number | null;
+    office_code: string | null;
+};
+
+export type ManagedFilesFilters = {
+    collection: string | null;
+    folder: string | null;
+    managed_search: string;
+    managed_view: 'list' | 'grid';
+    managed_confidentiality: string;
+    managed_document_type: string;
+    managed_classification: string;
+    include_archived: boolean;
+    managed_document: string | null;
+};
+
+export type ManagedFilesWorkspaceData = {
+    enabled: boolean;
+    abilities: ManagedFilesAbilities;
+    collections: ManagedCollectionItem[];
+    selectedCollection: Omit<ManagedCollectionItem, 'departmentId' | 'archiveReason'> | null;
+    selectedFolder: ManagedFolderItem | null;
+    breadcrumbs: ManagedBreadcrumbItem[];
+    folders: ManagedFolderItem[];
+    allFolders: ManagedFolderItem[];
+    documents: ManagedDocumentItem[];
+    selectedDocument: ManagedDocumentDetail | null;
+    custodians: ManagedCustodianRecord[];
+    custodianCandidates: {
+        department: Array<{ user_id: number; name: string; email: string; position: string | null }>;
+        municipal: Array<{ user_id: number; name: string; email: string; department: string | null }>;
+    };
+    filters: ManagedFilesFilters;
+    vocabularies: {
+        confidentialities: string[];
+        documentTypes: Record<string, string>;
+        functionalClassifications: Record<string, string>;
+        allowedExtensions: string[];
+        maxUploadMb: number;
+    };
+};
+
+export function formatByteSize(bytes: number): string {
+    if (!Number.isFinite(bytes) || bytes < 0) {
+        return '0 B';
+    }
+    if (bytes < 1024) {
+        return `${bytes} B`;
+    }
+    if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function buildManagedQueryParams(filters: Partial<ManagedFilesFilters>): Record<string, string> {
+    const params: Record<string, string> = { mode: 'managed' };
+    if (filters.collection) params.collection = filters.collection;
+    if (filters.folder) params.folder = filters.folder;
+    if (filters.managed_search) params.managed_search = filters.managed_search;
+    if (filters.managed_view && filters.managed_view !== 'list') params.managed_view = filters.managed_view;
+    if (filters.managed_confidentiality) params.managed_confidentiality = filters.managed_confidentiality;
+    if (filters.managed_document_type) params.managed_document_type = filters.managed_document_type;
+    if (filters.managed_classification) params.managed_classification = filters.managed_classification;
+    if (filters.include_archived) params.include_archived = '1';
+    if (filters.managed_document) params.managed_document = filters.managed_document;
+    return params;
+}

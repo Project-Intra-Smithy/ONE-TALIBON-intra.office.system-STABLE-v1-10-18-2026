@@ -1,502 +1,502 @@
 [
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.task_events.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.task_events.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.custody_state",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.task_events.new_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.generation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.task_events.previous_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.task_events.task_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.idempotency_key_hash",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.assigned_to_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.integrity_status",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.completed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.media_type",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.office_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.created_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.service_identity",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.due_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.sha256",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.size_bytes",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.instructions",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.storage_disk",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.owning_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_generations.storage_locator",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.source_domain",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.decision",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.source_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.engine_version",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.source_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.evidence_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.task_kind",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.tasks.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.received_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.action",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.scanned_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.actor_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.scanned_sha256",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.from_assigned_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.scanner_identity",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.from_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.signature_version",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_custody_scan_evidence.trusted",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.new_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.binding_state",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.previous_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.remarks",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.document_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.to_assigned_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.to_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.plan_edition_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transaction_events.transaction_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.revision_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.action_required",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.role",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.assigned_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_bindings.updated_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.assigned_to_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_origin_receipts.document_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.closed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_origin_receipts.origin",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.completed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_document_origin_receipts.sealed_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.created_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.edition_label",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.current_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.description",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.plan_family_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.due_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.public_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_editions.updated_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.origin_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_families.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.priority",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_families.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.received_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_families.public_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.reference_no",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_families.title",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.request_category",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.plan_families.updated_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.request_type",
+    "name": "public.planning_attachment_reconciliations.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.status",
+    "name": "public.planning_attachment_reconciliations.attachment_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.title",
+    "name": "public.planning_attachment_reconciliations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.transaction_type",
+    "name": "public.planning_attachment_reconciliations.evidence_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.transactions.updated_at",
+    "name": "public.planning_attachment_reconciliations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_employee.created_at",
+    "name": "public.planning_attachment_reconciliations.parent_record_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_employee.employee_id",
+    "name": "public.planning_attachments.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_employee.id",
+    "name": "public.planning_attachments.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_employee.travel_order_id",
+    "name": "public.planning_attachments.checksum_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_employee.updated_at",
+    "name": "public.planning_attachments.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.actor_user_id",
+    "name": "public.planning_attachments.file_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.created_at",
+    "name": "public.planning_attachments.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.event",
+    "name": "public.planning_attachments.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.from_status",
+    "name": "public.planning_attachments.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.id",
+    "name": "public.planning_attachments.parent_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.occurred_at",
+    "name": "public.planning_attachments.parent_record_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.remarks",
+    "name": "public.planning_attachments.parent_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.to_status",
+    "name": "public.planning_attachments.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_order_events.travel_order_id",
+    "name": "public.planning_attachments.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.created_at",
+    "name": "public.planning_attachments.storage_disk",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.department_id",
+    "name": "public.planning_attachments.storage_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.destination",
+    "name": "public.planning_attachments.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.id",
+    "name": "public.planning_attachments.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.issuance_date",
+    "name": "public.planning_attachments.uploaded_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.public_id",
+    "name": "public.planning_attachments.visibility",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.purpose",
+    "name": "public.planning_maps.authority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.recorded_by_user_id",
+    "name": "public.planning_maps.barangays",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.reference_number",
+    "name": "public.planning_maps.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.status",
+    "name": "public.planning_maps.center_lat",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.status_updated_by_user_id",
+    "name": "public.planning_maps.center_lng",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.travel_end_date",
+    "name": "public.planning_maps.coverage",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.travel_start_date",
+    "name": "public.planning_maps.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.travel_orders.updated_at",
+    "name": "public.planning_maps.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.account_status",
+    "name": "public.planning_maps.crs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.created_at",
+    "name": "public.planning_maps.default_zoom",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.email",
+    "name": "public.planning_maps.development_plan_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.email_verified_at",
+    "name": "public.planning_maps.effective_period",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.id",
+    "name": "public.planning_maps.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.is_active",
+    "name": "public.planning_maps.lead_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.last_seen_at",
+    "name": "public.planning_maps.legend_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.mfa_confirmed_at",
+    "name": "public.planning_maps.map_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.mfa_recovery_codes",
+    "name": "public.planning_maps.plan_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.mfa_recovery_codes_generated_at",
+    "name": "public.planning_maps.plate_attachment_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.mfa_secret",
+    "name": "public.planning_maps.provenance_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.mfa_version",
+    "name": "public.planning_maps.related_plan_codes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.name",
+    "name": "public.planning_maps.related_ppa_codes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.password",
+    "name": "public.planning_maps.scale",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.remember_token",
+    "name": "public.planning_maps.source_attribution",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.role",
+    "name": "public.planning_maps.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.session_version",
+    "name": "public.planning_maps.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.suspended_at",
+    "name": "public.planning_maps.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.users.suspended_by_user_id",
+    "name": "public.planning_maps.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

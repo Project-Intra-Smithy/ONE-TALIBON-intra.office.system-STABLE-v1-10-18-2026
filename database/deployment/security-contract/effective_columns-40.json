@@ -1,502 +1,502 @@
 [
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.initial_admin_bootstraps.user_id",
+    "name": "public.calendar_authorities.authority_type",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.created_at",
+    "name": "public.calendar_authorities.authorization_reference",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.expires_at",
+    "name": "public.calendar_authorities.created_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.id",
+    "name": "public.calendar_authorities.department_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.integration_client_id",
+    "name": "public.calendar_authorities.granted_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.issued_at",
+    "name": "public.calendar_authorities.granted_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.issued_by_user_id",
+    "name": "public.calendar_authorities.id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.last_used_at",
+    "name": "public.calendar_authorities.notes",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.public_id",
+    "name": "public.calendar_authorities.revocation_reason",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.revoked_at",
+    "name": "public.calendar_authorities.revoked_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.scopes",
+    "name": "public.calendar_authorities.revoked_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.secret_hash",
+    "name": "public.calendar_authorities.updated_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_client_credentials.updated_at",
+    "name": "public.calendar_authorities.user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.contact_email",
+    "name": "public.calendar_events.action_url",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.contact_name",
+    "name": "public.calendar_events.all_day",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.created_at",
+    "name": "public.calendar_events.archived_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.created_by_user_id",
+    "name": "public.calendar_events.archived_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.description",
+    "name": "public.calendar_events.cancelled_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.id",
+    "name": "public.calendar_events.cancelled_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.is_active",
+    "name": "public.calendar_events.created_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.name",
+    "name": "public.calendar_events.created_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.public_id",
+    "name": "public.calendar_events.department_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.requests_per_minute",
+    "name": "public.calendar_events.description",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_clients.updated_at",
+    "name": "public.calendar_events.ends_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.completed_at",
+    "name": "public.calendar_events.event_key",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.created_at",
+    "name": "public.calendar_events.event_type",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.execution_attempts",
+    "name": "public.calendar_events.id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.failed_at",
+    "name": "public.calendar_events.location",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.id",
+    "name": "public.calendar_events.priority",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.idempotency_key_hash",
+    "name": "public.calendar_events.revision",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.integration_client_credential_id",
+    "name": "public.calendar_events.scope",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.integration_client_id",
+    "name": "public.calendar_events.source_domain",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.operation",
+    "name": "public.calendar_events.source_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.processing_token",
+    "name": "public.calendar_events.source_type",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.request_fingerprint",
+    "name": "public.calendar_events.starts_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.response_body",
+    "name": "public.calendar_events.status",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.response_status",
+    "name": "public.calendar_events.title",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.started_at",
+    "name": "public.calendar_events.updated_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.status",
+    "name": "public.calendar_events.updated_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_idempotency_records.updated_at",
+    "name": "public.calendar_events.user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.created_at",
+    "name": "public.correspondence_events.actor_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.id",
+    "name": "public.correspondence_events.correlation_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.integration_client_credential_id",
+    "name": "public.correspondence_events.correspondence_record_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.integration_client_id",
+    "name": "public.correspondence_events.event",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.operation",
+    "name": "public.correspondence_events.id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.public_id",
+    "name": "public.correspondence_events.integration_client_actor_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.updated_at",
+    "name": "public.correspondence_events.metadata",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.integration_proof_writes.value",
+    "name": "public.correspondence_events.n03_municipal_actor",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.balance",
+    "name": "public.correspondence_events.new_lifecycle_state",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.created_at",
+    "name": "public.correspondence_events.occurred_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.employee_id",
+    "name": "public.correspondence_events.office_department_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.id",
+    "name": "public.correspondence_events.previous_lifecycle_state",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.leave_type_id",
+    "name": "public.correspondence_events.remarks",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_accounts.updated_at",
+    "name": "public.correspondence_records.action_started_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.actor_user_id",
+    "name": "public.correspondence_records.action_started_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.amount",
+    "name": "public.correspondence_records.channel",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.created_at",
+    "name": "public.correspondence_records.classification",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.entry_type",
+    "name": "public.correspondence_records.classified_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.id",
+    "name": "public.correspondence_records.classified_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.leave_credit_account_id",
+    "name": "public.correspondence_records.created_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.notes",
+    "name": "public.correspondence_records.external_reference_no",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.source_id",
+    "name": "public.correspondence_records.id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_credit_transactions.source_type",
+    "name": "public.correspondence_records.lifecycle_state",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.created_at",
+    "name": "public.correspondence_records.municipal_reference_no",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.employee_id",
+    "name": "public.correspondence_records.originating_external_reference",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.end_date",
+    "name": "public.correspondence_records.public_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.id",
+    "name": "public.correspondence_records.received_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.leave_type_id",
+    "name": "public.correspondence_records.received_source_identity",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.reason",
+    "name": "public.correspondence_records.receiving_department_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.review_notes",
+    "name": "public.correspondence_records.receiving_integration_client_credential_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.reviewed_at",
+    "name": "public.correspondence_records.receiving_integration_client_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.reviewed_by_user_id",
+    "name": "public.correspondence_records.registered_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.start_date",
+    "name": "public.correspondence_records.registered_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.status",
+    "name": "public.correspondence_records.routed_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.units",
+    "name": "public.correspondence_records.routed_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_requests.updated_at",
+    "name": "public.correspondence_records.sender_contact",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.code",
+    "name": "public.correspondence_records.sender_name",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.created_at",
+    "name": "public.correspondence_records.sender_organization",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.entitlement_label",
+    "name": "public.correspondence_records.source",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.id",
+    "name": "public.correspondence_records.subject",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.is_active",
+    "name": "public.correspondence_records.summary",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.name",
+    "name": "public.correspondence_records.updated_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.tracks_balance",
+    "name": "public.correspondence_records.workflow_transaction_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.leave_types.updated_at",
+    "name": "public.correspondence_reference_counters.created_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.created_at",
+    "name": "public.correspondence_reference_counters.last_value",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.description",
+    "name": "public.correspondence_reference_counters.updated_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.disposition",
+    "name": "public.correspondence_reference_counters.year",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.id",
+    "name": "public.departments.branch",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.legislative_record_id",
+    "name": "public.departments.code",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.legislative_session_id",
+    "name": "public.departments.created_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.sequence_no",
+    "name": "public.departments.id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.status",
+    "name": "public.departments.is_active",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.title",
+    "name": "public.departments.is_routable",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.transaction_id",
+    "name": "public.departments.name",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_agenda_items.updated_at",
+    "name": "public.departments.office_type",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_records.approved_at",
+    "name": "public.departments.parent_department_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_records.created_at",
+    "name": "public.departments.short_name",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_records.created_by_user_id",
+    "name": "public.departments.sort_order",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_records.id",
+    "name": "public.departments.updated_at",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
   {
     "rolname": "kirion_g1b_owner",
-    "name": "public.legislative_records.issuing_body",
+    "name": "public.designated_planning_staff.can_manage_maps",
     "rights": "{t,t,t,t,t,t,t,t}"
   }
 ]

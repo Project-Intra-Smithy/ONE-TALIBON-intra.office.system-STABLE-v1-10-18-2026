@@ -1,42 +1,28 @@
 [
   {
-    "name": "public.leave_types_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_types_is_active_index.is_active",
-    "type": "boolean",
+    "name": "public.employees.full_name",
+    "type": "character varying(255)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.leave_types_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items.description",
+    "name": "public.employees.gsis_number",
     "type": "text",
     "attnotnull": false,
     "attidentity": "",
@@ -45,8 +31,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items.disposition",
-    "type": "character varying(120)",
+    "name": "public.employees.home_address",
+    "type": "text",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -54,52 +40,65 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items.id",
+    "name": "public.employees.id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.legislative_agenda_items_id_seq'::regclass)",
-    "acl": []
+    "default_expression": "nextval('public.employees_id_seq'::regclass)",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.legislative_agenda_items.legislative_record_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items.legislative_session_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items.sequence_no",
-    "type": "smallint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items.status",
+    "name": "public.employees.mobile_number",
     "type": "character varying(32)",
-    "attnotnull": true,
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "'pending'::character varying",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items.title",
+    "name": "public.employees.pagibig_number",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.personal_email",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.philhealth_number",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.position_title",
     "type": "character varying(255)",
     "attnotnull": true,
     "attidentity": "",
@@ -108,7 +107,29 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items.transaction_id",
+    "name": "public.employees.separation_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.employees.supervisor_employee_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -117,8 +138,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items.updated_at",
-    "type": "timestamp(0) with time zone",
+    "name": "public.employees.tin_number",
+    "type": "text",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -126,44 +147,39 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
+    "name": "public.employees.updated_at",
+    "type": "timestamp(0) without time zone",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_items_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_agenda_items_pkey.id",
+    "name": "public.employees.user_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.legislative_agenda_items_status_index.status",
-    "type": "character varying(32)",
+    "name": "public.employees.work_email",
+    "type": "character varying(255)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -171,8 +187,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_sequence_unique.legislative_session_id",
-    "type": "bigint",
+    "name": "public.employees_biometric_external_id_index.biometric_external_id",
+    "type": "character varying(128)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -180,16 +196,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_agenda_sequence_unique.sequence_no",
-    "type": "smallint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.approved_at",
+    "name": "public.employees_contract_end_date_index.contract_end_date",
     "type": "date",
     "attnotnull": false,
     "attidentity": "",
@@ -198,8 +205,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records.created_at",
-    "type": "timestamp(0) with time zone",
+    "name": "public.employees_employee_number_unique.employee_number",
+    "type": "character varying(64)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -207,35 +214,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records.created_by_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.legislative_records_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.issuing_body",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'Sangguniang Bayan'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.keywords",
-    "type": "text",
+    "name": "public.employees_employment_status_index.employment_status",
+    "type": "character varying(64)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -243,26 +223,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records.record_number",
-    "type": "character varying(100)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.record_type",
-    "type": "character varying(40)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.source_file_name",
-    "type": "character varying(255)",
+    "name": "public.employees_employment_type_index.employment_type",
+    "type": "character varying(64)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -270,70 +232,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records.source_path",
-    "type": "character varying(255)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.status",
-    "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'active'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.summary",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records.year",
-    "type": "smallint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_approved_at_index.approved_at",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_id_seq.is_called",
+    "name": "public.employees_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -342,7 +241,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records_id_seq.last_value",
+    "name": "public.employees_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -351,7 +250,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records_id_seq.log_cnt",
+    "name": "public.employees_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -360,7 +259,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records_pkey.id",
+    "name": "public.employees_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -369,97 +268,16 @@
     "acl": []
   },
   {
-    "name": "public.legislative_records_record_number_unique.record_number",
-    "type": "character varying(100)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_record_type_index.record_type",
-    "type": "character varying(40)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_record_type_year_status_index.record_type",
-    "type": "character varying(40)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_record_type_year_status_index.status",
-    "type": "character varying(32)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_record_type_year_status_index.year",
-    "type": "smallint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_status_index.status",
-    "type": "character varying(32)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_records_year_index.year",
-    "type": "smallint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.created_by_user_id",
+    "name": "public.employees_user_id_unique.user_id",
     "type": "bigint",
-    "attnotnull": true,
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.legislative_sessions.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.legislative_sessions_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.location",
+    "name": "public.employees_work_email_index.work_email",
     "type": "character varying(255)",
     "attnotnull": false,
     "attidentity": "",
@@ -468,97 +286,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_sessions.notes",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.scheduled_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.session_code",
-    "type": "character varying(80)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.session_type",
-    "type": "character varying(40)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.status",
-    "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'scheduled'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions_pkey.id",
+    "name": "public.health_grant_lookup_idx.employee_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -567,7 +295,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_sessions_scheduled_at_index.scheduled_at",
+    "name": "public.health_grant_lookup_idx.revoked_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -576,8 +304,8 @@
     "acl": []
   },
   {
-    "name": "public.legislative_sessions_session_code_unique.session_code",
-    "type": "character varying(80)",
+    "name": "public.health_grant_lookup_idx.user_id",
+    "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -585,34 +313,7 @@
     "acl": []
   },
   {
-    "name": "public.legislative_sessions_session_type_index.session_type",
-    "type": "character varying(40)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.legislative_sessions_status_index.status",
-    "type": "character varying(32)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients.acknowledged_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients.delivered_at",
+    "name": "public.initial_admin_bootstraps.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": true,
     "attidentity": "",
@@ -621,17 +322,8 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.memo_recipients_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients.memorandum_id",
-    "type": "bigint",
+    "name": "public.initial_admin_bootstraps.id",
+    "type": "smallint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -639,16 +331,25 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients.user_id",
+    "name": "public.initial_admin_bootstraps.user_id",
     "type": "bigint",
-    "attnotnull": true,
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.memo_recipients.viewed_at",
+    "name": "public.initial_admin_bootstraps_pkey.id",
+    "type": "smallint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -657,7 +358,7 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_acknowledged_at_index.acknowledged_at",
+    "name": "public.integration_client_credentials.expires_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -666,7 +367,106 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_id_seq.is_called",
+    "name": "public.integration_client_credentials.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.integration_client_credentials_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.integration_client_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.issued_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "CURRENT_TIMESTAMP",
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.issued_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.last_used_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.revoked_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.scopes",
+    "type": "json",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.secret_hash",
+    "type": "character(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials_expires_at_index.expires_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -675,7 +475,7 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_id_seq.last_value",
+    "name": "public.integration_client_credentials_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -684,7 +484,7 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_id_seq.log_cnt",
+    "name": "public.integration_client_credentials_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -693,7 +493,7 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_memorandum_id_user_id_unique.memorandum_id",
+    "name": "public.integration_client_credentials_integration_client_id_revoked_at.integration_client_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -702,34 +502,7 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_memorandum_id_user_id_unique.user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients_user_id_viewed_at_index.user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memo_recipients_user_id_viewed_at_index.viewed_at",
+    "name": "public.integration_client_credentials_integration_client_id_revoked_at.revoked_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -738,7 +511,25 @@
     "acl": []
   },
   {
-    "name": "public.memo_recipients_viewed_at_index.viewed_at",
+    "name": "public.integration_client_credentials_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials_public_id_unique.public_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_client_credentials_revoked_at_index.revoked_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -747,35 +538,44 @@
     "acl": []
   },
   {
-    "name": "public.memoranda.audience_type",
-    "type": "character varying(32)",
-    "attnotnull": true,
+    "name": "public.integration_clients.contact_email",
+    "type": "character varying(254)",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "'all'::character varying",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.memoranda.body",
+    "name": "public.integration_clients.contact_name",
+    "type": "character varying(160)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.created_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.description",
     "type": "text",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.classification",
-    "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'internal'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.created_at",
-    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -783,88 +583,250 @@
     "acl": []
   },
   {
-    "name": "public.memoranda.expires_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.id",
+    "name": "public.integration_clients.id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.memoranda_id_seq'::regclass)",
+    "default_expression": "nextval('public.integration_clients_id_seq'::regclass)",
     "acl": []
   },
   {
-    "name": "public.memoranda.issued_by_department_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.issued_by_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.memo_number",
-    "type": "character varying(80)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.published_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.requires_acknowledgement",
+    "name": "public.integration_clients.is_active",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "false",
+    "default_expression": "true",
     "acl": []
   },
   {
-    "name": "public.memoranda.status",
+    "name": "public.integration_clients.name",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.requests_per_minute",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "60",
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_is_active_index.is_active",
+    "type": "boolean",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_clients_public_id_unique.public_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.completed_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.execution_attempts",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "1",
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.failed_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.integration_idempotency_records_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.idempotency_key_hash",
+    "type": "character(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_client_credential_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.integration_client_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.operation",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.processing_token",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.request_fingerprint",
+    "type": "character(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.response_body",
+    "type": "json",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.response_status",
+    "type": "smallint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.started_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records.status",
     "type": "character varying(24)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "'published'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.memoranda.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.memoranda.updated_at",
+    "name": "public.integration_idempotency_records.updated_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -873,16 +835,7 @@
     "acl": []
   },
   {
-    "name": "public.memoranda_expires_at_index.expires_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.memoranda_id_seq.is_called",
+    "name": "public.integration_idempotency_records_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -891,7 +844,106 @@
     "acl": []
   },
   {
-    "name": "public.memoranda_id_seq.last_value",
+    "name": "public.integration_idempotency_records_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_records_status_index.status",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_scope_unique.idempotency_key_hash",
+    "type": "character(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_scope_unique.integration_client_credential_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_scope_unique.integration_client_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_idempotency_scope_unique.operation",
+    "type": "character varying(160)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_proof_writes.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_proof_writes.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.integration_proof_writes_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.integration_proof_writes.integration_client_credential_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.integration_proof_writes.integration_client_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",

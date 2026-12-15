@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.created_at",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.decided_at",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.review_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.decided_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.reviewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.id",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.reviewed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.method",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.proceeds",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.reason",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.recommended_at",
+    "rolname": "n03_reader",
+    "name": "public.leave_requests.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.recommended_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.status",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_disposals.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.entitlement_label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.actor_user_id",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.asset_id",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.is_active",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.created_at",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.event_type",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.tracks_balance",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.from_department_id",
+    "rolname": "n03_reader",
+    "name": "public.leave_types.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.from_employee_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.metadata",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.disposition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.remarks",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.to_department_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.legislative_record_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_events.to_employee_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.legislative_session_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.asset_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.sequence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.asset_inventory_session_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.created_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.observed_condition",
+    "rolname": "n03_reader",
+    "name": "public.legislative_agenda_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.observed_location",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.approved_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.remarks",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.scan_value",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.scanned_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.scanned_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.issuing_body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.keywords",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_scans.verification_status",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.record_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.closed_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.record_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.closed_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.source_file_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.created_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.source_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.department_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.inventory_date",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.notes",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.session_code",
+    "rolname": "n03_reader",
+    "name": "public.legislative_records.year",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.started_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.status",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.title",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_inventory_sessions.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.actual_cost",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.asset_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.scheduled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.completed_on",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.condition_after",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.session_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.condition_before",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.created_at",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.created_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.legislative_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.estimated_cost",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.acknowledged_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.id",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.delivered_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.issue_description",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.maintenance_type",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.memorandum_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.service_provider",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.started_on",
+    "rolname": "n03_reader",
+    "name": "public.memo_recipients.viewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.status",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.audience_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_maintenance_records.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.accounting_reference",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.asset_id",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.book_value",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.created_at",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.id",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.issued_by_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.notes",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.issued_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.reconciled_at",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.memo_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.reconciled_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.published_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.status",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.requires_acknowledgement",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.asset_reconciliations.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.accountable_employee_id",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.acquisition_cost",
+    "rolname": "n03_reader",
+    "name": "public.memoranda.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.acquisition_date",
+    "rolname": "n03_reader",
+    "name": "public.migrations.batch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.category",
+    "rolname": "n03_reader",
+    "name": "public.migrations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.condition",
+    "rolname": "n03_reader",
+    "name": "public.migrations.migration",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.created_at",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.account_deactivated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.current_department_id",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.description",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.funding_source",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.ics_reference",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.id",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.effective_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.par_reference",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.physical_location",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.property_number",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.initiated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.qr_value",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.initiated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.reconciliation_status",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.serial_number",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.separation_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.status",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.supplier",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.warranty_until",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.created_at",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.employee_id",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.event_type",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.external_reference",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.id",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.occurred_at",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.offboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.source",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.action",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

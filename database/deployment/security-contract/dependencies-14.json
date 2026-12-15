@@ -1,502 +1,502 @@
 [
   {
-    "object": "default value for column id of table public.employees",
-    "reference": "sequence public.employees_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.integration_client_credentials",
-    "reference": "column id of table public.integration_client_credentials",
+    "object": "constraint travel_orders_public_id_unique on table public.travel_orders",
+    "reference": "column public_id of table public.travel_orders",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.integration_client_credentials",
-    "reference": "sequence public.integration_client_credentials_id_seq",
+    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "default value for column id of table public.integration_clients",
-    "reference": "column id of table public.integration_clients",
+    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
+    "reference": "column recorded_by_user_id of table public.travel_orders",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.integration_clients",
-    "reference": "sequence public.integration_clients_id_seq",
+    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
+    "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "default value for column id of table public.integration_idempotency_records",
-    "reference": "column id of table public.integration_idempotency_records",
+    "object": "constraint travel_orders_reference_number_unique on table public.travel_orders",
+    "reference": "column reference_number of table public.travel_orders",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.integration_idempotency_records",
-    "reference": "sequence public.integration_idempotency_records_id_seq",
+    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "default value for column id of table public.integration_proof_writes",
-    "reference": "column id of table public.integration_proof_writes",
+    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
+    "reference": "column status_updated_by_user_id of table public.travel_orders",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.integration_proof_writes",
-    "reference": "sequence public.integration_proof_writes_id_seq",
+    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
+    "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "default value for column id of table public.leave_credit_accounts",
-    "reference": "column id of table public.leave_credit_accounts",
+    "object": "constraint users_email_unique on table public.users",
+    "reference": "column email of table public.users",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.leave_credit_accounts",
-    "reference": "sequence public.leave_credit_accounts_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.leave_credit_transactions",
-    "reference": "column id of table public.leave_credit_transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.leave_credit_transactions",
-    "reference": "sequence public.leave_credit_transactions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.leave_requests",
-    "reference": "column id of table public.leave_requests",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.leave_requests",
-    "reference": "sequence public.leave_requests_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.leave_types",
-    "reference": "column id of table public.leave_types",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.leave_types",
-    "reference": "sequence public.leave_types_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.legislative_agenda_items",
-    "reference": "column id of table public.legislative_agenda_items",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.legislative_agenda_items",
-    "reference": "sequence public.legislative_agenda_items_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.legislative_records",
-    "reference": "column id of table public.legislative_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.legislative_records",
-    "reference": "sequence public.legislative_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.legislative_sessions",
-    "reference": "column id of table public.legislative_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.legislative_sessions",
-    "reference": "sequence public.legislative_sessions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.memo_recipients",
-    "reference": "column id of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.memo_recipients",
-    "reference": "sequence public.memo_recipients_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.memoranda",
-    "reference": "column id of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.memoranda",
-    "reference": "sequence public.memoranda_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.migrations",
-    "reference": "column id of table public.migrations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.migrations",
-    "reference": "sequence public.migrations_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.offboarding_cases",
-    "reference": "column id of table public.offboarding_cases",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.offboarding_cases",
-    "reference": "sequence public.offboarding_cases_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.offboarding_tasks",
-    "reference": "column id of table public.offboarding_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.offboarding_tasks",
-    "reference": "sequence public.offboarding_tasks_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.onboarding_cases",
-    "reference": "column id of table public.onboarding_cases",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.onboarding_cases",
-    "reference": "sequence public.onboarding_cases_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.onboarding_tasks",
-    "reference": "column id of table public.onboarding_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.onboarding_tasks",
-    "reference": "sequence public.onboarding_tasks_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.operational_items",
-    "reference": "column id of table public.operational_items",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.operational_items",
-    "reference": "sequence public.operational_items_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.ops009_origin_delivery_exception_actions",
-    "reference": "column id of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.ops009_origin_delivery_exception_actions",
-    "reference": "sequence public.ops009_origin_delivery_exception_actions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.ops009_origin_delivery_exceptions",
-    "reference": "column id of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.ops009_origin_delivery_exceptions",
-    "reference": "sequence public.ops009_origin_delivery_exceptions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.outbox_messages",
-    "reference": "column id of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.outbox_messages",
-    "reference": "sequence public.outbox_messages_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.payroll_entries",
-    "reference": "column id of table public.payroll_entries",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.payroll_entries",
-    "reference": "sequence public.payroll_entries_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.payroll_periods",
-    "reference": "column id of table public.payroll_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.payroll_periods",
-    "reference": "sequence public.payroll_periods_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.performance_records",
-    "reference": "column id of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.performance_records",
-    "reference": "sequence public.performance_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_events",
-    "reference": "column id of table public.plan_custody_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_events",
-    "reference": "sequence public.plan_custody_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_generations",
-    "reference": "column id of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_generations",
-    "reference": "sequence public.plan_custody_generations_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_scan_evidence",
-    "reference": "column id of table public.plan_custody_scan_evidence",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_custody_scan_evidence",
-    "reference": "sequence public.plan_custody_scan_evidence_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_document_bindings",
-    "reference": "column id of table public.plan_document_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_document_bindings",
-    "reference": "sequence public.plan_document_bindings_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_editions",
-    "reference": "column id of table public.plan_editions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_editions",
-    "reference": "sequence public.plan_editions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.plan_families",
-    "reference": "column id of table public.plan_families",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.plan_families",
-    "reference": "sequence public.plan_families_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.planning_attachment_reconciliations",
-    "reference": "column id of table public.planning_attachment_reconciliations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.planning_attachment_reconciliations",
-    "reference": "sequence public.planning_attachment_reconciliations_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.planning_attachments",
-    "reference": "column id of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.planning_attachments",
-    "reference": "sequence public.planning_attachments_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.planning_maps",
-    "reference": "column id of table public.planning_maps",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.planning_maps",
-    "reference": "sequence public.planning_maps_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.platform_notifications",
-    "reference": "column id of table public.platform_notifications",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.platform_notifications",
-    "reference": "sequence public.platform_notifications_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.portal_presence_sessions",
-    "reference": "column id of table public.portal_presence_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.portal_presence_sessions",
-    "reference": "sequence public.portal_presence_sessions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.ppa_records",
-    "reference": "column id of table public.ppa_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.ppa_records",
-    "reference": "sequence public.ppa_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.prototype_messages",
-    "reference": "column id of table public.prototype_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.prototype_messages",
-    "reference": "sequence public.prototype_messages_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.staff_activation_invitations",
-    "reference": "column id of table public.staff_activation_invitations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.staff_activation_invitations",
-    "reference": "sequence public.staff_activation_invitations_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.task_events",
-    "reference": "column id of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.task_events",
-    "reference": "sequence public.task_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.tasks",
-    "reference": "column id of table public.tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.tasks",
-    "reference": "sequence public.tasks_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.transaction_events",
-    "reference": "column id of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.transaction_events",
-    "reference": "sequence public.transaction_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.transactions",
-    "reference": "column id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.transactions",
-    "reference": "sequence public.transactions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_employee",
-    "reference": "column id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_employee",
-    "reference": "sequence public.travel_order_employee_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_events",
-    "reference": "column id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_events",
-    "reference": "sequence public.travel_order_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_orders",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_orders",
-    "reference": "sequence public.travel_orders_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.users",
+    "object": "constraint users_pkey on table public.users",
     "reference": "column id of table public.users",
     "deptype": "a"
   },
   {
-    "object": "default value for column id of table public.users",
-    "reference": "sequence public.users_id_seq",
+    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "default value for column integrity_status of table public.plan_custody_generations",
-    "reference": "column integrity_status of table public.plan_custody_generations",
+    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
+    "reference": "column suspended_by_user_id of table public.users",
     "deptype": "a"
   },
   {
-    "object": "default value for column is_active of table public.departments",
-    "reference": "column is_active of table public.departments",
+    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint users_username_unique on table public.users",
+    "reference": "column username of table public.users",
     "deptype": "a"
   },
   {
-    "object": "default value for column is_active of table public.integration_clients",
-    "reference": "column is_active of table public.integration_clients",
+    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "column actor_user_id of table legacy_custody.watermark_checkpoints",
     "deptype": "a"
   },
   {
-    "object": "default value for column is_active of table public.leave_types",
-    "reference": "column is_active of table public.leave_types",
+    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_checkpoint_seq_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
     "deptype": "a"
   },
   {
-    "object": "default value for column is_active of table public.users",
-    "reference": "column is_active of table public.users",
+    "object": "constraint watermark_checkpoints_checkpoint_seq_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_epoch_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column epoch of table legacy_custody.watermark_checkpoints",
     "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_epoch_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column epoch of table legacy_custody.watermark_checkpoints",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_event_kind_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column event_kind of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_event_kind_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column event_kind of table legacy_custody.watermark_checkpoints",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "column namespace_id of table legacy_custody.namespaces",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "column namespace_id of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
+    "reference": "index legacy_custody.namespaces_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint watermark_checkpoints_pkey on table legacy_custody.watermark_checkpoints",
+    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_state_anchor_digest_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column state_anchor_digest of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_state_anchor_digest_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column state_anchor_digest of table legacy_custody.watermark_checkpoints",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column account_status of table public.users",
+    "reference": "column account_status of table public.users",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column all_day of table public.calendar_events",
+    "reference": "column all_day of table public.calendar_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column allowances of table public.payroll_entries",
+    "reference": "column allowances of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column approved_leave_units of table public.payroll_entries",
+    "reference": "column approved_leave_units of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column attempt_count of table public.outbox_messages",
+    "reference": "column attempt_count of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column audience_type of table public.memoranda",
+    "reference": "column audience_type of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column balance of table public.leave_credit_accounts",
+    "reference": "column balance of table public.leave_credit_accounts",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column barangays of table public.planning_maps",
+    "reference": "column barangays of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column binding_state of table public.plan_document_bindings",
+    "reference": "column binding_state of table public.plan_document_bindings",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column branch of table public.departments",
+    "reference": "column branch of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column calculation_mode of table public.payroll_periods",
+    "reference": "column calculation_mode of table public.payroll_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage of table public.employee_health_access_grants",
+    "reference": "column can_manage of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_maps of table public.designated_planning_staff",
+    "reference": "column can_manage_maps of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_plans of table public.designated_planning_staff",
+    "reference": "column can_manage_plans of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_manage_ppas of table public.designated_planning_staff",
+    "reference": "column can_manage_ppas of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column can_view of table public.employee_health_access_grants",
+    "reference": "column can_view of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column category of table public.planning_attachments",
+    "reference": "column category of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column classification of table public.documents",
+    "reference": "column classification of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column classification of table public.memoranda",
+    "reference": "column classification of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column condition of table public.assets",
+    "reference": "column condition of table public.assets",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column confidentiality of table public.dms_documents",
+    "reference": "column confidentiality of table public.dms_documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column coordinating_offices of table public.development_plans",
+    "reference": "column coordinating_offices of table public.development_plans",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
+    "reference": "column correspondence_event_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
+    "reference": "column event_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column correspondence_id of table legacy_custody.command_results",
+    "reference": "column correspondence_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column correspondence_id of table legacy_custody.command_results",
+    "reference": "column source_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column correspondence_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column created_at of table legacy_custody.command_results",
+    "reference": "column created_at of table legacy_custody.command_results",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table legacy_custody.compensation_tombstones",
+    "reference": "column created_at of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table legacy_custody.namespaces",
+    "reference": "column created_at of table legacy_custody.namespaces",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table legacy_custody.operations",
+    "reference": "column created_at of table legacy_custody.operations",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table legacy_custody.terminal_receipts",
+    "reference": "column created_at of table legacy_custody.terminal_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.asset_events",
+    "reference": "column created_at of table public.asset_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.attendance_logs",
+    "reference": "column created_at of table public.attendance_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.audit_logs",
+    "reference": "column created_at of table public.audit_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.dms_document_versions",
+    "reference": "column created_at of table public.dms_document_versions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.dms_storage_operations",
+    "reference": "column created_at of table public.dms_storage_operations",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.initial_admin_bootstraps",
+    "reference": "column created_at of table public.initial_admin_bootstraps",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.leave_credit_transactions",
+    "reference": "column created_at of table public.leave_credit_transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.ops009_origin_delivery_exception_actions",
+    "reference": "column created_at of table public.ops009_origin_delivery_exception_actions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.ops009_origin_delivery_exceptions",
+    "reference": "column created_at of table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.plan_custody_generations",
+    "reference": "column created_at of table public.plan_custody_generations",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.task_events",
+    "reference": "column created_at of table public.task_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column created_at of table public.transaction_events",
+    "reference": "column created_at of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column current_version_number of table public.dms_documents",
+    "reference": "column current_version_number of table public.dms_documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custodian_role of table public.ops009_origin_delivery_exceptions",
+    "reference": "column custodian_role of table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custody_mode of table public.documents",
+    "reference": "column custody_mode of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custody_state of table public.plan_custody_generations",
+    "reference": "column custody_state of table public.plan_custody_generations",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column default_confidentiality of table public.dms_collections",
+    "reference": "column default_confidentiality of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column delivered_at of table public.memo_recipients",
+    "reference": "column delivered_at of table public.memo_recipients",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column depth of table public.dms_folders",
+    "reference": "column depth of table public.dms_folders",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column document_type of table public.documents",
+    "reference": "column document_type of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column drrm_tagged of table public.ppa_records",
+    "reference": "column drrm_tagged of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column dtr_complete_days of table public.payroll_entries",
+    "reference": "column dtr_complete_days of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column dtr_days_with_logs of table public.payroll_entries",
+    "reference": "column dtr_days_with_logs of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column dtr_partial_days of table public.payroll_entries",
+    "reference": "column dtr_partial_days of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column dtr_snapshot_status of table public.payroll_entries",
+    "reference": "column dtr_snapshot_status of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column employment_status of table public.employees",
+    "reference": "column employment_status of table public.employees",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column execution_attempts of table public.integration_idempotency_records",
+    "reference": "column execution_attempts of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column fence_no of table legacy_custody.operation_gates",
+    "reference": "column fence_no of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column gad_attributed of table public.ppa_records",
+    "reference": "column gad_attributed of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column gsis of table public.payroll_entries",
+    "reference": "column gsis of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.asset_assignments",
+    "reference": "column id of table public.asset_assignments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.asset_assignments",
+    "reference": "sequence public.asset_assignments_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.asset_disposals",
+    "reference": "column id of table public.asset_disposals",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.asset_disposals",
+    "reference": "sequence public.asset_disposals_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.asset_events",
+    "reference": "column id of table public.asset_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.asset_events",
+    "reference": "sequence public.asset_events_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.asset_inventory_scans",
+    "reference": "column id of table public.asset_inventory_scans",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.asset_inventory_scans",
+    "reference": "sequence public.asset_inventory_scans_id_seq",
+    "deptype": "n"
   }
 ]

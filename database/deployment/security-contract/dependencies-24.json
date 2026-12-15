@@ -1,502 +1,502 @@
 [
   {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_outcomes",
-    "reference": "table legacy_custody.compensation_outcomes",
+    "object": "sequence public.legislative_records_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.legislative_sessions_id_seq",
+    "reference": "column id of table public.legislative_sessions",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
-    "reference": "function legacy_custody.k2_compensation_guard()",
+    "object": "sequence public.legislative_sessions_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
-    "reference": "table legacy_custody.compensation_tombstones",
+    "object": "sequence public.memo_recipients_id_seq",
+    "reference": "column id of table public.memo_recipients",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "column custody_operation_id of table public.audit_logs",
+    "object": "sequence public.memo_recipients_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "table public.audit_logs",
+    "object": "sequence public.memoranda_id_seq",
+    "reference": "column id of table public.memoranda",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "column custody_operation_id of table public.documents",
+    "object": "sequence public.memoranda_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "table public.documents",
+    "object": "sequence public.migrations_id_seq",
+    "reference": "column id of table public.migrations",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_public_link_complete on table public.document_links",
-    "reference": "function legacy_custody.command_complete()",
+    "object": "sequence public.migrations_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_public_link_complete on table public.document_links",
-    "reference": "table public.document_links",
+    "object": "sequence public.offboarding_cases_id_seq",
+    "reference": "column id of table public.offboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operation_gates",
-    "reference": "function legacy_custody.reservation_complete()",
+    "object": "sequence public.offboarding_cases_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operation_gates",
-    "reference": "table legacy_custody.operation_gates",
+    "object": "sequence public.offboarding_tasks_id_seq",
+    "reference": "column id of table public.offboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operation_items",
-    "reference": "function legacy_custody.reservation_complete()",
+    "object": "sequence public.offboarding_tasks_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operation_items",
-    "reference": "table legacy_custody.operation_items",
+    "object": "sequence public.onboarding_cases_id_seq",
+    "reference": "column id of table public.onboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operations",
-    "reference": "function legacy_custody.reservation_complete()",
+    "object": "sequence public.onboarding_cases_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger n03_reservation_complete on table legacy_custody.operations",
-    "reference": "table legacy_custody.operations",
+    "object": "sequence public.onboarding_tasks_id_seq",
+    "reference": "column id of table public.onboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "column action of table public.audit_logs",
+    "object": "sequence public.onboarding_tasks_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "column custody_operation_id of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "column entity_type of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "function public.ops009_verify_close_audit()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "table public.audit_logs",
+    "object": "sequence public.operational_items_id_seq",
+    "reference": "column id of table public.operational_items",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_delivery_action_guard on table public.ops009_origin_delivery_exception_actions",
-    "reference": "function public.ops009_guard_delivery_action()",
+    "object": "sequence public.operational_items_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_delivery_action_guard on table public.ops009_origin_delivery_exception_actions",
-    "reference": "table public.ops009_origin_delivery_exception_actions",
+    "object": "sequence public.ops009_origin_delivery_exception_actions_id_seq",
+    "reference": "column id of table public.ops009_origin_delivery_exception_actions",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_delivery_exception_guard on table public.ops009_origin_delivery_exceptions",
-    "reference": "function public.ops009_guard_delivery_exception()",
+    "object": "sequence public.ops009_origin_delivery_exception_actions_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_delivery_exception_guard on table public.ops009_origin_delivery_exceptions",
-    "reference": "table public.ops009_origin_delivery_exceptions",
+    "object": "sequence public.ops009_origin_delivery_exceptions_id_seq",
+    "reference": "column id of table public.ops009_origin_delivery_exceptions",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_exception_action_append_only on table public.ops009_origin_delivery_exception_actions",
-    "reference": "function public.ops009_deny_exception_mutation()",
+    "object": "sequence public.ops009_origin_delivery_exceptions_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_exception_action_append_only on table public.ops009_origin_delivery_exception_actions",
-    "reference": "table public.ops009_origin_delivery_exception_actions",
+    "object": "sequence public.outbox_messages_id_seq",
+    "reference": "column id of table public.outbox_messages",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_exception_append_only on table public.ops009_origin_delivery_exceptions",
-    "reference": "function public.ops009_deny_exception_mutation()",
+    "object": "sequence public.outbox_messages_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_exception_append_only on table public.ops009_origin_delivery_exceptions",
-    "reference": "table public.ops009_origin_delivery_exceptions",
+    "object": "sequence public.payroll_entries_id_seq",
+    "reference": "column id of table public.payroll_entries",
     "deptype": "a"
   },
   {
-    "object": "trigger ops009_origin_close_notice_guard on table public.platform_notifications",
-    "reference": "function public.ops009_guard_close_notice()",
+    "object": "sequence public.payroll_entries_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger ops009_origin_close_notice_guard on table public.platform_notifications",
-    "reference": "table public.platform_notifications",
+    "object": "sequence public.payroll_periods_id_seq",
+    "reference": "column id of table public.payroll_periods",
     "deptype": "a"
   },
   {
-    "object": "trigger planning_ppa_identifiers_immutable on table public.planning_ppa_identifiers",
-    "reference": "function public.planning_ppa_identifiers_immutable()",
+    "object": "sequence public.payroll_periods_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger planning_ppa_identifiers_immutable on table public.planning_ppa_identifiers",
-    "reference": "table public.planning_ppa_identifiers",
+    "object": "sequence public.performance_records_id_seq",
+    "reference": "column id of table public.performance_records",
     "deptype": "a"
   },
   {
-    "object": "trigger planning_ppa_identifiers_no_truncate on table public.planning_ppa_identifiers",
-    "reference": "function public.planning_ppa_identifiers_immutable()",
+    "object": "sequence public.performance_records_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger planning_ppa_identifiers_no_truncate on table public.planning_ppa_identifiers",
-    "reference": "table public.planning_ppa_identifiers",
+    "object": "sequence public.plan_custody_events_id_seq",
+    "reference": "column id of table public.plan_custody_events",
     "deptype": "a"
   },
   {
-    "object": "trigger planning_reconciliation_immutable on table public.planning_attachment_reconciliations",
-    "reference": "function public.planning_reconciliation_immutable()",
+    "object": "sequence public.plan_custody_events_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger planning_reconciliation_immutable on table public.planning_attachment_reconciliations",
-    "reference": "table public.planning_attachment_reconciliations",
+    "object": "sequence public.plan_custody_generations_id_seq",
+    "reference": "column id of table public.plan_custody_generations",
     "deptype": "a"
   },
   {
-    "object": "trigger planning_reconciliation_no_truncate on table public.planning_attachment_reconciliations",
-    "reference": "function public.planning_reconciliation_immutable()",
+    "object": "sequence public.plan_custody_generations_id_seq",
+    "reference": "schema public",
     "deptype": "n"
   },
   {
-    "object": "trigger planning_reconciliation_no_truncate on table public.planning_attachment_reconciliations",
-    "reference": "table public.planning_attachment_reconciliations",
+    "object": "sequence public.plan_custody_scan_evidence_id_seq",
+    "reference": "column id of table public.plan_custody_scan_evidence",
     "deptype": "a"
   },
   {
-    "object": "type deployment_control.installations",
-    "reference": "table deployment_control.installations",
-    "deptype": "i"
+    "object": "sequence public.plan_custody_scan_evidence_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type deployment_control.installations[]",
-    "reference": "type deployment_control.installations",
-    "deptype": "i"
+    "object": "sequence public.plan_document_bindings_id_seq",
+    "reference": "column id of table public.plan_document_bindings",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.bindings",
-    "reference": "table legacy_custody.bindings",
-    "deptype": "i"
+    "object": "sequence public.plan_document_bindings_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.bindings[]",
-    "reference": "type legacy_custody.bindings",
-    "deptype": "i"
+    "object": "sequence public.plan_editions_id_seq",
+    "reference": "column id of table public.plan_editions",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.classification_events",
-    "reference": "table legacy_custody.classification_events",
-    "deptype": "i"
+    "object": "sequence public.plan_editions_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.classification_events[]",
-    "reference": "type legacy_custody.classification_events",
-    "deptype": "i"
+    "object": "sequence public.plan_families_id_seq",
+    "reference": "column id of table public.plan_families",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.command_results",
-    "reference": "table legacy_custody.command_results",
-    "deptype": "i"
+    "object": "sequence public.plan_families_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.command_results[]",
-    "reference": "type legacy_custody.command_results",
-    "deptype": "i"
+    "object": "sequence public.planning_attachment_reconciliations_id_seq",
+    "reference": "column id of table public.planning_attachment_reconciliations",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.compensation_outcomes",
-    "reference": "table legacy_custody.compensation_outcomes",
-    "deptype": "i"
+    "object": "sequence public.planning_attachment_reconciliations_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.compensation_outcomes[]",
-    "reference": "type legacy_custody.compensation_outcomes",
-    "deptype": "i"
+    "object": "sequence public.planning_attachments_id_seq",
+    "reference": "column id of table public.planning_attachments",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.compensation_tombstones",
-    "reference": "table legacy_custody.compensation_tombstones",
-    "deptype": "i"
+    "object": "sequence public.planning_attachments_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.compensation_tombstones[]",
-    "reference": "type legacy_custody.compensation_tombstones",
-    "deptype": "i"
+    "object": "sequence public.planning_maps_id_seq",
+    "reference": "column id of table public.planning_maps",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.generations",
-    "reference": "table legacy_custody.generations",
-    "deptype": "i"
+    "object": "sequence public.planning_maps_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.generations[]",
-    "reference": "type legacy_custody.generations",
-    "deptype": "i"
+    "object": "sequence public.platform_notifications_id_seq",
+    "reference": "column id of table public.platform_notifications",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.namespaces",
-    "reference": "table legacy_custody.namespaces",
-    "deptype": "i"
+    "object": "sequence public.platform_notifications_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.namespaces[]",
-    "reference": "type legacy_custody.namespaces",
-    "deptype": "i"
+    "object": "sequence public.portal_presence_sessions_id_seq",
+    "reference": "column id of table public.portal_presence_sessions",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.operation_events",
-    "reference": "table legacy_custody.operation_events",
-    "deptype": "i"
+    "object": "sequence public.portal_presence_sessions_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.operation_events[]",
-    "reference": "type legacy_custody.operation_events",
-    "deptype": "i"
+    "object": "sequence public.ppa_records_id_seq",
+    "reference": "column id of table public.ppa_records",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.operation_gates",
-    "reference": "table legacy_custody.operation_gates",
-    "deptype": "i"
+    "object": "sequence public.ppa_records_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.operation_gates[]",
-    "reference": "type legacy_custody.operation_gates",
-    "deptype": "i"
+    "object": "sequence public.prototype_messages_id_seq",
+    "reference": "column id of table public.prototype_messages",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.operation_items",
-    "reference": "table legacy_custody.operation_items",
-    "deptype": "i"
+    "object": "sequence public.prototype_messages_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.operation_items[]",
-    "reference": "type legacy_custody.operation_items",
-    "deptype": "i"
+    "object": "sequence public.staff_activation_invitations_id_seq",
+    "reference": "column id of table public.staff_activation_invitations",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.operations",
-    "reference": "table legacy_custody.operations",
-    "deptype": "i"
+    "object": "sequence public.staff_activation_invitations_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.operations[]",
-    "reference": "type legacy_custody.operations",
-    "deptype": "i"
+    "object": "sequence public.task_events_id_seq",
+    "reference": "column id of table public.task_events",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.ownership_links",
-    "reference": "table legacy_custody.ownership_links",
-    "deptype": "i"
+    "object": "sequence public.task_events_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.ownership_links[]",
-    "reference": "type legacy_custody.ownership_links",
-    "deptype": "i"
+    "object": "sequence public.tasks_id_seq",
+    "reference": "column id of table public.tasks",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.terminal_receipts",
-    "reference": "table legacy_custody.terminal_receipts",
-    "deptype": "i"
+    "object": "sequence public.tasks_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.terminal_receipts[]",
-    "reference": "type legacy_custody.terminal_receipts",
-    "deptype": "i"
+    "object": "sequence public.transaction_events_id_seq",
+    "reference": "column id of table public.transaction_events",
+    "deptype": "a"
   },
   {
-    "object": "type legacy_custody.watermark_checkpoints",
-    "reference": "table legacy_custody.watermark_checkpoints",
-    "deptype": "i"
+    "object": "sequence public.transaction_events_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type legacy_custody.watermark_checkpoints[]",
-    "reference": "type legacy_custody.watermark_checkpoints",
-    "deptype": "i"
+    "object": "sequence public.transactions_id_seq",
+    "reference": "column id of table public.transactions",
+    "deptype": "a"
   },
   {
-    "object": "type public.asset_assignments",
-    "reference": "table public.asset_assignments",
-    "deptype": "i"
+    "object": "sequence public.transactions_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_assignments[]",
-    "reference": "type public.asset_assignments",
-    "deptype": "i"
+    "object": "sequence public.travel_order_employee_id_seq",
+    "reference": "column id of table public.travel_order_employee",
+    "deptype": "a"
   },
   {
-    "object": "type public.asset_disposals",
-    "reference": "table public.asset_disposals",
-    "deptype": "i"
+    "object": "sequence public.travel_order_employee_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_disposals[]",
-    "reference": "type public.asset_disposals",
-    "deptype": "i"
+    "object": "sequence public.travel_order_events_id_seq",
+    "reference": "column id of table public.travel_order_events",
+    "deptype": "a"
   },
   {
-    "object": "type public.asset_events",
-    "reference": "table public.asset_events",
-    "deptype": "i"
+    "object": "sequence public.travel_order_events_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_events[]",
-    "reference": "type public.asset_events",
-    "deptype": "i"
+    "object": "sequence public.travel_orders_id_seq",
+    "reference": "column id of table public.travel_orders",
+    "deptype": "a"
   },
   {
-    "object": "type public.asset_inventory_scans",
-    "reference": "table public.asset_inventory_scans",
-    "deptype": "i"
+    "object": "sequence public.travel_orders_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_inventory_scans[]",
-    "reference": "type public.asset_inventory_scans",
-    "deptype": "i"
+    "object": "sequence public.users_id_seq",
+    "reference": "column id of table public.users",
+    "deptype": "a"
   },
   {
-    "object": "type public.asset_inventory_sessions",
-    "reference": "table public.asset_inventory_sessions",
-    "deptype": "i"
+    "object": "sequence public.users_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_inventory_sessions[]",
-    "reference": "type public.asset_inventory_sessions",
-    "deptype": "i"
+    "object": "table deployment_control.installations",
+    "reference": "schema deployment_control",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_maintenance_records",
-    "reference": "table public.asset_maintenance_records",
-    "deptype": "i"
+    "object": "table legacy_custody.bindings",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_maintenance_records[]",
-    "reference": "type public.asset_maintenance_records",
-    "deptype": "i"
+    "object": "table legacy_custody.classification_events",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_reconciliations",
-    "reference": "table public.asset_reconciliations",
-    "deptype": "i"
+    "object": "table legacy_custody.command_results",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.asset_reconciliations[]",
-    "reference": "type public.asset_reconciliations",
-    "deptype": "i"
+    "object": "table legacy_custody.compensation_outcomes",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.assets",
-    "reference": "table public.assets",
-    "deptype": "i"
+    "object": "table legacy_custody.compensation_tombstones",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.assets[]",
-    "reference": "type public.assets",
-    "deptype": "i"
+    "object": "table legacy_custody.generations",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.attendance_logs",
-    "reference": "table public.attendance_logs",
-    "deptype": "i"
+    "object": "table legacy_custody.namespaces",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.attendance_logs[]",
-    "reference": "type public.attendance_logs",
-    "deptype": "i"
+    "object": "table legacy_custody.operation_events",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.audit_logs",
-    "reference": "table public.audit_logs",
-    "deptype": "i"
+    "object": "table legacy_custody.operation_gates",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.audit_logs[]",
-    "reference": "type public.audit_logs",
-    "deptype": "i"
+    "object": "table legacy_custody.operation_items",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.calendar_authorities",
-    "reference": "table public.calendar_authorities",
-    "deptype": "i"
+    "object": "table legacy_custody.operations",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.calendar_authorities[]",
-    "reference": "type public.calendar_authorities",
-    "deptype": "i"
+    "object": "table legacy_custody.ownership_links",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.calendar_events",
-    "reference": "table public.calendar_events",
-    "deptype": "i"
+    "object": "table legacy_custody.terminal_receipts",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.calendar_events[]",
-    "reference": "type public.calendar_events",
-    "deptype": "i"
+    "object": "table legacy_custody.watermark_checkpoints",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_events",
-    "reference": "table public.correspondence_events",
-    "deptype": "i"
+    "object": "table public.asset_assignments",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_events[]",
-    "reference": "type public.correspondence_events",
-    "deptype": "i"
+    "object": "table public.asset_disposals",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_records",
-    "reference": "table public.correspondence_records",
-    "deptype": "i"
+    "object": "table public.asset_events",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_records[]",
-    "reference": "type public.correspondence_records",
-    "deptype": "i"
+    "object": "table public.asset_inventory_scans",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_reference_counters",
-    "reference": "table public.correspondence_reference_counters",
-    "deptype": "i"
+    "object": "table public.asset_inventory_sessions",
+    "reference": "schema public",
+    "deptype": "n"
   },
   {
-    "object": "type public.correspondence_reference_counters[]",
-    "reference": "type public.correspondence_reference_counters",
-    "deptype": "i"
+    "object": "table public.asset_maintenance_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.asset_reconciliations",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.assets",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.attendance_logs",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.audit_logs",
+    "reference": "schema public",
+    "deptype": "n"
   }
 ]

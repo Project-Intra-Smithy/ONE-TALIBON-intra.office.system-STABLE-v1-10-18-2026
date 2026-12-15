@@ -216,252 +216,43 @@
     "acl": []
   },
   {
-    "name": "public.document_links.created_at",
+    "name": "public.dms_collections.archive_reason",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.archived_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.document_links.created_by_user_id",
+    "name": "public.dms_collections.archived_by_user_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.document_links.document_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.document_links_id_seq'::regclass)",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links.linkable_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links.linkable_type",
-    "type": "character varying(160)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links.relationship",
-    "type": "character varying(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'attachment'::character varying",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links.updated_at",
+    "name": "public.dms_collections.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.document_links_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.document_links_id_seq.last_value",
+    "name": "public.dms_collections.created_by_user_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -470,853 +261,151 @@
     "acl": []
   },
   {
-    "name": "public.document_links_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_linkable_type_linkable_id_index.linkable_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_linkable_type_linkable_id_index.linkable_type",
-    "type": "character varying(160)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_unique.document_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_unique.linkable_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_unique.linkable_type",
-    "type": "character varying(160)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.document_links_unique.relationship",
-    "type": "character varying(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.documents.checksum_sha256",
-    "type": "character(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.classification",
-    "type": "character varying(32)",
+    "name": "public.dms_collections.default_confidentiality",
+    "type": "character varying(24)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": "'internal'::character varying",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.documents.created_at",
+    "name": "public.dms_collections.department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.description",
+    "type": "character varying(500)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.dms_collections_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.name",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.normalized_name",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.restored_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.documents.custody_mode",
-    "type": "text",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'LEGACY_PATH'::text",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.custody_operation_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.custody_ordinal",
-    "type": "integer",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.document_type",
-    "type": "character varying(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'supporting_document'::character varying",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.id",
+    "name": "public.dms_collections.restored_by_user_id",
     "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.documents_id_seq'::regclass)",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reconcile",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.metadata",
-    "type": "jsonb",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.documents.mime_type",
+    "name": "public.dms_collections.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections.updated_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections_active_name_unique_idx.coalesce",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_collections_active_name_unique_idx.normalized_name",
     "type": "character varying(160)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.documents.original_name",
-    "type": "character varying(255)",
+    "name": "public.dms_collections_active_name_unique_idx.scope_type",
+    "type": "character varying(24)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
+    "acl": []
   },
   {
-    "name": "public.documents.owner_department_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.public_id",
-    "type": "uuid",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.retention_code",
-    "type": "character varying(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.security_domain",
-    "type": "character varying(16)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_custody",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.size_bytes",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.storage_disk",
-    "type": "character varying(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'local'::character varying",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.storage_path",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.updated_at",
+    "name": "public.dms_collections_archived_at_index.archived_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents.uploaded_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.documents_classification_index.classification",
-    "type": "character varying(32)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.documents_document_type_index.document_type",
-    "type": "character varying(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.documents_id_seq.is_called",
+    "name": "public.dms_collections_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -1325,7 +414,7 @@
     "acl": []
   },
   {
-    "name": "public.documents_id_seq.last_value",
+    "name": "public.dms_collections_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -1334,7 +423,7 @@
     "acl": []
   },
   {
-    "name": "public.documents_id_seq.log_cnt",
+    "name": "public.dms_collections_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -1343,7 +432,7 @@
     "acl": []
   },
   {
-    "name": "public.documents_pkey.id",
+    "name": "public.dms_collections_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -1352,7 +441,7 @@
     "acl": []
   },
   {
-    "name": "public.documents_public_id_unique.public_id",
+    "name": "public.dms_collections_public_id_unique.public_id",
     "type": "uuid",
     "attnotnull": false,
     "attidentity": "",
@@ -1361,34 +450,7 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_employee_date_unique.dtr_period_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_employee_date_unique.employee_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_employee_date_unique.work_date",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries.created_at",
+    "name": "public.dms_collections_scope_dept_arch_idx.archived_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -1397,25 +459,52 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.dtr_period_id",
+    "name": "public.dms_collections_scope_dept_arch_idx.department_id",
     "type": "bigint",
-    "attnotnull": true,
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.employee_id",
-    "type": "bigint",
-    "attnotnull": true,
+    "name": "public.dms_collections_scope_dept_arch_idx.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.first_in_at",
+    "name": "public.dms_collections_scope_type_index.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.authorization_reference",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.collection_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -1424,7 +513,16 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.generated_at",
+    "name": "public.dms_custodians.department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.granted_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": true,
     "attidentity": "",
@@ -1433,16 +531,161 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.id",
+    "name": "public.dms_custodians.granted_by_user_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.dtr_daily_summaries_id_seq'::regclass)",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.last_out_at",
+    "name": "public.dms_custodians.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.dms_custodians_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.notes",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.revocation_reason",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_custodians.revoked_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_custodians.revoked_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_custodians.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_custodians.user_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_active_unique_idx.coalesce",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_active_unique_idx.coalesce1",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_active_unique_idx.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_active_unique_idx.user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_dept_scope_active_idx.department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_dept_scope_active_idx.revoked_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -1451,8 +694,8 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.leave_status",
-    "type": "character varying(32)",
+    "name": "public.dms_custodians_dept_scope_active_idx.scope_type",
+    "type": "character varying(24)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -1460,25 +703,205 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.raw_event_count",
+    "name": "public.dms_custodians_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_scope_type_index.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_user_scope_active_idx.revoked_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_user_scope_active_idx.scope_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_custodians_user_scope_active_idx.user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.change_summary",
+    "type": "character varying(500)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.checksum_sha256",
+    "type": "character(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "CURRENT_TIMESTAMP",
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.dms_document_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.extension",
+    "type": "character varying(16)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.dms_document_versions_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.mime_type",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.original_name",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.size_bytes",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.storage_disk",
+    "type": "character varying(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.storage_path",
+    "type": "character varying(500)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.uploaded_by_user_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions.version_number",
     "type": "integer",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "0",
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries.source_status",
-    "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.updated_at",
+    "name": "public.dms_document_versions_doc_created_idx.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -1487,16 +910,7 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries.work_date",
-    "type": "date",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_employee_id_work_date_index.employee_id",
+    "name": "public.dms_document_versions_doc_created_idx.dms_document_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -1505,124 +919,7 @@
     "acl": []
   },
   {
-    "name": "public.dtr_daily_summaries_employee_id_work_date_index.work_date",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_source_status_index.source_status",
-    "type": "character varying(32)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_daily_summaries_work_date_index.work_date",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.generated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.generated_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.dtr_periods_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.label",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.locked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.locked_by_user_id",
+    "name": "public.dms_document_versions_doc_ver_unique.dms_document_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",

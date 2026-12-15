@@ -166,17 +166,114 @@ final class SecurityCatalog
         'calendar_events_revision_positive_chk',
     ];
 
-    public static function predecessorContract(): array
+    private const DMS_TABLES = [
+        'dms_collections',
+        'dms_custodians',
+        'dms_folders',
+        'dms_documents',
+        'dms_document_versions',
+        'dms_storage_operations',
+    ];
+
+    private const DMS_TRIGGER_FUNCTIONS = [
+        'dms_custodians_terminal_revocation_guard()',
+        'dms_folders_hierarchy_guard()',
+        'dms_documents_collection_folder_guard()',
+        'dms_document_versions_immutable_guard()',
+        'dms_storage_operations_terminal_guard()',
+    ];
+
+    /** @param array<int, string> $pendingMigrations */
+    public static function predecessorContract(array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): array
     {
+        $stripCalendar = in_array('2026_12_15_000001_create_calendar_authorities_table', $pendingMigrations, true);
+        $stripDms = in_array('2026_12_15_020001_create_institutional_dms_tables', $pendingMigrations, true);
+
         $contract = self::contract();
         foreach ($contract as $section => $rows) {
             $contract[$section] = array_values(array_filter(
                 $rows,
-                static fn (array $row): bool => ! self::isCalendarAdditiveRow($section, $row),
+                static function (array $row) use ($section, $stripCalendar, $stripDms): bool {
+                    if ($stripCalendar && self::isCalendarAdditiveRow($section, $row)) {
+                        return false;
+                    }
+                    if ($stripDms && self::isInstitutionalDmsAdditiveRow($section, $row)) {
+                        return false;
+                    }
+
+                    return true;
+                },
             ));
         }
 
         return $contract;
+    }
+
+    private static function isInstitutionalDmsAdditiveRow(string $section, array $row): bool
+    {
+        if (in_array($section, ['relations', 'effective_relations', 'columns', 'effective_columns', 'constraints', 'triggers'], true)) {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if (str_starts_with($name, 'public.'.$table)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'types' || $section === 'effective_types') {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if ($name === 'public.'.$table || $name === 'public._'.$table) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'routines' || $section === 'effective_routines') {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TRIGGER_FUNCTIONS as $fn) {
+                if ($name === 'public.'.$fn || $name === $fn) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'internal_triggers') {
+            $rel = (string) ($row['constraint_relation'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if ($rel === 'public.'.$table) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'dependencies') {
+            $object = (string) ($row['object'] ?? '');
+            $reference = (string) ($row['reference'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if (str_contains($object, $table) || str_contains($reference, $table)) {
+                    return true;
+                }
+            }
+            foreach (self::DMS_TRIGGER_FUNCTIONS as $fn) {
+                $fnBase = str_replace('()', '', $fn);
+                if (str_contains($object, $fnBase) || str_contains($reference, $fnBase)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return false;
     }
 
     private static function isCalendarAdditiveRow(string $section, array $row): bool
@@ -269,9 +366,10 @@ final class SecurityCatalog
         $this->verifyAgainstContract(self::contract(), $bootstrap, $additionalRestrictiveDefaults);
     }
 
-    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = []): void
+    /** @param array<int, string> $pendingMigrations */
+    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): void
     {
-        $this->verifyAgainstContract(self::predecessorContract(), $bootstrap, $additionalRestrictiveDefaults);
+        $this->verifyAgainstContract(self::predecessorContract($pendingMigrations), $bootstrap, $additionalRestrictiveDefaults);
     }
 
     private function verifyAgainstContract(array $expected, string $bootstrap, array $additionalRestrictiveDefaults = []): void

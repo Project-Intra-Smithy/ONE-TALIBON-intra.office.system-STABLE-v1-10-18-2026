@@ -1,502 +1,502 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.issue_description",
+    "name": "deployment_control.installations.package_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.maintenance_type",
+    "name": "deployment_control.installations.singleton",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.service_provider",
+    "name": "deployment_control.installations.source_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.started_on",
+    "name": "deployment_control.installations.tree_sha",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.status",
+    "name": "legacy_custody.bindings.document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_maintenance_records.updated_at",
+    "name": "legacy_custody.bindings.document_public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.accounting_reference",
+    "name": "legacy_custody.bindings.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.asset_id",
+    "name": "legacy_custody.bindings.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.book_value",
+    "name": "legacy_custody.bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.created_at",
+    "name": "legacy_custody.bindings.ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.id",
+    "name": "legacy_custody.bindings.upload_audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.notes",
+    "name": "legacy_custody.classification_events.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.reconciled_at",
+    "name": "legacy_custody.classification_events.audit_log_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.reconciled_by_user_id",
+    "name": "legacy_custody.classification_events.classification_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.status",
+    "name": "legacy_custody.classification_events.correlation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_reconciliations.updated_at",
+    "name": "legacy_custody.classification_events.correspondence_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.accountable_employee_id",
+    "name": "legacy_custody.classification_events.correspondence_record_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.acquisition_cost",
+    "name": "legacy_custody.classification_events.document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.acquisition_date",
+    "name": "legacy_custody.classification_events.new_classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.category",
+    "name": "legacy_custody.classification_events.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.condition",
+    "name": "legacy_custody.classification_events.office_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.created_at",
+    "name": "legacy_custody.classification_events.prior_classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.current_department_id",
+    "name": "legacy_custody.command_results.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.description",
+    "name": "legacy_custody.command_results.correlation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.funding_source",
+    "name": "legacy_custody.command_results.correspondence_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.ics_reference",
+    "name": "legacy_custody.command_results.correspondence_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.id",
+    "name": "legacy_custody.command_results.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.par_reference",
+    "name": "legacy_custody.command_results.event_action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.physical_location",
+    "name": "legacy_custody.command_results.event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.property_number",
+    "name": "legacy_custody.command_results.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.qr_value",
+    "name": "legacy_custody.command_results.municipal_actor",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.reconciliation_status",
+    "name": "legacy_custody.command_results.office_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.serial_number",
+    "name": "legacy_custody.command_results.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.status",
+    "name": "legacy_custody.command_results.source_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.supplier",
+    "name": "legacy_custody.command_results.source_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.updated_at",
+    "name": "legacy_custody.command_results.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.assets.warranty_until",
+    "name": "legacy_custody.command_results.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.created_at",
+    "name": "legacy_custody.command_results.travel_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.employee_id",
+    "name": "legacy_custody.command_results.travel_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.event_type",
+    "name": "legacy_custody.compensation_outcomes.broker_receipt_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.external_reference",
+    "name": "legacy_custody.compensation_outcomes.disposition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.id",
+    "name": "legacy_custody.compensation_outcomes.outcome_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.occurred_at",
+    "name": "legacy_custody.compensation_outcomes.recorded_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs.source",
+    "name": "legacy_custody.compensation_outcomes.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.action",
+    "name": "legacy_custody.compensation_tombstones.close_ack_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.actor_department_id",
+    "name": "legacy_custody.compensation_tombstones.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.actor_user_id",
+    "name": "legacy_custody.compensation_tombstones.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.correlation_id",
+    "name": "legacy_custody.compensation_tombstones.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.created_at",
+    "name": "legacy_custody.compensation_tombstones.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.custody_operation_id",
+    "name": "legacy_custody.compensation_tombstones.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.entity_id",
+    "name": "legacy_custody.compensation_tombstones.provider_object_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.entity_type",
+    "name": "legacy_custody.compensation_tombstones.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.id",
+    "name": "legacy_custody.generations.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.integration_client_id",
+    "name": "legacy_custody.generations.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.ip_address",
+    "name": "legacy_custody.generations.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.outcome",
+    "name": "legacy_custody.generations.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.summary",
+    "name": "legacy_custody.generations.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs.user_agent",
+    "name": "legacy_custody.generations.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.authority_type",
+    "name": "legacy_custody.generations.ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.authorization_reference",
+    "name": "legacy_custody.generations.provider_object_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.created_at",
+    "name": "legacy_custody.generations.sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.department_id",
+    "name": "legacy_custody.generations.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.granted_at",
+    "name": "legacy_custody.generations.staged_fence",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.granted_by_user_id",
+    "name": "legacy_custody.generations.staging_receipt_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.id",
+    "name": "legacy_custody.generations.verified_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.notes",
+    "name": "legacy_custody.namespaces.backend_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.revocation_reason",
+    "name": "legacy_custody.namespaces.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.revoked_at",
+    "name": "legacy_custody.namespaces.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.revoked_by_user_id",
+    "name": "legacy_custody.namespaces.provider_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.updated_at",
+    "name": "legacy_custody.namespaces.root_claim",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities.user_id",
+    "name": "legacy_custody.operation_events.event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.action_url",
+    "name": "legacy_custody.operation_events.evidence_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.all_day",
+    "name": "legacy_custody.operation_events.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.archived_at",
+    "name": "legacy_custody.operation_events.kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.archived_by_user_id",
+    "name": "legacy_custody.operation_events.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.cancelled_at",
+    "name": "legacy_custody.operation_events.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.cancelled_by_user_id",
+    "name": "legacy_custody.operation_gates.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.created_at",
+    "name": "legacy_custody.operation_gates.lock_stub",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.created_by_user_id",
+    "name": "legacy_custody.operation_gates.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.department_id",
+    "name": "legacy_custody.operation_gates.state",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.description",
+    "name": "legacy_custody.operation_items.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.ends_at",
+    "name": "legacy_custody.operation_items.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.event_key",
+    "name": "legacy_custody.operation_items.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.event_type",
+    "name": "legacy_custody.operation_items.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.id",
+    "name": "legacy_custody.operation_items.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.location",
+    "name": "legacy_custody.operation_items.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.priority",
+    "name": "legacy_custody.operation_items.ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.revision",
+    "name": "legacy_custody.operation_items.sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.scope",
+    "name": "legacy_custody.operation_items.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.source_domain",
+    "name": "legacy_custody.operations.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.source_id",
+    "name": "legacy_custody.operations.command_action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.source_type",
+    "name": "legacy_custody.operations.command_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.starts_at",
+    "name": "legacy_custody.operations.correlation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.status",
+    "name": "legacy_custody.operations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.title",
+    "name": "legacy_custody.operations.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.updated_at",
+    "name": "legacy_custody.operations.idempotency_hash",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.updated_by_user_id",
+    "name": "legacy_custody.operations.item_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_events.user_id",
+    "name": "legacy_custody.operations.manifest_digest",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.correspondence_events.actor_user_id",
+    "name": "legacy_custody.operations.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_migrator",
-    "name": "public.correspondence_events.correlation_id",
+    "name": "legacy_custody.operations.office_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

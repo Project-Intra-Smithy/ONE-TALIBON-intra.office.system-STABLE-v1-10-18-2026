@@ -3,20 +3,23 @@ import { buildPortalNavigation } from '../../navigation/portalNavigation';
 import type { SharedProps } from '../../types';
 import { relatedWorkspaceKeys } from '../../components/documents/documentCenterPresentation';
 import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowRight, FileArchive, FileText, Folder, LibraryBig, RotateCcw, Search } from 'lucide-react';
+import { ArrowRight, FileArchive, FileText, Folder, FolderTree, LibraryBig, RotateCcw, Search } from 'lucide-react';
 import { type FormEvent, useEffect, useId, useState } from 'react';
 import DocumentArchive, { type ArchiveWorkspace } from '../../components/documents/DocumentArchive';
+import ManagedFilesWorkspace from '../../components/documents/ManagedFilesWorkspace';
+import type { ManagedFilesWorkspaceData } from '../../components/documents/managedFilesTypes';
 import type { DocumentCenterProps, DocumentFilters } from '../../components/documents/documentCenterPresentation';
 import { Dialog, EmptyState, PageHeader, StatusBadge, toneForWorkState } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
 import { formatDatePH, humanizeSlug } from '../../lib/format';
 
 type Props = DocumentCenterProps & {
-    mode: 'files' | 'records';
+    mode: 'files' | 'records' | 'managed';
     archive: ArchiveWorkspace;
+    managed: ManagedFilesWorkspaceData;
 };
 
-export default function DocumentCenter({ records, filters, filterOptions, mode, archive }: Props) {
+export default function DocumentCenter({ records, filters, filterOptions, mode, archive, managed }: Props) {
     const [draft, setDraft] = useState(filters);
     const [selectedUrl, setSelectedUrl] = useState<string | null>(null);
     const selectedRecord = records.data.find(record => record.detailUrl === selectedUrl) ?? null;
@@ -89,11 +92,25 @@ export default function DocumentCenter({ records, filters, filterOptions, mode, 
                                 <FileArchive size={15} aria-hidden="true" />
                                 <span>Attached Files</span>
                             </Link>
+                            <Link
+                                href="/documents?mode=managed"
+                                aria-current={mode === 'managed' ? 'page' : undefined}
+                                className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors ${
+                                    mode === 'managed'
+                                        ? 'bg-[var(--brand-primary)] text-white'
+                                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                                }`}
+                            >
+                                <FolderTree size={15} aria-hidden="true" />
+                                <span>Managed Files</span>
+                            </Link>
                         </nav>
                     }
                 />
 
-                {mode === 'files' ? (
+                {mode === 'managed' ? (
+                    <ManagedFilesWorkspace managed={managed} />
+                ) : mode === 'files' ? (
                     <DocumentArchive archive={archive} />
                 ) : (
                     <div className="space-y-4">

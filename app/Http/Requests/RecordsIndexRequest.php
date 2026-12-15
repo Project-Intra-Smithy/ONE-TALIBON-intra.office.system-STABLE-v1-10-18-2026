@@ -23,7 +23,16 @@ final class RecordsIndexRequest extends FormRequest
     {
         return [
             'view' => ['nullable', Rule::in(['overview', 'register'])],
-            'mode' => ['nullable', Rule::in(['files', 'records'])],
+            'mode' => ['nullable', Rule::in(['files', 'records', 'managed'])],
+            'collection' => ['nullable', 'uuid'],
+            'folder' => ['nullable', 'uuid'],
+            'managed_search' => ['nullable', 'string', 'max:160'],
+            'managed_view' => ['nullable', Rule::in(['list', 'grid'])],
+            'managed_confidentiality' => ['nullable', Rule::in((array) config('institutional_dms.confidentialities', []))],
+            'managed_document_type' => ['nullable', 'string', 'max:32'],
+            'managed_classification' => ['nullable', 'string', 'max:32'],
+            'include_archived' => ['nullable', 'boolean'],
+            'managed_document' => ['nullable', 'uuid'],
             'archive_scope' => ['nullable', Rule::in(['all', 'my_sent', 'my_received', 'my_uploads'])],
             'archive_search' => ['nullable', 'string', 'max:160'],
             'document_type' => ['nullable', 'string', 'max:80'],
