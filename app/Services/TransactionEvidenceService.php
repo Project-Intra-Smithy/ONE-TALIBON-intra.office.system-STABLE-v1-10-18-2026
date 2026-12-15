@@ -17,7 +17,7 @@ final class TransactionEvidenceService
         private readonly TransactionWorkflowService $workflow,
         private readonly DocumentAttachmentService $attachments,
         private readonly WorkRequestN03CloseService $n03Close,
-        private readonly CalendarService $calendar,
+        private readonly WorkRequestCalendarProjectionReconciler $calendarReconciler,
     ) {}
 
     /** @param array<string, mixed> $data @param array<int, \Illuminate\Http\UploadedFile> $files */
@@ -62,7 +62,7 @@ final class TransactionEvidenceService
         // whether the user uploads supporting evidence with the action.
         if ($action === 'close') {
             $closed = $this->n03Close->close($actor, $transaction, $remarks, $files);
-            $this->calendar->syncTransactionDue($closed);
+            $this->calendarReconciler->syncAfterClosure($closed);
 
             return $closed;
         }

@@ -151,6 +151,7 @@ DUAL_START_SYNC_PATHS = frozenset({
 })
 
 WORK_REQUESTS_CYCLE2_PATHS = frozenset({
+    'app/Console/Commands/ReconcileWorkRequestCalendarProjectionsCommand.php',
     'app/Deployment/PersistentInstaller.php',
     'app/Deployment/SecurityCatalog.php',
     'app/Domain/Authorization/AuthorizationContext.php',
@@ -173,6 +174,7 @@ WORK_REQUESTS_CYCLE2_PATHS = frozenset({
     'app/Services/TransactionWorkflowService.php',
     'app/Services/WorkQueueItemPresenter.php',
     'app/Services/WorkQueueQuery.php',
+    'app/Services/WorkRequestCalendarProjectionReconciler.php',
     'app/Services/WorkRequestCreationOptions.php',
     'app/Services/WorkRequestValidationDelegateLifecycle.php',
     'app/Services/WorkRequestValidationDelegateService.php',
@@ -186,12 +188,13 @@ WORK_REQUESTS_CYCLE2_PATHS = frozenset({
     'resources/js/pages/Transactions/Create.tsx',
     'resources/js/pages/Transactions/Index.tsx',
     'resources/js/pages/Transactions/Show.tsx',
+    'routes/console.php',
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Feature/WorkRequests/WorkRequestCreationOptionsTest.php',
-    'tests/Feature/WorkRequests/WorkRequestCycle2AssignmentAndPeerTest.php',
-    'tests/Frontend/work-request-cycle2-peer-and-validation.test.mjs',
+    'tests/Feature/WorkRequests/WorkRequestDirectAssignmentAndValidationTest.php',
+    'tests/Frontend/work-request-direct-assignment-and-validation.test.mjs',
 })
 
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')

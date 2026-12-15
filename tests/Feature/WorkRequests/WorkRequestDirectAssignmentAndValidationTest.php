@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\WorkRequests;
 
+use App\Domain\Workflow\WorkflowDefinitionResolver;
 use App\Models\CalendarEvent;
 use App\Models\Department;
 use App\Models\Employee;
@@ -11,19 +12,22 @@ use App\Models\Task;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
 use App\Models\WorkRequestValidationDelegate;
+use App\Services\CalendarService;
 use App\Services\Custody\Broker\BrokerRootAttestation;
 use App\Services\Custody\Broker\ProcessStorageBrokerClient;
 use App\Services\Custody\Contracts\StorageBrokerClient;
 use App\Services\EmployeeLifecycleService;
 use App\Services\TransactionWorkflowService;
+use App\Services\WorkRequestCalendarProjectionReconciler;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Tests\TestCase;
 
-final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
+final class WorkRequestDirectAssignmentAndValidationTest extends TestCase
 {
     /** @var list<int> */
     private array $createdTxIds = [];
@@ -550,7 +554,7 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
             $this->actingAs($head)
                 ->post('/work-requests/validation-delegates', [
                     'user_id' => $alternate->id,
-                    'notes' => 'Synthetic alternate validator for Cycle 2 qualification.',
+                    'notes' => 'Synthetic alternate validator for independent review.',
                 ])
                 ->assertRedirect();
 
@@ -746,6 +750,117 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
         $this->assertSame('returned', $inFlight->fresh()->status);
     }
 
+    public function test_n03_closure_preserves_authoritative_outcome_on_calendar_projection_failure_and_reconciles_idempotently(): void
+    {
+        $mpdo = $this->makeOffice('WRRECMP', 'Reconciliation Planning Office', 'Planning');
+        $head = $this->makeActor('department_head', $mpdo, 'WRR-HEAD', 'Planning Head');
+        $requester = $this->makeActor('department_staff', $mpdo, 'WRR-REQ', 'Planning Requester');
+        $assignee = $this->makeActor('department_staff', $mpdo, 'WRR-ASN', 'Planning Assignee');
+
+        [$broker, $vaultBase] = $this->bindRealN03Broker();
+
+        $priorCloseAuditDef = null;
+        $appliedPreFinalizeGrants = false;
+        $currentDef = DB::selectOne(
+            "SELECT pg_get_functiondef(p.oid) AS def FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.proname = 'ops009_verify_close_audit' LIMIT 1",
+        )?->def;
+        if (is_string($currentDef) && ! str_contains($currentDef, 'work_request_validation_delegates')) {
+            $priorCloseAuditDef = $currentDef;
+            $finalizeSql = (string) file_get_contents(database_path('deployment/finalize.sql'));
+            if (preg_match('/CREATE OR REPLACE FUNCTION public\.ops009_verify_close_audit\(\).*?END \$guard\$;/s', $finalizeSql, $m) === 1) {
+                DB::unprepared('GRANT SELECT (id,department_id,user_id,revoked_at) ON TABLE public.work_request_validation_delegates TO n03_command');
+                DB::unprepared('GRANT SELECT (request_mode,assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id) ON TABLE public.transactions TO n03_command');
+                DB::unprepared($m[0]);
+                $appliedPreFinalizeGrants = true;
+            }
+        }
+
+        try {
+            $workflow = app(TransactionWorkflowService::class);
+            $tx = $workflow->create($requester, [
+                'transaction_type' => 'internal_request',
+                'title' => 'Calendar projection outage resilience check',
+                'priority' => 'high',
+                'target_department_id' => $mpdo->id,
+                'assigned_employee_id' => $assignee->employee->id,
+                'action_required' => 'For Appropriate Action',
+            ]);
+            $this->createdTxIds[] = (int) $tx->id;
+
+            $eventKey = 'transaction-due-'.$tx->id;
+            $this->assertSame('scheduled', CalendarEvent::query()->where('event_key', $eventKey)->value('status'));
+
+            $tx = $workflow->transition($assignee, $tx, 'mark_review');
+            $tx = $workflow->transition($assignee, $tx, 'submit_output', remarks: 'Output submitted before simulated Calendar outage.');
+
+            // 1. Simulate a Calendar projection failure during post-N03-closure sync.
+            $failingCalendar = new class(app(WorkflowDefinitionResolver::class)) extends CalendarService
+            {
+                public int $calls = 0;
+
+                public function syncTransactionDue(WorkflowTransaction $transaction): ?CalendarEvent
+                {
+                    $this->calls++;
+                    throw new RuntimeException('Simulated Calendar projection persistence outage.');
+                }
+            };
+            app()->instance(CalendarService::class, $failingCalendar);
+
+            // Real HTTP N03 close must preserve authoritative closure and return accurate completion outcome (no 500!).
+            $this->actingAs($head)
+                ->post("/transactions/{$tx->id}/transition", [
+                    'action' => 'close',
+                    'remarks' => 'Approved despite simulated Calendar projection failure.',
+                ])
+                ->assertRedirect()
+                ->assertSessionHas('success', 'Transaction workflow updated.');
+
+            $this->assertSame(1, $failingCalendar->calls);
+
+            // Authoritative N03 closure & custody receipt committed durably.
+            $tx->refresh();
+            $this->assertSame('closed', $tx->status);
+            $this->assertNotNull($tx->completed_at);
+            $closeEvent = $tx->events()->where('action', 'close')->sole();
+            $binding = DB::table('ops009_close_audit_bindings')
+                ->where('transaction_id', $tx->id)
+                ->where('transaction_event_id', $closeEvent->id)
+                ->sole();
+            $this->assertSame(1, DB::table('legacy_custody.terminal_receipts')
+                ->where('operation_id', $binding->operation_id)
+                ->where('outcome', 'COMMITTED')
+                ->count());
+
+            // Durable drift remains observable in PostgreSQL because the injected projection failed.
+            $this->assertSame('scheduled', CalendarEvent::query()->where('event_key', $eventKey)->value('status'));
+
+            // 2. While Calendar persistence is still failing, reconciliation command reports failure honestly without corrupting custody.
+            $this->artisan('work-requests:reconcile-calendar-projections')->assertFailed();
+            $this->assertSame('scheduled', CalendarEvent::query()->where('event_key', $eventKey)->value('status'));
+
+            // 3. Restore healthy CalendarService -> durable reconciliation heals the drifted projection cleanly!
+            app()->forgetInstance(CalendarService::class);
+            $this->artisan('work-requests:reconcile-calendar-projections')->assertSuccessful();
+
+            $this->assertSame(1, CalendarEvent::query()->where('event_key', $eventKey)->count());
+            $this->assertSame('completed', CalendarEvent::query()->where('event_key', $eventKey)->value('status'));
+
+            // 4. Repeat reconciliation is strictly idempotent (zero drifted rows, zero duplicate records).
+            $repeat = app(WorkRequestCalendarProjectionReconciler::class)->reconcilePending();
+            $this->assertSame(['checked' => 0, 'reconciled' => 0, 'failed' => 0], $repeat);
+            $this->assertFalse(app(WorkRequestCalendarProjectionReconciler::class)->reconcileTransaction($tx->fresh()));
+            $this->assertSame(1, CalendarEvent::query()->where('event_key', $eventKey)->count());
+            $this->assertSame('completed', CalendarEvent::query()->where('event_key', $eventKey)->value('status'));
+        } finally {
+            app()->forgetInstance(CalendarService::class);
+            if ($appliedPreFinalizeGrants && is_string($priorCloseAuditDef)) {
+                DB::unprepared($priorCloseAuditDef);
+                DB::unprepared('REVOKE SELECT ON TABLE public.work_request_validation_delegates FROM n03_command');
+            }
+            $this->cleanupN03Broker($vaultBase);
+        }
+    }
+
     /** @return array{0: ProcessStorageBrokerClient, 1: string} */
     private function bindRealN03Broker(): array
     {
@@ -843,7 +958,7 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
             'department_id' => $office->id,
             'employee_number' => strtoupper($empPrefix.'-'.$suffix),
             'full_name' => $name,
-            'position_title' => 'Synthetic Cycle 2 Actor',
+            'position_title' => 'Synthetic Work Request Actor',
             'employment_status' => $employmentStatus,
             'separation_date' => $separated ? now()->subDay()->toDateString() : null,
         ]);
