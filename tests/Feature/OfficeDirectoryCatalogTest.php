@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\AuthenticationAssurance;
 use App\Services\OfficeDirectoryCatalog;
 use App\Services\DirectoryOfficeEnrollment;
+use App\Services\WorkRequestCreationOptions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -74,6 +75,7 @@ class OfficeDirectoryCatalogTest extends TestCase
     {
         $admin = $this->department('ADMIN', true, true);
         $admin->update(['name' => 'System Administration']);
+        $operator = $this->human('system_admin', $admin);
         $planning = $this->department('MPDO', false, false);
         $zoning = $this->department('ZONING', false, false);
 
@@ -83,6 +85,9 @@ class OfficeDirectoryCatalogTest extends TestCase
         $this->assertSame(42, Department::query()->count());
         $this->assertSame($admin->id, Department::query()->where('code', 'ADMIN')->value('id'));
         $this->assertSame('System Administration', $admin->fresh()->name);
+        $this->assertSame($admin->id, $operator->fresh('employee')->employee->department_id);
+        $this->assertSame(1, User::query()->count());
+        $this->assertSame(1, Employee::query()->count());
         $this->assertSame($planning->id, Department::query()->where('code', 'MPDO')->value('id'));
         $this->assertTrue($planning->fresh()->is_active);
         $this->assertTrue($planning->fresh()->is_routable);
@@ -96,6 +101,17 @@ class OfficeDirectoryCatalogTest extends TestCase
             $this->assertTrue($entry['routable']);
             $this->assertNull($entry['recordsHref']);
         }
+
+        $this->assertSameCanonicalizing(
+            array_column(config('office_directory.entries'), 'backendCode'),
+            Department::query()->activeRoutable()->where('code', '!=', 'ADMIN')->pluck('code')->all(),
+        );
+
+        $requester = $this->human('department_staff', $planning);
+        $destinations = app(WorkRequestCreationOptions::class)->for($requester)['departments']->pluck('code')->all();
+        $this->assertContains('MUNICIPAL_ADMIN', $destinations);
+        $this->assertContains('ZONING', $destinations);
+        $this->assertNotContains('MPDO', $destinations);
     }
 
     public function test_exact_active_routable_department_code_is_the_only_mapping_source(): void

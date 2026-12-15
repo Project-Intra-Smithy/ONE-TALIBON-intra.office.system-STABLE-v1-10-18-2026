@@ -143,6 +143,15 @@ CALENDAR_CLOSE_SYNC_PATHS = frozenset({
     'scripts/ci/verify-persistent-successor.py',
 })
 
+OFFICE_ENROLLMENT_PATHS = frozenset({
+    'app/Console/Commands/EnrollDirectoryOffices.php',
+    'app/Services/DirectoryOfficeEnrollment.php',
+    'config/office_directory.php',
+    'database/seeders/MunicipalityStructureSeeder.php',
+    'tests/Feature/OfficeDirectoryCatalogTest.php',
+    'tests/office-directory-emergency-ui.test.mjs',
+})
+
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
 
 
@@ -184,8 +193,10 @@ def assert_post_pr91_bounded(paths: set[str]) -> None:
 
 
 def assert_post_pr92_bounded(paths: set[str]) -> None:
-    unexpected = paths - CALENDAR_CLOSE_SYNC_PATHS
+    unexpected = paths - CALENDAR_CLOSE_SYNC_PATHS - OFFICE_ENROLLMENT_PATHS
     assert not unexpected, unexpected
+    office_paths = paths & OFFICE_ENROLLMENT_PATHS
+    assert not office_paths or office_paths == OFFICE_ENROLLMENT_PATHS, 'Incomplete office enrollment change set'
 
 
 def run_self_test() -> None:
@@ -196,6 +207,13 @@ def run_self_test() -> None:
     assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS))
     assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS) | {'database/deployment/security-contract/columns-4.json'})
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS))
+    assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS))
+    try:
+        assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
+    except AssertionError:
+        pass
+    else:
+        raise SystemExit('Self-test failed: partial office enrollment change set accepted')
     for rejected in ({'.forge/memory/WORK-PACKAGE-REGISTER.md'},):
         try:
             assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS) | rejected)
@@ -232,7 +250,7 @@ def run_self_test() -> None:
             (assert_post_pr89_bounded, OPERATIONAL_UX_PATHS),
             (assert_post_pr90_bounded, CALENDAR_START_SYNC_PATHS),
             (assert_post_pr91_bounded, CALENDAR_MANAGEMENT_PATHS),
-            (assert_post_pr92_bounded, CALENDAR_CLOSE_SYNC_PATHS),
+            (assert_post_pr92_bounded, CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -346,7 +364,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
