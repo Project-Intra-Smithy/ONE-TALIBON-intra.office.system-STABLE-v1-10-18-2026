@@ -1,5 +1,29 @@
 [
   {
+    "rolname": "kirion_g1b_owner",
+    "name": "ops009_verify_close_audit()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "planning_ppa_identifiers_immutable()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "planning_reconciliation_immutable()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
     "rolname": "kirion_g1b_repair",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -146,6 +170,12 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
   },
@@ -300,6 +330,12 @@
     "grantable": false
   },
   {
+    "rolname": "n03_command",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_reader",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -450,6 +486,12 @@
     "grantable": false
   },
   {
+    "rolname": "n03_reader",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_reconcile",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -555,48 +597,6 @@
     "rolname": "n03_reconcile",
     "name": "legacy_custody.zero_artifacts(uuid)",
     "execute": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "ops009_deny_exception_mutation()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "ops009_guard_close_notice()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "ops009_guard_delivery_action()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "ops009_guard_delivery_exception()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "ops009_verify_close_audit()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "planning_ppa_identifiers_immutable()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "planning_reconciliation_immutable()",
-    "execute": false,
     "grantable": false
   }
 ]

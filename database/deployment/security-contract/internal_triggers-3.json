@@ -220,6 +220,26 @@
     "tginitdeferred": false
   },
   {
+    "relation": "public.departments",
+    "constraint_relation": "public.work_request_validation_delegates",
+    "conname": "work_request_validation_delegates_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.work_request_validation_delegates",
+    "conname": "work_request_validation_delegates_department_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
     "relation": "public.designated_planning_staff",
     "constraint_relation": "public.designated_planning_staff",
     "conname": "designated_planning_staff_department_id_foreign",
@@ -973,26 +993,6 @@
     "relation": "public.employee_movement_tasks",
     "constraint_relation": "public.employee_movement_tasks",
     "conname": "employee_movement_tasks_employee_movement_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.employee_movement_tasks",
-    "constraint_relation": "public.employee_movement_tasks",
-    "conname": "employee_movement_tasks_owner_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.employee_movement_tasks",
-    "constraint_relation": "public.employee_movement_tasks",
-    "conname": "employee_movement_tasks_owner_department_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

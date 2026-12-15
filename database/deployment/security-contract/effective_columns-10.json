@@ -421,6 +421,26 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.transactions.assignment_acknowledged_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transactions.assignment_acknowledged_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transactions.assignment_acknowledged_sequence",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transactions.assignment_sequence",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.transactions.closed_at",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
@@ -466,37 +486,17 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.transactions.output_submitted_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.transactions.priority",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_app",
     "name": "public.transactions.received_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.reference_no",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.request_category",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.request_type",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.title",
     "rights": "{t,t,t,f,f,f,f,f}"
   }
 ]

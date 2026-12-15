@@ -1,6 +1,66 @@
 [
   {
     "rolname": "n03_command",
+    "name": "legacy_custody.compensation_tombstones",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.namespaces",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.operation_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.operation_gates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.operation_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.operations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.ownership_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.terminal_receipts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "legacy_custody.watermark_checkpoints",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "public._asset_assignments",
     "usage": true,
     "grantable": false
@@ -493,6 +553,12 @@
   },
   {
     "rolname": "n03_command",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "public.asset_assignments",
     "usage": true,
     "grantable": false
@@ -530,72 +596,6 @@
   {
     "rolname": "n03_command",
     "name": "public.asset_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.assets",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.attendance_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.audit_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.calendar_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans",
     "usage": true,
     "grantable": false
   }

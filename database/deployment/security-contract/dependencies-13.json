@@ -1,5 +1,135 @@
 [
   {
+    "object": "constraint watermark_checkpoints_state_anchor_digest_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column state_anchor_digest of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint watermark_checkpoints_state_anchor_digest_check on table legacy_custody.watermark_checkpoints",
+    "reference": "column state_anchor_digest of table legacy_custody.watermark_checkpoints",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_department_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column department_id of table public.work_request_validation_delegates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_department_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_department_id_foreign on table public.work_request_validation_delegates",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_granted_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column granted_by_user_id of table public.work_request_validation_delegates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_granted_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_granted_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_pkey on table public.work_request_validation_delegates",
+    "reference": "column id of table public.work_request_validation_delegates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_revoked_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_revoked_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column revoked_by_user_id of table public.work_request_validation_delegates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_revoked_by_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "column user_id of table public.work_request_validation_delegates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint work_request_validation_delegates_user_id_foreign on table public.work_request_validation_delegates",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column account_status of table public.users",
+    "reference": "column account_status of table public.users",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column all_day of table public.calendar_events",
+    "reference": "column all_day of table public.calendar_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column allowances of table public.payroll_entries",
+    "reference": "column allowances of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column approved_leave_units of table public.payroll_entries",
+    "reference": "column approved_leave_units of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column assignment_sequence of table public.transactions",
+    "reference": "column assignment_sequence of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column attempt_count of table public.outbox_messages",
+    "reference": "column attempt_count of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column audience_type of table public.memoranda",
+    "reference": "column audience_type of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column balance of table public.leave_credit_accounts",
+    "reference": "column balance of table public.leave_credit_accounts",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column barangays of table public.planning_maps",
+    "reference": "column barangays of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column binding_state of table public.plan_document_bindings",
+    "reference": "column binding_state of table public.plan_document_bindings",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column branch of table public.departments",
+    "reference": "column branch of table public.departments",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column calculation_mode of table public.payroll_periods",
     "reference": "column calculation_mode of table public.payroll_periods",
     "deptype": "a"
@@ -367,136 +497,6 @@
   {
     "object": "default value for column id of table public.correspondence_records",
     "reference": "column id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.correspondence_records",
-    "reference": "sequence public.correspondence_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.departments",
-    "reference": "column id of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.departments",
-    "reference": "sequence public.departments_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.designated_planning_staff",
-    "reference": "column id of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.designated_planning_staff",
-    "reference": "sequence public.designated_planning_staff_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.development_plans",
-    "reference": "column id of table public.development_plans",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.development_plans",
-    "reference": "sequence public.development_plans_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.document_links",
-    "reference": "column id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.document_links",
-    "reference": "sequence public.document_links_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.documents",
-    "reference": "column id of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.documents",
-    "reference": "sequence public.documents_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.dtr_daily_summaries",
-    "reference": "column id of table public.dtr_daily_summaries",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.dtr_daily_summaries",
-    "reference": "sequence public.dtr_daily_summaries_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.dtr_periods",
-    "reference": "column id of table public.dtr_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.dtr_periods",
-    "reference": "sequence public.dtr_periods_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employee_development_records",
-    "reference": "column id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employee_development_records",
-    "reference": "sequence public.employee_development_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employee_health_access_grants",
-    "reference": "column id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employee_health_access_grants",
-    "reference": "sequence public.employee_health_access_grants_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employee_health_records",
-    "reference": "column id of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employee_health_records",
-    "reference": "sequence public.employee_health_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employee_movement_tasks",
-    "reference": "column id of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employee_movement_tasks",
-    "reference": "sequence public.employee_movement_tasks_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employee_movements",
-    "reference": "column id of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.employee_movements",
-    "reference": "sequence public.employee_movements_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.employees",
-    "reference": "column id of table public.employees",
     "deptype": "a"
   }
 ]

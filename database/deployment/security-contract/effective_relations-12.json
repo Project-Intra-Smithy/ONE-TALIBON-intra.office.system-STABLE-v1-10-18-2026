@@ -1,5 +1,75 @@
 [
   {
+    "rolname": "n03_reader",
+    "name": "public.transactions_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_order_employee",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_order_employee_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_order_events",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_order_events_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_orders",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.travel_orders_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.users",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.users_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.work_request_validation_delegates",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.work_request_validation_delegates_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "deployment_control.installations",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "legacy_custody.bindings",
+    "rights": "{t,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "legacy_custody.classification_events",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
     "rolname": "n03_reconcile",
     "name": "legacy_custody.command_results",
     "rights": "{t,f,f,f,f,f,f,f,f,f,f,f,f,f}"
@@ -427,76 +497,6 @@
   {
     "rolname": "n03_reconcile",
     "name": "public.legislative_agenda_items_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.legislative_records",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.legislative_records_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.legislative_sessions",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.legislative_sessions_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.memo_recipients",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.memo_recipients_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.memoranda",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.memoranda_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.migrations",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.migrations_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.offboarding_cases",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.offboarding_cases_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.offboarding_tasks",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public.offboarding_tasks_id_seq",
     "rights": "{f,f,f,f,f,f}"
   }
 ]

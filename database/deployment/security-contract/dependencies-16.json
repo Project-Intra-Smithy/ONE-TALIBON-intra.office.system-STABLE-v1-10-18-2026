@@ -1,5 +1,150 @@
 [
   {
+    "object": "default value for column status of table public.offboarding_cases",
+    "reference": "column status of table public.offboarding_cases",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.offboarding_tasks",
+    "reference": "column status of table public.offboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.onboarding_cases",
+    "reference": "column status of table public.onboarding_cases",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.onboarding_tasks",
+    "reference": "column status of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.payroll_entries",
+    "reference": "column status of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.payroll_periods",
+    "reference": "column status of table public.payroll_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.performance_records",
+    "reference": "column status of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.planning_maps",
+    "reference": "column status of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.ppa_records",
+    "reference": "column status of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.transactions",
+    "reference": "column status of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column status of table public.travel_orders",
+    "reference": "column status of table public.travel_orders",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column storage_disk of table public.documents",
+    "reference": "column storage_disk of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column storage_disk of table public.planning_attachments",
+    "reference": "column storage_disk of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column tracks_balance of table public.leave_types",
+    "reference": "column tracks_balance of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column event_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_event_id of table legacy_custody.command_results",
+    "reference": "column transaction_event_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column source_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column transaction_id of table legacy_custody.command_results",
+    "reference": "column transaction_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column transaction_type of table public.transactions",
+    "reference": "column transaction_type of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column event_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_event_id of table legacy_custody.command_results",
+    "reference": "column travel_event_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column source_id of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column source_kind of table legacy_custody.command_results",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column travel_id of table legacy_custody.command_results",
+    "reference": "column travel_id of table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "default value for column trusted of table public.plan_custody_scan_evidence",
+    "reference": "column trusted of table public.plan_custody_scan_evidence",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column verification_status of table public.asset_inventory_scans",
+    "reference": "column verification_status of table public.asset_inventory_scans",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column verified_at of table legacy_custody.generations",
     "reference": "column verified_at of table legacy_custody.generations",
     "deptype": "a"
@@ -255,6 +400,16 @@
     "deptype": "n"
   },
   {
+    "object": "function public.wr_val_delegates_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.wr_val_delegates_terminal_revocation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
     "object": "index deployment_control.installations_installation_id_key",
     "reference": "constraint installations_installation_id_key on table deployment_control.installations",
     "deptype": "i"
@@ -343,160 +498,5 @@
     "object": "index legacy_custody.generations_staging_receipt_id_key",
     "reference": "constraint generations_staging_receipt_id_key on table legacy_custody.generations",
     "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.n03_classification_events_doc_occurred",
-    "reference": "column classification_event_id of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_classification_events_doc_occurred",
-    "reference": "column document_id of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_classification_events_doc_occurred",
-    "reference": "column occurred_at of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_command_results_unique_correspondence_event",
-    "reference": "constraint n03_command_results_unique_correspondence_event on table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.n03_command_results_unique_transaction_event",
-    "reference": "constraint n03_command_results_unique_transaction_event on table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.n03_command_results_unique_travel_event",
-    "reference": "constraint n03_command_results_unique_travel_event on table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.n03_compensation_tombstones_operation",
-    "reference": "column operation_id of table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_generation_compensation_tuple",
-    "reference": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.n03_generation_operation",
-    "reference": "column operation_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_operation_event_operation",
-    "reference": "column operation_id of table legacy_custody.operation_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_watermark_checkpoints_ns_seq",
-    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.n03_watermark_checkpoints_ns_seq",
-    "reference": "column namespace_id of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "index legacy_custody.namespaces_backend_kind_provider_identity_key",
-    "reference": "constraint namespaces_backend_kind_provider_identity_key on table legacy_custody.namespaces",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.namespaces_backend_kind_root_claim_key",
-    "reference": "constraint namespaces_backend_kind_root_claim_key on table legacy_custody.namespaces",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.namespaces_pkey",
-    "reference": "constraint namespaces_pkey on table legacy_custody.namespaces",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_events_pkey",
-    "reference": "constraint operation_events_pkey on table legacy_custody.operation_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_gates_pkey",
-    "reference": "constraint operation_gates_pkey on table legacy_custody.operation_gates",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_items_generation_id_key",
-    "reference": "constraint operation_items_generation_id_key on table legacy_custody.operation_items",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_items_namespace_id_locator_key",
-    "reference": "constraint operation_items_namespace_id_locator_key on table legacy_custody.operation_items",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_items_operation_id_ordinal_generation_id_namespac_key",
-    "reference": "constraint operation_items_operation_id_ordinal_generation_id_namespac_key on table legacy_custody.operation_items",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operation_items_pkey",
-    "reference": "constraint operation_items_pkey on table legacy_custody.operation_items",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operations_namespace_id_actor_user_id_office_id_service_ide_key",
-    "reference": "constraint operations_namespace_id_actor_user_id_office_id_service_ide_key on table legacy_custody.operations",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operations_operation_id_actor_user_id_office_id_correlation_key",
-    "reference": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operations_operation_id_namespace_id_epoch_key",
-    "reference": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.operations_pkey",
-    "reference": "constraint operations_pkey on table legacy_custody.operations",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.ownership_links_pkey",
-    "reference": "constraint ownership_links_pkey on table legacy_custody.ownership_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.ownership_links_public_document_link_id_key",
-    "reference": "constraint ownership_links_public_document_link_id_key on table legacy_custody.ownership_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.terminal_receipts_pkey",
-    "reference": "constraint terminal_receipts_pkey on table legacy_custody.terminal_receipts",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.terminal_receipts_receipt_uuid_key",
-    "reference": "constraint terminal_receipts_receipt_uuid_key on table legacy_custody.terminal_receipts",
-    "deptype": "i"
-  },
-  {
-    "object": "index legacy_custody.watermark_checkpoints_pkey",
-    "reference": "constraint watermark_checkpoints_pkey on table legacy_custody.watermark_checkpoints",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_assignments_assignment_type_index",
-    "reference": "column assignment_type of table public.asset_assignments",
-    "deptype": "a"
   }
 ]

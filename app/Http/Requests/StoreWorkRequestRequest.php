@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Employee;
+use App\Domain\Workflow\Authorization\WorkRequestRecipientEligibility;
 use App\Models\WorkflowTransaction;
 use App\Services\CoreEvidenceRules;
 use Illuminate\Foundation\Http\FormRequest;
@@ -79,15 +79,51 @@ class StoreWorkRequestRequest extends FormRequest
 
             $assignedEmployeeId = $this->integer('assigned_employee_id');
             $targetDepartmentId = $this->integer('target_department_id');
+            $actorEmployee = $this->user()?->employee;
+            $actorDepartmentId = $actorEmployee?->department_id ? (int) $actorEmployee->department_id : null;
+            $isSameOffice = $actorDepartmentId !== null && $targetDepartmentId === $actorDepartmentId;
 
-            if ($assignedEmployeeId && $targetDepartmentId && ! Employee::query()
-                ->whereKey($assignedEmployeeId)
-                ->where('department_id', $targetDepartmentId)
-                ->where('employment_status', 'active')
-                ->exists()) {
+            if ($isSameOffice) {
+                if (! (bool) config('workflow.intra_office_direct.enabled', true)) {
+                    $validator->errors()->add(
+                        'target_department_id',
+                        'Select a different receiving office.',
+                    );
+
+                    return;
+                }
+
+                if ((string) $this->input('transaction_type') !== 'internal_request') {
+                    $validator->errors()->add(
+                        'transaction_type',
+                        'Same-department colleague requests must use the internal work request type.',
+                    );
+                }
+
+                if (! $assignedEmployeeId) {
+                    $validator->errors()->add(
+                        'assigned_employee_id',
+                        'Select an eligible colleague in your department.',
+                    );
+
+                    return;
+                }
+
+                if ($actorEmployee && $assignedEmployeeId === (int) $actorEmployee->id) {
+                    $validator->errors()->add(
+                        'assigned_employee_id',
+                        'You cannot assign a same-department work request to yourself.',
+                    );
+
+                    return;
+                }
+            }
+
+            if ($assignedEmployeeId && $targetDepartmentId
+                && ! app(WorkRequestRecipientEligibility::class)->isEligibleEmployee($assignedEmployeeId, $targetDepartmentId)) {
                 $validator->errors()->add(
                     'assigned_employee_id',
-                    'Select an active employee from the receiving office.',
+                    'Select an active, eligible employee from the receiving office.',
                 );
             }
         });

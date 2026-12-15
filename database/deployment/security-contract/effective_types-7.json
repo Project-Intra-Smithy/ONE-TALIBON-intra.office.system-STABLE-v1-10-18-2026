@@ -1,6 +1,48 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_assignments",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_disposals",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_events",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_inventory_scans",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_inventory_sessions",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.asset_maintenance_records",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "public.asset_reconciliations",
     "usage": true,
     "grantable": true
@@ -456,6 +498,12 @@
     "grantable": true
   },
   {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.work_request_validation_delegates",
+    "usage": true,
+    "grantable": true
+  },
+  {
     "rolname": "kirion_g1b_repair",
     "name": "deployment_control._installations",
     "usage": true,
@@ -548,54 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "legacy_custody._watermark_checkpoints",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.bindings",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.classification_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.command_results",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.compensation_outcomes",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.compensation_tombstones",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.generations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.namespaces",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.operation_events",
     "usage": true,
     "grantable": false
   }

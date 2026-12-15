@@ -1,5 +1,160 @@
 [
   {
+    "object": "index public.leave_requests_status_index",
+    "reference": "column status of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_types_code_unique",
+    "reference": "constraint leave_types_code_unique on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_types_is_active_index",
+    "reference": "column is_active of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_types_pkey",
+    "reference": "constraint leave_types_pkey on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_pkey",
+    "reference": "constraint legislative_agenda_items_pkey on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_status_index",
+    "reference": "column status of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_agenda_sequence_unique",
+    "reference": "constraint legislative_agenda_sequence_unique on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_approved_at_index",
+    "reference": "column approved_at of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_pkey",
+    "reference": "constraint legislative_records_pkey on table public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_record_number_unique",
+    "reference": "constraint legislative_records_record_number_unique on table public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_record_type_index",
+    "reference": "column record_type of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column record_type of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column status of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column year of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_status_index",
+    "reference": "column status of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_records_year_index",
+    "reference": "column year of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_sessions_pkey",
+    "reference": "constraint legislative_sessions_pkey on table public.legislative_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_sessions_scheduled_at_index",
+    "reference": "column scheduled_at of table public.legislative_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_sessions_session_code_unique",
+    "reference": "constraint legislative_sessions_session_code_unique on table public.legislative_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_sessions_session_type_index",
+    "reference": "column session_type of table public.legislative_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_sessions_status_index",
+    "reference": "column status of table public.legislative_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memo_recipients_acknowledged_at_index",
+    "reference": "column acknowledged_at of table public.memo_recipients",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memo_recipients_memorandum_id_user_id_unique",
+    "reference": "constraint memo_recipients_memorandum_id_user_id_unique on table public.memo_recipients",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memo_recipients_pkey",
+    "reference": "constraint memo_recipients_pkey on table public.memo_recipients",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memo_recipients_user_id_viewed_at_index",
+    "reference": "column user_id of table public.memo_recipients",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memo_recipients_user_id_viewed_at_index",
+    "reference": "column viewed_at of table public.memo_recipients",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memo_recipients_viewed_at_index",
+    "reference": "column viewed_at of table public.memo_recipients",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memoranda_expires_at_index",
+    "reference": "column expires_at of table public.memoranda",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.memoranda_memo_number_unique",
+    "reference": "constraint memoranda_memo_number_unique on table public.memoranda",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memoranda_pkey",
+    "reference": "constraint memoranda_pkey on table public.memoranda",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memoranda_published_at_index",
+    "reference": "column published_at of table public.memoranda",
+    "deptype": "a"
+  },
+  {
     "object": "index public.memoranda_status_index",
     "reference": "column status of table public.memoranda",
     "deptype": "a"
@@ -343,160 +498,5 @@
     "object": "index public.plan_custody_events_event_id_unique",
     "reference": "constraint plan_custody_events_event_id_unique on table public.plan_custody_events",
     "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_events_pkey",
-    "reference": "constraint plan_custody_events_pkey on table public.plan_custody_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_generation_id_unique",
-    "reference": "constraint plan_custody_generations_generation_id_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_idempotency_key_hash_unique",
-    "reference": "constraint plan_custody_generations_idempotency_key_hash_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_pkey",
-    "reference": "constraint plan_custody_generations_pkey on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_storage_locator_unique",
-    "reference": "constraint plan_custody_generations_storage_locator_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_evidence_evidence_id_unique",
-    "reference": "constraint plan_custody_scan_evidence_evidence_id_unique on table public.plan_custody_scan_evidence",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_evidence_pkey",
-    "reference": "constraint plan_custody_scan_evidence_pkey on table public.plan_custody_scan_evidence",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_generation_evidence_unique",
-    "reference": "constraint plan_custody_scan_generation_evidence_unique on table public.plan_custody_scan_evidence",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_document_bindings_document_id_unique",
-    "reference": "constraint plan_document_bindings_document_id_unique on table public.plan_document_bindings",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_document_bindings_pkey",
-    "reference": "constraint plan_document_bindings_pkey on table public.plan_document_bindings",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_document_origin_receipts_pkey",
-    "reference": "constraint plan_document_origin_receipts_pkey on table public.plan_document_origin_receipts",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_editions_family_label_unique",
-    "reference": "constraint plan_editions_family_label_unique on table public.plan_editions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_editions_pkey",
-    "reference": "constraint plan_editions_pkey on table public.plan_editions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_editions_public_id_unique",
-    "reference": "constraint plan_editions_public_id_unique on table public.plan_editions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_families_pkey",
-    "reference": "constraint plan_families_pkey on table public.plan_families",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_families_public_id_unique",
-    "reference": "constraint plan_families_public_id_unique on table public.plan_families",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_attachment_reconciliations_attachment_id_unique",
-    "reference": "constraint planning_attachment_reconciliations_attachment_id_unique on table public.planning_attachment_reconciliations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_attachment_reconciliations_pkey",
-    "reference": "constraint planning_attachment_reconciliations_pkey on table public.planning_attachment_reconciliations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_attachments_parent_record_id_index",
-    "reference": "column parent_record_id of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
-    "reference": "column archived_at of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
-    "reference": "column parent_code of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
-    "reference": "column parent_type of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.planning_attachments_pkey",
-    "reference": "constraint planning_attachments_pkey on table public.planning_attachments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_attachments_public_id_unique",
-    "reference": "constraint planning_attachments_public_id_unique on table public.planning_attachments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_maps_map_code_unique",
-    "reference": "constraint planning_maps_map_code_unique on table public.planning_maps",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_maps_pkey",
-    "reference": "constraint planning_maps_pkey on table public.planning_maps",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_plan_map_links_pkey",
-    "reference": "constraint planning_plan_map_links_pkey on table public.planning_plan_map_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_ppa_identifiers_pkey",
-    "reference": "constraint planning_ppa_identifiers_pkey on table public.planning_ppa_identifiers",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_reference_counters_pkey",
-    "reference": "constraint planning_reference_counters_pkey on table public.planning_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.planning_staff_one_active_user",
-    "reference": "column revoked_at of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.planning_staff_one_active_user",
-    "reference": "column user_id of table public.designated_planning_staff",
-    "deptype": "a"
   }
 ]

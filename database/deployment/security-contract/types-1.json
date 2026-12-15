@@ -228,6 +228,25 @@
     ]
   },
   {
+    "name": "public._work_request_validation_delegates",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.asset_assignments",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
@@ -1768,6 +1787,25 @@
   },
   {
     "name": "public.users",
+    "typtype": "c",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.work_request_validation_delegates",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
     "acl": [

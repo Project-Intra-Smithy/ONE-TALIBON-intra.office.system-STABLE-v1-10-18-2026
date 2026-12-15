@@ -233,5 +233,10 @@
     "name": "public.platform_notifications.ops009_origin_close_notice_guard",
     "tgenabled": "O",
     "definition": "CREATE TRIGGER ops009_origin_close_notice_guard BEFORE INSERT ON public.platform_notifications FOR EACH ROW EXECUTE FUNCTION public.ops009_guard_close_notice()"
+  },
+  {
+    "name": "public.work_request_validation_delegates.wr_val_delegates_terminal_revocation_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER wr_val_delegates_terminal_revocation_trigger BEFORE UPDATE ON public.work_request_validation_delegates FOR EACH ROW EXECUTE FUNCTION public.wr_val_delegates_terminal_revocation_guard()"
   }
 ]

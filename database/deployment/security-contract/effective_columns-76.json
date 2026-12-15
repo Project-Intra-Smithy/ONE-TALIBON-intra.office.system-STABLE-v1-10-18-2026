@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.completed_by_user_id",
+    "name": "public.integration_proof_writes.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.created_at",
+    "name": "public.integration_proof_writes.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.effective_date",
+    "name": "public.integration_proof_writes.value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.employee_id",
+    "name": "public.leave_credit_accounts.balance",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.id",
+    "name": "public.leave_credit_accounts.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.initiated_at",
+    "name": "public.leave_credit_accounts.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.initiated_by_user_id",
+    "name": "public.leave_credit_accounts.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.reason",
+    "name": "public.leave_credit_accounts.leave_type_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.separation_type",
+    "name": "public.leave_credit_accounts.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.status",
+    "name": "public.leave_credit_transactions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_cases.updated_at",
+    "name": "public.leave_credit_transactions.amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.completed_at",
+    "name": "public.leave_credit_transactions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.completed_by_user_id",
+    "name": "public.leave_credit_transactions.entry_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.created_at",
+    "name": "public.leave_credit_transactions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.due_at",
+    "name": "public.leave_credit_transactions.leave_credit_account_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.id",
+    "name": "public.leave_credit_transactions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.is_required",
+    "name": "public.leave_credit_transactions.source_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.notes",
+    "name": "public.leave_credit_transactions.source_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.offboarding_case_id",
+    "name": "public.leave_requests.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.owner_department_id",
+    "name": "public.leave_requests.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.status",
+    "name": "public.leave_requests.end_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.task_key",
+    "name": "public.leave_requests.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.title",
+    "name": "public.leave_requests.leave_type_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.offboarding_tasks.updated_at",
+    "name": "public.leave_requests.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.appointment_reference",
+    "name": "public.leave_requests.review_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.completed_at",
+    "name": "public.leave_requests.reviewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.completed_by_user_id",
+    "name": "public.leave_requests.reviewed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.created_at",
+    "name": "public.leave_requests.start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.employee_id",
+    "name": "public.leave_requests.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.id",
+    "name": "public.leave_requests.units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.planned_start_date",
+    "name": "public.leave_requests.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.started_at",
+    "name": "public.leave_types.code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.started_by_user_id",
+    "name": "public.leave_types.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.status",
+    "name": "public.leave_types.entitlement_label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.supervisor_employee_id",
+    "name": "public.leave_types.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.target_department_id",
+    "name": "public.leave_types.is_active",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.target_position_title",
+    "name": "public.leave_types.name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_cases.updated_at",
+    "name": "public.leave_types.tracks_balance",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.category",
+    "name": "public.leave_types.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.completed_at",
+    "name": "public.legislative_agenda_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.completed_by_user_id",
+    "name": "public.legislative_agenda_items.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.created_at",
+    "name": "public.legislative_agenda_items.disposition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.due_at",
+    "name": "public.legislative_agenda_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.id",
+    "name": "public.legislative_agenda_items.legislative_record_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.is_required",
+    "name": "public.legislative_agenda_items.legislative_session_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.notes",
+    "name": "public.legislative_agenda_items.sequence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.onboarding_case_id",
+    "name": "public.legislative_agenda_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.owner_department_id",
+    "name": "public.legislative_agenda_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.status",
+    "name": "public.legislative_agenda_items.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.task_key",
+    "name": "public.legislative_agenda_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.title",
+    "name": "public.legislative_records.approved_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.onboarding_tasks.updated_at",
+    "name": "public.legislative_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.allocated_amount",
+    "name": "public.legislative_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.created_at",
+    "name": "public.legislative_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.department_id",
+    "name": "public.legislative_records.issuing_body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.id",
+    "name": "public.legislative_records.keywords",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.item_type",
+    "name": "public.legislative_records.record_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.priority",
+    "name": "public.legislative_records.record_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.progress_percent",
+    "name": "public.legislative_records.source_file_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.reference_no",
+    "name": "public.legislative_records.source_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.remarks",
+    "name": "public.legislative_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.responsible_employee_id",
+    "name": "public.legislative_records.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.status",
+    "name": "public.legislative_records.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.target_date",
+    "name": "public.legislative_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.title",
+    "name": "public.legislative_records.year",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.updated_at",
+    "name": "public.legislative_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.operational_items.utilized_amount",
+    "name": "public.legislative_sessions.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_close_audit_bindings.audit_id",
+    "name": "public.legislative_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_close_audit_bindings.operation_id",
+    "name": "public.legislative_sessions.location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_close_audit_bindings.transaction_event_id",
+    "name": "public.legislative_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_close_audit_bindings.transaction_id",
+    "name": "public.legislative_sessions.scheduled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.action",
+    "name": "public.legislative_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
+    "name": "public.legislative_sessions.session_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
+    "name": "public.legislative_sessions.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.created_at",
+    "name": "public.legislative_sessions.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
+    "name": "public.legislative_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.id",
+    "name": "public.memo_recipients.acknowledged_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exception_actions.note",
+    "name": "public.memo_recipients.delivered_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.created_at",
+    "name": "public.memo_recipients.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
+    "name": "public.memo_recipients.memorandum_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.id",
+    "name": "public.memo_recipients.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.operation_id",
+    "name": "public.memo_recipients.viewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
+    "name": "public.memoranda.audience_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.reason",
+    "name": "public.memoranda.body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
+    "name": "public.memoranda.classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
+    "name": "public.memoranda.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.aggregate_id",
+    "name": "public.memoranda.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.aggregate_type",
+    "name": "public.memoranda.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.attempt_count",
+    "name": "public.memoranda.issued_by_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.available_at",
+    "name": "public.memoranda.issued_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.claimed_at",
+    "name": "public.memoranda.memo_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.claimed_by",
+    "name": "public.memoranda.published_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.created_at",
+    "name": "public.memoranda.requires_acknowledgement",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.event_type",
+    "name": "public.memoranda.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.id",
+    "name": "public.memoranda.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.last_error",
+    "name": "public.memoranda.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.occurred_at",
+    "name": "public.migrations.batch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.payload",
+    "name": "public.migrations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.public_id",
+    "name": "public.migrations.migration",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reader",
-    "name": "public.outbox_messages.status",
+    "name": "public.offboarding_cases.account_deactivated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

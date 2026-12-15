@@ -22,6 +22,10 @@ return [
         ],
 
         'transitions' => [
+            'acknowledge' => [
+                'allowed_from' => ['submitted', 'for_review', 'returned', 'information_requested'],
+                'destination' => 'current',
+            ],
             'assign' => [
                 'destination' => 'current',
                 'requires_assignment' => true,
@@ -91,6 +95,14 @@ return [
         // `submit_output` transitions while keeping in-flight `for_acceptance` items
         // explicitly reconcilable by the originating-office head.
         'enabled' => filter_var(env('WORK_REQUEST_ORIGIN_ACCEPTANCE_ENABLED', false), FILTER_VALIDATE_BOOL),
+    ],
+
+    'intra_office_direct' => [
+        // Cycle 2 bounded same-department colleague request mode.
+        // Reversal: set WORK_REQUEST_INTRA_OFFICE_DIRECT_ENABLED=false to stop new
+        // same-department requests while preserving full visibility, acknowledgment,
+        // reassignment, submission, revision, and N03 closure of in-flight records.
+        'enabled' => filter_var(env('WORK_REQUEST_INTRA_OFFICE_DIRECT_ENABLED', true), FILTER_VALIDATE_BOOL),
     ],
 
     'sla' => [

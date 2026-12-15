@@ -1,6 +1,46 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.operation_events",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.operation_gates",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.operation_items",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.operations",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.ownership_links",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.terminal_receipts",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.watermark_checkpoints",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.asset_assignments",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public.asset_assignments_id_seq",
     "rights": "{f,f,f,f,f,f}"
   },
@@ -458,45 +498,5 @@
     "rolname": "kirion_g1b_repair",
     "name": "public.operational_items",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.operational_items_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_close_audit_bindings",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exception_actions",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exception_actions_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exceptions",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exceptions_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.outbox_messages",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.outbox_messages_id_seq",
-    "rights": "{f,f,f,f,f,f}"
   }
 ]

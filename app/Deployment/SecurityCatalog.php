@@ -150,51 +150,140 @@ final class SecurityCatalog
         return $out;
     }
 
-    private const CALENDAR_ADDED_EVENT_COLUMNS = [
-        'revision',
-        'updated_by_user_id',
-        'cancelled_by_user_id',
-        'cancelled_at',
-        'archived_at',
-        'archived_by_user_id',
+    private const WORK_REQUEST_ADDED_COLUMNS = [
+        'request_mode',
+        'assignment_sequence',
+        'assignment_acknowledged_at',
+        'assignment_acknowledged_by_user_id',
+        'assignment_acknowledged_sequence',
+        'output_submitted_by_user_id',
     ];
 
-    private const CALENDAR_ADDED_EVENT_CONSTRAINTS = [
-        'calendar_events_archived_by_user_id_foreign',
-        'calendar_events_cancelled_by_user_id_foreign',
-        'calendar_events_updated_by_user_id_foreign',
-        'calendar_events_revision_positive_chk',
+    private const WORK_REQUEST_ADDED_CONSTRAINTS = [
+        'transactions_assignment_acknowledged_by_user_id_foreign',
+        'transactions_output_submitted_by_user_id_foreign',
+        'transactions_request_mode_chk',
+        'transactions_assignment_sequence_nonneg_chk',
+        'transactions_ack_sequence_nonneg_chk',
     ];
+
+    private const PREDECESSOR_OPS009_CLOSE_AUDIT_DEF = <<<'SQL'
+CREATE OR REPLACE FUNCTION public.ops009_verify_close_audit()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+AS $function$
+DECLARE matches integer;
+BEGIN
+    IF current_user <> 'n03_command' OR session_user <> 'n03_command' THEN
+        RETURN NULL; -- Ordinary Eloquent audit remains unaffected.
+    END IF;
+    IF TG_OP <> 'INSERT'
+       OR NEW.custody_operation_id IS NOT NULL
+       OR NEW.outcome IS DISTINCT FROM 'allowed'
+       OR NEW.integration_client_id IS NOT NULL THEN
+        RAISE EXCEPTION 'OPS009 close audit provenance rejected noncanonical row' USING ERRCODE='23514';
+    END IF;
+
+    SELECT count(*) INTO matches
+    FROM public.ops009_close_audit_bindings b
+    JOIN legacy_custody.operations o ON o.operation_id=b.operation_id
+    JOIN legacy_custody.operation_gates g ON g.operation_id=o.operation_id
+    JOIN legacy_custody.command_results cr ON cr.operation_id=o.operation_id
+    JOIN legacy_custody.terminal_receipts tr ON tr.operation_id=o.operation_id
+    JOIN public.transaction_events ev ON ev.id=b.transaction_event_id
+    JOIN public.transactions tx ON tx.id=b.transaction_id
+    JOIN public.users u ON u.id=o.actor_user_id
+    JOIN public.employees emp ON emp.user_id=o.actor_user_id
+    JOIN public.departments dep ON dep.id=o.office_id
+    WHERE b.audit_id=NEW.id
+      AND b.transaction_id=NEW.entity_id
+      AND NEW.entity_type='App\Models\WorkflowTransaction'
+      AND NEW.action='transaction.close'
+      AND NEW.actor_user_id=o.actor_user_id
+      AND NEW.actor_department_id=o.office_id
+      AND NEW.correlation_id=o.correlation_id
+      AND o.command_kind='transaction_transition'
+      AND o.command_action='close'
+      AND g.state='OPEN' AND g.fence_no=1
+      AND cr.fence_no=1
+      AND cr.source_kind='transaction'
+      AND cr.source_id=b.transaction_id
+      AND cr.transaction_event_id=b.transaction_event_id
+      AND cr.event_action='close'
+      AND cr.actor_user_id=o.actor_user_id
+      AND cr.office_id=o.office_id
+      AND cr.correlation_id=o.correlation_id
+      AND tr.outcome='COMMITTED'
+      AND tr.fence_no=1
+      AND tr.actor_user_id=o.actor_user_id
+      AND tr.manifest_digest=o.manifest_digest
+      AND tr.service_identity=o.service_identity
+      AND tr.evidence_ref='n03-g2b:transaction:'||b.transaction_id::text||':'||b.transaction_event_id::text
+      AND ev.transaction_id=b.transaction_id
+      AND ev.actor_user_id=o.actor_user_id
+      AND ev.action='close'
+      AND ev.from_department_id=o.office_id
+      AND ev.to_department_id=o.office_id
+      AND ev.new_status=tx.status
+      AND tx.status='closed'
+      AND tx.completed_at IS NOT NULL
+      AND tx.current_department_id=o.office_id
+      AND u.role='department_head' AND u.is_active AND u.account_status='active'
+      AND emp.department_id=o.office_id AND emp.employment_status='active'
+      AND dep.is_active AND dep.is_routable;
+    IF matches <> 1 THEN
+        RAISE EXCEPTION 'OPS009 close audit event-operation-receipt provenance invalid' USING ERRCODE='23514';
+    END IF;
+    RETURN NULL;
+END $function$
+
+SQL;
 
     public static function predecessorContract(): array
     {
         $contract = self::contract();
         foreach ($contract as $section => $rows) {
-            $contract[$section] = array_values(array_filter(
+            $filtered = array_values(array_filter(
                 $rows,
-                static fn (array $row): bool => ! self::isCalendarAdditiveRow($section, $row),
+                static fn (array $row): bool => ! self::isWorkRequestAdditiveRow($section, $row),
             ));
+
+            if ($section === 'routines') {
+                foreach ($filtered as &$row) {
+                    if (($row['name'] ?? '') === 'public.ops009_verify_close_audit()') {
+                        $row['definition'] = self::PREDECESSOR_OPS009_CLOSE_AUDIT_DEF;
+                    }
+                }
+                unset($row);
+                usort($filtered, static fn ($a, $b) => strcmp(json_encode($a), json_encode($b)));
+            }
+
+            $contract[$section] = $filtered;
         }
 
         return $contract;
     }
 
-    private static function isCalendarAdditiveRow(string $section, array $row): bool
+    private static function isWorkRequestAdditiveRow(string $section, array $row): bool
     {
         if ($section === 'relations' || $section === 'effective_relations') {
             $name = (string) ($row['name'] ?? '');
 
-            return str_starts_with($name, 'public.calendar_authorities')
-                || $name === 'public.calendar_events_archived_at_index';
+            return str_starts_with($name, 'public.work_request_validation_delegates')
+                || str_starts_with($name, 'public.wr_val_delegates_')
+                || $name === 'public.transactions_mode_dept_status_idx';
         }
 
         if ($section === 'columns' || $section === 'effective_columns') {
             $name = (string) ($row['name'] ?? '');
-            if (str_starts_with($name, 'public.calendar_authorities') || str_starts_with($name, 'public.calendar_events_archived_at_index.')) {
+            if (str_starts_with($name, 'public.work_request_validation_delegates')
+                || str_starts_with($name, 'public.wr_val_delegates_')
+                || str_starts_with($name, 'public.transactions_mode_dept_status_idx.')) {
                 return true;
             }
-            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
-                if ($name === 'public.calendar_events.'.$column) {
+            foreach (self::WORK_REQUEST_ADDED_COLUMNS as $column) {
+                if ($name === 'public.transactions.'.$column) {
                     return true;
                 }
             }
@@ -203,16 +292,19 @@ final class SecurityCatalog
         }
 
         if ($section === 'types' || $section === 'effective_types') {
-            return in_array((string) ($row['name'] ?? ''), ['public.calendar_authorities', 'public._calendar_authorities'], true);
+            return in_array((string) ($row['name'] ?? ''), [
+                'public.work_request_validation_delegates',
+                'public._work_request_validation_delegates',
+            ], true);
         }
 
         if ($section === 'constraints') {
             $name = (string) ($row['name'] ?? '');
-            if (str_starts_with($name, 'public.calendar_authorities.')) {
+            if (str_starts_with($name, 'public.work_request_validation_delegates.')) {
                 return true;
             }
-            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
-                if ($name === 'public.calendar_events.'.$constraint) {
+            foreach (self::WORK_REQUEST_ADDED_CONSTRAINTS as $constraint) {
+                if ($name === 'public.transactions.'.$constraint) {
                     return true;
                 }
             }
@@ -223,38 +315,37 @@ final class SecurityCatalog
         if ($section === 'routines' || $section === 'effective_routines') {
             $name = (string) ($row['name'] ?? '');
 
-            return $name === 'public.calendar_authorities_terminal_revocation_guard()'
-                || $name === 'calendar_authorities_terminal_revocation_guard()';
+            return $name === 'public.wr_val_delegates_terminal_revocation_guard()'
+                || $name === 'wr_val_delegates_terminal_revocation_guard()';
         }
 
         if ($section === 'triggers') {
-            return (string) ($row['name'] ?? '') === 'public.calendar_authorities.calendar_authorities_terminal_revocation_trigger';
+            return (string) ($row['name'] ?? '') === 'public.work_request_validation_delegates.wr_val_delegates_terminal_revocation_trigger';
         }
 
         if ($section === 'internal_triggers') {
-            return (string) ($row['constraint_relation'] ?? '') === 'public.calendar_authorities'
-                || in_array((string) ($row['conname'] ?? ''), self::CALENDAR_ADDED_EVENT_CONSTRAINTS, true);
+            return (string) ($row['constraint_relation'] ?? '') === 'public.work_request_validation_delegates'
+                || in_array((string) ($row['conname'] ?? ''), self::WORK_REQUEST_ADDED_CONSTRAINTS, true);
         }
 
         if ($section === 'dependencies') {
             $object = (string) ($row['object'] ?? '');
             $reference = (string) ($row['reference'] ?? '');
-            if (str_contains($object, 'calendar_authorities') || str_contains($reference, 'calendar_authorities')) {
+            if (str_contains($object, 'work_request_validation_delegates')
+                || str_contains($reference, 'work_request_validation_delegates')
+                || str_contains($object, 'wr_val_delegates_')
+                || str_contains($reference, 'wr_val_delegates_')
+                || str_contains($object, 'transactions_mode_dept_status_idx')
+                || str_contains($reference, 'transactions_mode_dept_status_idx')) {
                 return true;
             }
-            if (str_contains($object, 'calendar_events_archived_at_index') || str_contains($reference, 'calendar_events_archived_at_index')) {
-                return true;
-            }
-            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
+            foreach (self::WORK_REQUEST_ADDED_CONSTRAINTS as $constraint) {
                 if (str_contains($object, $constraint) || str_contains($reference, $constraint)) {
                     return true;
                 }
             }
-            if (str_contains($object, 'default value for column revision of table public.calendar_events')) {
-                return true;
-            }
-            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
-                $marker = 'column '.$column.' of table public.calendar_events';
+            foreach (self::WORK_REQUEST_ADDED_COLUMNS as $column) {
+                $marker = 'column '.$column.' of table public.transactions';
                 if (str_contains($object, $marker) || str_contains($reference, $marker)) {
                     return true;
                 }

@@ -17,6 +17,7 @@ final class TransactionEvidenceService
         private readonly TransactionWorkflowService $workflow,
         private readonly DocumentAttachmentService $attachments,
         private readonly WorkRequestN03CloseService $n03Close,
+        private readonly CalendarService $calendar,
     ) {}
 
     /** @param array<string, mixed> $data @param array<int, \Illuminate\Http\UploadedFile> $files */
@@ -55,11 +56,15 @@ final class TransactionEvidenceService
         ?int $assignedEmployeeId,
         ?string $remarks,
         array $files,
+        ?int $expectedAssignmentSequence = null,
     ): WorkflowTransaction {
         // Closing a Work Request is exclusively N03-backed, regardless of
         // whether the user uploads supporting evidence with the action.
         if ($action === 'close') {
-            return $this->n03Close->close($actor, $transaction, $remarks, $files);
+            $closed = $this->n03Close->close($actor, $transaction, $remarks, $files);
+            $this->calendar->syncTransactionDue($closed);
+
+            return $closed;
         }
 
         if ($files === []) {
@@ -70,6 +75,7 @@ final class TransactionEvidenceService
                 $targetDepartmentId,
                 $assignedEmployeeId,
                 $remarks,
+                $expectedAssignmentSequence,
             );
         }
 
@@ -84,6 +90,7 @@ final class TransactionEvidenceService
                 $targetDepartmentId,
                 $assignedEmployeeId,
                 $remarks,
+                $expectedAssignmentSequence,
                 $files,
                 &$attached,
             ): WorkflowTransaction {
@@ -94,6 +101,7 @@ final class TransactionEvidenceService
                     $targetDepartmentId,
                     $assignedEmployeeId,
                     $remarks,
+                    $expectedAssignmentSequence,
                 );
 
                 $attached = $this->attachments->attach($actor, $files, [[

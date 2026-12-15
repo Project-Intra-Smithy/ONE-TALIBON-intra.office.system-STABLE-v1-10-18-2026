@@ -1,6 +1,16 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.plan_custody_scan_evidence",
+    "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.plan_custody_scan_evidence_id_seq",
+    "rights": "{t,t,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.plan_document_bindings",
     "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -207,6 +217,16 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.users_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates_id_seq",
     "rights": "{f,f,f,f,f,f}"
   },
   {
@@ -477,26 +497,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.documents_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.dtr_daily_summaries",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.dtr_daily_summaries_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.dtr_periods",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.dtr_periods_id_seq",
     "rights": "{f,f,f,f,f,f}"
   }
 ]

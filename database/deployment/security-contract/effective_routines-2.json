@@ -1,5 +1,53 @@
 [
   {
+    "rolname": "n03_reconcile",
+    "name": "ops009_deny_exception_mutation()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "ops009_guard_close_notice()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "ops009_guard_delivery_action()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "ops009_guard_delivery_exception()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "ops009_verify_close_audit()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "planning_ppa_identifiers_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_stage",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -146,6 +194,12 @@
   {
     "rolname": "n03_stage",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
   }

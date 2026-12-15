@@ -27,6 +27,7 @@ final class TransactionActorEligibility
             ->whereKey($claimed->getKey())
             ->where('is_active', true)
             ->where('account_status', 'active')
+            ->whereNull('suspended_at')
             ->first(['id', 'role', 'is_active']);
 
         if (! $user) {

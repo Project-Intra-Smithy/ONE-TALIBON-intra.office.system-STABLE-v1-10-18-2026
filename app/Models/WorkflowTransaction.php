@@ -12,11 +12,16 @@ class WorkflowTransaction extends Model
 {
     use HasFactory;
 
+    public const MODE_INTER_OFFICE = 'inter_office';
+
+    public const MODE_INTRA_OFFICE_DIRECT = 'intra_office_direct';
+
     protected $table = 'transactions';
 
     protected $fillable = [
         'reference_no',
         'transaction_type',
+        'request_mode',
         'request_category',
         'request_type',
         'action_required',
@@ -28,6 +33,11 @@ class WorkflowTransaction extends Model
         'created_by_user_id',
         'assigned_to_user_id',
         'assigned_employee_id',
+        'assignment_sequence',
+        'assignment_acknowledged_at',
+        'assignment_acknowledged_by_user_id',
+        'assignment_acknowledged_sequence',
+        'output_submitted_by_user_id',
         'status',
         'received_at',
         'due_at',
@@ -38,6 +48,9 @@ class WorkflowTransaction extends Model
     protected function casts(): array
     {
         return [
+            'assignment_sequence' => 'integer',
+            'assignment_acknowledged_sequence' => 'integer',
+            'assignment_acknowledged_at' => 'datetime',
             'received_at' => 'datetime',
             'due_at' => 'datetime',
             'completed_at' => 'datetime',
@@ -73,6 +86,29 @@ class WorkflowTransaction extends Model
     public function isAssigned(): bool
     {
         return $this->assigned_employee_id !== null;
+    }
+
+    public function isIntraOfficeDirect(): bool
+    {
+        return ($this->request_mode ?: self::MODE_INTER_OFFICE) === self::MODE_INTRA_OFFICE_DIRECT;
+    }
+
+    public function isCurrentAssignmentAcknowledged(): bool
+    {
+        return $this->assigned_employee_id !== null
+            && (int) $this->assignment_sequence > 0
+            && (int) $this->assignment_acknowledged_sequence === (int) $this->assignment_sequence
+            && $this->assignment_acknowledged_at !== null;
+    }
+
+    public function assignmentAcknowledgedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assignment_acknowledged_by_user_id');
+    }
+
+    public function outputSubmittedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'output_submitted_by_user_id');
     }
 
     public function originDepartment(): BelongsTo

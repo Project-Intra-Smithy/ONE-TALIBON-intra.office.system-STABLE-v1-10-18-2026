@@ -28,7 +28,7 @@ final class PersistentInstaller
     ];
 
     private const REGISTERED_FORWARD_MIGRATIONS = [
-        '2026_12_15_000001_create_calendar_authorities_table',
+        '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
     ];
 
     public static function active(): bool

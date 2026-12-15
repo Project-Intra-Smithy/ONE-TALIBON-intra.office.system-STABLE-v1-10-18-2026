@@ -3,8 +3,10 @@
 namespace App\Domain\Workflow\Authorization;
 
 use App\Domain\Authorization\AuthorizationContext;
+use App\Models\TransactionEvent;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
+use App\Models\WorkRequestValidationDelegate;
 
 final readonly class TransactionAuthorizationContextFactory
 {
@@ -24,13 +26,47 @@ final readonly class TransactionAuthorizationContextFactory
         $role = $actor['role'] ?? null;
         $roles = $role ? [$role] : [];
 
+        $actorUserId = (int) $user->id;
+        $actorOfficeId = $actor['office_id'] ?? null;
+        $actorIsValidationDelegate = false;
+
+        if ($actor !== null
+            && $transaction !== null
+            && $actorOfficeId !== null
+            && (int) $transaction->origin_department_id === $actorOfficeId
+            && in_array($requestedAction, [
+                TransactionAccessDecider::CLOSE,
+                TransactionAccessDecider::RETURN_FOR_REVISION,
+            ], true)) {
+            $actorIsValidationDelegate = WorkRequestValidationDelegate::query()
+                ->active()
+                ->where('department_id', $actorOfficeId)
+                ->where('user_id', $actorUserId)
+                ->exists();
+        }
+
+        $outputSubmittedByUserId = $transaction?->output_submitted_by_user_id !== null
+            ? (int) $transaction->output_submitted_by_user_id
+            : null;
+
+        if ($outputSubmittedByUserId === null
+            && $transaction !== null
+            && $transaction->status === 'for_acceptance') {
+            $latestSubmitter = TransactionEvent::query()
+                ->where('transaction_id', $transaction->id)
+                ->where('action', 'submit_output')
+                ->latest('id')
+                ->value('actor_user_id');
+            $outputSubmittedByUserId = $latestSubmitter !== null ? (int) $latestSubmitter : null;
+        }
+
         return new AuthorizationContext(
-            actorUserId: (int) $user->id,
+            actorUserId: $actorUserId,
             actorEmployeeId: $actor['employee_id'] ?? null,
             actorActive: $actor !== null,
             actorRoles: $roles,
             capabilities: $this->capabilities->resolve($roles),
-            actorOfficeId: $actor['office_id'] ?? null,
+            actorOfficeId: $actorOfficeId,
             actorOfficeCode: $actor['office_code'] ?? null,
             delegatedOfficeIds: [],
             resourceOfficeId: $transaction?->current_department_id,
@@ -41,6 +77,15 @@ final readonly class TransactionAuthorizationContextFactory
             workflowState: $transaction?->status,
             requestedAction: $requestedAction,
             actionRequired: $transaction?->action_required,
+            requestMode: $transaction
+                ? (string) ($transaction->request_mode ?: WorkflowTransaction::MODE_INTER_OFFICE)
+                : WorkflowTransaction::MODE_INTER_OFFICE,
+            assignmentSequence: $transaction ? (int) $transaction->assignment_sequence : 0,
+            assignmentAcknowledgedSequence: $transaction?->assignment_acknowledged_sequence !== null
+                ? (int) $transaction->assignment_acknowledged_sequence
+                : null,
+            outputSubmittedByUserId: $outputSubmittedByUserId,
+            actorIsValidationDelegate: $actorIsValidationDelegate,
         );
     }
 

@@ -1,6 +1,16 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.asset_reconciliations",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.asset_reconciliations_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.assets",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.plan_custody_generations_id_seq",
-    "rights": "{t,t,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.plan_custody_scan_evidence",
-    "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.plan_custody_scan_evidence_id_seq",
     "rights": "{t,t,f,f,f,f}"
   }
 ]

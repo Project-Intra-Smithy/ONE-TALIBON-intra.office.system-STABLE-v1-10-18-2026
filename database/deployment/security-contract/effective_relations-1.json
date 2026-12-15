@@ -355,6 +355,16 @@
     "rights": "{t,t,f,f,f,f}"
   },
   {
+    "rolname": "kirion_g1b_app",
+    "name": "public.work_request_validation_delegates",
+    "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.work_request_validation_delegates_id_seq",
+    "rights": "{t,t,f,f,f,f}"
+  },
+  {
     "rolname": "kirion_g1b_custody",
     "name": "deployment_control.installations",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.asset_maintenance_records_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.asset_reconciliations",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.asset_reconciliations_id_seq",
     "rights": "{f,f,f,f,f,f}"
   }
 ]
