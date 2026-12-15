@@ -1,6 +1,42 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.command_results",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.compensation_outcomes",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.compensation_tombstones",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.generations",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.namespaces",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "legacy_custody.operation_events",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "legacy_custody.operation_gates",
     "usage": true,
     "grantable": true
@@ -92,6 +128,12 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public._audit_logs",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public._calendar_authorities",
     "usage": true,
     "grantable": true
   },
@@ -554,48 +596,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public.asset_maintenance_records",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.asset_reconciliations",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.assets",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.attendance_logs",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.audit_logs",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.calendar_events",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.correspondence_events",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.correspondence_records",
     "usage": true,
     "grantable": true
   }

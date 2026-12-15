@@ -1,6 +1,101 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.integration_client_actor_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.metadata",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.n03_municipal_actor",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.new_lifecycle_state",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.occurred_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.office_department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.previous_lifecycle_state",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_events.remarks",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.action_started_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.action_started_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.channel",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.classification",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.classified_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.classified_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.external_reference_no",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.correspondence_records.lifecycle_state",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.correspondence_records.municipal_reference_no",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
@@ -402,101 +497,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.document_links.document_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.document_links.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.document_links.linkable_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.document_links.linkable_type",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.document_links.relationship",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.document_links.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.checksum_sha256",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.classification",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.created_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.custody_mode",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.custody_operation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.custody_ordinal",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.document_type",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.metadata",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.mime_type",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.original_name",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.owner_department_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.public_id",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.documents.retention_code",
     "rights": "{t,t,t,f,f,f,f,f}"
   }
 ]

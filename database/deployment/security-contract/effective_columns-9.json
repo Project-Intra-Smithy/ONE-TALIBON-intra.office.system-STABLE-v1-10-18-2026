@@ -1,6 +1,101 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.plan_families.public_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.plan_families.title",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.plan_families.updated_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.actor_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.attachment_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.evidence_reference",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachment_reconciliations.parent_record_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.archived_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.category",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.checksum_sha256",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.file_name",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.mime_type",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.owner_department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.parent_code",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.planning_attachments.parent_record_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.planning_attachments.parent_type",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
@@ -402,101 +497,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.ppa_records.funding_source",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.gad_attributed",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.implementation_context",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.implementing_department_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.location",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.map_code",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.mooe_amount",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.planning_map_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.ppa_code",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.priority",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.provenance_status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.ps_amount",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.related_development_plan",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.related_project_count",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.responsible_office",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.schedule_end",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.schedule_start",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.sector",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.ppa_records.status",
     "rights": "{t,t,t,f,f,f,f,f}"
   }
 ]

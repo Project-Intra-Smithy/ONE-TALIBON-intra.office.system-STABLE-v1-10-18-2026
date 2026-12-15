@@ -17,6 +17,7 @@ use App\PlanCustody\DenyAllScannerEvidenceVerifier;
 use App\PlanCustody\LocalImmutableObjectStore;
 use App\PlanCustody\RandomGenerationIdSource;
 use App\Policies\TransactionPolicy;
+use App\Services\CalendarAuthorityLifecycle;
 use App\Services\Custody\Broker\ProcessStorageBrokerClient;
 use App\Services\Custody\Contracts\StorageBrokerClient;
 use App\Support\ViteHotFileGuard;
@@ -48,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(WorkflowTransaction::class, TransactionPolicy::class);
         $this->registerWorkflowListeners();
+        CalendarAuthorityLifecycle::register();
     }
 
     private function configureVite(): void

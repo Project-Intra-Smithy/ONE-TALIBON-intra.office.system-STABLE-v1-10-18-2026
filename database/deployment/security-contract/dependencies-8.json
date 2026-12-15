@@ -1,5 +1,205 @@
 [
   {
+    "object": "constraint onboarding_cases_target_department_id_foreign on table public.onboarding_cases",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
+    "reference": "column completed_by_user_id of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_completed_by_user_id_foreign on table public.onboarding_tasks",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_onboarding_case_id_foreign on table public.onboarding_tasks",
+    "reference": "column id of table public.onboarding_cases",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_onboarding_case_id_foreign on table public.onboarding_tasks",
+    "reference": "column onboarding_case_id of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint onboarding_tasks_onboarding_case_id_foreign on table public.onboarding_tasks",
+    "reference": "index public.onboarding_cases_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_onboarding_case_id_task_key_unique on table public.onboarding_tasks",
+    "reference": "column onboarding_case_id of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint onboarding_tasks_onboarding_case_id_task_key_unique on table public.onboarding_tasks",
+    "reference": "column task_key of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint onboarding_tasks_owner_department_id_foreign on table public.onboarding_tasks",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_owner_department_id_foreign on table public.onboarding_tasks",
+    "reference": "column owner_department_id of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint onboarding_tasks_owner_department_id_foreign on table public.onboarding_tasks",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint onboarding_tasks_pkey on table public.onboarding_tasks",
+    "reference": "column id of table public.onboarding_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_events_evidence_ref_check on table legacy_custody.operation_events",
+    "reference": "column evidence_ref of table legacy_custody.operation_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_events_evidence_ref_check on table legacy_custody.operation_events",
+    "reference": "column evidence_ref of table legacy_custody.operation_events",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_events_fence_no_check on table legacy_custody.operation_events",
+    "reference": "column fence_no of table legacy_custody.operation_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_events_fence_no_check on table legacy_custody.operation_events",
+    "reference": "column fence_no of table legacy_custody.operation_events",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_events_operation_id_fkey on table legacy_custody.operation_events",
+    "reference": "column operation_id of table legacy_custody.operation_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_events_operation_id_fkey on table legacy_custody.operation_events",
+    "reference": "column operation_id of table legacy_custody.operations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_events_operation_id_fkey on table legacy_custody.operation_events",
+    "reference": "index legacy_custody.operations_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_events_pkey on table legacy_custody.operation_events",
+    "reference": "column event_id of table legacy_custody.operation_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_gates_check on table legacy_custody.operation_gates",
+    "reference": "column fence_no of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_gates_check on table legacy_custody.operation_gates",
+    "reference": "column fence_no of table legacy_custody.operation_gates",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_gates_check on table legacy_custody.operation_gates",
+    "reference": "column state of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_gates_check on table legacy_custody.operation_gates",
+    "reference": "column state of table legacy_custody.operation_gates",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_gates_lock_stub_check on table legacy_custody.operation_gates",
+    "reference": "column lock_stub of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_gates_lock_stub_check on table legacy_custody.operation_gates",
+    "reference": "column lock_stub of table legacy_custody.operation_gates",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_gates_operation_id_fkey on table legacy_custody.operation_gates",
+    "reference": "column operation_id of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_gates_operation_id_fkey on table legacy_custody.operation_gates",
+    "reference": "column operation_id of table legacy_custody.operations",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_gates_operation_id_fkey on table legacy_custody.operation_gates",
+    "reference": "index legacy_custody.operations_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_gates_pkey on table legacy_custody.operation_gates",
+    "reference": "column operation_id of table legacy_custody.operation_gates",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_check on table legacy_custody.operation_items",
+    "reference": "column generation_id of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_check on table legacy_custody.operation_items",
+    "reference": "column generation_id of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_items_check on table legacy_custody.operation_items",
+    "reference": "column locator of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_check on table legacy_custody.operation_items",
+    "reference": "column locator of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_items_generation_id_key on table legacy_custody.operation_items",
+    "reference": "column generation_id of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_mime_type_check on table legacy_custody.operation_items",
+    "reference": "column mime_type of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_mime_type_check on table legacy_custody.operation_items",
+    "reference": "column mime_type of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_items_namespace_id_locator_key on table legacy_custody.operation_items",
+    "reference": "column locator of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_namespace_id_locator_key on table legacy_custody.operation_items",
+    "reference": "column namespace_id of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
     "object": "constraint operation_items_operation_id_namespace_id_epoch_fkey on table legacy_custody.operation_items",
     "reference": "column epoch of table legacy_custody.operation_items",
     "deptype": "a"
@@ -298,205 +498,5 @@
     "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
     "reference": "column actor_user_id of table legacy_custody.operations",
     "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
-    "reference": "column correlation_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
-    "reference": "column office_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
-    "reference": "column operation_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
-    "reference": "column epoch of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
-    "reference": "column namespace_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
-    "reference": "column operation_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_pkey on table legacy_custody.operations",
-    "reference": "column operation_id of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_service_identity_check on table legacy_custody.operations",
-    "reference": "column service_identity of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operations_service_identity_check on table legacy_custody.operations",
-    "reference": "column service_identity of table legacy_custody.operations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_audit_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column audit_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_audit_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column id of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_audit_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "index public.audit_logs_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_operation_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column operation_id of table legacy_custody.operations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_operation_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column operation_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_operation_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "index legacy_custody.operations_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_operation_id_key on table public.ops009_close_audit_bindings",
-    "reference": "column operation_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_pkey on table public.ops009_close_audit_bindings",
-    "reference": "column audit_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_event_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column id of table public.transaction_events",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_event_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column transaction_event_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_event_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "index public.transaction_events_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_event_id_key on table public.ops009_close_audit_bindings",
-    "reference": "column transaction_event_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column id of table public.transactions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "column transaction_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_id_fkey on table public.ops009_close_audit_bindings",
-    "reference": "index public.transactions_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_close_audit_bindings_transaction_id_key on table public.ops009_close_audit_bindings",
-    "reference": "column transaction_id of table public.ops009_close_audit_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_close_audit_integrity on table public.audit_logs",
-    "reference": "trigger ops009_close_audit_integrity on table public.audit_logs",
-    "deptype": "i"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actio_actor_department_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column actor_department_id of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actio_actor_department_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actio_actor_department_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_action_exception_id_action_key on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column action of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_action_exception_id_action_key on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column exception_id of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_action_check on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column action of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_action_check on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column action of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_actor_user_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column actor_user_id of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_actor_user_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_actor_user_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_exception_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column exception_id of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_exception_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "column id of table public.ops009_origin_delivery_exceptions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exception_actions_exception_id_fkey on table public.ops009_origin_delivery_exception_actions",
-    "reference": "index public.ops009_origin_delivery_exceptions_pkey",
-    "deptype": "n"
   }
 ]

@@ -1,5 +1,24 @@
 [
   {
+    "name": "public._portal_presence_sessions",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public._ppa_records",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
@@ -381,6 +400,25 @@
   },
   {
     "name": "public.audit_logs",
+    "typtype": "c",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.calendar_authorities",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
     "acl": [

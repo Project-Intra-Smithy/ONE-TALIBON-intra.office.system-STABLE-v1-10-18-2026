@@ -176,6 +176,16 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.calendar_authorities",
+    "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.calendar_authorities_id_seq",
+    "rights": "{t,t,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.calendar_events",
     "rights": "{t,t,t,t,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.offboarding_cases",
-    "rights": "{t,t,t,t,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.offboarding_cases_id_seq",
-    "rights": "{t,t,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.offboarding_tasks",
     "rights": "{t,t,t,t,f,f,f,f,f,f,f,f,f,f}"
   }
 ]

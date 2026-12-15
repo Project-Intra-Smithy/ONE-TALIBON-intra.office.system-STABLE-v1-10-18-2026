@@ -1,5 +1,65 @@
 [
   {
+    "name": "public.leave_credit_accounts.leave_credit_accounts_leave_type_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.leave_credit_accounts.leave_credit_accounts_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.leave_credit_transactions.leave_credit_transactions_actor_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (actor_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.leave_credit_transactions.leave_credit_transactions_leave_credit_account_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (leave_credit_account_id) REFERENCES public.leave_credit_accounts(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.leave_credit_transactions.leave_credit_transactions_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.leave_requests.leave_requests_employee_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.leave_requests.leave_requests_leave_type_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.leave_requests.leave_requests_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.leave_requests.leave_requests_reviewed_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (reviewed_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.leave_types.leave_types_code_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (code)"
+  },
+  {
+    "name": "public.leave_types.leave_types_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.legislative_agenda_items.legislative_agenda_items_legislative_record_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (legislative_record_id) REFERENCES public.legislative_records(id) ON DELETE SET NULL"
+  },
+  {
     "name": "public.legislative_agenda_items.legislative_agenda_items_legislative_session_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (legislative_session_id) REFERENCES public.legislative_sessions(id) ON DELETE CASCADE"
@@ -438,65 +498,5 @@
     "name": "public.plan_custody_generations.plan_custody_generation_sha_check",
     "convalidated": true,
     "definition": "CHECK (sha256 ~ '^[0-9a-f]{64}$'::text)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_size_check",
-    "convalidated": true,
-    "definition": "CHECK (size_bytes > 0)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generation_state_check",
-    "convalidated": true,
-    "definition": "CHECK (custody_state::text = 'QUARANTINED'::text)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generations_generation_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (generation_id)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generations_idempotency_key_hash_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (idempotency_key_hash)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generations_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.plan_custody_generations.plan_custody_generations_storage_locator_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (storage_locator)"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_decision_check",
-    "convalidated": true,
-    "definition": "CHECK (decision::text = ANY (ARRAY['CLEAN'::character varying, 'REJECTED'::character varying, 'ERROR'::character varying]::text[]))"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_evidence_evidence_id_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (evidence_id)"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_evidence_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_evidence_plan_custody_generation_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (plan_custody_generation_id) REFERENCES public.plan_custody_generations(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_generation_evidence_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (plan_custody_generation_id, evidence_id)"
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_scan_sha_check",
-    "convalidated": true,
-    "definition": "CHECK (scanned_sha256 ~ '^[0-9a-f]{64}$'::text)"
   }
 ]

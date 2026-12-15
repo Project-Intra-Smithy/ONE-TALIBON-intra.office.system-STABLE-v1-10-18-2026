@@ -1,6 +1,54 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "public.asset_reconciliations",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.assets",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.attendance_logs",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.audit_logs",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.calendar_authorities",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.calendar_events",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.correspondence_events",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.correspondence_records",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "public.correspondence_reference_counters",
     "usage": true,
     "grantable": true
@@ -548,54 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "legacy_custody.operation_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.operation_gates",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.operation_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.operations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.ownership_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.terminal_receipts",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "legacy_custody.watermark_checkpoints",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._asset_assignments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._asset_disposals",
     "usage": true,
     "grantable": false
   }

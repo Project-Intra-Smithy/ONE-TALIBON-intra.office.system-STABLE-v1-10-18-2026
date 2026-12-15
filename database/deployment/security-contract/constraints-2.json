@@ -1,5 +1,65 @@
 [
   {
+    "name": "public.correspondence_records.correspondence_records_external_reference_no_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (external_reference_no)"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_municipal_reference_no_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (municipal_reference_no)"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_public_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (public_id)"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_receiving_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (receiving_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_receiving_integration_client_credential_",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (receiving_integration_client_credential_id) REFERENCES public.integration_client_credentials(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_receiving_integration_client_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (receiving_integration_client_id) REFERENCES public.integration_clients(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_registered_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (registered_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_routed_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (routed_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_workflow_transaction_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (workflow_transaction_id) REFERENCES public.transactions(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.correspondence_records.correspondence_records_workflow_transaction_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (workflow_transaction_id)"
+  },
+  {
+    "name": "public.correspondence_reference_counters.correspondence_reference_counters_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (year)"
+  },
+  {
     "name": "public.departments.departments_code_unique",
     "convalidated": true,
     "definition": "UNIQUE (code)"
@@ -438,65 +498,5 @@
     "name": "public.leave_credit_accounts.leave_credit_accounts_employee_id_leave_type_id_unique",
     "convalidated": true,
     "definition": "UNIQUE (employee_id, leave_type_id)"
-  },
-  {
-    "name": "public.leave_credit_accounts.leave_credit_accounts_leave_type_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.leave_credit_accounts.leave_credit_accounts_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.leave_credit_transactions.leave_credit_transactions_actor_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (actor_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.leave_credit_transactions.leave_credit_transactions_leave_credit_account_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (leave_credit_account_id) REFERENCES public.leave_credit_accounts(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.leave_credit_transactions.leave_credit_transactions_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.leave_requests.leave_requests_employee_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (employee_id) REFERENCES public.employees(id) ON DELETE CASCADE"
-  },
-  {
-    "name": "public.leave_requests.leave_requests_leave_type_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (leave_type_id) REFERENCES public.leave_types(id) ON DELETE RESTRICT"
-  },
-  {
-    "name": "public.leave_requests.leave_requests_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.leave_requests.leave_requests_reviewed_by_user_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (reviewed_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
-  },
-  {
-    "name": "public.leave_types.leave_types_code_unique",
-    "convalidated": true,
-    "definition": "UNIQUE (code)"
-  },
-  {
-    "name": "public.leave_types.leave_types_pkey",
-    "convalidated": true,
-    "definition": "PRIMARY KEY (id)"
-  },
-  {
-    "name": "public.legislative_agenda_items.legislative_agenda_items_legislative_record_id_foreign",
-    "convalidated": true,
-    "definition": "FOREIGN KEY (legislative_record_id) REFERENCES public.legislative_records(id) ON DELETE SET NULL"
   }
 ]

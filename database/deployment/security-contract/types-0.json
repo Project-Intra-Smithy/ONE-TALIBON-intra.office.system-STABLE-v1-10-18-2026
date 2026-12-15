@@ -760,6 +760,25 @@
     ]
   },
   {
+    "name": "public._calendar_authorities",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public._calendar_events",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
@@ -1863,25 +1882,6 @@
   },
   {
     "name": "public._platform_notifications",
-    "typtype": "b",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public._portal_presence_sessions",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
     "acl": [

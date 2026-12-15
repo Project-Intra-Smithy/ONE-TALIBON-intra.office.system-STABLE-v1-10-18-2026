@@ -1,5 +1,65 @@
 [
   {
+    "name": "public.travel_order_events.n03_travel_event_tuple",
+    "convalidated": true,
+    "definition": "UNIQUE (id, travel_order_id, actor_user_id, event)"
+  },
+  {
+    "name": "public.travel_order_events.travel_order_events_actor_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (actor_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.travel_order_events.travel_order_events_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.travel_order_events.travel_order_events_travel_order_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (travel_order_id) REFERENCES public.travel_orders(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id)"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_public_id_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (public_id)"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_recorded_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (recorded_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_reference_number_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (reference_number)"
+  },
+  {
+    "name": "public.travel_orders.travel_orders_status_updated_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (status_updated_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.users.users_email_unique",
+    "convalidated": true,
+    "definition": "UNIQUE (email)"
+  },
+  {
+    "name": "public.users.users_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
     "name": "public.users.users_suspended_by_user_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (suspended_by_user_id) REFERENCES public.users(id) ON DELETE SET NULL"

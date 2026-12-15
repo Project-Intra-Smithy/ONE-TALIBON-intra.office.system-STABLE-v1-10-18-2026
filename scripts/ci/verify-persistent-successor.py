@@ -13,6 +13,7 @@ MAIN_PR85 = '5468c804aa5d710aba7e5ba1faa24d3f3b22872c'
 MAIN_PR86 = 'a142289ff6a2a7ce7ee773baefe1f1b955b96061'
 MAIN_PR89 = '4472bf980bac4504f7da1deabbca6086bf707ac0'
 MAIN_PR90 = '5f42f9c01950271d9e12ae79e2aab048b9e470ea'
+MAIN_PR91 = '97b9bcdbabcc2a961211b6b140faf370667ef943'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -101,6 +102,43 @@ CALENDAR_START_SYNC_PATHS = frozenset({
     'scripts/ci/verify-persistent-successor.py',
 })
 
+AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
+    'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php',
+})
+
+CALENDAR_MANAGEMENT_PATHS = frozenset({
+    'app/Deployment/PersistentInstaller.php',
+    'app/Deployment/PersistentSecurity.php',
+    'app/Deployment/SecurityCatalog.php',
+    'app/Http/Controllers/AdminDashboardController.php',
+    'app/Http/Controllers/CalendarAuthorityController.php',
+    'app/Http/Controllers/CalendarController.php',
+    'app/Http/Controllers/CalendarManualEventController.php',
+    'app/Models/CalendarAuthority.php',
+    'app/Models/CalendarEvent.php',
+    'app/Providers/AppServiceProvider.php',
+    'app/Services/CalendarAuthorityLifecycle.php',
+    'app/Services/CalendarManualEventAccess.php',
+    'app/Services/CalendarWorkspaceQueryService.php',
+    'config/calendar.php',
+    'database/deployment/finalize.sql',
+    'database/deployment/security-contract.json',
+    'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php',
+    'resources/js/components/calendar/CalendarAuthorityDialog.tsx',
+    'resources/js/components/calendar/CalendarEventDetails.tsx',
+    'resources/js/components/calendar/CalendarManualEventDialog.tsx',
+    'resources/js/components/calendar/CalendarMonthView.tsx',
+    'resources/js/pages/Admin/Index.tsx',
+    'resources/js/pages/Calendar/Index.tsx',
+    'routes/web.php',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/CalendarManualEventCrudTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
+    'tests/Frontend/calendar-manual-management.test.mjs',
+})
+
+SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
+
 
 def git(*args):
     return subprocess.check_output(['git', *args])
@@ -131,17 +169,33 @@ def assert_post_pr90_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr91_bounded(paths: set[str]) -> None:
+    unexpected = {
+        p for p in paths
+        if p not in CALENDAR_MANAGEMENT_PATHS and not SECURITY_CONTRACT_SHARD_RE.match(p)
+    }
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
     assert_post_pr86_bounded(set(PILOT_READINESS_PATHS))
     assert_post_pr89_bounded(set(OPERATIONAL_UX_PATHS))
     assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS))
+    assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS) | {'database/deployment/security-contract/columns-4.json'})
+    try:
+        assert_post_pr90_bounded(set(CALENDAR_START_SYNC_PATHS) | {'app/Http/Controllers/CalendarController.php'})
+        raise SystemExit('Self-test failed: post-PR90 verifier did not reject CalendarController.php')
+    except AssertionError:
+        pass
     for rejected in (
         {'app/Models/User.php'},
-        {'app/Http/Controllers/CalendarController.php'},
+        {'app/Http/Controllers/TransactionController.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
+        {'database/deployment/g1b.sql'},
+        {'database/deployment/security-contract/evil.php'},
         {'.github/workflows/functional-completion-pg16.yml'},
         {'composer.json'},
         {'public/maps/ppdo-bohol-talibon-base-map.jpg'},
@@ -153,6 +207,7 @@ def run_self_test() -> None:
             (assert_post_pr86_bounded, PILOT_READINESS_PATHS),
             (assert_post_pr89_bounded, OPERATIONAL_UX_PATHS),
             (assert_post_pr90_bounded, CALENDAR_START_SYNC_PATHS),
+            (assert_post_pr91_bounded, CALENDAR_MANAGEMENT_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -167,8 +222,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> bounded Calendar START sync
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> Calendar Cycle 1
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -197,8 +252,11 @@ assert_post_pr86_bounded(pr89_changed)
 pr90_changed = set(git('diff', '--name-only', MAIN_PR89, MAIN_PR90).decode().splitlines())
 assert_post_pr89_bounded(pr90_changed)
 
-post_pr90_changed = set(git('diff', '--name-only', MAIN_PR90, 'HEAD').decode().splitlines())
-assert_post_pr90_bounded(post_pr90_changed)
+pr91_changed = set(git('diff', '--name-only', MAIN_PR90, MAIN_PR91).decode().splitlines())
+assert_post_pr90_bounded(pr91_changed)
+
+post_pr91_changed = set(git('diff', '--name-only', MAIN_PR91, 'HEAD').decode().splitlines())
+assert_post_pr91_bounded(post_pr91_changed)
 
 
 allowed = {
@@ -212,11 +270,16 @@ allowed = {
 }
 changed = set(git('diff', '--name-only', BASE, 'HEAD').decode().splitlines())
 guarded = set()
+base_migrations = set(git('ls-tree', '-r', '--name-only', BASE, 'database/migrations').decode().splitlines())
 for p in Path('database/migrations').glob('*.php'):
-    old = git('show', BASE+':'+p.as_posix()).decode()
+    posix_path = p.as_posix()
+    if posix_path in AUTHORIZED_ADDITIVE_MIGRATIONS:
+        assert posix_path not in base_migrations, f'Authorized additive migration already existed at BASE: {posix_path}'
+        continue
+    old = git('show', BASE+':'+posix_path).decode()
     current = p.read_text(encoding='utf-8')
     if 'N03_DISPOSABLE_LEASE' in old:
-        guarded.add(p.as_posix())
+        guarded.add(posix_path)
         # Every SQL heredoc, including canonical expected function/constraint definitions, stays exact.
         pattern = r"<<<'([^']+)'\n(.*?)\n\s*\1"
         assert re.findall(pattern, old, re.S) == re.findall(pattern, current, re.S), p
@@ -255,7 +318,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

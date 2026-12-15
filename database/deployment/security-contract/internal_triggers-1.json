@@ -900,9 +900,9 @@
     "tginitdeferred": false
   },
   {
-    "relation": "public.calendar_events",
-    "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_created_by_user_id_foreign",
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_department_id_foreign",
     "tgtype": 17,
     "function": "\"RI_FKey_check_upd\"()",
     "tgenabled": "O",
@@ -910,9 +910,69 @@
     "tginitdeferred": false
   },
   {
-    "relation": "public.calendar_events",
-    "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_created_by_user_id_foreign",
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_granted_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_granted_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_revoked_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_revoked_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.calendar_authorities",
+    "constraint_relation": "public.calendar_authorities",
+    "conname": "calendar_authorities_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",
@@ -922,7 +982,7 @@
   {
     "relation": "public.calendar_events",
     "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_department_id_foreign",
+    "conname": "calendar_events_archived_by_user_id_foreign",
     "tgtype": 17,
     "function": "\"RI_FKey_check_upd\"()",
     "tgenabled": "O",
@@ -932,69 +992,9 @@
   {
     "relation": "public.calendar_events",
     "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_department_id_foreign",
+    "conname": "calendar_events_archived_by_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.calendar_events",
-    "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.calendar_events",
-    "constraint_relation": "public.calendar_events",
-    "conname": "calendar_events_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.correspondence_events",
-    "constraint_relation": "legacy_custody.classification_events",
-    "conname": "classification_events_correspondence_event_id_fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.correspondence_events",
-    "constraint_relation": "legacy_custody.classification_events",
-    "conname": "classification_events_correspondence_event_id_fkey",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.correspondence_events",
-    "constraint_relation": "legacy_custody.command_results",
-    "conname": "command_results_correspondence_event_id_correspondence_id__fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.correspondence_events",
-    "constraint_relation": "legacy_custody.command_results",
-    "conname": "command_results_correspondence_event_id_correspondence_id__fkey",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

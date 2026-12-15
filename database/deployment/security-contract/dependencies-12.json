@@ -1,5 +1,205 @@
 [
   {
+    "object": "constraint terminal_receipts_operation_id_fkey on table legacy_custody.terminal_receipts",
+    "reference": "index legacy_custody.operations_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint terminal_receipts_pkey on table legacy_custody.terminal_receipts",
+    "reference": "column operation_id of table legacy_custody.terminal_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint terminal_receipts_receipt_uuid_key on table legacy_custody.terminal_receipts",
+    "reference": "column receipt_uuid of table legacy_custody.terminal_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint terminal_receipts_service_identity_check on table legacy_custody.terminal_receipts",
+    "reference": "column service_identity of table legacy_custody.terminal_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint terminal_receipts_service_identity_check on table legacy_custody.terminal_receipts",
+    "reference": "column service_identity of table legacy_custody.terminal_receipts",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
+    "reference": "column actor_user_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "column from_assigned_employee_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
+    "reference": "column from_department_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_pkey on table public.transaction_events",
+    "reference": "column id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "column to_assigned_employee_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
+    "reference": "column to_department_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
+    "reference": "column id of table public.transactions",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
+    "reference": "column transaction_id of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
+    "reference": "index public.transactions_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
+    "reference": "column assigned_employee_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
+    "reference": "column assigned_to_user_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
+    "reference": "column created_by_user_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
+    "reference": "column current_department_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
+    "reference": "column origin_department_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_pkey on table public.transactions",
+    "reference": "column id of table public.transactions",
+    "deptype": "a"
+  },
+  {
     "object": "constraint transactions_reference_no_unique on table public.transactions",
     "reference": "column reference_no of table public.transactions",
     "deptype": "a"
@@ -297,206 +497,6 @@
   {
     "object": "default value for column branch of table public.departments",
     "reference": "column branch of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column calculation_mode of table public.payroll_periods",
-    "reference": "column calculation_mode of table public.payroll_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column can_manage of table public.employee_health_access_grants",
-    "reference": "column can_manage of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column can_manage_maps of table public.designated_planning_staff",
-    "reference": "column can_manage_maps of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column can_manage_plans of table public.designated_planning_staff",
-    "reference": "column can_manage_plans of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column can_manage_ppas of table public.designated_planning_staff",
-    "reference": "column can_manage_ppas of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column can_view of table public.employee_health_access_grants",
-    "reference": "column can_view of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column category of table public.planning_attachments",
-    "reference": "column category of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column classification of table public.documents",
-    "reference": "column classification of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column classification of table public.memoranda",
-    "reference": "column classification of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column condition of table public.assets",
-    "reference": "column condition of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column coordinating_offices of table public.development_plans",
-    "reference": "column coordinating_offices of table public.development_plans",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column correspondence_event_id of table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column event_id of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column source_kind of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column correspondence_id of table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column source_id of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column source_kind of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.command_results",
-    "reference": "column created_at of table legacy_custody.command_results",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.compensation_tombstones",
-    "reference": "column created_at of table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.namespaces",
-    "reference": "column created_at of table legacy_custody.namespaces",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.operations",
-    "reference": "column created_at of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.terminal_receipts",
-    "reference": "column created_at of table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.asset_events",
-    "reference": "column created_at of table public.asset_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.attendance_logs",
-    "reference": "column created_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.audit_logs",
-    "reference": "column created_at of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.initial_admin_bootstraps",
-    "reference": "column created_at of table public.initial_admin_bootstraps",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.leave_credit_transactions",
-    "reference": "column created_at of table public.leave_credit_transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.ops009_origin_delivery_exception_actions",
-    "reference": "column created_at of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.ops009_origin_delivery_exceptions",
-    "reference": "column created_at of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.plan_custody_generations",
-    "reference": "column created_at of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.task_events",
-    "reference": "column created_at of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.transaction_events",
-    "reference": "column created_at of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "reference": "column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_mode of table public.documents",
-    "reference": "column custody_mode of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_state of table public.plan_custody_generations",
-    "reference": "column custody_state of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column delivered_at of table public.memo_recipients",
-    "reference": "column delivered_at of table public.memo_recipients",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column document_type of table public.documents",
-    "reference": "column document_type of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column drrm_tagged of table public.ppa_records",
-    "reference": "column drrm_tagged of table public.ppa_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column dtr_complete_days of table public.payroll_entries",
-    "reference": "column dtr_complete_days of table public.payroll_entries",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column dtr_days_with_logs of table public.payroll_entries",
-    "reference": "column dtr_days_with_logs of table public.payroll_entries",
     "deptype": "a"
   }
 ]

@@ -1,6 +1,18 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "legacy_custody._compensation_tombstones",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "legacy_custody._generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "legacy_custody._namespaces",
     "usage": true,
     "grantable": false
@@ -188,6 +200,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._audit_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._calendar_authorities",
     "usage": true,
     "grantable": false
   },
@@ -578,24 +596,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._transaction_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._transactions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._travel_order_employee",
     "usage": true,
     "grantable": false
   }

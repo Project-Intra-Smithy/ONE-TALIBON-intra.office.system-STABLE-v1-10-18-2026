@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.created_at",
+    "name": "public.legislative_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.email",
+    "name": "public.legislative_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.token",
+    "name": "public.legislative_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.allowances",
+    "name": "public.legislative_records.issuing_body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.approved_leave_units",
+    "name": "public.legislative_records.keywords",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.basic_pay",
+    "name": "public.legislative_records.record_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.created_at",
+    "name": "public.legislative_records.record_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_complete_days",
+    "name": "public.legislative_records.source_file_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_days_with_logs",
+    "name": "public.legislative_records.source_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_partial_days",
+    "name": "public.legislative_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_snapshot_status",
+    "name": "public.legislative_records.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.employee_id",
+    "name": "public.legislative_records.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.gross_pay",
+    "name": "public.legislative_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.gsis",
+    "name": "public.legislative_records.year",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.id",
+    "name": "public.legislative_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.net_pay",
+    "name": "public.legislative_sessions.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.other_deductions",
+    "name": "public.legislative_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.pagibig",
+    "name": "public.legislative_sessions.location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.payroll_period_id",
+    "name": "public.legislative_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.philhealth",
+    "name": "public.legislative_sessions.scheduled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.status",
+    "name": "public.legislative_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.total_deductions",
+    "name": "public.legislative_sessions.session_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.updated_at",
+    "name": "public.legislative_sessions.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.withholding_tax",
+    "name": "public.legislative_sessions.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.approved_at",
+    "name": "public.legislative_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.calculation_mode",
+    "name": "public.memo_recipients.acknowledged_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.created_at",
+    "name": "public.memo_recipients.delivered_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.dtr_period_id",
+    "name": "public.memo_recipients.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.id",
+    "name": "public.memo_recipients.memorandum_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.label",
+    "name": "public.memo_recipients.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.period_end",
+    "name": "public.memo_recipients.viewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.period_start",
+    "name": "public.memoranda.audience_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.processed_at",
+    "name": "public.memoranda.body",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.released_at",
+    "name": "public.memoranda.classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.source_notes",
+    "name": "public.memoranda.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.status",
+    "name": "public.memoranda.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.updated_at",
+    "name": "public.memoranda.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.created_at",
+    "name": "public.memoranda.issued_by_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.created_by_user_id",
+    "name": "public.memoranda.issued_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.employee_id",
+    "name": "public.memoranda.memo_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.evaluator_user_id",
+    "name": "public.memoranda.published_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.id",
+    "name": "public.memoranda.requires_acknowledgement",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.period_end",
+    "name": "public.memoranda.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.period_start",
+    "name": "public.memoranda.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.rating",
+    "name": "public.memoranda.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.rating_scale",
+    "name": "public.migrations.batch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.reviewed_at",
+    "name": "public.migrations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.status",
+    "name": "public.migrations.migration",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.summary",
+    "name": "public.offboarding_cases.account_deactivated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.performance_records.updated_at",
+    "name": "public.offboarding_cases.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.actor_id",
+    "name": "public.offboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.details",
+    "name": "public.offboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.event_id",
+    "name": "public.offboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.event_type",
+    "name": "public.offboarding_cases.effective_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.id",
+    "name": "public.offboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.occurred_at",
+    "name": "public.offboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.office_id",
+    "name": "public.offboarding_cases.initiated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.plan_custody_generation_id",
+    "name": "public.offboarding_cases.initiated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_events.service_identity",
+    "name": "public.offboarding_cases.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.actor_id",
+    "name": "public.offboarding_cases.separation_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.created_at",
+    "name": "public.offboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.custody_state",
+    "name": "public.offboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.generation_id",
+    "name": "public.offboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.id",
+    "name": "public.offboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.idempotency_key_hash",
+    "name": "public.offboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.integrity_status",
+    "name": "public.offboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.media_type",
+    "name": "public.offboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.office_id",
+    "name": "public.offboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.service_identity",
+    "name": "public.offboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.sha256",
+    "name": "public.offboarding_tasks.offboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.size_bytes",
+    "name": "public.offboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.storage_disk",
+    "name": "public.offboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_generations.storage_locator",
+    "name": "public.offboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.decision",
+    "name": "public.offboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.engine_version",
+    "name": "public.offboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.evidence_id",
+    "name": "public.onboarding_cases.appointment_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
+    "name": "public.onboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.id",
+    "name": "public.onboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
+    "name": "public.onboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.received_at",
+    "name": "public.onboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.scanned_at",
+    "name": "public.onboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.scanned_sha256",
+    "name": "public.onboarding_cases.planned_start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
+    "name": "public.onboarding_cases.started_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.scanner_identity",
+    "name": "public.onboarding_cases.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.signature_version",
+    "name": "public.onboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_custody_scan_evidence.trusted",
+    "name": "public.onboarding_cases.supervisor_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.binding_state",
+    "name": "public.onboarding_cases.target_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.created_at",
+    "name": "public.onboarding_cases.target_position_title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.document_id",
+    "name": "public.onboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.id",
+    "name": "public.onboarding_tasks.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.plan_edition_id",
+    "name": "public.onboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.revision_no",
+    "name": "public.onboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.role",
+    "name": "public.onboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_bindings.updated_at",
+    "name": "public.onboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_origin_receipts.document_id",
+    "name": "public.onboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_origin_receipts.origin",
+    "name": "public.onboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_document_origin_receipts.sealed_at",
+    "name": "public.onboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_editions.created_at",
+    "name": "public.onboarding_tasks.onboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_editions.edition_label",
+    "name": "public.onboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.plan_editions.id",
+    "name": "public.onboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

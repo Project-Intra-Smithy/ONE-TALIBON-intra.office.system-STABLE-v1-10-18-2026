@@ -241,6 +241,12 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public._calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public._calendar_events",
     "usage": true,
     "grantable": false
@@ -590,12 +596,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public._platform_notifications",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public._portal_presence_sessions",
     "usage": true,
     "grantable": false
   }

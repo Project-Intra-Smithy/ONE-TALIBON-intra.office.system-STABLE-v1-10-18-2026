@@ -28,7 +28,13 @@ class CalendarEvent extends Model
         'location',
         'action_url',
         'status',
+        'revision',
         'created_by_user_id',
+        'updated_by_user_id',
+        'cancelled_by_user_id',
+        'cancelled_at',
+        'archived_at',
+        'archived_by_user_id',
     ];
 
     protected function casts(): array
@@ -37,6 +43,9 @@ class CalendarEvent extends Model
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
             'all_day' => 'boolean',
+            'revision' => 'integer',
+            'cancelled_at' => 'datetime',
+            'archived_at' => 'datetime',
         ];
     }
 

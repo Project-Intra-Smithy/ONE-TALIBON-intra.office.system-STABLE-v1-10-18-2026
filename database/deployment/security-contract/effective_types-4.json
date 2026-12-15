@@ -1,6 +1,30 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._operations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._ownership_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._terminal_receipts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._watermark_checkpoints",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "legacy_custody.bindings",
     "usage": true,
     "grantable": false
@@ -140,6 +164,12 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._audit_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._calendar_authorities",
     "usage": true,
     "grantable": false
   },
@@ -566,36 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._users",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_assignments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_disposals",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_inventory_scans",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.asset_inventory_sessions",
     "usage": true,
     "grantable": false
   }

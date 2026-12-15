@@ -150,10 +150,133 @@ final class SecurityCatalog
         return $out;
     }
 
+    private const CALENDAR_ADDED_EVENT_COLUMNS = [
+        'revision',
+        'updated_by_user_id',
+        'cancelled_by_user_id',
+        'cancelled_at',
+        'archived_at',
+        'archived_by_user_id',
+    ];
+
+    private const CALENDAR_ADDED_EVENT_CONSTRAINTS = [
+        'calendar_events_archived_by_user_id_foreign',
+        'calendar_events_cancelled_by_user_id_foreign',
+        'calendar_events_updated_by_user_id_foreign',
+        'calendar_events_revision_positive_chk',
+    ];
+
+    public static function predecessorContract(): array
+    {
+        $contract = self::contract();
+        foreach ($contract as $section => $rows) {
+            $contract[$section] = array_values(array_filter(
+                $rows,
+                static fn (array $row): bool => ! self::isCalendarAdditiveRow($section, $row),
+            ));
+        }
+
+        return $contract;
+    }
+
+    private static function isCalendarAdditiveRow(string $section, array $row): bool
+    {
+        if ($section === 'relations' || $section === 'effective_relations') {
+            $name = (string) ($row['name'] ?? '');
+
+            return str_starts_with($name, 'public.calendar_authorities')
+                || $name === 'public.calendar_events_archived_at_index';
+        }
+
+        if ($section === 'columns' || $section === 'effective_columns') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.calendar_authorities') || str_starts_with($name, 'public.calendar_events_archived_at_index.')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
+                if ($name === 'public.calendar_events.'.$column) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'types' || $section === 'effective_types') {
+            return in_array((string) ($row['name'] ?? ''), ['public.calendar_authorities', 'public._calendar_authorities'], true);
+        }
+
+        if ($section === 'constraints') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.calendar_authorities.')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
+                if ($name === 'public.calendar_events.'.$constraint) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'routines' || $section === 'effective_routines') {
+            $name = (string) ($row['name'] ?? '');
+
+            return $name === 'public.calendar_authorities_terminal_revocation_guard()'
+                || $name === 'calendar_authorities_terminal_revocation_guard()';
+        }
+
+        if ($section === 'triggers') {
+            return (string) ($row['name'] ?? '') === 'public.calendar_authorities.calendar_authorities_terminal_revocation_trigger';
+        }
+
+        if ($section === 'internal_triggers') {
+            return (string) ($row['constraint_relation'] ?? '') === 'public.calendar_authorities'
+                || in_array((string) ($row['conname'] ?? ''), self::CALENDAR_ADDED_EVENT_CONSTRAINTS, true);
+        }
+
+        if ($section === 'dependencies') {
+            $object = (string) ($row['object'] ?? '');
+            $reference = (string) ($row['reference'] ?? '');
+            if (str_contains($object, 'calendar_authorities') || str_contains($reference, 'calendar_authorities')) {
+                return true;
+            }
+            if (str_contains($object, 'calendar_events_archived_at_index') || str_contains($reference, 'calendar_events_archived_at_index')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
+                if (str_contains($object, $constraint) || str_contains($reference, $constraint)) {
+                    return true;
+                }
+            }
+            if (str_contains($object, 'default value for column revision of table public.calendar_events')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
+                $marker = 'column '.$column.' of table public.calendar_events';
+                if (str_contains($object, $marker) || str_contains($reference, $marker)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public function verify(string $bootstrap, array $additionalRestrictiveDefaults = []): void
     {
+        $this->verifyAgainstContract(self::contract(), $bootstrap, $additionalRestrictiveDefaults);
+    }
+
+    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = []): void
+    {
+        $this->verifyAgainstContract(self::predecessorContract(), $bootstrap, $additionalRestrictiveDefaults);
+    }
+
+    private function verifyAgainstContract(array $expected, string $bootstrap, array $additionalRestrictiveDefaults = []): void
+    {
         app(SupportedPg16::class)->verify();
-        $expected = self::contract();
         array_push($expected['defaults'], ...$additionalRestrictiveDefaults);
         usort($expected['defaults'], static fn ($a, $b) => strcmp(json_encode($a), json_encode($b)));
         $actual = $this->snapshot($bootstrap);
