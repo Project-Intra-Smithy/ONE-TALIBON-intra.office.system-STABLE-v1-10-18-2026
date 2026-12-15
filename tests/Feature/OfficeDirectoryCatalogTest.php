@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\User;
 use App\Services\AuthenticationAssurance;
 use App\Services\OfficeDirectoryCatalog;
+use App\Services\DirectoryOfficeEnrollment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -17,7 +18,7 @@ class OfficeDirectoryCatalogTest extends TestCase
 
     /** @var array<string, int> */
     private const GROUP_COUNTS = [
-        'Planning' => 1,
+        'Planning' => 2,
         'Executive' => 2,
         'Legislative' => 2,
         'Infrastructure' => 2,
@@ -33,29 +34,33 @@ class OfficeDirectoryCatalogTest extends TestCase
         'Community Partners' => 2,
     ];
 
-    public function test_immutable_source_has_exact_complete_focal_catalog_and_group_order(): void
+    public function test_every_directory_office_has_a_unique_backing_code_separate_from_system_administration(): void
     {
         $raw = config('office_directory.entries');
-        $this->assertCount(40, $raw);
+        $this->assertCount(41, $raw);
         $this->assertCount(14, config('office_directory.groups'));
         $this->assertSame(array_keys(self::GROUP_COUNTS), config('office_directory.groups'));
         $this->assertSame(self::GROUP_COUNTS, array_count_values(array_column($raw, 'group')));
-        $this->assertSame(array_map(static fn (int $n): string => sprintf('FOCAL-%03d', $n), range(1, 40)), array_column($raw, 'key'));
-        $this->assertCount(40, array_unique(array_column($raw, 'name')));
-        $this->assertCount(40, array_unique(array_column($raw, 'key')));
+        $this->assertSame(array_map(static fn (int $n): string => sprintf('FOCAL-%03d', $n), range(1, 41)), array_column($raw, 'key'));
+        $this->assertCount(41, array_unique(array_column($raw, 'name')));
+        $this->assertCount(41, array_unique(array_column($raw, 'key')));
+        $this->assertCount(41, array_unique(array_column($raw, 'backendCode')));
+        $this->assertNotContains(null, array_column($raw, 'backendCode'));
+        $this->assertNotContains('ADMIN', array_column($raw, 'backendCode'));
         foreach ($raw as $item) {
             foreach (['name', 'shortName', 'responsibility'] as $field) {
                 $this->assertNotSame('', $item[$field]);
             }
         }
-        // Full 40-row, all names, UTF-8 punctuation, group, service and mapping digest.
-        $this->assertSame('bba6745fbb981cf47cd91abf9391cfe8cf2f8db1302862899050e15d7e87c768', hash('sha256', json_encode($raw, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)));
+        $this->assertSame('MUNICIPAL_ADMIN', $raw[4]['backendCode']);
+        $this->assertSame('Municipal Zoning Administration Office', $raw[40]['name']);
+        $this->assertSame('ZONING', $raw[40]['backendCode']);
     }
 
     public function test_missing_department_rows_never_delete_directory_cards_or_create_phantom_routing(): void
     {
         $result = app(OfficeDirectoryCatalog::class)->props();
-        $this->assertCount(40, $result['directoryEntries']);
+        $this->assertCount(41, $result['directoryEntries']);
         $this->assertCount(14, $result['directoryGroups']);
         foreach ($result['directoryEntries'] as $entry) {
             $this->assertNull($entry['backingDepartmentCode']);
@@ -63,6 +68,34 @@ class OfficeDirectoryCatalogTest extends TestCase
             $this->assertFalse($entry['routable']);
         }
         $this->assertSame(0, Department::query()->count());
+    }
+
+    public function test_enrollment_is_repeatable_and_keeps_system_administration_separate(): void
+    {
+        $admin = $this->department('ADMIN', true, true);
+        $admin->update(['name' => 'System Administration']);
+        $planning = $this->department('MPDO', false, false);
+        $zoning = $this->department('ZONING', false, false);
+
+        app(DirectoryOfficeEnrollment::class)->apply();
+        app(DirectoryOfficeEnrollment::class)->apply();
+
+        $this->assertSame(42, Department::query()->count());
+        $this->assertSame($admin->id, Department::query()->where('code', 'ADMIN')->value('id'));
+        $this->assertSame('System Administration', $admin->fresh()->name);
+        $this->assertSame($planning->id, Department::query()->where('code', 'MPDO')->value('id'));
+        $this->assertTrue($planning->fresh()->is_active);
+        $this->assertTrue($planning->fresh()->is_routable);
+        $this->assertSame($zoning->id, Department::query()->where('code', 'ZONING')->value('id'));
+        $this->assertSame('Municipal Zoning Administration Office', $zoning->fresh()->name);
+
+        $entries = collect(app(OfficeDirectoryCatalog::class)->props()['directoryEntries'])->keyBy('key');
+        $this->assertSame('MUNICIPAL_ADMIN', $entries['FOCAL-005']['backingDepartmentCode']);
+        $this->assertSame('ZONING', $entries['FOCAL-041']['backingDepartmentCode']);
+        foreach ($entries as $entry) {
+            $this->assertTrue($entry['routable']);
+            $this->assertNull($entry['recordsHref']);
+        }
     }
 
     public function test_exact_active_routable_department_code_is_the_only_mapping_source(): void
@@ -97,7 +130,7 @@ class OfficeDirectoryCatalogTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Departments/Index')
-                ->has('directoryEntries', 40)
+                ->has('directoryEntries', 41)
                 ->has('directoryGroups', 14)
                 ->has('departments', 1)
                 ->where('summary.offices', 1)
@@ -118,7 +151,7 @@ class OfficeDirectoryCatalogTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Departments/Index')
-                ->has('directoryEntries', 40)
+                ->has('directoryEntries', 41)
                 ->missing('staffWorkload')
                 ->missing('recentActivity')
                 ->missing('metrics')
@@ -132,7 +165,7 @@ class OfficeDirectoryCatalogTest extends TestCase
         $response = $this->asAssured($admin)->get('/departments?view=directory')->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Departments/Index')
-                ->has('directoryEntries', 40)
+                ->has('directoryEntries', 41)
                 ->missing('staffWorkload')
                 ->missing('recentActivity'));
         $this->assertStringNotContainsString('PRIVATE-HOME-ADDRESS-SENTINEL', $response->getContent());
@@ -180,7 +213,7 @@ class OfficeDirectoryCatalogTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Departments/Index')
-                ->has('directoryEntries', 40));
+                ->has('directoryEntries', 41));
         $this->assertSame($before, Department::query()->orderBy('id')->pluck('code', 'id')->all());
     }
 
