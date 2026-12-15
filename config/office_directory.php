@@ -2,8 +2,10 @@
 
 /**
  * Municipal office directory display catalog.
- * Source: Kirch-approved R17 focal mock JSON (SHA-256 dea98decca5c28ce6a1f0147f95e81ba70bcb0f3ab6755b36095a0d98dd07e6a).
- * Backing department enrollment is performed by a separate guarded migration.
+ * The original 40 display entries came from the Kirch-approved R17 focal mock JSON
+ * (SHA-256 dea98decca5c28ce6a1f0147f95e81ba70bcb0f3ab6755b36095a0d98dd07e6a).
+ * The 41st entry and backing-code reconciliation are authorized office enrollment.
+ * This catalog does not itself grant records access or create user accounts.
  */
 
 return [

@@ -56,6 +56,7 @@ class OfficeDirectoryCatalogTest extends TestCase
         $this->assertSame('MUNICIPAL_ADMIN', $raw[4]['backendCode']);
         $this->assertSame('Municipal Zoning Administration Office', $raw[40]['name']);
         $this->assertSame('ZONING', $raw[40]['backendCode']);
+        $this->assertSame('6747de783d3b548be0a7c49968a2f71a68430e4987eb6dfc6970f773a5317b53', hash('sha256', json_encode($raw, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)));
     }
 
     public function test_missing_department_rows_never_delete_directory_cards_or_create_phantom_routing(): void
