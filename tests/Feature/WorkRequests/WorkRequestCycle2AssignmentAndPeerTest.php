@@ -209,6 +209,22 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
 
         [$broker, $vaultBase] = $this->bindRealN03Broker();
 
+        $priorCloseAuditDef = null;
+        $appliedPreFinalizeGrants = false;
+        $currentDef = DB::selectOne(
+            "SELECT pg_get_functiondef(p.oid) AS def FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.proname = 'ops009_verify_close_audit' LIMIT 1",
+        )?->def;
+        if (is_string($currentDef) && ! str_contains($currentDef, 'work_request_validation_delegates')) {
+            $priorCloseAuditDef = $currentDef;
+            $finalizeSql = (string) file_get_contents(database_path('deployment/finalize.sql'));
+            if (preg_match('/CREATE OR REPLACE FUNCTION public\.ops009_verify_close_audit\(\).*?END \$guard\$;/s', $finalizeSql, $m) === 1) {
+                DB::unprepared('GRANT SELECT (id,department_id,user_id,revoked_at) ON TABLE public.work_request_validation_delegates TO n03_command');
+                DB::unprepared('GRANT SELECT (request_mode,assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id) ON TABLE public.transactions TO n03_command');
+                DB::unprepared($m[0]);
+                $appliedPreFinalizeGrants = true;
+            }
+        }
+
         try {
             // Self-assignment and unassigned same-office request are rejected.
             $this->actingAs($requester)
@@ -447,6 +463,10 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
             // Calendar projection marked completed on terminal closure.
             $this->assertSame('completed', CalendarEvent::query()->where('event_key', 'transaction-due-'.$tx->id)->value('status'));
         } finally {
+            if ($appliedPreFinalizeGrants && is_string($priorCloseAuditDef)) {
+                DB::unprepared($priorCloseAuditDef);
+                DB::unprepared('REVOKE SELECT ON TABLE public.work_request_validation_delegates FROM n03_command');
+            }
             $this->cleanupN03Broker($vaultBase);
         }
     }
@@ -462,6 +482,22 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
         $otherOfficeStaff = $this->makeActor('department_staff', $eng, 'C2A-OTH', 'ENG Staff');
 
         [$broker, $vaultBase] = $this->bindRealN03Broker();
+
+        $priorCloseAuditDef = null;
+        $appliedPreFinalizeGrants = false;
+        $currentDef = DB::selectOne(
+            "SELECT pg_get_functiondef(p.oid) AS def FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.proname = 'ops009_verify_close_audit' LIMIT 1",
+        )?->def;
+        if (is_string($currentDef) && ! str_contains($currentDef, 'work_request_validation_delegates')) {
+            $priorCloseAuditDef = $currentDef;
+            $finalizeSql = (string) file_get_contents(database_path('deployment/finalize.sql'));
+            if (preg_match('/CREATE OR REPLACE FUNCTION public\.ops009_verify_close_audit\(\).*?END \$guard\$;/s', $finalizeSql, $m) === 1) {
+                DB::unprepared('GRANT SELECT (id,department_id,user_id,revoked_at) ON TABLE public.work_request_validation_delegates TO n03_command');
+                DB::unprepared('GRANT SELECT (request_mode,assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id) ON TABLE public.transactions TO n03_command');
+                DB::unprepared($m[0]);
+                $appliedPreFinalizeGrants = true;
+            }
+        }
 
         try {
             // Requester sends same-office request directly to Department Head.
@@ -592,6 +628,10 @@ final class WorkRequestCycle2AssignmentAndPeerTest extends TestCase
             }
             $this->assertTrue($threwTrigger, 'PostgreSQL terminal revocation trigger must refuse un-revoking a delegate.');
         } finally {
+            if ($appliedPreFinalizeGrants && is_string($priorCloseAuditDef)) {
+                DB::unprepared($priorCloseAuditDef);
+                DB::unprepared('REVOKE SELECT ON TABLE public.work_request_validation_delegates FROM n03_command');
+            }
             $this->cleanupN03Broker($vaultBase);
         }
     }

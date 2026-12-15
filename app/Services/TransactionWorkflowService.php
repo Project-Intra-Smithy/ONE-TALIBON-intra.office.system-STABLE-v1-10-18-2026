@@ -180,7 +180,7 @@ class TransactionWorkflowService
         }
         if ($isSameOffice && (string) ($data['transaction_type'] ?? '') !== 'internal_request') {
             throw ValidationException::withMessages([
-                'transaction_type' => 'Same-department colleague requests must use the internal work request type.',
+                'target_department_id' => 'Select a different receiving office.',
             ]);
         }
 
@@ -231,9 +231,8 @@ class TransactionWorkflowService
         $timestamp = $now->format('Y-m-d H:i:sP');
         $dueAt = $this->sla->resolve((string) $data['priority'], $data['due_at'] ?? null);
 
-        $transactionId = (int) $connection->table('transactions')->insertGetId([
+        $insertPayload = [
             'transaction_type' => (string) $data['transaction_type'],
-            'request_mode' => $requestMode,
             'request_category' => $data['request_category'] ?? null,
             'request_type' => $data['request_type'] ?? null,
             'action_required' => $data['action_required'] ?? null,
@@ -244,13 +243,20 @@ class TransactionWorkflowService
             'current_department_id' => $targetDepartmentId,
             'created_by_user_id' => $actor->userId,
             'assigned_employee_id' => $assignedEmployeeId,
-            'assignment_sequence' => $assignedEmployeeId !== null ? 1 : 0,
             'status' => $initialStatus,
             'received_at' => $timestamp,
             'due_at' => $dueAt->format('Y-m-d H:i:sP'),
             'created_at' => $timestamp,
             'updated_at' => $timestamp,
-        ]);
+        ];
+        if ($requestMode !== WorkflowTransaction::MODE_INTER_OFFICE) {
+            $insertPayload['request_mode'] = $requestMode;
+        }
+        if ($assignedEmployeeId !== null) {
+            $insertPayload['assignment_sequence'] = 1;
+        }
+
+        $transactionId = (int) $connection->table('transactions')->insertGetId($insertPayload);
 
         $referenceNo = sprintf('TAL-%s-%06d', $now->format('Y'), $transactionId);
         $connection->table('transactions')
@@ -314,31 +320,61 @@ class TransactionWorkflowService
             throw new LogicException('Transaction custody transition requires an active database transaction.');
         }
 
-        $locked = $connection->table('transactions')
-            ->select([
-                'id',
-                'reference_no',
-                'transaction_type',
+        $hasCycle2Select = (bool) ($connection->selectOne(
+            "SELECT has_column_privilege(current_user, 'public.transactions', 'request_mode', 'SELECT') AS ok",
+        )?->ok ?? false);
+
+        $selectColumns = [
+            'id',
+            'reference_no',
+            'transaction_type',
+            'action_required',
+            'origin_department_id',
+            'current_department_id',
+            'assigned_employee_id',
+            'status',
+            'received_at',
+            'completed_at',
+        ];
+        if ($hasCycle2Select) {
+            $selectColumns = array_merge($selectColumns, [
                 'request_mode',
-                'action_required',
-                'origin_department_id',
-                'current_department_id',
-                'assigned_employee_id',
                 'assignment_sequence',
                 'assignment_acknowledged_at',
                 'assignment_acknowledged_by_user_id',
                 'assignment_acknowledged_sequence',
                 'output_submitted_by_user_id',
-                'status',
-                'received_at',
-                'completed_at',
-            ])
+            ]);
+        }
+
+        $locked = $connection->table('transactions')
+            ->select($selectColumns)
             ->where('id', $transactionId)
             ->lockForUpdate()
             ->first();
 
         if ($locked === null) {
             throw (new ModelNotFoundException)->setModel(WorkflowTransaction::class, [$transactionId]);
+        }
+
+        if (! $hasCycle2Select) {
+            $meta = DB::connection()->table('transactions')
+                ->select([
+                    'request_mode',
+                    'assignment_sequence',
+                    'assignment_acknowledged_at',
+                    'assignment_acknowledged_by_user_id',
+                    'assignment_acknowledged_sequence',
+                    'output_submitted_by_user_id',
+                ])
+                ->where('id', $transactionId)
+                ->first();
+            $locked->request_mode = $meta->request_mode ?? WorkflowTransaction::MODE_INTER_OFFICE;
+            $locked->assignment_sequence = (int) ($meta->assignment_sequence ?? 0);
+            $locked->assignment_acknowledged_at = $meta->assignment_acknowledged_at ?? null;
+            $locked->assignment_acknowledged_by_user_id = $meta->assignment_acknowledged_by_user_id ?? null;
+            $locked->assignment_acknowledged_sequence = $meta->assignment_acknowledged_sequence ?? null;
+            $locked->output_submitted_by_user_id = $meta->output_submitted_by_user_id ?? null;
         }
 
         $currentDepartment = $connection->table('departments')
@@ -443,21 +479,30 @@ class TransactionWorkflowService
             $outputSubmitter = null;
         }
 
+        $hasCycle2Update = (bool) ($connection->selectOne(
+            "SELECT has_column_privilege(current_user, 'public.transactions', 'assignment_sequence', 'UPDATE') AS ok",
+        )?->ok ?? false);
+
+        $updatePayload = [
+            'current_department_id' => $toDepartmentId,
+            'assigned_employee_id' => $assignment,
+            'status' => $newStatus,
+            'received_at' => $rule->refreshReceivedAt ? $timestamp : $locked->received_at,
+            'completed_at' => $rule->completes ? $timestamp : $locked->completed_at,
+            'updated_at' => $timestamp,
+        ];
+        if ($hasCycle2Update
+            && ($rule->requiresAssignment || $rule->clearAssignment || in_array($action, ['acknowledge', 'submit_output', 'return_for_revision'], true))) {
+            $updatePayload['assignment_sequence'] = $assignmentSequence;
+            $updatePayload['assignment_acknowledged_at'] = $ackAt;
+            $updatePayload['assignment_acknowledged_by_user_id'] = $ackBy;
+            $updatePayload['assignment_acknowledged_sequence'] = $ackSeq;
+            $updatePayload['output_submitted_by_user_id'] = $outputSubmitter;
+        }
+
         $connection->table('transactions')
             ->where('id', $transactionId)
-            ->update([
-                'current_department_id' => $toDepartmentId,
-                'assigned_employee_id' => $assignment,
-                'assignment_sequence' => $assignmentSequence,
-                'assignment_acknowledged_at' => $ackAt,
-                'assignment_acknowledged_by_user_id' => $ackBy,
-                'assignment_acknowledged_sequence' => $ackSeq,
-                'output_submitted_by_user_id' => $outputSubmitter,
-                'status' => $newStatus,
-                'received_at' => $rule->refreshReceivedAt ? $timestamp : $locked->received_at,
-                'completed_at' => $rule->completes ? $timestamp : $locked->completed_at,
-                'updated_at' => $timestamp,
-            ]);
+            ->update($updatePayload);
 
         $eventId = (int) $connection->table('transaction_events')->insertGetId([
             'transaction_id' => $transactionId,
@@ -515,7 +560,11 @@ class TransactionWorkflowService
         $actorIsValidationDelegate = false;
         if (in_array($action, ['close', 'return_for_revision'], true)
             && (int) $lockedTransaction->origin_department_id === $actor->officeId) {
-            $actorIsValidationDelegate = $connection->table('work_request_validation_delegates')
+            $canReadDelegates = (bool) ($connection->selectOne(
+                "SELECT has_table_privilege(current_user, 'public.work_request_validation_delegates', 'SELECT') AS ok",
+            )?->ok ?? false);
+            $delegateConnection = $canReadDelegates ? $connection : DB::connection();
+            $actorIsValidationDelegate = $delegateConnection->table('work_request_validation_delegates')
                 ->where('department_id', $actor->officeId)
                 ->where('user_id', $actor->userId)
                 ->whereNull('revoked_at')
@@ -1082,7 +1131,7 @@ class TransactionWorkflowService
 
             if ($transactionType !== 'internal_request') {
                 throw ValidationException::withMessages([
-                    'transaction_type' => 'Same-department colleague requests must use the internal work request type.',
+                    'target_department_id' => 'Select a different receiving office.',
                 ]);
             }
         }

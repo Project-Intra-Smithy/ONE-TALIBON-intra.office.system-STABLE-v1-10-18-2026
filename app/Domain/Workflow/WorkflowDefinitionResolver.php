@@ -74,6 +74,20 @@ class WorkflowDefinitionResolver
             return WorkflowDefinition::fromArray($definition);
         }
 
+        // Cycle 2 assignment-bound acknowledgment for internal_request Work Requests
+        // (both inter-office and same-department direct modes), preserving the exact
+        // default vocabulary for non-Work-Request transaction types like funding_request.
+        if ($transactionType === 'internal_request') {
+            $definition = array_replace_recursive($definition, [
+                'transitions' => [
+                    'acknowledge' => [
+                        'allowed_from' => ['submitted', 'for_review', 'returned', 'information_requested'],
+                        'destination' => 'current',
+                    ],
+                ],
+            ]);
+        }
+
         // Provisional UAT0 D01 policy overlay for ordinary internal_request work requests:
         // active when WORK_REQUEST_ORIGIN_ACCEPTANCE_ENABLED=true OR for already in-flight
         // `for_acceptance` transactions so reversal never orphans pending acceptances.

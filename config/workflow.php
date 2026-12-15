@@ -22,10 +22,6 @@ return [
         ],
 
         'transitions' => [
-            'acknowledge' => [
-                'allowed_from' => ['submitted', 'for_review', 'returned', 'information_requested'],
-                'destination' => 'current',
-            ],
             'assign' => [
                 'destination' => 'current',
                 'requires_assignment' => true,
