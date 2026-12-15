@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://127.0.0.1:8192",
+  "receipts": [
+    {
+      "step": "requester_create_same_office",
+      "txId": 13,
+      "pass": true
+    },
+    {
+      "step": "colleague_acknowledge_assignment",
+      "pass": true
+    },
+    {
+      "step": "head_designate_alternate_reassign_submit_no_self_approve",
+      "pass": true
+    },
+    {
+      "step": "alternate_n03_close_desktop_and_mobile",
+      "mobileOverflowPx": 0,
+      "pass": true
+    }
+  ]
+}

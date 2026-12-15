@@ -1,0 +1,46 @@
+{
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "case": "build_69_package",
+      "pass": true
+    },
+    {
+      "case": "build_70_package",
+      "pass": true
+    },
+    {
+      "case": "install_69_baseline_status",
+      "pass": true
+    },
+    {
+      "case": "ran_69_count",
+      "pass": true
+    },
+    {
+      "case": "predecessor_drift_refused",
+      "pass": true
+    },
+    {
+      "case": "predecessor_drift_zero_mutation",
+      "pass": true
+    },
+    {
+      "case": "upgrade_69_to_70_status",
+      "pass": true
+    },
+    {
+      "case": "preserved_transaction_and_backfill",
+      "pass": true
+    },
+    {
+      "case": "validation_delegates_table_created",
+      "pass": true
+    },
+    {
+      "case": "idempotent_70_rerun",
+      "pass": true
+    }
+  ]
+}
