@@ -1,0 +1,93 @@
+=== NX-CAL-03 REAL ISOLATED PG16 RUNTIME-ROLE PROOF (ZERO OUTER TRANSACTION) ===
+Runtime DB identity: role=kirion_g1b_app db=talibon_portal_test pg_version=160015
+  [PASS] Executing directly under actual kirion_g1b_app runtime role
+  [PASS] DB::transactionLevel() === 0 (initial state; observed=0)
+
+--- Scenario 1: StaffActivationService::suspend (Failure Rollback + Commit + Reactivation) ---
+  [PASS] DB::transactionLevel() === 0 (before S1 failure rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S1 failure rollback; observed=0)
+  [PASS] S1 rollback: failure in CalendarAuthorityLifecycle propagated
+  [PASS] S1 rollback: User remained active/unmodified with NO outer test transaction
+  [PASS] S1 rollback: both department_manager and municipality_publisher grants remained active
+  [PASS] S1 rollback: zero orphan identity.account.suspended audit rows
+  [PASS] S1 rollback: zero partial calendar.authority.revoked audit rows
+  [PASS] DB::transactionLevel() === 0 (after S1 commit; observed=0)
+  [PASS] S1 commit: User suspended
+  [PASS] S1 commit: department_manager permanently revoked with admin attribution
+  [PASS] S1 commit: municipality_publisher permanently revoked with admin attribution
+  [PASS] S1 commit: 2 calendar.authority.revoked audit rows recorded
+  [PASS] S1 commit: 1 identity.account.suspended audit row recorded
+  [PASS] DB::transactionLevel() === 0 (after S1 reactivate; observed=0)
+  [PASS] S1 reactivate: User active again
+  [PASS] S1 reactivate: prior grants stay permanently revoked; fresh designation required
+
+--- Scenario 2: StaffActivationService::recover (Failure Rollback + Commit + Redeem) ---
+  [PASS] DB::transactionLevel() === 0 (before S2 failure rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S2 failure rollback; observed=0)
+  [PASS] S2 rollback: failure in CalendarAuthorityLifecycle propagated
+  [PASS] S2 rollback: User remained active/unmodified with NO outer test transaction
+  [PASS] S2 rollback: both grants remained active
+  [PASS] S2 rollback: zero recovery invitations created
+  [PASS] S2 rollback: zero orphan recovery audit rows
+  [PASS] DB::transactionLevel() === 0 (after S2 commit; observed=0)
+  [PASS] S2 commit: User placed in pending recovery state
+  [PASS] S2 commit: department_manager permanently revoked (account_pending)
+  [PASS] S2 commit: municipality_publisher permanently revoked (account_pending)
+  [PASS] DB::transactionLevel() === 0 (after S2 redeem; observed=0)
+  [PASS] S2 redeem: User active after recovery redemption
+  [PASS] S2 redeem: prior grants stay permanently revoked after recovery
+
+--- Scenario 3: EmployeeLifecycleService::applyMovement (Failure Rollback + Commit + Return Transfer) ---
+  [PASS] DB::transactionLevel() === 0 (before S3 failure rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S3 failure rollback; observed=0)
+  [PASS] S3 rollback: failure in CalendarAuthorityLifecycle propagated
+  [PASS] S3 rollback: employee remained in MPDO with NO outer test transaction
+  [PASS] S3 rollback: zero EmployeeMovement rows committed
+  [PASS] S3 rollback: both grants remained active
+  [PASS] DB::transactionLevel() === 0 (after S3 commit; observed=0)
+  [PASS] S3 commit: employee transferred to ENG
+  [PASS] S3 commit: department_manager permanently revoked (department_transfer)
+  [PASS] S3 commit: municipality_publisher permanently revoked (department_transfer)
+  [PASS] DB::transactionLevel() === 0 (after S3 return transfer; observed=0)
+  [PASS] S3 return: employee back in MPDO
+  [PASS] S3 return: prior grants remain permanently revoked after returning to original office
+
+--- Scenario 4: EmployeeOffboardingService::finalize (Failure Rollback + Commit) ---
+  [PASS] DB::transactionLevel() === 0 (before S4 failure rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S4 failure rollback; observed=0)
+  [PASS] S4 rollback: failure in CalendarAuthorityLifecycle propagated
+  [PASS] S4 rollback: employee remained active with NULL separation_date and NO outer test transaction
+  [PASS] S4 rollback: user remained active
+  [PASS] S4 rollback: offboarding case not marked completed
+  [PASS] S4 rollback: both grants remained active
+  [PASS] DB::transactionLevel() === 0 (after S4 commit; observed=0)
+  [PASS] S4 commit: employee separated
+  [PASS] S4 commit: user deactivated
+  [PASS] S4 commit: offboarding case completed
+  [PASS] S4 commit: department_manager permanently revoked (employee_separation)
+  [PASS] S4 commit: municipality_publisher permanently revoked (employee_separation)
+
+--- Scenario 5: Real HTTP Kernel Route POST /admin/accounts/{user}/suspend (Rollback + Commit) ---
+  [PASS] DB::transactionLevel() === 0 (before S5 HTTP rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S5 HTTP rollback; observed=0)
+  [PASS] S5 HTTP rollback: POST /admin/accounts/{user}/suspend failed closed with 500 (observed=500)
+  [PASS] S5 HTTP rollback: User remained active with NO outer test transaction
+  [PASS] S5 HTTP rollback: both delegated authorities remained active
+  [PASS] S5 HTTP rollback: zero orphan suspension audit rows
+  [PASS] DB::transactionLevel() === 0 (after S5 HTTP commit; observed=0)
+  [PASS] S5 HTTP commit: POST /admin/accounts/{user}/suspend returned 302 redirect (observed=302)
+  [PASS] S5 HTTP commit: User suspended
+  [PASS] S5 HTTP commit: both delegated authorities permanently revoked
+
+--- Scenario 6: Real HTTP Kernel Route POST /admin/accounts/{user}/recovery (Rollback + Commit) ---
+  [PASS] DB::transactionLevel() === 0 (before S6 HTTP rollback; observed=0)
+  [PASS] DB::transactionLevel() === 0 (after S6 HTTP rollback; observed=0)
+  [PASS] S6 HTTP rollback: POST /admin/accounts/{user}/recovery failed closed with 500 (observed=500)
+  [PASS] S6 HTTP rollback: User remained active with NO outer test transaction
+  [PASS] S6 HTTP rollback: both delegated authorities remained active
+  [PASS] DB::transactionLevel() === 0 (after S6 HTTP commit; observed=0)
+  [PASS] S6 HTTP commit: POST /admin/accounts/{user}/recovery returned 302 redirect (observed=302)
+  [PASS] S6 HTTP commit: User placed in pending recovery
+  [PASS] S6 HTTP commit: both delegated authorities permanently revoked
+
+NX_CAL_03_REAL_PG16_TX_PROOF_PASS: 6/6 scenarios (commit + non-RefreshDatabase rollback + HTTP Kernel + kirion_g1b_app)

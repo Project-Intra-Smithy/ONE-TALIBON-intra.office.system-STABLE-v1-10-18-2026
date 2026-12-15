@@ -1,0 +1,12 @@
+{
+    "runtime_role": "kirion_g1b_app",
+    "server_version_num": "160015",
+    "scenarios": {
+        "suspend_and_reactivate": "PASS",
+        "recover_and_redeem": "PASS",
+        "employee_movement_transfer": "PASS",
+        "employee_offboarding_finalize": "PASS",
+        "http_kernel_admin_suspend_rollback_and_commit": "PASS",
+        "http_kernel_admin_recovery_rollback_and_commit": "PASS"
+    }
+}

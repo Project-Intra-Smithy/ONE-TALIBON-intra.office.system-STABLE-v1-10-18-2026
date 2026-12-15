@@ -1,0 +1,38 @@
+PHPUnit 12.5.33 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.25
+Configuration: <disposable-phpunit-config>
+
+.....................                                             21 / 21 (100%)
+
+Time: 00:18.828, Memory: 60.00 MB
+
+Calendar Manual Event Crud (Tests\Feature\CalendarManualEventCrud)
+ ✔ Guest cannot mutate calendar events or authorities
+ ✔ Personal event crud privacy and confidential audit
+ ✔ Department head default management same office delegation and no onward delegation
+ ✔ Global calendar custody restricted to system admin with lgu reference and no mayor auto authority
+ ✔ Transfer separation and suspension end delegations without automatic restoration on return
+ ✔ Mandatory revision consecutive edits and stale conflict handling
+ ✔ Three scope history and reversible archive with search filters and source immutability
+ ✔ All six generated source families are immutable and forged provenance is ignored
+ ✔ Feature flag reversal disables writes while preserving calendar history and archive reads
+ ✔ Separated actor immediately loses calendar access
+ ✔ Explicit empty scope selection returns zero history and archive items while default omission returns all
+ ✔ Department deactivation and employee unlinking permanently revoke both delegated scopes
+ ✔ Revoked calendar authority is terminal at database level and failed invalidation rolls back transition
+
+Calendar Workspace (Tests\Feature\CalendarWorkspace)
+ ✔ Authorized events are visible with server derived buckets
+ ✔ Calendar windows are deterministic and bounded
+ ✔ Invalid view and date fall back safely
+ ✔ Overlap query keeps spanning events and excludes events outside range
+ ✔ All day and timed projection use calendar local values
+ ✔ Calendar route returns normalized workspace contract
+
+Meeting Calendar Projection (Tests\Feature\MeetingCalendarProjection)
+ ✔ Canonical meetings are projected into shared calendar
+ ✔ Meeting calendar projection is idempotent
+
+OK (21 tests, 463 assertions)
+
