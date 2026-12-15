@@ -56,20 +56,20 @@
 
 ## 5. Local Machine 2 Verification Evidence (Windows 11 + Isolated PG16.16 `127.0.0.1:55432`)
 
-- **PHP Lint (19 files):** `PASS` (`exit 0`)
-- **Laravel Pint (`--test` on all 23 new/changed PHP files):** `PASS` (`exit 0`)
+- **PHP Lint (changed/added PHP files):** `PASS` (`exit 0`)
+- **Laravel Pint (`--test` on all changed/added PHP files):** `PASS` (`exit 0`)
 - **TypeScript (`npm.cmd run types:check` on Node `v26.15.0` / npm `11.21.3`):** `PASS` (`exit 0`)
 - **Production Vite Build (`npm.cmd run build`):** `PASS` (`exit 0`, `2373 modules transformed`)
-- **Frontend Contracts (`npm.cmd run test:contracts`):** `153 / 153 PASS` (`exit 0`, includes 4 new `institutional-dms-workspace.test.mjs` cases)
+- **Frontend Contracts (`npm.cmd run test:contracts`):** `153 / 153 PASS` (`exit 0`, includes 4 `institutional-dms-workspace.test.mjs` cases)
 - **CI Bounded-Path Verifier (`python scripts/ci/verify-persistent-successor.py` + `--self-test`):** `PASS` (`exit 0` / `exit 0`)
-- **Independent PG16 Security Contract Comparison (`persistent-install-rehearsal.py --compare-contract`):** `PASS` (`exit 0`, `29` sections, `11,232` effective column ACL entries matched)
+- **Independent PG16 Security Contract Comparison (`persistent-install-rehearsal.py --compare-contract`):** `PASS` (`exit 0`, `29` sections, `11,232` effective column ACL entries matched; zero schema or ACL changes in corrective round)
 - **Isolated PG16.16 Backend Suites (`127.0.0.1:55432`, `talibon_portal_test`, 70 migrations, 9 managed roles):**
-  - `InstitutionalDmsTest`: `7 / 7 PASS` (`107` assertions, `exit 0`)
-  - Combined `InstitutionalDmsTest` + `CalendarWorkspaceTest` + `CalendarManualEventCrudTest` + `WorkRequestPresentationTest` + `RecordsSearchTest`: `45 / 45 PASS` (`1,140` assertions, `exit 0`)
+  - `InstitutionalDmsTest`: `9 / 9 PASS` (`176` assertions, `exit 0`), including discriminating `NX-99-01` failed-cleanup non-terminal state + retryable recovery proof and `NX-99-02` two-connection PostgreSQL 16 advisory-lock + crash-recovery + stale-commit-fence proof.
+  - Combined `InstitutionalDmsTest` + `CalendarWorkspaceTest` + `CalendarManualEventCrudTest` + `WorkRequestPresentationTest` + `RecordsSearchTest` + `Bh2FastRenderHardeningTest`: `49 / 49 PASS` (`1,221` assertions, `exit 0`; `documents.records` = `17` queries `<= 18`).
   - Baseline Windows Custody Comparison (`CoreDocumentAttachmentsTest` + `DocumentAccessPrecedenceTest`): `31 / 39 PASS`, same `8` baseline Windows multi-file download 404 failures (`exit 1`) preserved without waiver or safeguard weakening.
-- **Authenticated Local Browser QA (Playwright `channel: 'chrome'`, `employee@talibon.demo`, `http://127.0.0.1:8088`):** `PASS` (`exit 0`)
-  - Preserved `Records Register` (`HTTP 200`) and `Attached Files` (`HTTP 200`).
-  - `Managed Files` (`HTTP 200`): navigated nested folders (`Office Institutional Custody > 2026 Issuances > Planning Briefs`), toggled Grid view (`aria-pressed="true"`), opened Document Detail dialog (`Immutable Versions (1)`, `Audit History`), verified SHA-256 download (`HTTP 200`, `X-Content-SHA256`), mobile `375x812` zero horizontal overflow, `0` failed Vite assets, `0` page errors.
+- **Authenticated Local Browser QA (Playwright `channel: 'chrome'`, `http://127.0.0.1:8088`):**
+  - **Standard Employee (`employee@talibon.demo`):** `PASS` (`exit 0`) — preserved `Records Register` (`HTTP 200`), `Attached Files` (`HTTP 200`), `Managed Files` (`HTTP 200`), nested folders, Grid view (`aria-pressed="true"`), Document Detail modal (`Immutable Versions (1)`, `Audit History`), verified SHA-256 download (`HTTP 200`, `X-Content-SHA256`), mobile `375x812` zero overflow, `0` failed Vite assets, `0` page errors.
+  - **Privileged Department Head (`planning@talibon.demo`, `department_head` with real TOTP MFA challenge):** `PASS` (`exit 0`) — caught and fixed a real `QueryException` (`employees.last_name` -> `employees.full_name`) in `InstitutionalDmsAccess.php`; verified end-to-end UI mutations: create departmental collection, create nested folders with breadcrumbs, upload synthetic PDF v1, open detail modal, append immutable v2 (`Immutable Versions (2)`), verify both v1 and v2 downloads return `HTTP 200` with distinct `X-Content-SHA256` headers, reversibly archive document (hidden from active view), toggle `Archived` filter, restore document back to active state, mobile `375x812` zero overflow, `0` failed Vite assets, `0` page errors.
 - **Known Machine 2 Local Limitations (Hosted Linux/POSIX PG16 Authoritative):**
   - Node `v26.15.0` / npm `11.21.3` differ from `.nvmrc` (`22.16.0`) / `npm@10.9.2`.
   - Bundled Playwright Chromium v1193 extraction stalled on Windows; system Chrome channel used locally.
@@ -77,6 +77,14 @@
 
 ---
 
-## 6. Hosted Exact-Candidate Linux/POSIX PG16 Qualification
+## 6. Corrective Handoff Resolution (`PR #99 #issuecomment-7724584500` / Review `6344940046`)
+
+- **`NX-99-01` (Truthful non-terminal cleanup failure state & retryable reconciliation):** Rewrote `InstitutionalDmsStorageService::rollbackStagedOperation()` and `recoverStagedOperations()` around verified `verifyAndDeleteUncommittedBytes()`. Any inspection exception, `delete()` returning `false`, `delete()` exception, or post-delete residual file keeps `dms_storage_operations.status = 'staged'` with `finalized_at = null`, writes an explicit `cleanup_failed: <state>: <error>` reason, records a `dms.storage.cleanup_failed` (`outcome = 'failed'`) audit entry, and leaves the operation retryable. Terminal `'rolled_back'` / `'recovered'` transitions occur only after disk absence/deletion is confirmed; committed immutable version paths reconcile to `'committed'` without ever deleting bytes. Proven by `test_failed_storage_cleanup_preserves_non_terminal_staged_state_and_allows_retryable_recovery`.
+- **`NX-99-02` (Concurrent storage write, version finalization & reconciliation synchronization):** Added deterministic per-operation PostgreSQL session advisory locking (`pg_try_advisory_lock` in `stageUpload()` released in `finally` via `releaseStageLock()`, paired with `pg_try_advisory_xact_lock` + `FOR UPDATE SKIP LOCKED` in `recoverStagedOperations()`) and transactional pre-commit verification (`assertStagedReadyForCommit()` inside `createDocument()` / `addVersion()` DB transactions). Proven across two independent PostgreSQL 16 backend connections in `test_concurrent_storage_staging_version_finalization_and_reconciliation_synchronization` (active write skip, peer session lock contention, peer crash disconnect -> automatic PG lock release -> safe orphan cleanup, stale-commit rejection against recovered operations, and v1/v2/v3 immutable byte/SHA-256 preservation).
+- **Privileged Workspace Render Defect Found During Privileged Browser QA:** Fixed `InstitutionalDmsAccess::eligibleDepartmentCandidates()` and `eligibleMunicipalCandidates()` ordering from nonexistent `employees.last_name`/`first_name` to canonical `employees.full_name`, covered by both `InstitutionalDmsTest` (`department_head` and `system_admin` `/documents?mode=managed` assertions) and real TOTP-authenticated `department_head` Playwright Chrome mutation QA.
+
+---
+
+## 7. Hosted Exact-Candidate Linux/POSIX PG16 Qualification
 
 Hosted GitHub Actions runs (`functional-completion-pg16.yml`, `tcds-phase-a-presentation.yml`, `persistent-install-pg16.yml`) execute on the frozen draft PR candidate head SHA on `feat/post-uat0-dms-r1` and are reported with exact Run IDs in the PR handoff receipt.

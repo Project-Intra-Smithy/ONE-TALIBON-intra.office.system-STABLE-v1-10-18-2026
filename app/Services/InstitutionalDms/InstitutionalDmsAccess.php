@@ -500,8 +500,8 @@ final class InstitutionalDmsAccess
             ->whereNull('separation_date')
             ->whereNotNull('user_id')
             ->where('user_id', '<>', $excludeUserId)
-            ->orderBy('last_name')
-            ->orderBy('first_name')
+            ->orderBy('full_name')
+            ->orderBy('id')
             ->get()
             ->filter(static fn (Employee $e): bool => $e->user !== null && $e->user->is_active && $e->user->account_status === 'active')
             ->map(static fn (Employee $e): array => [
@@ -526,8 +526,8 @@ final class InstitutionalDmsAccess
             ->where('employment_status', 'active')
             ->whereNull('separation_date')
             ->whereNotNull('user_id')
-            ->orderBy('last_name')
-            ->orderBy('first_name')
+            ->orderBy('full_name')
+            ->orderBy('id')
             ->get()
             ->filter(static fn (Employee $e): bool => $e->user !== null
                 && $e->user->is_active

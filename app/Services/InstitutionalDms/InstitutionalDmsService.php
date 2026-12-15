@@ -633,6 +633,12 @@ final class InstitutionalDmsService
 
         try {
             return DB::transaction(function () use ($claimed, $collection, $data, $descriptor, $staged): DmsDocument {
+                $this->storage->assertStagedReadyForCommit(
+                    $staged['operation_id'],
+                    $staged['checksum_sha256'],
+                    $staged['size_bytes'],
+                );
+
                 $lockedCollection = DmsCollection::query()->lockForUpdate()->findOrFail($collection->getKey());
                 $actor = $this->access->authorizeManageCollection($claimed, $lockedCollection, lock: true);
 
@@ -707,9 +713,11 @@ final class InstitutionalDmsService
                 return $document->fresh(['currentVersion', 'versions']);
             });
         } catch (Throwable $exception) {
-            $this->storage->rollbackStagedOperation($staged['operation_id'], $exception->getMessage());
+            $this->storage->rollbackStagedOperation($staged['operation_id'], $exception->getMessage(), $actor['user']);
 
             throw $exception;
+        } finally {
+            $this->storage->releaseStageLock($staged['operation_id']);
         }
     }
 
@@ -737,6 +745,12 @@ final class InstitutionalDmsService
 
         try {
             return DB::transaction(function () use ($claimed, $document, $descriptor, $staged, $changeSummary): DmsDocumentVersion {
+                $this->storage->assertStagedReadyForCommit(
+                    $staged['operation_id'],
+                    $staged['checksum_sha256'],
+                    $staged['size_bytes'],
+                );
+
                 $lockedDoc = DmsDocument::query()->lockForUpdate()->findOrFail($document->getKey());
                 $lockedCollection = DmsCollection::query()->lockForUpdate()->findOrFail($lockedDoc->collection_id);
                 $actor = $this->access->authorizeManageCollection($claimed, $lockedCollection, lock: true);
@@ -784,9 +798,11 @@ final class InstitutionalDmsService
                 return $version;
             });
         } catch (Throwable $exception) {
-            $this->storage->rollbackStagedOperation($staged['operation_id'], $exception->getMessage());
+            $this->storage->rollbackStagedOperation($staged['operation_id'], $exception->getMessage(), $actor['user']);
 
             throw $exception;
+        } finally {
+            $this->storage->releaseStageLock($staged['operation_id']);
         }
     }
 
