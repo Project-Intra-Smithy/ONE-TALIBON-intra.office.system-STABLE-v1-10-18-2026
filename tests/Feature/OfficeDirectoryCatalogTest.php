@@ -115,6 +115,16 @@ class OfficeDirectoryCatalogTest extends TestCase
         $this->assertNotContains('MPDO', $destinations);
     }
 
+    public function test_operator_command_preview_and_testing_guard_do_not_enroll_offices(): void
+    {
+        $this->department('ADMIN', true, true);
+
+        $this->artisan('portal:enroll-directory-offices')->assertExitCode(0);
+        $this->artisan('portal:enroll-directory-offices', ['--apply' => true])->assertExitCode(1);
+
+        $this->assertSame(['ADMIN'], Department::query()->pluck('code')->all());
+    }
+
     public function test_exact_active_routable_department_code_is_the_only_mapping_source(): void
     {
         $routable = $this->department('MPDO', true, true);
