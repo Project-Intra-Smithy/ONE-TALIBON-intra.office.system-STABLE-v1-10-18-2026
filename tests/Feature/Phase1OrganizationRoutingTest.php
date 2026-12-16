@@ -12,13 +12,15 @@ class Phase1OrganizationRoutingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_phase_one_seed_has_thirty_executive_and_three_legislative_routing_nodes(): void
+    public function test_seed_keeps_system_and_municipal_administration_separate(): void
     {
         $this->seed();
 
-        $this->assertSame(33, Department::query()->activeRoutable()->count());
-        $this->assertSame(30, Department::query()->activeRoutable()->inBranch('executive')->count());
+        $this->assertSame(34, Department::query()->activeRoutable()->count());
+        $this->assertSame(31, Department::query()->activeRoutable()->inBranch('executive')->count());
         $this->assertSame(3, Department::query()->activeRoutable()->inBranch('legislative')->count());
+        $this->assertDatabaseHas('departments', ['code' => 'ADMIN', 'name' => 'System Administration']);
+        $this->assertDatabaseHas('departments', ['code' => 'MUNICIPAL_ADMIN', 'name' => 'Municipal Administrator’s Office']);
 
         foreach (['TPC', 'POPULATION', 'DPO', 'CTC', 'VICE_MAYOR', 'SB', 'SB_SECRETARY'] as $code) {
             $this->assertDatabaseHas('departments', [

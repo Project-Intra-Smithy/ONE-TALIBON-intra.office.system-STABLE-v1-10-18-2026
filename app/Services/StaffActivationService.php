@@ -21,6 +21,10 @@ final class StaffActivationService
         'hr_officer', 'legislative_staff', 'mayor_staff',
     ];
 
+    private const EXECUTIVE_APPROVER_ROLE = 'mayor_approver';
+
+    private const MAYOR_OFFICE_CODE = 'MAYOR';
+
     public function __construct(
         private readonly AuditLogger $audit,
         private readonly SystemAdministrationAccess $access,
@@ -67,6 +71,114 @@ final class StaffActivationService
             }
 
             return $this->issueLocked($admin, $employee, $user, $office, $invitations);
+        });
+    }
+
+    /** @return array{invitation: StaffActivationInvitation, code: string} */
+    public function issueMayor(User $operator, int $employeeId, string $username, ?string $contactEmail = null): array
+    {
+        if (PHP_SAPI !== 'cli' && ! app()->environment('testing')) {
+            throw new AuthorizationException('Executive Mayor provisioning requires an operator CLI session.');
+        }
+
+        $normalizedUsername = Str::lower(trim($username));
+        $normalizedEmail = filled($contactEmail) ? Str::lower(trim((string) $contactEmail)) : null;
+        if (! preg_match('/\A[a-z][a-z0-9._-]{2,63}\z/D', $normalizedUsername)) {
+            throw ValidationException::withMessages(['username' => 'Enter a valid portal username.']);
+        }
+        if ($normalizedEmail !== null && (mb_strlen($normalizedEmail) > 255 || filter_var($normalizedEmail, FILTER_VALIDATE_EMAIL) === false)) {
+            throw ValidationException::withMessages(['contact_email' => 'Enter a valid contact email address.']);
+        }
+
+        return $this->transaction(function () use ($operator, $employeeId, $normalizedUsername, $normalizedEmail): array {
+            [$admin, $employee, $user, $office, $invitations] = $this->lockContext($operator, $employeeId, requireSession: false);
+            $this->requireEligible($employee, $office);
+            if ($office->code !== self::MAYOR_OFFICE_CODE) {
+                throw ValidationException::withMessages(['employee_id' => 'Executive Mayor provisioning requires an active employee in the MAYOR office.']);
+            }
+            if ($user) {
+                if ((int) $admin->id === (int) $user->id || $user->role !== self::EXECUTIVE_APPROVER_ROLE) {
+                    throw new AuthorizationException('This account cannot undergo executive Mayor provisioning.');
+                }
+                $this->requireState($user, 'pending', false);
+                $previous = $invitations->last();
+                if (! $previous || ! $this->matchesInvitation($previous, $employee, $user, $office)
+                    || $user->username !== $normalizedUsername || $user->email !== $normalizedEmail || $user->role !== self::EXECUTIVE_APPROVER_ROLE) {
+                    throw $this->invalidState();
+                }
+            }
+            $otherMayorExists = User::query()
+                ->where('role', self::EXECUTIVE_APPROVER_ROLE)
+                ->when($user, fn ($query) => $query->whereKeyNot($user->id))
+                ->whereIn('account_status', ['active', 'pending'])
+                ->lockForUpdate()
+                ->exists();
+            if ($otherMayorExists) {
+                throw ValidationException::withMessages(['account' => 'Another active or pending Mayor approver account already exists.']);
+            }
+            $this->requireUniqueLogin($normalizedUsername, $normalizedEmail, $user);
+
+            if (! $user) {
+                $user = User::query()->create([
+                    'name' => $employee->full_name ?: 'Municipal Mayor',
+                    'username' => $normalizedUsername,
+                    'email' => $normalizedEmail,
+                    'role' => self::EXECUTIVE_APPROVER_ROLE,
+                    'is_active' => false,
+                    'account_status' => 'pending',
+                    'password' => Str::random(80),
+                ]);
+                $employee->forceFill(['user_id' => $user->id])->save();
+            }
+
+            return $this->issueLocked($admin, $employee, $user, $office, $invitations);
+        });
+    }
+
+    /** @return array{invitation: StaffActivationInvitation, code: string} */
+    public function recoverMayor(User $operator, User $subject): array
+    {
+        if (PHP_SAPI !== 'cli' && ! app()->environment('testing')) {
+            throw new AuthorizationException('Executive Mayor recovery requires an operator CLI session.');
+        }
+
+        return $this->transaction(function () use ($operator, $subject): array {
+            [$admin, $employee, $user, $office, $invitations] = $this->lockContext($operator, null, (int) $subject->id, requireSession: false);
+            if (! $user || (int) $admin->id === (int) $user->id || $user->role !== self::EXECUTIVE_APPROVER_ROLE) {
+                throw new AuthorizationException('This account requires executive Mayor lifecycle management.');
+            }
+            $this->requireState($user, 'active', true);
+            $this->requireEligible($employee, $office);
+            if ($office->code !== self::MAYOR_OFFICE_CODE) {
+                throw ValidationException::withMessages(['employee_id' => 'Executive Mayor recovery requires an active MAYOR office link.']);
+            }
+            if (blank($user->username)) {
+                throw $this->invalidState();
+            }
+            $this->requireUniqueLogin($user->username, $user->email, $user);
+            $this->resetCredentialsForRecovery($user);
+            $this->audit->record($admin, 'identity.account.recovery_started', 'Controlled executive Mayor credential recovery started; existing sessions and MFA assurance invalidated.', 'allowed', User::class, $user->id);
+
+            return $this->issueLocked($admin, $employee, $user, $office, $invitations);
+        });
+    }
+
+    public function markOperatorDisclosed(User $operator, StaffActivationInvitation $invitation): void
+    {
+        if (PHP_SAPI !== 'cli' && ! app()->environment('testing')) {
+            throw new AuthorizationException('Operator disclosure requires a CLI session.');
+        }
+
+        $this->transaction(function () use ($operator, $invitation): void {
+            [$admin, $employee, $user, $office, $invitations] = $this->lockContext($operator, (int) $invitation->employee_id, (int) $invitation->user_id, requireSession: false);
+            $locked = $invitations->find($invitation->id);
+            if (! $locked || (int) $locked->created_by_user_id !== (int) $admin->id
+                || $locked->disclosed_at || $locked->consumed_at || $locked->revoked_at
+                || ! $this->matchesInvitation($locked, $employee, $user, $office)) {
+                throw $this->invalidState();
+            }
+            $locked->forceFill(['disclosed_at' => now()])->save();
+            $this->audit->record($admin, 'identity.invitation.disclosed', 'Private executive activation credential disclosed once to operator; secret omitted.', 'allowed', StaffActivationInvitation::class, $locked->id);
         });
     }
 
@@ -135,7 +247,7 @@ final class StaffActivationService
                     || $invitation->expires_at->lessThanOrEqualTo(now())
                     || ! hash_equals($invitation->code_digest, $digest)
                     || ! $this->matchesInvitation($invitation, $employee, $user, $office)
-                    || ! in_array($user->role, self::INVITABLE_ROLES, true)) {
+                    || ! $this->isRedeemableRole($user, $office)) {
                     throw $this->invalidCode();
                 }
             } catch (ValidationException $exception) {
@@ -222,15 +334,7 @@ final class StaffActivationService
                 throw $this->invalidState();
             }
             $this->requireUniqueLogin($user->username, $user->email, $user);
-            $user->forceFill([
-                'is_active' => false, 'account_status' => 'pending',
-                'password' => Str::random(80), 'remember_token' => null,
-                'suspended_at' => null, 'suspended_by_user_id' => null,
-                'mfa_secret' => null, 'mfa_confirmed_at' => null,
-                'mfa_recovery_codes' => null, 'mfa_recovery_codes_generated_at' => null,
-                'mfa_version' => ((int) $user->mfa_version) + 1,
-                'session_version' => ((int) $user->session_version) + 1,
-            ])->save();
+            $this->resetCredentialsForRecovery($user);
             $this->audit->record($admin, 'identity.account.recovery_started', 'Controlled credential recovery started; existing sessions and MFA assurance invalidated.', 'allowed', User::class, $user->id);
 
             return $this->issueLocked($admin, $employee, $user, $office, $invitations);
@@ -243,7 +347,7 @@ final class StaffActivationService
      *
      * @return array{?User, ?Employee, ?User, ?Department, Collection}
      */
-    private function lockContext(?User $actor, ?int $employeeId, ?int $subjectId = null, ?Request $request = null): array
+    private function lockContext(?User $actor, ?int $employeeId, ?int $subjectId = null, ?Request $request = null, bool $requireSession = true): array
     {
         $actorId = $actor ? (int) $actor->getKey() : null;
         if ($actor && ! $actorId) {
@@ -288,12 +392,14 @@ final class StaffActivationService
             }
             // The same locked administrator must still authorize this request.
             // No second lock acquisition or middleware-only assurance.
-            if ($request === null) {
-                throw new AuthorizationException('Administrator access denied.');
-            }
-            $this->eligibility->requireSession($request, $admin);
-            if (! $this->assurance->isSatisfiedAgainst($request, $admin)) {
-                throw new AuthorizationException('Administrator access denied.');
+            if ($requireSession) {
+                if ($request === null) {
+                    throw new AuthorizationException('Administrator access denied.');
+                }
+                $this->eligibility->requireSession($request, $admin);
+                if (! $this->assurance->isSatisfiedAgainst($request, $admin)) {
+                    throw new AuthorizationException('Administrator access denied.');
+                }
             }
         }
         $invitations = $user
@@ -328,6 +434,30 @@ final class StaffActivationService
         if (! $user || $user->account_status !== $state || $user->is_active !== $active) {
             throw $this->invalidState();
         }
+    }
+
+    private function isRedeemableRole(User $user, Department $office): bool
+    {
+        return in_array($user->role, self::INVITABLE_ROLES, true)
+            || ($user->role === self::EXECUTIVE_APPROVER_ROLE && $office->code === self::MAYOR_OFFICE_CODE);
+    }
+
+    private function resetCredentialsForRecovery(User $user): void
+    {
+        $user->forceFill([
+            'is_active' => false,
+            'account_status' => 'pending',
+            'password' => Str::random(80),
+            'remember_token' => null,
+            'suspended_at' => null,
+            'suspended_by_user_id' => null,
+            'mfa_secret' => null,
+            'mfa_confirmed_at' => null,
+            'mfa_recovery_codes' => null,
+            'mfa_recovery_codes_generated_at' => null,
+            'mfa_version' => ((int) $user->mfa_version) + 1,
+            'session_version' => ((int) $user->session_version) + 1,
+        ])->save();
     }
 
     private function matchesInvitation(StaffActivationInvitation $invitation, Employee $employee, User $user, Department $office): bool

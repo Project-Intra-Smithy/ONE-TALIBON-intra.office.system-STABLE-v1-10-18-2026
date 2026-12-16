@@ -10,8 +10,9 @@ class MunicipalityStructureSeeder extends Seeder
     public function run(): void
     {
         $departments = [
-            ['code' => 'MAYOR', 'name' => "Office of the Municipal Mayor", 'short_name' => 'Mayor', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 10],
-            ['code' => 'ADMIN', 'name' => 'Office of the Municipal Administrator', 'short_name' => 'Administrator', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 20],
+            ['code' => 'MAYOR', 'name' => 'Office of the Municipal Mayor', 'short_name' => 'Mayor', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 10],
+            ['code' => 'ADMIN', 'name' => 'System Administration', 'short_name' => 'Administrator', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 20],
+            ['code' => 'MUNICIPAL_ADMIN', 'name' => 'Municipal Administrator’s Office', 'short_name' => 'Municipal Administrator', 'branch' => 'executive', 'office_type' => 'executive_office', 'sort_order' => 25],
             ['code' => 'MPDO', 'name' => 'Municipal Planning and Development Office', 'short_name' => 'Planning', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 30],
             ['code' => 'ENG', 'name' => 'Municipal Engineering Office', 'short_name' => 'Engineering', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 40],
             ['code' => 'ASSESSOR', 'name' => "Municipal Assessor's Office", 'short_name' => 'Assessor', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 50],
@@ -36,7 +37,7 @@ class MunicipalityStructureSeeder extends Seeder
             ['code' => 'POPULATION', 'name' => 'Municipal Population Office', 'short_name' => 'Population', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 240],
             ['code' => 'LEDIPO', 'name' => 'Local Economic Development and Investment Promotion Office', 'short_name' => 'LEDIPO', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 250],
             ['code' => 'DPO', 'name' => 'Data Protection Office', 'short_name' => 'DPO', 'branch' => 'executive', 'office_type' => 'oversight', 'sort_order' => 260],
-            ['code' => 'ZONING', 'name' => 'Zoning Administration', 'short_name' => 'Zoning', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 270],
+            ['code' => 'ZONING', 'name' => 'Municipal Zoning Administration Office', 'short_name' => 'Zoning', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 270],
             ['code' => 'BAC', 'name' => 'Bids and Awards Committee', 'short_name' => 'BAC', 'branch' => 'executive', 'office_type' => 'committee', 'sort_order' => 280],
             ['code' => 'BPLO', 'name' => 'Business Permit and Licensing Office / BPLS', 'short_name' => 'BPLO', 'branch' => 'executive', 'office_type' => 'department', 'sort_order' => 290],
             ['code' => 'CTC', 'name' => 'Community Tax Certificate Function', 'short_name' => 'CTC', 'branch' => 'executive', 'office_type' => 'citizen_service', 'sort_order' => 300],
@@ -46,6 +47,7 @@ class MunicipalityStructureSeeder extends Seeder
         ];
 
         foreach ($departments as $department) {
+            $department['office_type'] = config('office_directory.office_type_by_code.'.$department['code'], 'department');
             Department::query()->updateOrCreate(
                 ['code' => $department['code']],
                 $department + [
