@@ -17,16 +17,18 @@ assert.equal((result.diagnostics ?? []).filter((x) => x.category === ts.Diagnost
 const module = { exports: {} };
 const stub = () => null;
 const requireStub = (name) => {
-    if (name === 'react') return { useState: () => ['', stub] };
+    if (name === 'react') return { useId: () => 'test-id', useState: () => ['', stub] };
     if (name === 'lucide-react') return new Proxy({}, { get: () => stub });
     if (name === 'react/jsx-runtime') return { jsx: stub, jsxs: stub };
+    if (name === '../../components/ui') return { EmptyState: stub, KpiCard: stub, PageHeader: stub };
+    if (name === '../../lib/format') return { humanizeSlug: (value) => value };
     if (name.includes('PageFrame') || name.includes('PageHeader') || name.includes('AppLayout') || name.includes('OfficeLogo')) return { __esModule: true, default: stub };
     throw new Error('Unexpected import: ' + name);
 };
 new Function('require', 'module', 'exports', result.outputText)(requireStub, module, module.exports);
 const { filterDirectoryEntries: filter, groupDirectoryEntries: grouped, safeRecordsHref: safe } = module.exports;
 const labels = ['Planning','Executive','Legislative','Infrastructure','Finance','Administration','Social','Economic','Environment','Education','Transport','National Agency','Community','Community Partners'];
-const counts = [1,2,2,2,4,4,9,8,2,1,1,1,1,2];
+const counts = [2,2,2,2,4,4,9,8,2,1,1,1,1,2];
 const entries = labels.flatMap((group, index) => Array.from({ length: counts[index] }, (_, item) => ({
     key: 'FOCAL-' + String(1 + counts.slice(0,index).reduce((a,b)=>a+b,0) + item).padStart(3,'0'),
     group,shortName:group + item,name:group + ' sample ' + item,responsibility:group + ' planning and permit services',
@@ -53,19 +55,19 @@ test('exported safeRecordsHref permits only literal /records and denies URL norm
     }
 });
 
-test('synthetic 40/14 group shape is complete and ordered', () => {
-    assert.equal(entries.length,40);
+test('synthetic 41/14 group shape is complete and ordered', () => {
+    assert.equal(entries.length,41);
     const groups = grouped(entries,labels);
     assert.equal(groups.length,14);
     assert.deepEqual(groups.map(g => g.groupName),labels);
     assert.deepEqual(groups.map(g => g.entries.length),counts);
 });
 test('search and group intersect and no-match yields zero groups', () => {
-    assert.equal(filter(entries, '  PLANnIng ', '').length,40);
+    assert.equal(filter(entries, '  PLANnIng ', '').length,41);
     assert.equal(filter(entries, 'PERMIT','Finance').length,4);
     assert.equal(grouped(filter(entries,'NOTHING-XYZ',''),labels).length,0);
     assert.equal(filter(entries, 'anything', 'Finance').length,0);
-    assert.equal(filter(entries,'  ','').length,40);
+    assert.equal(filter(entries,'  ','').length,41);
 });
 test('search normalizes internal whitespace and uses exact server code without identity aliases', () => {
     const rows = [{ ...entries[0], name: 'Municipal Planning Office', backingDepartmentCode: 'CODE-1' }];
