@@ -9,6 +9,22 @@
  */
 
 return [
+    // Shared with the structure seeder so fresh and enrolled offices use one classification.
+    'office_type_by_code' => [
+        'MAYOR' => 'executive_office',
+        'ADMIN' => 'executive_office',
+        'MUNICIPAL_ADMIN' => 'executive_office',
+        'VICE_MAYOR' => 'legislative_office',
+        'SB' => 'legislative_office',
+        'SB_SECRETARY' => 'legislative_office',
+        'INTERNAL_AUDIT' => 'oversight',
+        'DPO' => 'oversight',
+        'MARKET' => 'economic_enterprise',
+        'TRANSPORT' => 'economic_enterprise',
+        'TPC' => 'institution',
+        'BAC' => 'committee',
+        'CTC' => 'citizen_service',
+    ],
     'groups' => [
         'Planning',
         'Executive',

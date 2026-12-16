@@ -9,6 +9,7 @@ use App\Services\AuthenticationAssurance;
 use App\Services\DirectoryOfficeEnrollment;
 use App\Services\OfficeDirectoryCatalog;
 use App\Services\WorkRequestCreationOptions;
+use Database\Seeders\MunicipalityStructureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -75,7 +76,7 @@ class OfficeDirectoryCatalogTest extends TestCase
     public function test_enrollment_is_repeatable_and_keeps_system_administration_separate(): void
     {
         $admin = $this->department('ADMIN', true, true);
-        $admin->update(['name' => 'System Administration']);
+        $admin->update(['name' => 'Office of the Municipal Administrator']);
         $operator = $this->human('system_admin', $admin);
         $planning = $this->department('MPDO', false, false);
         $zoning = $this->department('ZONING', false, false);
@@ -87,6 +88,7 @@ class OfficeDirectoryCatalogTest extends TestCase
         $this->assertSame($admin->id, Department::query()->where('code', 'ADMIN')->value('id'));
         $this->assertSame('System Administration', $admin->fresh()->name);
         $this->assertSame($admin->id, $operator->fresh('employee')->employee->department_id);
+        $this->assertSame('system_admin', $operator->fresh()->role);
         $this->assertSame(1, User::query()->count());
         $this->assertSame(1, Employee::query()->count());
         $this->assertSame($planning->id, Department::query()->where('code', 'MPDO')->value('id'));
@@ -113,6 +115,28 @@ class OfficeDirectoryCatalogTest extends TestCase
         $this->assertContains('MUNICIPAL_ADMIN', $destinations);
         $this->assertContains('ZONING', $destinations);
         $this->assertNotContains('MPDO', $destinations);
+    }
+
+    public function test_fresh_seed_and_existing_enrollment_converge_on_office_classification(): void
+    {
+        $this->seed(MunicipalityStructureSeeder::class);
+        $codes = array_column(config('office_directory.entries'), 'backendCode');
+        $seeded = Department::query()->whereIn('code', $codes)->get()->keyBy('code');
+        $this->assertSame('System Administration', Department::query()->where('code', 'ADMIN')->value('name'));
+        $this->assertSame('executive_office', $seeded['MUNICIPAL_ADMIN']->office_type);
+
+        $seededClassification = $seeded->map(fn (Department $office): array => [$office->branch, $office->office_type])->all();
+        Department::query()->where('code', 'MUNICIPAL_ADMIN')->update(['office_type' => 'department']);
+        Department::query()->where('code', 'VICE_MAYOR')->update(['branch' => 'executive']);
+
+        app(DirectoryOfficeEnrollment::class)->apply();
+        foreach ($seededClassification as $code => $classification) {
+            $office = Department::query()->where('code', $code)->firstOrFail();
+            $this->assertSame($classification, [$office->branch, $office->office_type], $code);
+            $this->assertSame($seeded[$code]->id, $office->id);
+        }
+        $this->assertSame('department', Department::query()->where('code', 'ZONING')->value('office_type'));
+        $this->assertSame('legislative_office', Department::query()->where('code', 'SB_SECRETARY')->value('office_type'));
     }
 
     public function test_operator_command_preview_and_testing_guard_do_not_enroll_offices(): void

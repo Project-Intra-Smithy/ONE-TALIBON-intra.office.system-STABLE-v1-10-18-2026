@@ -47,6 +47,7 @@ class MunicipalityStructureSeeder extends Seeder
         ];
 
         foreach ($departments as $department) {
+            $department['office_type'] = config('office_directory.office_type_by_code.'.$department['code'], 'department');
             Department::query()->updateOrCreate(
                 ['code' => $department['code']],
                 $department + [

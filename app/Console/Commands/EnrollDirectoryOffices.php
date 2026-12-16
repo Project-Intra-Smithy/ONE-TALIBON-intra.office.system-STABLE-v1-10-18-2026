@@ -24,6 +24,12 @@ final class EnrollDirectoryOffices extends Command
         $database = DB::connection()->getDatabaseName();
         $role = DB::selectOne('SELECT session_user AS role')->role;
         $this->line("Target database: {$database}; session role: {$role}; catalog offices: 41.");
+        $adminName = DB::table('departments')->where('code', 'ADMIN')->value('name');
+        if ($adminName === 'Office of the Municipal Administrator') {
+            $this->line('Legacy ADMIN label will be corrected to System Administration; its identifier and account links remain unchanged.');
+        } elseif ($adminName !== null && $adminName !== 'System Administration') {
+            $this->warn('ADMIN has a nonstandard label and will be left unchanged for separate review.');
+        }
 
         if (! $this->option('apply')) {
             $this->line('Preview only. Pass --apply with the approved maintenance database credentials.');

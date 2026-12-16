@@ -17,12 +17,29 @@ final class DirectoryOfficeEnrollment
         }
 
         DB::transaction(function () use ($entries): void {
+            $admin = DB::table('departments')->where('code', 'ADMIN')->first(['id', 'name']);
+            if ($admin !== null && $admin->name === 'Office of the Municipal Administrator') {
+                DB::table('departments')->where('id', $admin->id)->update([
+                    'name' => 'System Administration',
+                    'updated_at' => now(),
+                ]);
+            }
+
             foreach ($entries as $index => $entry) {
                 $code = $entry['backendCode'];
                 $existing = DB::table('departments')->where('code', $code)->first(['id']);
+                $branch = match ($entry['group']) {
+                    'Legislative' => 'legislative',
+                    'National Agency' => 'national_agency',
+                    'Community', 'Community Partners' => 'community',
+                    default => 'executive',
+                };
+                $officeType = config('office_directory.office_type_by_code.'.$code, 'department');
 
                 if ($existing !== null) {
                     $updates = [
+                        'branch' => $branch,
+                        'office_type' => $officeType,
                         'is_active' => true,
                         'is_routable' => true,
                         'updated_at' => now(),
@@ -35,19 +52,12 @@ final class DirectoryOfficeEnrollment
                     continue;
                 }
 
-                $branch = match ($entry['group']) {
-                    'Legislative' => 'legislative',
-                    'National Agency' => 'national_agency',
-                    'Community', 'Community Partners' => 'community',
-                    default => 'executive',
-                };
-
                 DB::table('departments')->insert([
                     'code' => $code,
                     'name' => $entry['name'],
                     'short_name' => $entry['shortName'],
                     'branch' => $branch,
-                    'office_type' => 'department',
+                    'office_type' => $officeType,
                     'parent_department_id' => null,
                     'is_active' => true,
                     'is_routable' => true,
