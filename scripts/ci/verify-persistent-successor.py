@@ -15,6 +15,7 @@ MAIN_PR89 = '4472bf980bac4504f7da1deabbca6086bf707ac0'
 MAIN_PR90 = '5f42f9c01950271d9e12ae79e2aab048b9e470ea'
 MAIN_PR91 = '97b9bcdbabcc2a961211b6b140faf370667ef943'
 MAIN_PR92 = '7831482610126df0b60e146034feb8c8e0e78b2d'
+MAIN_PR98 = '3596c720a41a45755daf29d55edb00ff95f92489'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -153,6 +154,15 @@ OFFICE_ENROLLMENT_PATHS = frozenset({
     'tests/office-directory-emergency-ui.test.mjs',
 })
 
+MAYOR_LIFECYCLE_PATHS = frozenset({
+    '.forge/memory/WORK-PACKAGE-REGISTER.md',
+    'app/Console/Commands/ManageMayorAccountCommand.php',
+    'app/Services/StaffActivationService.php',
+    'resources/js/pages/Admin/Index.tsx',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/MayorAccountLifecycleTest.php',
+})
+
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
 
 
@@ -200,6 +210,11 @@ def assert_post_pr92_bounded(paths: set[str]) -> None:
     assert not office_paths or office_paths == OFFICE_ENROLLMENT_PATHS, 'Incomplete office enrollment change set'
 
 
+def assert_post_pr98_bounded(paths: set[str]) -> None:
+    unexpected = paths - MAYOR_LIFECYCLE_PATHS
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
@@ -210,6 +225,7 @@ def run_self_test() -> None:
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS))
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS))
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS) | {'composer.lock'})
+    assert_post_pr98_bounded(set(MAYOR_LIFECYCLE_PATHS))
     try:
         assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
     except AssertionError:
@@ -253,6 +269,7 @@ def run_self_test() -> None:
             (assert_post_pr90_bounded, CALENDAR_START_SYNC_PATHS),
             (assert_post_pr91_bounded, CALENDAR_MANAGEMENT_PATHS),
             (assert_post_pr92_bounded, CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS),
+            (assert_post_pr98_bounded, MAYOR_LIFECYCLE_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -267,8 +284,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> Calendar CLOSE synchronization
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR98
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR98):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -303,8 +320,11 @@ assert_post_pr90_bounded(pr91_changed)
 pr92_changed = set(git('diff', '--name-only', MAIN_PR91, MAIN_PR92).decode().splitlines())
 assert_post_pr91_bounded(pr92_changed)
 
-post_pr92_changed = set(git('diff', '--name-only', MAIN_PR92, 'HEAD').decode().splitlines())
-assert_post_pr92_bounded(post_pr92_changed)
+pr98_changed = set(git('diff', '--name-only', MAIN_PR92, MAIN_PR98).decode().splitlines())
+assert_post_pr92_bounded(pr98_changed)
+
+post_pr98_changed = set(git('diff', '--name-only', MAIN_PR98, 'HEAD').decode().splitlines())
+assert_post_pr98_bounded(post_pr98_changed)
 
 
 allowed = {
@@ -366,7 +386,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
