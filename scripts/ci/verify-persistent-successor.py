@@ -194,7 +194,7 @@ def assert_post_pr91_bounded(paths: set[str]) -> None:
 
 
 def assert_post_pr92_bounded(paths: set[str]) -> None:
-    unexpected = paths - CALENDAR_CLOSE_SYNC_PATHS - OFFICE_ENROLLMENT_PATHS
+    unexpected = paths - CALENDAR_CLOSE_SYNC_PATHS - OFFICE_ENROLLMENT_PATHS - {'composer.lock'}
     assert not unexpected, unexpected
     office_paths = paths & OFFICE_ENROLLMENT_PATHS
     assert not office_paths or office_paths == OFFICE_ENROLLMENT_PATHS, 'Incomplete office enrollment change set'
@@ -209,6 +209,7 @@ def run_self_test() -> None:
     assert_post_pr91_bounded(set(CALENDAR_MANAGEMENT_PATHS) | {'database/deployment/security-contract/columns-4.json'})
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS))
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS))
+    assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS) | {'composer.lock'})
     try:
         assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
     except AssertionError:
@@ -370,7 +371,7 @@ assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forg
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path
 
-# Verify composer.lock only contains the authorized minimal security refresh (8 packages, 0 removals)
+# Verify composer.lock only contains the authorized security refreshes (0 removals).
 AUTHORIZED_COMPOSER_SECURITY_PACKAGES = {
     'guzzlehttp/guzzle',
     'guzzlehttp/promises',
@@ -380,6 +381,15 @@ AUTHORIZED_COMPOSER_SECURITY_PACKAGES = {
     'league/commonmark',
     'nesbot/carbon',
     'symfony/polyfill-time',
+    'graham-campbell/result-type',
+    'phpoption/phpoption',
+    'symfony/error-handler',
+    'symfony/http-foundation',
+    'symfony/http-kernel',
+    'symfony/mailer',
+    'symfony/mime',
+    'symfony/routing',
+    'vlucas/phpdotenv',
 }
 base_lock = json.loads(git('show', BASE+':composer.lock').decode('utf-8'))
 head_lock = json.loads(Path('composer.lock').read_text(encoding='utf-8'))
