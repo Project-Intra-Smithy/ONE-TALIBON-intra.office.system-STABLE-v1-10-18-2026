@@ -1320,3 +1320,8 @@ Both P2/P3 `EXPLAIN (ANALYZE, BUFFERS)` probes executed **after test fixture rol
 
 ## OT-VPS-OPERATIONAL-QA-R1 — R4 bounded N79-01-only continuation
 - [START7228476910](https://github.com/Project-Intra-Smithy/engineering-hub/issues/197#issuecomment-7228476910); separate `candidate/ot-persistent-deployment-r4` from frozen PR81 `71da9dc4`, closing only two N79-01 residuals (system view/rewrite security and `pg_database.dattablespace`) under 7228448263 while preserving accepted N79-02..04. [Mission memory](OT-FUNCTIONAL-COMPLETION-R1.md). NEXT Antigravity bounded fix, discriminating tests, complete qualification and Nox N79-01 reacceptance; VPS, frozen PR78/79/80/81 and `main` preserved, canonical-main exception retained.
+
+## START / OT-OFFICE-ENROLLMENT / 2026-12-15 PHT
+- [Owning issue #96](https://github.com/Project-Intra-Smithy/ONE-TALIBON-intra.office.system-STABLE-v1-10-18-2026/issues/96). Accountable owner Kirch Ivan Balite; Codex implementation assistant. Direct user decision 2026-12-15: all 37 pending directory cards become internal routable offices; add Municipal Zoning Administration Office; preserve separate System Administration identity. No user onboarding.
+- Canonical main e7cb30ca5e326dd2421291ce2e9d1b95aeaf5216; isolated feat/office-enrollment source branch. Owned: catalog mappings, additive office provisioning and tests. Preserve ADMIN, existing accounts/data, records authority, and unrelated ongoing edits. No automatic merge or live deployment.
+- Required: 41 unique displayed office identities, active/routable backing departments, idempotent provisioning, no records access grant, negative assertion for ADMIN separation. NEXT implement and validate candidate, then seek explicit supervised rollout approval.
