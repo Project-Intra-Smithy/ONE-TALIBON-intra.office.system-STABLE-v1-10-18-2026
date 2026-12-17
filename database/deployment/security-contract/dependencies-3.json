@@ -395,108 +395,108 @@
     "deptype": "n"
   },
   {
-    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
-    "reference": "column created_by_user_id of table public.document_links",
+    "object": "constraint dms_collections_archived_by_user_id_foreign on table public.dms_collections",
+    "reference": "column archived_by_user_id of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
+    "object": "constraint dms_collections_archived_by_user_id_foreign on table public.dms_collections",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
+    "object": "constraint dms_collections_archived_by_user_id_foreign on table public.dms_collections",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint document_links_document_id_foreign on table public.document_links",
-    "reference": "column document_id of table public.document_links",
+    "object": "constraint dms_collections_confidentiality_chk on table public.dms_collections",
+    "reference": "column default_confidentiality of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint document_links_document_id_foreign on table public.document_links",
-    "reference": "column id of table public.documents",
+    "object": "constraint dms_collections_confidentiality_chk on table public.dms_collections",
+    "reference": "column default_confidentiality of table public.dms_collections",
     "deptype": "n"
   },
   {
-    "object": "constraint document_links_document_id_foreign on table public.document_links",
-    "reference": "index public.documents_pkey",
+    "object": "constraint dms_collections_created_by_user_id_foreign on table public.dms_collections",
+    "reference": "column created_by_user_id of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_collections_created_by_user_id_foreign on table public.dms_collections",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint document_links_pkey on table public.document_links",
-    "reference": "column id of table public.document_links",
+    "object": "constraint dms_collections_created_by_user_id_foreign on table public.dms_collections",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_collections_department_id_foreign on table public.dms_collections",
+    "reference": "column department_id of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint document_links_unique on table public.document_links",
-    "reference": "column document_id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint document_links_unique on table public.document_links",
-    "reference": "column linkable_id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint document_links_unique on table public.document_links",
-    "reference": "column linkable_type of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint document_links_unique on table public.document_links",
-    "reference": "column relationship of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint documents_owner_department_id_foreign on table public.documents",
+    "object": "constraint dms_collections_department_id_foreign on table public.dms_collections",
     "reference": "column id of table public.departments",
     "deptype": "n"
   },
   {
-    "object": "constraint documents_owner_department_id_foreign on table public.documents",
-    "reference": "column owner_department_id of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint documents_owner_department_id_foreign on table public.documents",
+    "object": "constraint dms_collections_department_id_foreign on table public.dms_collections",
     "reference": "index public.departments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint documents_pkey on table public.documents",
-    "reference": "column id of table public.documents",
+    "object": "constraint dms_collections_pkey on table public.dms_collections",
+    "reference": "column id of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint documents_plan_origin_domain_check on table public.documents",
-    "reference": "column security_domain of table public.documents",
+    "object": "constraint dms_collections_public_id_unique on table public.dms_collections",
+    "reference": "column public_id of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint documents_plan_origin_domain_check on table public.documents",
-    "reference": "column security_domain of table public.documents",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint documents_public_id_unique on table public.documents",
-    "reference": "column public_id of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
+    "object": "constraint dms_collections_restored_by_user_id_foreign on table public.dms_collections",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
-    "reference": "column uploaded_by_user_id of table public.documents",
+    "object": "constraint dms_collections_restored_by_user_id_foreign on table public.dms_collections",
+    "reference": "column restored_by_user_id of table public.dms_collections",
     "deptype": "a"
   },
   {
-    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
+    "object": "constraint dms_collections_restored_by_user_id_foreign on table public.dms_collections",
     "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_collections_scope_dept_chk on table public.dms_collections",
+    "reference": "column department_id of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_collections_scope_dept_chk on table public.dms_collections",
+    "reference": "column department_id of table public.dms_collections",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_collections_scope_dept_chk on table public.dms_collections",
+    "reference": "column scope_type of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_collections_scope_dept_chk on table public.dms_collections",
+    "reference": "column scope_type of table public.dms_collections",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
+    "reference": "column id of table public.users",
     "deptype": "n"
   }
 ]

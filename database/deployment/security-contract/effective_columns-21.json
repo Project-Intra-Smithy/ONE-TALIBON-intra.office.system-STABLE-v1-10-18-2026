@@ -1,502 +1,502 @@
 [
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.center_lng",
+    "name": "public.onboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.coverage",
+    "name": "public.onboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.created_at",
+    "name": "public.onboarding_tasks.onboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.created_by_user_id",
+    "name": "public.onboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.crs",
+    "name": "public.onboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.default_zoom",
+    "name": "public.onboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.development_plan_id",
+    "name": "public.onboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.effective_period",
+    "name": "public.onboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.id",
+    "name": "public.operational_items.allocated_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.lead_department_id",
+    "name": "public.operational_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.legend_notes",
+    "name": "public.operational_items.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.map_code",
+    "name": "public.operational_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.plan_code",
+    "name": "public.operational_items.item_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.plate_attachment_id",
+    "name": "public.operational_items.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.provenance_status",
+    "name": "public.operational_items.progress_percent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.related_plan_codes",
+    "name": "public.operational_items.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.related_ppa_codes",
+    "name": "public.operational_items.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.scale",
+    "name": "public.operational_items.responsible_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.source_attribution",
+    "name": "public.operational_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.status",
+    "name": "public.operational_items.target_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.summary",
+    "name": "public.operational_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.title",
+    "name": "public.operational_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.updated_at",
+    "name": "public.operational_items.utilized_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.updated_by_user_id",
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps.updated_year",
+    "name": "public.ops009_close_audit_bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_plan_map_links.development_plan_id",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_plan_map_links.planning_map_id",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_ppa_identifiers.code",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_ppa_identifiers.observation_source",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_ppa_identifiers.observed_at",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_reference_counters.last_number",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.planning_reference_counters.year",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.acknowledged_at",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.action_url",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.created_at",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.department_id",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.event_key",
+    "name": "public.ops009_origin_delivery_exceptions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.expires_at",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.id",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.message",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.priority",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.read_at",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.requires_acknowledgement",
+    "name": "public.outbox_messages.aggregate_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.source_domain",
+    "name": "public.outbox_messages.aggregate_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.source_id",
+    "name": "public.outbox_messages.attempt_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.source_type",
+    "name": "public.outbox_messages.available_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.title",
+    "name": "public.outbox_messages.claimed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.updated_at",
+    "name": "public.outbox_messages.claimed_by",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications.user_id",
+    "name": "public.outbox_messages.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.created_at",
+    "name": "public.outbox_messages.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.id",
+    "name": "public.outbox_messages.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.last_seen_at",
+    "name": "public.outbox_messages.last_error",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.session_hash",
+    "name": "public.outbox_messages.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.updated_at",
+    "name": "public.outbox_messages.payload",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.portal_presence_sessions.user_id",
+    "name": "public.outbox_messages.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.aip_reference_code",
+    "name": "public.outbox_messages.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.appropriation_amount",
+    "name": "public.outbox_messages.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.barangay",
+    "name": "public.password_reset_tokens.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.climate_adaptation_amount",
+    "name": "public.password_reset_tokens.email",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.climate_mitigation_amount",
+    "name": "public.password_reset_tokens.token",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.co_amount",
+    "name": "public.payroll_entries.allowances",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.covered_barangays",
+    "name": "public.payroll_entries.approved_leave_units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.created_at",
+    "name": "public.payroll_entries.basic_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.created_by_user_id",
+    "name": "public.payroll_entries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.development_plan_id",
+    "name": "public.payroll_entries.dtr_complete_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.drrm_tagged",
+    "name": "public.payroll_entries.dtr_days_with_logs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.expected_outputs",
+    "name": "public.payroll_entries.dtr_partial_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.funding_source",
+    "name": "public.payroll_entries.dtr_snapshot_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.gad_attributed",
+    "name": "public.payroll_entries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.id",
+    "name": "public.payroll_entries.gross_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.implementation_context",
+    "name": "public.payroll_entries.gsis",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.implementing_department_id",
+    "name": "public.payroll_entries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.location",
+    "name": "public.payroll_entries.net_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.map_code",
+    "name": "public.payroll_entries.other_deductions",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.mooe_amount",
+    "name": "public.payroll_entries.pagibig",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.planning_map_id",
+    "name": "public.payroll_entries.payroll_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.ppa_code",
+    "name": "public.payroll_entries.philhealth",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.priority",
+    "name": "public.payroll_entries.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.provenance_status",
+    "name": "public.payroll_entries.total_deductions",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.ps_amount",
+    "name": "public.payroll_entries.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.related_development_plan",
+    "name": "public.payroll_entries.withholding_tax",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.related_project_count",
+    "name": "public.payroll_periods.approved_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.responsible_office",
+    "name": "public.payroll_periods.calculation_mode",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.schedule_end",
+    "name": "public.payroll_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.schedule_start",
+    "name": "public.payroll_periods.dtr_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.sector",
+    "name": "public.payroll_periods.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.status",
+    "name": "public.payroll_periods.label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.target_quarter",
+    "name": "public.payroll_periods.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.title",
+    "name": "public.payroll_periods.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.updated_at",
+    "name": "public.payroll_periods.processed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.updated_by_user_id",
+    "name": "public.payroll_periods.released_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.ppa_records.year",
+    "name": "public.payroll_periods.source_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.body",
+    "name": "public.payroll_periods.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.channel",
+    "name": "public.payroll_periods.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.created_at",
+    "name": "public.performance_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.id",
+    "name": "public.performance_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.public_id",
+    "name": "public.performance_records.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.sender_user_id",
+    "name": "public.performance_records.evaluator_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.prototype_messages.updated_at",
+    "name": "public.performance_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_custody",
-    "name": "public.staff_activation_invitations.code_digest",
+    "name": "public.performance_records.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

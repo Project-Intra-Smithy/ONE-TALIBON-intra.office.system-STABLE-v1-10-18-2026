@@ -1,502 +1,502 @@
 [
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.employee_id",
+    "name": "legacy_custody.command_results.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.first_in_at",
+    "name": "legacy_custody.command_results.travel_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.generated_at",
+    "name": "legacy_custody.command_results.travel_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.id",
+    "name": "legacy_custody.compensation_outcomes.broker_receipt_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.last_out_at",
+    "name": "legacy_custody.compensation_outcomes.disposition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.leave_status",
+    "name": "legacy_custody.compensation_outcomes.outcome_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.raw_event_count",
+    "name": "legacy_custody.compensation_outcomes.recorded_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.source_status",
+    "name": "legacy_custody.compensation_outcomes.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.updated_at",
+    "name": "legacy_custody.compensation_tombstones.close_ack_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_daily_summaries.work_date",
+    "name": "legacy_custody.compensation_tombstones.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.created_at",
+    "name": "legacy_custody.compensation_tombstones.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.generated_at",
+    "name": "legacy_custody.compensation_tombstones.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.generated_by_user_id",
+    "name": "legacy_custody.compensation_tombstones.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.id",
+    "name": "legacy_custody.compensation_tombstones.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.label",
+    "name": "legacy_custody.compensation_tombstones.provider_object_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.locked_at",
+    "name": "legacy_custody.compensation_tombstones.tombstone_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.locked_by_user_id",
+    "name": "legacy_custody.generations.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.period_end",
+    "name": "legacy_custody.generations.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.period_start",
+    "name": "legacy_custody.generations.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.status",
+    "name": "legacy_custody.generations.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.dtr_periods.updated_at",
+    "name": "legacy_custody.generations.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.attained_at",
+    "name": "legacy_custody.generations.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.created_at",
+    "name": "legacy_custody.generations.ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.created_by_user_id",
+    "name": "legacy_custody.generations.provider_object_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.employee_id",
+    "name": "legacy_custody.generations.sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.expires_at",
+    "name": "legacy_custody.generations.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.id",
+    "name": "legacy_custody.generations.staged_fence",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.notes",
+    "name": "legacy_custody.generations.staging_receipt_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.provider",
+    "name": "legacy_custody.generations.verified_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.record_type",
+    "name": "legacy_custody.namespaces.backend_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.reference_no",
+    "name": "legacy_custody.namespaces.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.status",
+    "name": "legacy_custody.namespaces.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.title",
+    "name": "legacy_custody.namespaces.provider_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_development_records.updated_at",
+    "name": "legacy_custody.namespaces.root_claim",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.can_manage",
+    "name": "legacy_custody.operation_events.event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.can_view",
+    "name": "legacy_custody.operation_events.evidence_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.created_at",
+    "name": "legacy_custody.operation_events.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.employee_id",
+    "name": "legacy_custody.operation_events.kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.expires_at",
+    "name": "legacy_custody.operation_events.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.granted_at",
+    "name": "legacy_custody.operation_events.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.granted_by_user_id",
+    "name": "legacy_custody.operation_gates.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.id",
+    "name": "legacy_custody.operation_gates.lock_stub",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.purpose",
+    "name": "legacy_custody.operation_gates.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.revoked_at",
+    "name": "legacy_custody.operation_gates.state",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.revoked_by_user_id",
+    "name": "legacy_custody.operation_items.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.updated_at",
+    "name": "legacy_custody.operation_items.generation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_access_grants.user_id",
+    "name": "legacy_custody.operation_items.locator",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.created_at",
+    "name": "legacy_custody.operation_items.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.created_by_user_id",
+    "name": "legacy_custody.operation_items.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.employee_id",
+    "name": "legacy_custody.operation_items.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.id",
+    "name": "legacy_custody.operation_items.ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.issued_at",
+    "name": "legacy_custody.operation_items.sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.record_type",
+    "name": "legacy_custody.operation_items.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.restriction_notes",
+    "name": "legacy_custody.operations.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.status",
+    "name": "legacy_custody.operations.command_action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.summary",
+    "name": "legacy_custody.operations.command_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.title",
+    "name": "legacy_custody.operations.correlation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.updated_at",
+    "name": "legacy_custody.operations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_health_records.valid_until",
+    "name": "legacy_custody.operations.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.completed_at",
+    "name": "legacy_custody.operations.idempotency_hash",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.completed_by_user_id",
+    "name": "legacy_custody.operations.item_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.created_at",
+    "name": "legacy_custody.operations.manifest_digest",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.due_at",
+    "name": "legacy_custody.operations.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.employee_movement_id",
+    "name": "legacy_custody.operations.office_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.id",
+    "name": "legacy_custody.operations.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.is_required",
+    "name": "legacy_custody.operations.service_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.notes",
+    "name": "legacy_custody.ownership_links.binding_document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.owner_department_id",
+    "name": "legacy_custody.ownership_links.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.status",
+    "name": "legacy_custody.ownership_links.linkable_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.task_key",
+    "name": "legacy_custody.ownership_links.public_document_link_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.title",
+    "name": "legacy_custody.ownership_links.relationship",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movement_tasks.updated_at",
+    "name": "legacy_custody.ownership_links.source_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.applied_at",
+    "name": "legacy_custody.terminal_receipts.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.created_at",
+    "name": "legacy_custody.terminal_receipts.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.effective_date",
+    "name": "legacy_custody.terminal_receipts.evidence_ref",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.employee_id",
+    "name": "legacy_custody.terminal_receipts.fence_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.from_department_id",
+    "name": "legacy_custody.terminal_receipts.manifest_digest",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.from_position_title",
+    "name": "legacy_custody.terminal_receipts.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.id",
+    "name": "legacy_custody.terminal_receipts.outcome",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.initiated_by_user_id",
+    "name": "legacy_custody.terminal_receipts.receipt_uuid",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.metadata",
+    "name": "legacy_custody.terminal_receipts.service_identity",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.movement_type",
+    "name": "legacy_custody.watermark_checkpoints.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.new_supervisor_employee_id",
+    "name": "legacy_custody.watermark_checkpoints.checkpoint_seq",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.previous_supervisor_employee_id",
+    "name": "legacy_custody.watermark_checkpoints.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.reason",
+    "name": "legacy_custody.watermark_checkpoints.event_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.status",
+    "name": "legacy_custody.watermark_checkpoints.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.to_department_id",
+    "name": "legacy_custody.watermark_checkpoints.recorded_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.to_position_title",
+    "name": "legacy_custody.watermark_checkpoints.state_anchor_digest",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employee_movements.updated_at",
+    "name": "public.asset_assignments.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.appointment_date",
+    "name": "public.asset_assignments.assigned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.biometric_external_id",
+    "name": "public.asset_assignments.assignment_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.contract_end_date",
+    "name": "public.asset_assignments.condition_at_issue",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.created_at",
+    "name": "public.asset_assignments.condition_at_return",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.date_of_birth",
+    "name": "public.asset_assignments.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.department_id",
+    "name": "public.asset_assignments.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.emergency_contact_name",
+    "name": "public.asset_assignments.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.emergency_contact_phone",
+    "name": "public.asset_assignments.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.emergency_contact_relationship",
+    "name": "public.asset_assignments.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.employee_number",
+    "name": "public.asset_assignments.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_repair",
-    "name": "public.employees.employment_start_date",
+    "name": "public.asset_assignments.returned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

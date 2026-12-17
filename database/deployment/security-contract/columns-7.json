@@ -1,7 +1,16 @@
 [
   {
-    "name": "public.dtr_periods.period_end",
-    "type": "date",
+    "name": "public.dms_document_versions_doc_ver_unique.version_number",
+    "type": "integer",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions_id_seq.is_called",
+    "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -9,8 +18,8 @@
     "acl": []
   },
   {
-    "name": "public.dtr_periods.period_start",
-    "type": "date",
+    "name": "public.dms_document_versions_id_seq.last_value",
+    "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -18,17 +27,134 @@
     "acl": []
   },
   {
-    "name": "public.dtr_periods.status",
+    "name": "public.dms_document_versions_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions_public_id_unique.public_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_document_versions_storage_path_unique.storage_path",
+    "type": "character varying(500)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.archive_reason",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.archived_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.collection_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.confidentiality",
+    "type": "character varying(24)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'internal'::character varying",
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.created_by_user_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.current_version_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.current_version_number",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "0",
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.description",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.document_type_code",
     "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'generated'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods.updated_at",
-    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -36,35 +162,8 @@
     "acl": []
   },
   {
-    "name": "public.dtr_periods_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_period_end_index.period_end",
-    "type": "date",
+    "name": "public.dms_documents.external_reference",
+    "type": "character varying(120)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -72,34 +171,7 @@
     "acl": []
   },
   {
-    "name": "public.dtr_periods_period_start_index.period_start",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_period_start_period_end_unique.period_end",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_period_start_period_end_unique.period_start",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.dtr_periods_pkey.id",
+    "name": "public.dms_documents.folder_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -108,7 +180,7 @@
     "acl": []
   },
   {
-    "name": "public.dtr_periods_status_index.status",
+    "name": "public.dms_documents.functional_classification_code",
     "type": "character varying(32)",
     "attnotnull": false,
     "attidentity": "",
@@ -117,8 +189,17 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.attained_at",
-    "type": "date",
+    "name": "public.dms_documents.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.dms_documents_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.owner_department_id",
+    "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -126,7 +207,16 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.created_at",
+    "name": "public.dms_documents.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.restored_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -135,26 +225,8 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.created_by_user_id",
+    "name": "public.dms_documents.restored_by_user_id",
     "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.employee_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.expires_at",
-    "type": "date",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -162,17 +234,26 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.id",
-    "type": "bigint",
+    "name": "public.dms_documents.thematic_tags",
+    "type": "jsonb",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.employee_development_records_id_seq'::regclass)",
+    "default_expression": "'[]'::jsonb",
     "acl": []
   },
   {
-    "name": "public.employee_development_records.notes",
-    "type": "text",
+    "name": "public.dms_documents.title",
+    "type": "character varying(200)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents.updated_at",
+    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -180,7 +261,160 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.provider",
+    "name": "public.dms_documents.updated_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_archived_at_index.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_col_folder_arch_idx.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_col_folder_arch_idx.collection_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_col_folder_arch_idx.folder_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_confidentiality_index.confidentiality",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_dept_conf_arch_idx.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_dept_conf_arch_idx.confidentiality",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_dept_conf_arch_idx.owner_department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_document_type_code_index.document_type_code",
+    "type": "character varying(32)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_external_reference_index.external_reference",
+    "type": "character varying(120)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_functional_classification_code_index.functional_classification_code",
+    "type": "character varying(32)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_documents_public_id_unique.public_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.archive_reason",
     "type": "character varying(255)",
     "attnotnull": false,
     "attidentity": "",
@@ -189,43 +423,7 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records.record_type",
-    "type": "character varying(48)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.reference_no",
-    "type": "character varying(180)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.status",
-    "type": "character varying(40)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'active'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_development_records.updated_at",
+    "name": "public.dms_folders.archived_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -234,7 +432,7 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_employee_id_record_type_index.employee_id",
+    "name": "public.dms_folders.archived_by_user_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -243,8 +441,17 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_employee_id_record_type_index.record_type",
-    "type": "character varying(48)",
+    "name": "public.dms_folders.collection_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.created_at",
+    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -252,8 +459,53 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_expires_at_index.expires_at",
-    "type": "date",
+    "name": "public.dms_folders.created_by_user_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.depth",
+    "type": "smallint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'0'::smallint",
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.dms_folders_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.name",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.normalized_name",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.parent_folder_id",
+    "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -261,7 +513,124 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_id_seq.is_called",
+    "name": "public.dms_folders.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.restored_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.restored_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.updated_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders.version_lock",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "1",
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_active_sibling_unique_idx.coalesce",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_active_sibling_unique_idx.collection_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_active_sibling_unique_idx.normalized_name",
+    "type": "character varying(160)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_archived_at_index.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_col_parent_arch_idx.archived_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_col_parent_arch_idx.collection_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_col_parent_arch_idx.parent_folder_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_folders_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -270,7 +639,7 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_id_seq.last_value",
+    "name": "public.dms_folders_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -279,7 +648,7 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_id_seq.log_cnt",
+    "name": "public.dms_folders_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -288,7 +657,7 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_pkey.id",
+    "name": "public.dms_folders_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -297,8 +666,8 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_record_type_index.record_type",
-    "type": "character varying(48)",
+    "name": "public.dms_folders_public_id_unique.public_id",
+    "type": "uuid",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -306,232 +675,130 @@
     "acl": []
   },
   {
-    "name": "public.employee_development_records_status_index.status",
-    "type": "character varying(40)",
-    "attnotnull": false,
+    "name": "public.dms_storage_operations.actor_user_id",
+    "type": "bigint",
+    "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.employee_health_access_grants.can_manage",
-    "type": "boolean",
+    "name": "public.dms_storage_operations.checksum_sha256",
+    "type": "character(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_storage_operations.created_at",
+    "type": "timestamp(0) with time zone",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "false",
+    "default_expression": "CURRENT_TIMESTAMP",
     "acl": []
   },
   {
-    "name": "public.employee_health_access_grants.can_view",
-    "type": "boolean",
-    "attnotnull": true,
+    "name": "public.dms_storage_operations.dms_document_id",
+    "type": "bigint",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "true",
-    "acl": []
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_access_grants.created_at",
+    "name": "public.dms_storage_operations.failure_reason",
+    "type": "character varying(500)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_storage_operations.finalized_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_storage_operations.operation_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.employee_health_access_grants.employee_id",
+    "name": "public.dms_storage_operations.size_bytes",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_access_grants.expires_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.granted_at",
-    "type": "timestamp(0) with time zone",
+    "name": "public.dms_storage_operations.status",
+    "type": "character varying(24)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_access_grants.granted_by_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.employee_health_access_grants_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.purpose",
-    "type": "text",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.revoked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.revoked_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants.user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_expires_at_index.expires_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_access_grants_revoked_at_index.revoked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.created_by_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.employee_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.employee_health_records_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.issued_at",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.record_type",
+    "name": "public.dms_storage_operations.storage_disk",
     "type": "character varying(64)",
     "attnotnull": true,
     "attidentity": "",
@@ -540,35 +807,8 @@
     "acl": []
   },
   {
-    "name": "public.employee_health_records.restriction_notes",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.status",
-    "type": "character varying(40)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'active'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.summary",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records.title",
-    "type": "character varying(255)",
+    "name": "public.dms_storage_operations.storage_path",
+    "type": "character varying(500)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -576,43 +816,286 @@
     "acl": []
   },
   {
-    "name": "public.employee_health_records.updated_at",
+    "name": "public.dms_storage_operations.target_version_number",
+    "type": "integer",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "UPDATE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_storage_operations_pkey.operation_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_storage_operations_status_index.status",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.dms_storage_operations_storage_path_unique.storage_path",
+    "type": "character varying(500)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.document_links.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_records.valid_until",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_employee_id_record_type_index.employee_id",
+    "name": "public.document_links.created_by_user_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_records_employee_id_record_type_index.record_type",
+    "name": "public.document_links.document_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.document_links.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.document_links_id_seq'::regclass)",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.document_links.linkable_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.document_links.linkable_type",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.document_links.relationship",
     "type": "character varying(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'attachment'::character varying",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reconcile",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.document_links.updated_at",
+    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
-    "acl": []
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
   },
   {
-    "name": "public.employee_health_records_id_seq.is_called",
+    "name": "public.document_links_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -621,278 +1104,8 @@
     "acl": []
   },
   {
-    "name": "public.employee_health_records_id_seq.last_value",
+    "name": "public.document_links_id_seq.last_value",
     "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_record_type_index.record_type",
-    "type": "character varying(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_status_index.status",
-    "type": "character varying(40)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_health_records_valid_until_index.valid_until",
-    "type": "date",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.completed_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.completed_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.created_at",
-    "type": "timestamp(0) without time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.due_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.employee_movement_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.employee_movement_tasks_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.is_required",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "true",
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.notes",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.owner_department_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.status",
-    "type": "character varying(40)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'pending'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.task_key",
-    "type": "character varying(80)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks.updated_at",
-    "type": "timestamp(0) without time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_due_at_index.due_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_employee_movement_id_task_key_unique.employee_movement_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_employee_movement_id_task_key_unique.task_key",
-    "type": "character varying(80)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_is_required_index.is_required",
-    "type": "boolean",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movement_tasks_status_index.status",
-    "type": "character varying(40)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movements.applied_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movements.created_at",
-    "type": "timestamp(0) without time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.employee_movements.effective_date",
-    "type": "date",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",

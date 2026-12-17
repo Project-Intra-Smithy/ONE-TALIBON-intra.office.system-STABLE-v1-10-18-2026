@@ -81,7 +81,7 @@ final class PersistentSecurity
         return $rows;
     }
 
-    public function preflight(array $target, bool $installed, bool $forwardUpgrade = false): array
+    public function preflight(array $target, bool $installed, bool $forwardUpgrade = false, array $pendingMigrations = []): array
     {
         $owners = $target['legacy_owner_roles'] ?? null;
         $runtime = $target['retired_runtime_roles'] ?? null;
@@ -98,7 +98,7 @@ final class PersistentSecurity
         }
         if ($installed) {
             if ($forwardUpgrade) {
-                app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $this->restrictiveDefaults($target, true));
+                app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $this->restrictiveDefaults($target, true), $pendingMigrations);
             } else {
                 app(SecurityCatalog::class)->verify($target['bootstrap_role'], $this->restrictiveDefaults($target, true));
             }

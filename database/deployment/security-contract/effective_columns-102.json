@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.custody_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.fence_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.lock_stub",
+    "rights": "{t,t,t,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.idempotency_key_hash",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.state",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.integrity_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.epoch",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.media_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.generation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.office_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.locator",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.service_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.mime_type",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.sha256",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.namespace_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.size_bytes",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.storage_disk",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.ordinal",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_generations.storage_locator",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.sha256",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.decision",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.size_bytes",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.engine_version",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.evidence_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.command_action",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.command_kind",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.correlation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.received_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.epoch",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.scanned_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.idempotency_hash",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.scanned_sha256",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.item_count",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.manifest_digest",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.scanner_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.namespace_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.signature_version",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.office_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_custody_scan_evidence.trusted",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.binding_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.service_identity",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.created_at",
+    "name": "legacy_custody.ownership_links.binding_document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.document_id",
+    "name": "legacy_custody.ownership_links.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.id",
+    "name": "legacy_custody.ownership_links.linkable_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.plan_edition_id",
+    "name": "legacy_custody.ownership_links.public_document_link_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.revision_no",
+    "name": "legacy_custody.ownership_links.relationship",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.role",
+    "name": "legacy_custody.ownership_links.source_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.actor_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.document_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.origin",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.evidence_ref",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.sealed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.fence_no",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.manifest_digest",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.edition_label",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.outcome",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.plan_family_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.receipt_uuid",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.public_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.service_identity",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.updated_at",
+    "name": "legacy_custody.watermark_checkpoints.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.created_at",
+    "name": "legacy_custody.watermark_checkpoints.checkpoint_seq",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.id",
+    "name": "legacy_custody.watermark_checkpoints.epoch",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.public_id",
+    "name": "legacy_custody.watermark_checkpoints.event_kind",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.title",
+    "name": "legacy_custody.watermark_checkpoints.namespace_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.updated_at",
+    "name": "legacy_custody.watermark_checkpoints.recorded_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.actor_user_id",
+    "name": "legacy_custody.watermark_checkpoints.state_anchor_digest",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.attachment_id",
+    "name": "public.asset_assignments.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.created_at",
+    "name": "public.asset_assignments.assigned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.evidence_reference",
+    "name": "public.asset_assignments.assignment_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.id",
+    "name": "public.asset_assignments.condition_at_issue",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.parent_record_id",
+    "name": "public.asset_assignments.condition_at_return",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.archived_at",
+    "name": "public.asset_assignments.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.category",
+    "name": "public.asset_assignments.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.checksum_sha256",
+    "name": "public.asset_assignments.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.created_at",
+    "name": "public.asset_assignments.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.file_name",
+    "name": "public.asset_assignments.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.id",
+    "name": "public.asset_assignments.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.mime_type",
+    "name": "public.asset_assignments.returned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.owner_department_id",
+    "name": "public.asset_assignments.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_code",
+    "name": "public.asset_disposals.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_record_id",
+    "name": "public.asset_disposals.authority_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_type",
+    "name": "public.asset_disposals.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.public_id",
+    "name": "public.asset_disposals.decided_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.size_bytes",
+    "name": "public.asset_disposals.decided_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.storage_disk",
+    "name": "public.asset_disposals.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.storage_path",
+    "name": "public.asset_disposals.method",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.title",
+    "name": "public.asset_disposals.proceeds",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.updated_at",
+    "name": "public.asset_disposals.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.uploaded_by_user_id",
+    "name": "public.asset_disposals.recommended_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.visibility",
+    "name": "public.asset_disposals.recommended_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.authority",
+    "name": "public.asset_disposals.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.barangays",
+    "name": "public.asset_disposals.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.category",
+    "name": "public.asset_events.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.center_lat",
+    "name": "public.asset_events.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.center_lng",
+    "name": "public.asset_events.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.coverage",
+    "name": "public.asset_events.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.created_at",
+    "name": "public.asset_events.from_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.created_by_user_id",
+    "name": "public.asset_events.from_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.crs",
+    "name": "public.asset_events.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.default_zoom",
+    "name": "public.asset_events.metadata",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.development_plan_id",
+    "name": "public.asset_events.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.effective_period",
+    "name": "public.asset_events.to_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.id",
+    "name": "public.asset_events.to_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.lead_department_id",
+    "name": "public.asset_inventory_scans.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.legend_notes",
+    "name": "public.asset_inventory_scans.asset_inventory_session_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.map_code",
+    "name": "public.asset_inventory_scans.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.plan_code",
+    "name": "public.asset_inventory_scans.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.plate_attachment_id",
+    "name": "public.asset_inventory_scans.observed_condition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.provenance_status",
+    "name": "public.asset_inventory_scans.observed_location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.related_plan_codes",
+    "name": "public.asset_inventory_scans.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.related_ppa_codes",
+    "name": "public.asset_inventory_scans.scan_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.scale",
+    "name": "public.asset_inventory_scans.scanned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.source_attribution",
+    "name": "public.asset_inventory_scans.scanned_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.status",
+    "name": "public.asset_inventory_scans.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.summary",
+    "name": "public.asset_inventory_scans.verification_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.title",
+    "name": "public.asset_inventory_sessions.closed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_at",
+    "name": "public.asset_inventory_sessions.closed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_by_user_id",
+    "name": "public.asset_inventory_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

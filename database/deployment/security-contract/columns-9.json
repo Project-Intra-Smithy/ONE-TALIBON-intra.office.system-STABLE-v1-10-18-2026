@@ -1,25 +1,34 @@
 [
   {
-    "name": "public.integration_clients_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
+    "name": "public.employee_development_records_status_index.status",
+    "type": "character varying(40)",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.integration_clients_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_clients_is_active_index.is_active",
+    "name": "public.employee_health_access_grants.can_manage",
     "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "false",
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.can_view",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "true",
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.created_at",
+    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -27,7 +36,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_clients_pkey.id",
+    "name": "public.employee_health_access_grants.employee_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -36,16 +45,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_clients_public_id_unique.public_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.completed_at",
+    "name": "public.employee_health_access_grants.expires_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -54,44 +54,8 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records.created_at",
+    "name": "public.employee_health_access_grants.granted_at",
     "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.execution_attempts",
-    "type": "integer",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "1",
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.failed_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.integration_idempotency_records_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.idempotency_key_hash",
-    "type": "character(64)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -99,7 +63,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records.integration_client_credential_id",
+    "name": "public.employee_health_access_grants.granted_by_user_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -108,7 +72,52 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records.integration_client_id",
+    "name": "public.employee_health_access_grants.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.employee_health_access_grants_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.purpose",
+    "type": "text",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.revoked_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.revoked_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_access_grants.user_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -117,70 +126,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records.operation",
-    "type": "character varying(160)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.processing_token",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.request_fingerprint",
-    "type": "character(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.response_body",
-    "type": "json",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.response_status",
-    "type": "smallint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.started_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.status",
-    "type": "character varying(24)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_records.updated_at",
+    "name": "public.employee_health_access_grants_expires_at_index.expires_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -189,7 +135,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records_id_seq.is_called",
+    "name": "public.employee_health_access_grants_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -198,7 +144,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records_id_seq.last_value",
+    "name": "public.employee_health_access_grants_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -207,7 +153,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records_id_seq.log_cnt",
+    "name": "public.employee_health_access_grants_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -216,7 +162,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records_pkey.id",
+    "name": "public.employee_health_access_grants_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -225,52 +171,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_idempotency_records_status_index.status",
-    "type": "character varying(24)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_scope_unique.idempotency_key_hash",
-    "type": "character(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_scope_unique.integration_client_credential_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_scope_unique.integration_client_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_idempotency_scope_unique.operation",
-    "type": "character varying(160)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.created_at",
+    "name": "public.employee_health_access_grants_revoked_at_index.revoked_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -279,52 +180,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_proof_writes.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.integration_proof_writes_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.integration_client_credential_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.integration_client_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.operation",
-    "type": "character varying(160)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.public_id",
-    "type": "uuid",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes.updated_at",
+    "name": "public.employee_health_records.created_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -333,25 +189,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_proof_writes.value",
-    "type": "character varying(160)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.integration_proof_writes_id_seq.last_value",
+    "name": "public.employee_health_records.created_by_user_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -360,7 +198,7 @@
     "acl": []
   },
   {
-    "name": "public.integration_proof_writes_id_seq.log_cnt",
+    "name": "public.employee_health_records.employee_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -369,8 +207,17 @@
     "acl": []
   },
   {
-    "name": "public.integration_proof_writes_pkey.id",
+    "name": "public.employee_health_records.id",
     "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.employee_health_records_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records.issued_at",
+    "type": "date",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -378,35 +225,8 @@
     "acl": []
   },
   {
-    "name": "public.integration_proof_writes_public_id_unique.public_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts.balance",
-    "type": "numeric(10,3)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'0'::numeric",
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts.created_at",
-    "type": "timestamp(0) without time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts.employee_id",
-    "type": "bigint",
+    "name": "public.employee_health_records.record_type",
+    "type": "character varying(64)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -414,142 +234,7 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_accounts.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.leave_credit_accounts_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts.leave_type_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts.updated_at",
-    "type": "timestamp(0) without time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_employee_id_leave_type_id_unique.employee_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_employee_id_leave_type_id_unique.leave_type_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_accounts_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.actor_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.amount",
-    "type": "numeric(10,3)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "CURRENT_TIMESTAMP",
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.entry_type",
-    "type": "character varying(32)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.leave_credit_transactions_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.leave_credit_account_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions.notes",
+    "name": "public.employee_health_records.restriction_notes",
     "type": "text",
     "attnotnull": false,
     "attidentity": "",
@@ -558,7 +243,52 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions.source_id",
+    "name": "public.employee_health_records.status",
+    "type": "character varying(40)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'active'::character varying",
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records.summary",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records.title",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records.valid_until",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_employee_id_record_type_index.employee_id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -567,7 +297,214 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions.source_type",
+    "name": "public.employee_health_records_employee_id_record_type_index.record_type",
+    "type": "character varying(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_record_type_index.record_type",
+    "type": "character varying(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_status_index.status",
+    "type": "character varying(40)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_health_records_valid_until_index.valid_until",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.completed_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.completed_by_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.created_at",
+    "type": "timestamp(0) without time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.due_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.employee_movement_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.employee_movement_tasks_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.is_required",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "true",
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.notes",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.owner_department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.status",
+    "type": "character varying(40)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'pending'::character varying",
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.task_key",
+    "type": "character varying(80)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.title",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks.updated_at",
+    "type": "timestamp(0) without time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks_due_at_index.due_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks_employee_movement_id_task_key_unique.employee_movement_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movement_tasks_employee_movement_id_task_key_unique.task_key",
     "type": "character varying(80)",
     "attnotnull": false,
     "attidentity": "",
@@ -576,16 +513,7 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions_created_at_index.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_credit_transactions_id_seq.is_called",
+    "name": "public.employee_movement_tasks_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -594,7 +522,7 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions_id_seq.last_value",
+    "name": "public.employee_movement_tasks_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -603,7 +531,7 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions_id_seq.log_cnt",
+    "name": "public.employee_movement_tasks_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -612,178 +540,16 @@
     "acl": []
   },
   {
-    "name": "public.leave_credit_transactions_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.employee_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.end_date",
-    "type": "date",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.leave_requests_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.leave_type_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.reason",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.review_notes",
-    "type": "text",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.reviewed_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.reviewed_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.start_date",
-    "type": "date",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.status",
-    "type": "character varying(24)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'pending'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.units",
-    "type": "numeric(8,3)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests_employee_id_status_index.employee_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests_employee_id_status_index.status",
-    "type": "character varying(24)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests_id_seq.is_called",
+    "name": "public.employee_movement_tasks_is_required_index.is_required",
     "type": "boolean",
-    "attnotnull": true,
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.leave_requests_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.leave_requests_pkey.id",
+    "name": "public.employee_movement_tasks_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -792,8 +558,8 @@
     "acl": []
   },
   {
-    "name": "public.leave_requests_status_index.status",
-    "type": "character varying(24)",
+    "name": "public.employee_movement_tasks_status_index.status",
+    "type": "character varying(40)",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -801,16 +567,16 @@
     "acl": []
   },
   {
-    "name": "public.leave_types.code",
-    "type": "character varying(24)",
-    "attnotnull": true,
+    "name": "public.employee_movements.applied_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.leave_types.created_at",
+    "name": "public.employee_movements.created_at",
     "type": "timestamp(0) without time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -819,7 +585,34 @@
     "acl": []
   },
   {
-    "name": "public.leave_types.entitlement_label",
+    "name": "public.employee_movements.effective_date",
+    "type": "date",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.employee_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.from_department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.from_position_title",
     "type": "character varying(255)",
     "attnotnull": false,
     "attidentity": "",
@@ -828,26 +621,17 @@
     "acl": []
   },
   {
-    "name": "public.leave_types.id",
+    "name": "public.employee_movements.id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.leave_types_id_seq'::regclass)",
+    "default_expression": "nextval('public.employee_movements_id_seq'::regclass)",
     "acl": []
   },
   {
-    "name": "public.leave_types.is_active",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "true",
-    "acl": []
-  },
-  {
-    "name": "public.leave_types.name",
-    "type": "character varying(255)",
+    "name": "public.employee_movements.initiated_by_user_id",
+    "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -855,16 +639,79 @@
     "acl": []
   },
   {
-    "name": "public.leave_types.tracks_balance",
-    "type": "boolean",
-    "attnotnull": true,
+    "name": "public.employee_movements.metadata",
+    "type": "json",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "true",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.leave_types.updated_at",
+    "name": "public.employee_movements.movement_type",
+    "type": "character varying(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.new_supervisor_employee_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.previous_supervisor_employee_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.reason",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.status",
+    "type": "character varying(40)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'applied'::character varying",
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.to_department_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.to_position_title",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements.updated_at",
     "type": "timestamp(0) without time zone",
     "attnotnull": false,
     "attidentity": "",
@@ -873,8 +720,8 @@
     "acl": []
   },
   {
-    "name": "public.leave_types_code_unique.code",
-    "type": "character varying(24)",
+    "name": "public.employee_movements_effective_date_index.effective_date",
+    "type": "date",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -882,7 +729,7 @@
     "acl": []
   },
   {
-    "name": "public.leave_types_id_seq.is_called",
+    "name": "public.employee_movements_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -891,9 +738,188 @@
     "acl": []
   },
   {
-    "name": "public.leave_types_id_seq.last_value",
+    "name": "public.employee_movements_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements_movement_type_index.movement_type",
+    "type": "character varying(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employee_movements_status_index.status",
+    "type": "character varying(40)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.appointment_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.biometric_external_id",
+    "type": "character varying(128)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.contract_end_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.created_at",
+    "type": "timestamp(0) without time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.date_of_birth",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.department_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.employees.emergency_contact_name",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.emergency_contact_phone",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.emergency_contact_relationship",
+    "type": "character varying(80)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.employee_number",
+    "type": "character varying(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.employment_start_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.employees.employment_status",
+    "type": "character varying(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'active'::character varying",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_reader",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.employees.employment_type",
+    "type": "character varying(64)",
+    "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,

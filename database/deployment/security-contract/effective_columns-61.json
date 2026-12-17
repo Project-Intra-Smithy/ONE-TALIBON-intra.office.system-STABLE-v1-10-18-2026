@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.granted_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.map_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.granted_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.plan_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.plate_attachment_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.notes",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.provenance_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.revocation_reason",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.related_plan_codes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.revoked_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.related_ppa_codes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.revoked_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.scale",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.source_attribution",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_authorities.user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.action_url",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.all_day",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.archived_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.archived_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.updated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.cancelled_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_maps.updated_year",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.cancelled_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_plan_map_links.development_plan_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_plan_map_links.planning_map_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.created_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_ppa_identifiers.code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.department_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_ppa_identifiers.observation_source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.description",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_ppa_identifiers.observed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.ends_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_reference_counters.last_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.event_key",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.planning_reference_counters.year",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.event_type",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.acknowledged_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.action_url",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.location",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.priority",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.revision",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.event_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.scope",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.source_domain",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.source_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.message",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.source_type",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.starts_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.read_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.status",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.requires_acknowledgement",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.title",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.source_domain",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.source_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.updated_by_user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.source_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.calendar_events.user_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.actor_user_id",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.correlation_id",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.correspondence_record_id",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.event",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.integration_client_actor_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.metadata",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.n03_municipal_actor",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.new_lifecycle_state",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.occurred_at",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.office_department_id",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.previous_lifecycle_state",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.remarks",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.action_started_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.action_started_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.channel",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.classification",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.classified_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.classified_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.external_reference_no",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.lifecycle_state",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.municipal_reference_no",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.originating_external_reference",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.platform_notifications.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.public_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.received_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.received_source_identity",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_department_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_integration_client_credential_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.last_seen_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_integration_client_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.session_hash",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.registered_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.registered_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.routed_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.routed_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_contact",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_name",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.portal_presence_sessions.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_organization",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.aip_reference_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.source",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.appropriation_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.subject",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.summary",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.updated_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.workflow_transaction_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.created_at",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.last_value",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.year",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.branch",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.barangay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.code",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.climate_adaptation_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.is_active",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.is_routable",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.name",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.climate_mitigation_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.office_type",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.co_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.parent_department_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.covered_barangays",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.short_name",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.sort_order",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.departments.updated_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.development_plan_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_maps",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.drrm_tagged",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_plans",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.expected_outputs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_ppas",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.funding_source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.created_at",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.gad_attributed",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.department_id",
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.implementation_context",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.implementing_department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.location",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.map_code",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.mooe_amount",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.planning_map_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.ppa_code",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.priority",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.provenance_status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.ps_amount",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.related_development_plan",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.related_project_count",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.responsible_office",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.schedule_end",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.schedule_start",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.sector",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.target_quarter",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.title",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.updated_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ppa_records.year",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.body",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.channel",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.public_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.sender_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.prototype_messages.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.code_digest",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.consumed_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.contact_email",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.created_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.disclosed_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.expires_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.revocation_reason",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.staff_activation_invitations.revoked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

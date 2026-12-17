@@ -1,502 +1,502 @@
 [
   {
-    "object": "index public.transactions_request_type_index",
-    "reference": "column request_type of table public.transactions",
+    "object": "index public.health_grant_lookup_idx",
+    "reference": "column user_id of table public.employee_health_access_grants",
     "deptype": "a"
   },
   {
-    "object": "index public.transactions_status_index",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_transaction_type_index",
-    "reference": "column transaction_type of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_employee_id_index",
-    "reference": "column employee_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_pkey",
-    "reference": "constraint travel_order_employee_pkey on table public.travel_order_employee",
+    "object": "index public.initial_admin_bootstraps_pkey",
+    "reference": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
     "deptype": "i"
   },
   {
-    "object": "index public.travel_order_employee_travel_order_id_employee_id_unique",
-    "reference": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
+    "object": "index public.integration_client_credentials_expires_at_index",
+    "reference": "column expires_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
+    "reference": "column integration_client_id of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
+    "reference": "column revoked_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_pkey",
+    "reference": "constraint integration_client_credentials_pkey on table public.integration_client_credentials",
     "deptype": "i"
   },
   {
-    "object": "index public.travel_order_events_pkey",
-    "reference": "constraint travel_order_events_pkey on table public.travel_order_events",
+    "object": "index public.integration_client_credentials_public_id_unique",
+    "reference": "constraint integration_client_credentials_public_id_unique on table public.integration_client_credentials",
     "deptype": "i"
   },
   {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column occurred_at of table public.travel_order_events",
+    "object": "index public.integration_client_credentials_revoked_at_index",
+    "reference": "column revoked_at of table public.integration_client_credentials",
     "deptype": "a"
   },
   {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column travel_order_id of table public.travel_order_events",
+    "object": "index public.integration_clients_is_active_index",
+    "reference": "column is_active of table public.integration_clients",
     "deptype": "a"
   },
   {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column department_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column status of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_issuance_date_index",
-    "reference": "column issuance_date of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_pkey",
-    "reference": "constraint travel_orders_pkey on table public.travel_orders",
+    "object": "index public.integration_clients_pkey",
+    "reference": "constraint integration_clients_pkey on table public.integration_clients",
     "deptype": "i"
   },
   {
-    "object": "index public.travel_orders_public_id_unique",
-    "reference": "constraint travel_orders_public_id_unique on table public.travel_orders",
+    "object": "index public.integration_clients_public_id_unique",
+    "reference": "constraint integration_clients_public_id_unique on table public.integration_clients",
     "deptype": "i"
   },
   {
-    "object": "index public.travel_orders_reference_number_unique",
-    "reference": "constraint travel_orders_reference_number_unique on table public.travel_orders",
+    "object": "index public.integration_idempotency_records_pkey",
+    "reference": "constraint integration_idempotency_records_pkey on table public.integration_idempotency_records",
     "deptype": "i"
   },
   {
-    "object": "index public.users_account_status_index",
-    "reference": "column account_status of table public.users",
+    "object": "index public.integration_idempotency_records_status_index",
+    "reference": "column status of table public.integration_idempotency_records",
     "deptype": "a"
   },
   {
-    "object": "index public.users_email_unique",
-    "reference": "constraint users_email_unique on table public.users",
+    "object": "index public.integration_idempotency_scope_unique",
+    "reference": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
     "deptype": "i"
   },
   {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "column email of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "column email of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "column username of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "column username of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_is_active_index",
-    "reference": "column is_active of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_last_seen_at_index",
-    "reference": "column last_seen_at of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_pkey",
-    "reference": "constraint users_pkey on table public.users",
+    "object": "index public.integration_proof_writes_pkey",
+    "reference": "constraint integration_proof_writes_pkey on table public.integration_proof_writes",
     "deptype": "i"
   },
   {
-    "object": "index public.users_role_index",
-    "reference": "column role of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_username_unique",
-    "reference": "constraint users_username_unique on table public.users",
+    "object": "index public.integration_proof_writes_public_id_unique",
+    "reference": "constraint integration_proof_writes_public_id_unique on table public.integration_proof_writes",
     "deptype": "i"
   },
   {
-    "object": "index public.work_request_validation_delegates_pkey",
-    "reference": "constraint work_request_validation_delegates_pkey on table public.work_request_validation_delegates",
+    "object": "index public.leave_credit_accounts_employee_id_leave_type_id_unique",
+    "reference": "constraint leave_credit_accounts_employee_id_leave_type_id_unique on table public.leave_credit_accounts",
     "deptype": "i"
   },
   {
-    "object": "index public.wr_val_delegates_dept_active_idx",
-    "reference": "column department_id of table public.work_request_validation_delegates",
+    "object": "index public.leave_credit_accounts_pkey",
+    "reference": "constraint leave_credit_accounts_pkey on table public.leave_credit_accounts",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_credit_transactions_created_at_index",
+    "reference": "column created_at of table public.leave_credit_transactions",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_dept_active_idx",
-    "reference": "column revoked_at of table public.work_request_validation_delegates",
+    "object": "index public.leave_credit_transactions_pkey",
+    "reference": "constraint leave_credit_transactions_pkey on table public.leave_credit_transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_requests_employee_id_status_index",
+    "reference": "column employee_id of table public.leave_requests",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_dept_user_active_uidx",
-    "reference": "column department_id of table public.work_request_validation_delegates",
+    "object": "index public.leave_requests_employee_id_status_index",
+    "reference": "column status of table public.leave_requests",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_dept_user_active_uidx",
-    "reference": "column revoked_at of table public.work_request_validation_delegates",
+    "object": "index public.leave_requests_pkey",
+    "reference": "constraint leave_requests_pkey on table public.leave_requests",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_requests_status_index",
+    "reference": "column status of table public.leave_requests",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_dept_user_active_uidx",
-    "reference": "column user_id of table public.work_request_validation_delegates",
+    "object": "index public.leave_types_code_unique",
+    "reference": "constraint leave_types_code_unique on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_types_is_active_index",
+    "reference": "column is_active of table public.leave_types",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_user_active_idx",
-    "reference": "column revoked_at of table public.work_request_validation_delegates",
+    "object": "index public.leave_types_pkey",
+    "reference": "constraint leave_types_pkey on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_pkey",
+    "reference": "constraint legislative_agenda_items_pkey on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_status_index",
+    "reference": "column status of table public.legislative_agenda_items",
     "deptype": "a"
   },
   {
-    "object": "index public.wr_val_delegates_user_active_idx",
-    "reference": "column user_id of table public.work_request_validation_delegates",
+    "object": "index public.legislative_agenda_sequence_unique",
+    "reference": "constraint legislative_agenda_sequence_unique on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_approved_at_index",
+    "reference": "column approved_at of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_assignments_id_seq",
-    "reference": "column id of table public.asset_assignments",
+    "object": "index public.legislative_records_pkey",
+    "reference": "constraint legislative_records_pkey on table public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_record_number_unique",
+    "reference": "constraint legislative_records_record_number_unique on table public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_record_type_index",
+    "reference": "column record_type of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_assignments_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_disposals_id_seq",
-    "reference": "column id of table public.asset_disposals",
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column record_type of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_disposals_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_events_id_seq",
-    "reference": "column id of table public.asset_events",
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column status of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_inventory_scans_id_seq",
-    "reference": "column id of table public.asset_inventory_scans",
+    "object": "index public.legislative_records_record_type_year_status_index",
+    "reference": "column year of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_inventory_scans_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_inventory_sessions_id_seq",
-    "reference": "column id of table public.asset_inventory_sessions",
+    "object": "index public.legislative_records_status_index",
+    "reference": "column status of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_inventory_sessions_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_maintenance_records_id_seq",
-    "reference": "column id of table public.asset_maintenance_records",
+    "object": "index public.legislative_records_year_index",
+    "reference": "column year of table public.legislative_records",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_maintenance_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.legislative_sessions_pkey",
+    "reference": "constraint legislative_sessions_pkey on table public.legislative_sessions",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.asset_reconciliations_id_seq",
-    "reference": "column id of table public.asset_reconciliations",
+    "object": "index public.legislative_sessions_scheduled_at_index",
+    "reference": "column scheduled_at of table public.legislative_sessions",
     "deptype": "a"
   },
   {
-    "object": "sequence public.asset_reconciliations_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.legislative_sessions_session_code_unique",
+    "reference": "constraint legislative_sessions_session_code_unique on table public.legislative_sessions",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.assets_id_seq",
-    "reference": "column id of table public.assets",
+    "object": "index public.legislative_sessions_session_type_index",
+    "reference": "column session_type of table public.legislative_sessions",
     "deptype": "a"
   },
   {
-    "object": "sequence public.assets_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.attendance_logs_id_seq",
-    "reference": "column id of table public.attendance_logs",
+    "object": "index public.legislative_sessions_status_index",
+    "reference": "column status of table public.legislative_sessions",
     "deptype": "a"
   },
   {
-    "object": "sequence public.attendance_logs_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.audit_logs_id_seq",
-    "reference": "column id of table public.audit_logs",
+    "object": "index public.memo_recipients_acknowledged_at_index",
+    "reference": "column acknowledged_at of table public.memo_recipients",
     "deptype": "a"
   },
   {
-    "object": "sequence public.audit_logs_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.memo_recipients_memorandum_id_user_id_unique",
+    "reference": "constraint memo_recipients_memorandum_id_user_id_unique on table public.memo_recipients",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.calendar_authorities_id_seq",
-    "reference": "column id of table public.calendar_authorities",
+    "object": "index public.memo_recipients_pkey",
+    "reference": "constraint memo_recipients_pkey on table public.memo_recipients",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memo_recipients_user_id_viewed_at_index",
+    "reference": "column user_id of table public.memo_recipients",
     "deptype": "a"
   },
   {
-    "object": "sequence public.calendar_authorities_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.calendar_events_id_seq",
-    "reference": "column id of table public.calendar_events",
+    "object": "index public.memo_recipients_user_id_viewed_at_index",
+    "reference": "column viewed_at of table public.memo_recipients",
     "deptype": "a"
   },
   {
-    "object": "sequence public.calendar_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.correspondence_events_id_seq",
-    "reference": "column id of table public.correspondence_events",
+    "object": "index public.memo_recipients_viewed_at_index",
+    "reference": "column viewed_at of table public.memo_recipients",
     "deptype": "a"
   },
   {
-    "object": "sequence public.correspondence_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.correspondence_records_id_seq",
-    "reference": "column id of table public.correspondence_records",
+    "object": "index public.memoranda_expires_at_index",
+    "reference": "column expires_at of table public.memoranda",
     "deptype": "a"
   },
   {
-    "object": "sequence public.correspondence_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.memoranda_memo_number_unique",
+    "reference": "constraint memoranda_memo_number_unique on table public.memoranda",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.departments_id_seq",
-    "reference": "column id of table public.departments",
+    "object": "index public.memoranda_pkey",
+    "reference": "constraint memoranda_pkey on table public.memoranda",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.memoranda_published_at_index",
+    "reference": "column published_at of table public.memoranda",
     "deptype": "a"
   },
   {
-    "object": "sequence public.departments_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.designated_planning_staff_id_seq",
-    "reference": "column id of table public.designated_planning_staff",
+    "object": "index public.memoranda_status_index",
+    "reference": "column status of table public.memoranda",
     "deptype": "a"
   },
   {
-    "object": "sequence public.designated_planning_staff_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.migrations_pkey",
+    "reference": "constraint migrations_pkey on table public.migrations",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.development_plans_id_seq",
-    "reference": "column id of table public.development_plans",
+    "object": "index public.n03_audit_tuple",
+    "reference": "constraint n03_audit_tuple on table public.audit_logs",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_correspondence_event_tuple",
+    "reference": "constraint n03_correspondence_event_tuple on table public.correspondence_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_binding_tuple",
+    "reference": "constraint n03_document_binding_tuple on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_item_unique",
+    "reference": "constraint n03_document_item_unique on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_document_op_unique",
+    "reference": "constraint n03_document_op_unique on table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_link_tuple",
+    "reference": "constraint n03_link_tuple on table public.document_links",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.n03_marked_audit_operation",
+    "reference": "column custody_operation_id of table public.audit_logs",
     "deptype": "a"
   },
   {
-    "object": "sequence public.development_plans_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.document_links_id_seq",
-    "reference": "column id of table public.document_links",
+    "object": "index public.n03_marked_audit_operation",
+    "reference": "column custody_operation_id of table public.audit_logs",
     "deptype": "a"
   },
   {
-    "object": "sequence public.document_links_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.documents_id_seq",
-    "reference": "column id of table public.documents",
+    "object": "index public.n03_one_marked_upload",
+    "reference": "column custody_operation_id of table public.audit_logs",
     "deptype": "a"
   },
   {
-    "object": "sequence public.documents_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.dtr_daily_summaries_id_seq",
-    "reference": "column id of table public.dtr_daily_summaries",
+    "object": "index public.n03_one_marked_upload",
+    "reference": "column entity_id of table public.audit_logs",
     "deptype": "a"
   },
   {
-    "object": "sequence public.dtr_daily_summaries_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.n03_transaction_event_tuple",
+    "reference": "constraint n03_transaction_event_tuple on table public.transaction_events",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.dtr_periods_id_seq",
-    "reference": "column id of table public.dtr_periods",
+    "object": "index public.n03_travel_event_tuple",
+    "reference": "constraint n03_travel_event_tuple on table public.travel_order_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.offboarding_cases_employee_id_status_index",
+    "reference": "column employee_id of table public.offboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "sequence public.dtr_periods_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_development_records_id_seq",
-    "reference": "column id of table public.employee_development_records",
+    "object": "index public.offboarding_cases_employee_id_status_index",
+    "reference": "column status of table public.offboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employee_development_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.offboarding_cases_pkey",
+    "reference": "constraint offboarding_cases_pkey on table public.offboarding_cases",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.employee_health_access_grants_id_seq",
-    "reference": "column id of table public.employee_health_access_grants",
+    "object": "index public.offboarding_tasks_offboarding_case_id_task_key_unique",
+    "reference": "constraint offboarding_tasks_offboarding_case_id_task_key_unique on table public.offboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.offboarding_tasks_pkey",
+    "reference": "constraint offboarding_tasks_pkey on table public.offboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.onboarding_cases_employee_id_unique",
+    "reference": "constraint onboarding_cases_employee_id_unique on table public.onboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.onboarding_cases_pkey",
+    "reference": "constraint onboarding_cases_pkey on table public.onboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.onboarding_cases_planned_start_date_index",
+    "reference": "column planned_start_date of table public.onboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employee_health_access_grants_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_health_records_id_seq",
-    "reference": "column id of table public.employee_health_records",
+    "object": "index public.onboarding_cases_status_index",
+    "reference": "column status of table public.onboarding_cases",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employee_health_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_movement_tasks_id_seq",
-    "reference": "column id of table public.employee_movement_tasks",
+    "object": "index public.onboarding_tasks_category_index",
+    "reference": "column category of table public.onboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employee_movement_tasks_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employee_movements_id_seq",
-    "reference": "column id of table public.employee_movements",
+    "object": "index public.onboarding_tasks_due_at_index",
+    "reference": "column due_at of table public.onboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employee_movements_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.employees_id_seq",
-    "reference": "column id of table public.employees",
+    "object": "index public.onboarding_tasks_is_required_index",
+    "reference": "column is_required of table public.onboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "sequence public.employees_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.onboarding_tasks_onboarding_case_id_task_key_unique",
+    "reference": "constraint onboarding_tasks_onboarding_case_id_task_key_unique on table public.onboarding_tasks",
+    "deptype": "i"
   },
   {
-    "object": "sequence public.integration_client_credentials_id_seq",
-    "reference": "column id of table public.integration_client_credentials",
+    "object": "index public.onboarding_tasks_pkey",
+    "reference": "constraint onboarding_tasks_pkey on table public.onboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.onboarding_tasks_status_index",
+    "reference": "column status of table public.onboarding_tasks",
     "deptype": "a"
   },
   {
-    "object": "sequence public.integration_client_credentials_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_clients_id_seq",
-    "reference": "column id of table public.integration_clients",
+    "object": "index public.operational_items_department_id_status_index",
+    "reference": "column department_id of table public.operational_items",
     "deptype": "a"
   },
   {
-    "object": "sequence public.integration_clients_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_idempotency_records_id_seq",
-    "reference": "column id of table public.integration_idempotency_records",
+    "object": "index public.operational_items_department_id_status_index",
+    "reference": "column status of table public.operational_items",
     "deptype": "a"
   },
   {
-    "object": "sequence public.integration_idempotency_records_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.integration_proof_writes_id_seq",
-    "reference": "column id of table public.integration_proof_writes",
+    "object": "index public.operational_items_item_type_index",
+    "reference": "column item_type of table public.operational_items",
     "deptype": "a"
   },
   {
-    "object": "sequence public.integration_proof_writes_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.leave_credit_accounts_id_seq",
-    "reference": "column id of table public.leave_credit_accounts",
+    "object": "index public.operational_items_item_type_status_index",
+    "reference": "column item_type of table public.operational_items",
     "deptype": "a"
   },
   {
-    "object": "sequence public.leave_credit_accounts_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
+    "object": "index public.operational_items_item_type_status_index",
+    "reference": "column status of table public.operational_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.operational_items_pkey",
+    "reference": "constraint operational_items_pkey on table public.operational_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.operational_items_priority_index",
+    "reference": "column priority of table public.operational_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.operational_items_reference_no_unique",
+    "reference": "constraint operational_items_reference_no_unique on table public.operational_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.operational_items_status_index",
+    "reference": "column status of table public.operational_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.operational_items_target_date_index",
+    "reference": "column target_date of table public.operational_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.ops009_close_audit_bindings_operation_id_key",
+    "reference": "constraint ops009_close_audit_bindings_operation_id_key on table public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_close_audit_bindings_pkey",
+    "reference": "constraint ops009_close_audit_bindings_pkey on table public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_close_audit_bindings_transaction_event_id_key",
+    "reference": "constraint ops009_close_audit_bindings_transaction_event_id_key on table public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_close_audit_bindings_transaction_id_key",
+    "reference": "constraint ops009_close_audit_bindings_transaction_id_key on table public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exception_action_exception_id_action_key",
+    "reference": "constraint ops009_origin_delivery_exception_action_exception_id_action_key on table public.ops009_origin_delivery_exception_actions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exception_actions_pkey",
+    "reference": "constraint ops009_origin_delivery_exception_actions_pkey on table public.ops009_origin_delivery_exception_actions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_operation_id_key",
+    "reference": "constraint ops009_origin_delivery_exceptions_operation_id_key on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
   }
 ]

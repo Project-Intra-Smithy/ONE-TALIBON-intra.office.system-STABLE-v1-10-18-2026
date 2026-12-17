@@ -486,17 +486,17 @@
   },
   {
     "rolname": "kirion_g1b_app",
-    "name": "public.document_links.created_at",
+    "name": "public.dms_collections.archive_reason",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_app",
-    "name": "public.document_links.created_by_user_id",
+    "name": "public.dms_collections.archived_at",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
   {
     "rolname": "kirion_g1b_app",
-    "name": "public.document_links.document_id",
+    "name": "public.dms_collections.archived_by_user_id",
     "rights": "{t,t,t,f,f,f,f,f}"
   }
 ]

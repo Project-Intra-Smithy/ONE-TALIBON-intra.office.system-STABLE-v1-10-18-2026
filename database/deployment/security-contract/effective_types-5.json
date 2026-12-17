@@ -1,6 +1,186 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public._ops009_close_audit_bindings",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._ops009_origin_delivery_exception_actions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._ops009_origin_delivery_exceptions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._outbox_messages",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._password_reset_tokens",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._payroll_entries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._payroll_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._performance_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_custody_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_custody_generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_custody_scan_evidence",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_document_bindings",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_document_origin_receipts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_editions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._plan_families",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_attachment_reconciliations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_attachments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_maps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_plan_map_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_ppa_identifiers",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._planning_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._platform_notifications",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._portal_presence_sessions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._ppa_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._prototype_messages",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._staff_activation_invitations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._task_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._transactions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public._travel_order_employee",
     "usage": true,
     "grantable": false
@@ -134,6 +314,42 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.development_plans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_collections",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_custodians",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_document_versions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_folders",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dms_storage_operations",
     "usage": true,
     "grantable": false
   },
@@ -382,221 +598,5 @@
     "name": "public.plan_custody_scan_evidence",
     "usage": true,
     "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_document_bindings",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_document_origin_receipts",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_editions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_families",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_attachment_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_attachments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_maps",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_plan_map_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_ppa_identifiers",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.planning_reference_counters",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.platform_notifications",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.portal_presence_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.ppa_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.prototype_messages",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.staff_activation_invitations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.task_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.transaction_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.transactions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.travel_order_employee",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.travel_order_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.travel_orders",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.users",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.work_request_validation_delegates",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "deployment_control._installations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "deployment_control.installations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._bindings",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._classification_events",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._command_results",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._compensation_outcomes",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._compensation_tombstones",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._generations",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._namespaces",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._operation_events",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._operation_gates",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._operation_items",
-    "usage": true,
-    "grantable": true
   }
 ]

@@ -19,6 +19,7 @@ MAIN_PR94 = '18f5a286a072b6fc298bd8f275198dbcf373e7e0'
 MAIN_PR95 = 'e7cb30ca5e326dd2421291ce2e9d1b95aeaf5216'
 MAIN_PR98 = '3596c720a41a45755daf29d55edb00ff95f92489'
 MAIN_PR102 = '6029583459fa7e2e39dc454321e49b6d1b489683'
+MAIN_PR100 = '5b43db63ba766f36c4fc6344daf00d5b82a55e61'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -110,6 +111,7 @@ CALENDAR_START_SYNC_PATHS = frozenset({
 AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
     'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php',
     'database/migrations/2026_12_15_010001_add_work_request_assignment_and_validation_fields.php',
+    'database/migrations/2026_12_15_020001_create_institutional_dms_tables.php',
 })
 
 CALENDAR_MANAGEMENT_PATHS = frozenset({
@@ -218,6 +220,42 @@ WORK_REQUESTS_CYCLE2_PATHS = frozenset({
     'tests/Frontend/work-request-direct-assignment-and-validation.test.mjs',
 })
 
+INSTITUTIONAL_DMS_PATHS = frozenset({
+    'app/Deployment/PersistentInstaller.php',
+    'app/Deployment/PersistentSecurity.php',
+    'app/Deployment/SecurityCatalog.php',
+    'app/Http/Controllers/DocumentCenterController.php',
+    'app/Http/Controllers/InstitutionalDmsController.php',
+    'app/Http/Requests/RecordsIndexRequest.php',
+    'app/Models/DmsCollection.php',
+    'app/Models/DmsCustodian.php',
+    'app/Models/DmsDocument.php',
+    'app/Models/DmsDocumentVersion.php',
+    'app/Models/DmsFolder.php',
+    'app/Models/DmsStorageOperation.php',
+    'app/Providers/AppServiceProvider.php',
+    'app/Services/InstitutionalDms/InstitutionalDmsAccess.php',
+    'app/Services/InstitutionalDms/InstitutionalDmsCustodianLifecycle.php',
+    'app/Services/InstitutionalDms/InstitutionalDmsService.php',
+    'app/Services/InstitutionalDms/InstitutionalDmsStorageService.php',
+    'app/Services/InstitutionalDms/InstitutionalDmsWorkspaceQuery.php',
+    'config/filesystems.php',
+    'config/institutional_dms.php',
+    'database/deployment/finalize.sql',
+    'database/deployment/security-contract.json',
+    'database/migrations/2026_12_15_020001_create_institutional_dms_tables.php',
+    'resources/js/components/documents/ManagedFilesWorkspace.tsx',
+    'resources/js/components/documents/managedFilesTypes.ts',
+    'resources/js/pages/Documents/Index.tsx',
+    'routes/web.php',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/InstitutionalDmsTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
+    'tests/Frontend/institutional-dms-workspace.test.mjs',
+})
+
+DMS_EVIDENCE_PATH_RE = re.compile(r'^\.forge/evidence/ot-post-uat0-dms-r1/[A-Za-z0-9._/-]+$')
+
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
 
 
@@ -275,10 +313,21 @@ def assert_post_pr94_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
-def assert_post_pr95_bounded(paths: set[str]) -> None:
+def assert_post_pr102_bounded(paths: set[str]) -> None:
     unexpected = {
         p for p in paths
         if p not in WORK_REQUESTS_CYCLE2_PATHS and not SECURITY_CONTRACT_SHARD_RE.match(p)
+    }
+    assert not unexpected, unexpected
+
+
+def assert_post_pr100_bounded(paths: set[str]) -> None:
+    unexpected = {
+        p for p in paths
+        if p not in INSTITUTIONAL_DMS_PATHS
+        and p != 'composer.lock'
+        and not SECURITY_CONTRACT_SHARD_RE.match(p)
+        and not DMS_EVIDENCE_PATH_RE.match(p)
     }
     assert not unexpected, unexpected
 
@@ -295,7 +344,15 @@ def run_self_test() -> None:
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS) | {'composer.lock'})
     assert_post_pr98_bounded(set(MAYOR_LIFECYCLE_PATHS))
     assert_post_pr94_bounded(set(DUAL_START_SYNC_PATHS))
-    assert_post_pr95_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | {'database/deployment/security-contract/columns-4.json'})
+    assert_post_pr102_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | {'database/deployment/security-contract/columns-4.json'})
+    assert_post_pr100_bounded(
+        set(INSTITUTIONAL_DMS_PATHS)
+        | {'database/deployment/security-contract/columns-19.json', '.forge/evidence/ot-post-uat0-dms-r1/README.md'}
+    )
+    assert_post_pr100_bounded(
+        set(INSTITUTIONAL_DMS_PATHS)
+        | {'composer.lock', 'database/deployment/security-contract/columns-19.json', '.forge/evidence/ot-post-uat0-dms-r1/README.md'}
+    )
     try:
         assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
     except AssertionError:
@@ -313,15 +370,28 @@ def run_self_test() -> None:
         {'app/Http/Controllers/DocumentCenterController.php'},
         {'app/Services/Custody/WorkRequestN03CloseService.php'},
         {'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php'},
-        {'database/migrations/2026_12_15_020001_create_dms_tables.php'},
+        {'database/migrations/2026_12_15_020001_create_institutional_dms_tables.php'},
         {'database/deployment/g2b.sql'},
         {'.forge/memory/WORK-PACKAGE-REGISTER.md'},
     ):
         try:
-            assert_post_pr95_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | rejected)
+            assert_post_pr102_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | rejected)
         except AssertionError:
             continue
-        raise SystemExit(f'Self-test failed: post-PR95 verifier did not reject {rejected}')
+        raise SystemExit(f'Self-test failed: post-PR102 verifier did not reject {rejected}')
+    for rejected in (
+        {'app/Http/Controllers/CalendarController.php'},
+        {'app/Http/Controllers/TransactionController.php'},
+        {'app/Services/Custody/WorkRequestN03CloseService.php'},
+        {'database/migrations/2026_12_15_010001_add_work_request_assignment_and_validation_fields.php'},
+        {'database/deployment/g2b.sql'},
+        {'.forge/memory/WORK-PACKAGE-REGISTER.md'},
+    ):
+        try:
+            assert_post_pr100_bounded(set(INSTITUTIONAL_DMS_PATHS) | rejected)
+        except AssertionError:
+            continue
+        raise SystemExit(f'Self-test failed: post-PR100 verifier did not reject {rejected}')
     for rejected in ({'app/Http/Controllers/CalendarController.php'}, {'database/deployment/security-contract/columns-4.json'}, {'database/deployment/finalize.sql'}):
         try:
             assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | rejected)
@@ -354,7 +424,8 @@ def run_self_test() -> None:
             (assert_post_pr92_bounded, CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS),
             (assert_post_pr94_bounded, DUAL_START_SYNC_PATHS),
             (assert_post_pr98_bounded, MAYOR_LIFECYCLE_PATHS),
-            (assert_post_pr95_bounded, WORK_REQUESTS_CYCLE2_PATHS),
+            (assert_post_pr102_bounded, WORK_REQUESTS_CYCLE2_PATHS),
+            (assert_post_pr100_bounded, INSTITUTIONAL_DMS_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -369,8 +440,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR94 -> MAIN_PR95 -> MAIN_PR98 -> MAIN_PR102 -> Cycle 2 Work Requests
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR94, MAIN_PR95, MAIN_PR98, MAIN_PR102):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR94 -> MAIN_PR95 -> MAIN_PR98 -> MAIN_PR102 -> MAIN_PR100 -> Institutional DMS
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR94, MAIN_PR95, MAIN_PR98, MAIN_PR102, MAIN_PR100):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -417,8 +488,11 @@ assert_post_pr92_bounded(pr98_changed)
 pr102_changed = set(git('diff', '--name-only', MAIN_PR98, MAIN_PR102).decode().splitlines())
 assert_post_pr98_bounded(pr102_changed)
 
-post_pr102_changed = set(git('diff', '--name-only', MAIN_PR102, 'HEAD').decode().splitlines())
-assert_post_pr95_bounded(post_pr102_changed)
+pr100_changed = set(git('diff', '--name-only', MAIN_PR102, MAIN_PR100).decode().splitlines())
+assert_post_pr102_bounded(pr100_changed)
+
+post_pr100_changed = set(git('diff', '--name-only', MAIN_PR100, 'HEAD').decode().splitlines())
+assert_post_pr100_bounded(post_pr100_changed)
 
 
 allowed = {
@@ -480,7 +554,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | DUAL_START_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS | WORK_REQUESTS_CYCLE2_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | DUAL_START_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS | WORK_REQUESTS_CYCLE2_PATHS | INSTITUTIONAL_DMS_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.id",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.par_reference",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.physical_location",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.property_number",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.qr_value",
+    "rolname": "n03_reader",
+    "name": "public.offboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.reconciliation_status",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.appointment_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.serial_number",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.status",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.supplier",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.assets.warranty_until",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.created_at",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.planned_start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.employee_id",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.started_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.event_type",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.external_reference",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.id",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.supervisor_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.occurred_at",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.target_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.attendance_logs.source",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.target_position_title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.action",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_cases.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.actor_department_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.category",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.actor_user_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.completed_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.correlation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.completed_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.created_at",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.custody_operation_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.due_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.entity_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.entity_type",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.is_required",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.integration_client_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.onboarding_case_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.ip_address",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.outcome",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.summary",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.audit_logs.user_agent",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.authority_type",
+    "rolname": "n03_reader",
+    "name": "public.onboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.authorization_reference",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.allocated_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.created_at",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.department_id",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.granted_at",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.granted_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.item_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.id",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.notes",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.progress_percent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.revocation_reason",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.revoked_at",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.revoked_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.responsible_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_authorities.user_id",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.target_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.action_url",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.all_day",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.archived_at",
+    "rolname": "n03_reader",
+    "name": "public.operational_items.utilized_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.archived_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.cancelled_at",
+    "rolname": "n03_reader",
+    "name": "public.ops009_close_audit_bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.cancelled_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.created_at",
+    "rolname": "n03_reader",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.created_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.department_id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.description",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.ends_at",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.event_key",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.event_type",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.location",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.priority",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.revision",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.scope",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.source_domain",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.source_id",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.source_type",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.starts_at",
+    "rolname": "n03_reader",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.status",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.aggregate_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.title",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.aggregate_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.updated_at",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.attempt_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.updated_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.available_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.calendar_events.user_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.claimed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.actor_user_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.claimed_by",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.correlation_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.correspondence_record_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.event",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.last_error",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.integration_client_actor_id",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.metadata",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.payload",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.n03_municipal_actor",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.new_lifecycle_state",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.occurred_at",
+    "rolname": "n03_reader",
+    "name": "public.outbox_messages.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.office_department_id",
+    "rolname": "n03_reader",
+    "name": "public.password_reset_tokens.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.previous_lifecycle_state",
+    "rolname": "n03_reader",
+    "name": "public.password_reset_tokens.email",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_events.remarks",
+    "rolname": "n03_reader",
+    "name": "public.password_reset_tokens.token",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.action_started_at",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.allowances",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.action_started_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.approved_leave_units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.channel",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.basic_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.classification",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.classified_at",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.dtr_complete_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.classified_by_user_id",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.dtr_days_with_logs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.created_at",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.dtr_partial_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.external_reference_no",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.dtr_snapshot_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.id",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.lifecycle_state",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.gross_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.municipal_reference_no",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.gsis",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.originating_external_reference",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.public_id",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.net_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.received_at",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.other_deductions",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_reconcile",
-    "name": "public.correspondence_records.received_source_identity",
+    "rolname": "n03_reader",
+    "name": "public.payroll_entries.pagibig",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

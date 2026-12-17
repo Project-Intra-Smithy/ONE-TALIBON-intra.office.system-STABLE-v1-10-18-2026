@@ -1,5 +1,745 @@
 [
   {
+    "relation": "public.leave_types",
+    "constraint_relation": "public.leave_credit_accounts",
+    "conname": "leave_credit_accounts_leave_type_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_types",
+    "constraint_relation": "public.leave_credit_accounts",
+    "conname": "leave_credit_accounts_leave_type_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_types",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_leave_type_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_types",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_leave_type_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_record_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_record_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_session_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_session_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_transaction_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_agenda_items",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_transaction_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_records",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_record_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_records",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_record_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_setnull_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_records",
+    "constraint_relation": "public.legislative_records",
+    "conname": "legislative_records_created_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_records",
+    "constraint_relation": "public.legislative_records",
+    "conname": "legislative_records_created_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_sessions",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_session_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_sessions",
+    "constraint_relation": "public.legislative_agenda_items",
+    "conname": "legislative_agenda_items_legislative_session_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_sessions",
+    "constraint_relation": "public.legislative_sessions",
+    "conname": "legislative_sessions_created_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.legislative_sessions",
+    "constraint_relation": "public.legislative_sessions",
+    "conname": "legislative_sessions_created_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memo_recipients",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_memorandum_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memo_recipients",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_memorandum_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memo_recipients",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memo_recipients",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_memorandum_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_memorandum_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.memoranda",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_employee_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_initiated_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_initiated_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_offboarding_case_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_cases",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_offboarding_case_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_completed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_completed_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_offboarding_case_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_offboarding_case_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_owner_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.offboarding_tasks",
+    "constraint_relation": "public.offboarding_tasks",
+    "conname": "offboarding_tasks_owner_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_employee_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_started_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_started_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_supervisor_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_supervisor_employee_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_target_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_cases",
+    "conname": "onboarding_cases_target_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_onboarding_case_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_cases",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_onboarding_case_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_completed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_completed_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_onboarding_case_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_onboarding_case_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_owner_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.onboarding_tasks",
+    "constraint_relation": "public.onboarding_tasks",
+    "conname": "onboarding_tasks_owner_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.operational_items",
+    "constraint_relation": "public.operational_items",
+    "conname": "operational_items_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.operational_items",
+    "constraint_relation": "public.operational_items",
+    "conname": "operational_items_department_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.operational_items",
+    "constraint_relation": "public.operational_items",
+    "conname": "operational_items_responsible_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.operational_items",
+    "constraint_relation": "public.operational_items",
+    "conname": "operational_items_responsible_employee_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_audit_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_audit_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_operation_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_operation_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_transaction_event_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_transaction_event_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_transaction_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_close_audit_bindings",
+    "constraint_relation": "public.ops009_close_audit_bindings",
+    "conname": "ops009_close_audit_bindings_transaction_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actio_actor_department_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actio_actor_department_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
     "relation": "public.ops009_origin_delivery_exception_actions",
     "constraint_relation": "public.ops009_origin_delivery_exception_actions",
     "conname": "ops009_origin_delivery_exception_actions_actor_user_id_fkey",
@@ -253,746 +993,6 @@
     "relation": "public.performance_records",
     "constraint_relation": "public.performance_records",
     "conname": "performance_records_employee_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_evaluator_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_evaluator_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_events",
-    "constraint_relation": "public.plan_custody_events",
-    "conname": "plan_custody_events_plan_custody_generation_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_events",
-    "constraint_relation": "public.plan_custody_events",
-    "conname": "plan_custody_events_plan_custody_generation_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_generations",
-    "constraint_relation": "public.plan_custody_events",
-    "conname": "plan_custody_events_plan_custody_generation_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_generations",
-    "constraint_relation": "public.plan_custody_events",
-    "conname": "plan_custody_events_plan_custody_generation_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_generations",
-    "constraint_relation": "public.plan_custody_scan_evidence",
-    "conname": "plan_custody_scan_evidence_plan_custody_generation_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_generations",
-    "constraint_relation": "public.plan_custody_scan_evidence",
-    "conname": "plan_custody_scan_evidence_plan_custody_generation_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_scan_evidence",
-    "constraint_relation": "public.plan_custody_scan_evidence",
-    "conname": "plan_custody_scan_evidence_plan_custody_generation_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_custody_scan_evidence",
-    "constraint_relation": "public.plan_custody_scan_evidence",
-    "conname": "plan_custody_scan_evidence_plan_custody_generation_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_bindings",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_document_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_bindings",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_document_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_bindings",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_plan_edition_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_bindings",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_plan_edition_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_origin_receipts",
-    "constraint_relation": "public.plan_document_origin_receipts",
-    "conname": "plan_document_origin_receipts_document_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_document_origin_receipts",
-    "constraint_relation": "public.plan_document_origin_receipts",
-    "conname": "plan_document_origin_receipts_document_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_editions",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_plan_edition_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_editions",
-    "constraint_relation": "public.plan_document_bindings",
-    "conname": "plan_document_bindings_plan_edition_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_editions",
-    "constraint_relation": "public.plan_editions",
-    "conname": "plan_editions_plan_family_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_editions",
-    "constraint_relation": "public.plan_editions",
-    "conname": "plan_editions_plan_family_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_families",
-    "constraint_relation": "public.plan_editions",
-    "conname": "plan_editions_plan_family_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.plan_families",
-    "constraint_relation": "public.plan_editions",
-    "conname": "plan_editions_plan_family_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachment_reconciliations",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_actor_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachment_reconciliations",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_actor_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachment_reconciliations",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_attachment_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachment_reconciliations",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_attachment_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_attachment_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachment_reconciliations",
-    "conname": "planning_attachment_reconciliations_attachment_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachments",
-    "conname": "planning_attachments_owner_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachments",
-    "conname": "planning_attachments_owner_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachments",
-    "conname": "planning_attachments_uploaded_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_attachments",
-    "conname": "planning_attachments_uploaded_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_plate_attachment_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_attachments",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_plate_attachment_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_created_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_created_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_development_plan_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_development_plan_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_lead_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_lead_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_plate_attachment_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_plate_attachment_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_updated_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_maps",
-    "conname": "planning_maps_updated_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_planning_map_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_planning_map_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_planning_map_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_maps",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_planning_map_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_plan_map_links",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_development_plan_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_plan_map_links",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_development_plan_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_plan_map_links",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_planning_map_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.planning_plan_map_links",
-    "constraint_relation": "public.planning_plan_map_links",
-    "conname": "planning_plan_map_links_planning_map_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.platform_notifications",
-    "constraint_relation": "public.platform_notifications",
-    "conname": "platform_notifications_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.platform_notifications",
-    "constraint_relation": "public.platform_notifications",
-    "conname": "platform_notifications_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.platform_notifications",
-    "constraint_relation": "public.platform_notifications",
-    "conname": "platform_notifications_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.platform_notifications",
-    "constraint_relation": "public.platform_notifications",
-    "conname": "platform_notifications_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.portal_presence_sessions",
-    "constraint_relation": "public.portal_presence_sessions",
-    "conname": "portal_presence_sessions_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.portal_presence_sessions",
-    "constraint_relation": "public.portal_presence_sessions",
-    "conname": "portal_presence_sessions_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_created_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_created_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_development_plan_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_development_plan_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_implementing_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_implementing_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_planning_map_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_planning_map_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_updated_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ppa_records",
-    "constraint_relation": "public.ppa_records",
-    "conname": "ppa_records_updated_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.prototype_messages",
-    "constraint_relation": "public.prototype_messages",
-    "conname": "prototype_messages_sender_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.prototype_messages",
-    "constraint_relation": "public.prototype_messages",
-    "conname": "prototype_messages_sender_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_created_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_created_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_department_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_department_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

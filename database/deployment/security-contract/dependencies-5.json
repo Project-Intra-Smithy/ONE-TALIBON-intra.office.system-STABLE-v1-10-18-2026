@@ -1,502 +1,502 @@
 [
   {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column locator of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column locator of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column mime_type of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column mime_type of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column namespace_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column namespace_id of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column operation_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column operation_id of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column ordinal of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column ordinal of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column sha256 of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column sha256 of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column size_bytes of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "column size_bytes of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_operation_id_ordinal_generation_id_namespace_i_fkey on table legacy_custody.generations",
-    "reference": "index legacy_custody.operation_items_operation_id_ordinal_generation_id_namespac_key",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_pkey on table legacy_custody.generations",
-    "reference": "column generation_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_provider_object_identity_check on table legacy_custody.generations",
-    "reference": "column provider_object_identity of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_provider_object_identity_check on table legacy_custody.generations",
-    "reference": "column provider_object_identity of table legacy_custody.generations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_staged_fence_check on table legacy_custody.generations",
-    "reference": "column staged_fence of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint generations_staged_fence_check on table legacy_custody.generations",
-    "reference": "column staged_fence of table legacy_custody.generations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint generations_staging_receipt_id_key on table legacy_custody.generations",
-    "reference": "column staging_receipt_id of table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
-    "reference": "column id of table public.initial_admin_bootstraps",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
-    "reference": "column user_id of table public.initial_admin_bootstraps",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint initial_admin_bootstraps_user_id_foreign on table public.initial_admin_bootstraps",
+    "object": "constraint dms_folders_restored_by_user_id_foreign on table public.dms_folders",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint installations_authority_check on table deployment_control.installations",
-    "reference": "column authority of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_authority_check on table deployment_control.installations",
-    "reference": "column authority of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_format_check on table deployment_control.installations",
-    "reference": "column format of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_format_check on table deployment_control.installations",
-    "reference": "column format of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_installation_id_key on table deployment_control.installations",
-    "reference": "column installation_id of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_ledger_sha256_check on table deployment_control.installations",
-    "reference": "column ledger_sha256 of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_ledger_sha256_check on table deployment_control.installations",
-    "reference": "column ledger_sha256 of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_package_sha256_check on table deployment_control.installations",
-    "reference": "column package_sha256 of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_package_sha256_check on table deployment_control.installations",
-    "reference": "column package_sha256 of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_pkey on table deployment_control.installations",
-    "reference": "column singleton of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_singleton_check on table deployment_control.installations",
-    "reference": "column singleton of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_singleton_check on table deployment_control.installations",
-    "reference": "column singleton of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_source_sha_check on table deployment_control.installations",
-    "reference": "column source_sha of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_source_sha_check on table deployment_control.installations",
-    "reference": "column source_sha of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint installations_tree_sha_check on table deployment_control.installations",
-    "reference": "column tree_sha of table deployment_control.installations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint installations_tree_sha_check on table deployment_control.installations",
-    "reference": "column tree_sha of table deployment_control.installations",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint integration_client_credentials_integration_client_id_foreign on table public.integration_client_credentials",
-    "reference": "column id of table public.integration_clients",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint integration_client_credentials_integration_client_id_foreign on table public.integration_client_credentials",
-    "reference": "column integration_client_id of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_client_credentials_integration_client_id_foreign on table public.integration_client_credentials",
-    "reference": "index public.integration_clients_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint integration_client_credentials_issued_by_user_id_foreign on table public.integration_client_credentials",
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_client_credentials_issued_by_user_id_foreign on table public.integration_client_credentials",
-    "reference": "column issued_by_user_id of table public.integration_client_credentials",
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
+    "reference": "column updated_by_user_id of table public.dms_folders",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_client_credentials_issued_by_user_id_foreign on table public.integration_client_credentials",
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_client_credentials_pkey on table public.integration_client_credentials",
-    "reference": "column id of table public.integration_client_credentials",
+    "object": "constraint dms_folders_version_lock_chk on table public.dms_folders",
+    "reference": "column version_lock of table public.dms_folders",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_client_credentials_public_id_unique on table public.integration_client_credentials",
-    "reference": "column public_id of table public.integration_client_credentials",
+    "object": "constraint dms_folders_version_lock_chk on table public.dms_folders",
+    "reference": "column version_lock of table public.dms_folders",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_storage_operations_actor_user_id_foreign on table public.dms_storage_operations",
+    "reference": "column actor_user_id of table public.dms_storage_operations",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_clients_created_by_user_id_foreign on table public.integration_clients",
-    "reference": "column created_by_user_id of table public.integration_clients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_clients_created_by_user_id_foreign on table public.integration_clients",
+    "object": "constraint dms_storage_operations_actor_user_id_foreign on table public.dms_storage_operations",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_clients_created_by_user_id_foreign on table public.integration_clients",
+    "object": "constraint dms_storage_operations_actor_user_id_foreign on table public.dms_storage_operations",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_clients_pkey on table public.integration_clients",
-    "reference": "column id of table public.integration_clients",
+    "object": "constraint dms_storage_operations_dms_document_id_foreign on table public.dms_storage_operations",
+    "reference": "column dms_document_id of table public.dms_storage_operations",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_clients_public_id_unique on table public.integration_clients",
-    "reference": "column public_id of table public.integration_clients",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_records_integration_client_credential_i on table public.integration_idempotency_records",
-    "reference": "column id of table public.integration_client_credentials",
+    "object": "constraint dms_storage_operations_dms_document_id_foreign on table public.dms_storage_operations",
+    "reference": "column id of table public.dms_documents",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_idempotency_records_integration_client_credential_i on table public.integration_idempotency_records",
-    "reference": "column integration_client_credential_id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_records_integration_client_credential_i on table public.integration_idempotency_records",
-    "reference": "index public.integration_client_credentials_pkey",
+    "object": "constraint dms_storage_operations_dms_document_id_foreign on table public.dms_storage_operations",
+    "reference": "index public.dms_documents_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_idempotency_records_integration_client_id_foreign on table public.integration_idempotency_records",
-    "reference": "column id of table public.integration_clients",
+    "object": "constraint dms_storage_operations_pkey on table public.dms_storage_operations",
+    "reference": "column operation_id of table public.dms_storage_operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_storage_operations_sha256_chk on table public.dms_storage_operations",
+    "reference": "column checksum_sha256 of table public.dms_storage_operations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_storage_operations_sha256_chk on table public.dms_storage_operations",
+    "reference": "column checksum_sha256 of table public.dms_storage_operations",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_idempotency_records_integration_client_id_foreign on table public.integration_idempotency_records",
-    "reference": "column integration_client_id of table public.integration_idempotency_records",
+    "object": "constraint dms_storage_operations_status_chk on table public.dms_storage_operations",
+    "reference": "column status of table public.dms_storage_operations",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_idempotency_records_integration_client_id_foreign on table public.integration_idempotency_records",
-    "reference": "index public.integration_clients_pkey",
+    "object": "constraint dms_storage_operations_status_chk on table public.dms_storage_operations",
+    "reference": "column status of table public.dms_storage_operations",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_idempotency_records_pkey on table public.integration_idempotency_records",
-    "reference": "column id of table public.integration_idempotency_records",
+    "object": "constraint dms_storage_operations_storage_path_unique on table public.dms_storage_operations",
+    "reference": "column storage_path of table public.dms_storage_operations",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column idempotency_key_hash of table public.integration_idempotency_records",
+    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
+    "reference": "column created_by_user_id of table public.document_links",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column integration_client_credential_id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column integration_client_id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column operation of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_proof_writes_integration_client_credential_id_forei on table public.integration_proof_writes",
-    "reference": "column id of table public.integration_client_credentials",
+    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_proof_writes_integration_client_credential_id_forei on table public.integration_proof_writes",
-    "reference": "column integration_client_credential_id of table public.integration_proof_writes",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_proof_writes_integration_client_credential_id_forei on table public.integration_proof_writes",
-    "reference": "index public.integration_client_credentials_pkey",
+    "object": "constraint document_links_created_by_user_id_foreign on table public.document_links",
+    "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_proof_writes_integration_client_id_foreign on table public.integration_proof_writes",
-    "reference": "column id of table public.integration_clients",
+    "object": "constraint document_links_document_id_foreign on table public.document_links",
+    "reference": "column document_id of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint document_links_document_id_foreign on table public.document_links",
+    "reference": "column id of table public.documents",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_proof_writes_integration_client_id_foreign on table public.integration_proof_writes",
-    "reference": "column integration_client_id of table public.integration_proof_writes",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_proof_writes_integration_client_id_foreign on table public.integration_proof_writes",
-    "reference": "index public.integration_clients_pkey",
+    "object": "constraint document_links_document_id_foreign on table public.document_links",
+    "reference": "index public.documents_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint integration_proof_writes_pkey on table public.integration_proof_writes",
-    "reference": "column id of table public.integration_proof_writes",
+    "object": "constraint document_links_pkey on table public.document_links",
+    "reference": "column id of table public.document_links",
     "deptype": "a"
   },
   {
-    "object": "constraint integration_proof_writes_public_id_unique on table public.integration_proof_writes",
-    "reference": "column public_id of table public.integration_proof_writes",
+    "object": "constraint document_links_unique on table public.document_links",
+    "reference": "column document_id of table public.document_links",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_credit_accounts_employee_id_foreign on table public.leave_credit_accounts",
-    "reference": "column employee_id of table public.leave_credit_accounts",
+    "object": "constraint document_links_unique on table public.document_links",
+    "reference": "column linkable_id of table public.document_links",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_credit_accounts_employee_id_foreign on table public.leave_credit_accounts",
+    "object": "constraint document_links_unique on table public.document_links",
+    "reference": "column linkable_type of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint document_links_unique on table public.document_links",
+    "reference": "column relationship of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_owner_department_id_foreign on table public.documents",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint documents_owner_department_id_foreign on table public.documents",
+    "reference": "column owner_department_id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_owner_department_id_foreign on table public.documents",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint documents_pkey on table public.documents",
+    "reference": "column id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_plan_origin_domain_check on table public.documents",
+    "reference": "column security_domain of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_plan_origin_domain_check on table public.documents",
+    "reference": "column security_domain of table public.documents",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint documents_public_id_unique on table public.documents",
+    "reference": "column public_id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
+    "reference": "column uploaded_by_user_id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint documents_uploaded_by_user_id_foreign on table public.documents",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
+    "reference": "column dtr_period_id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
+    "reference": "column employee_id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dtr_daily_employee_date_unique on table public.dtr_daily_summaries",
+    "reference": "column work_date of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
+    "reference": "column dtr_period_id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
+    "reference": "column id of table public.dtr_periods",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dtr_daily_summaries_dtr_period_id_foreign on table public.dtr_daily_summaries",
+    "reference": "index public.dtr_periods_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
+    "reference": "column employee_id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
     "reference": "column id of table public.employees",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_accounts_employee_id_foreign on table public.leave_credit_accounts",
+    "object": "constraint dtr_daily_summaries_employee_id_foreign on table public.dtr_daily_summaries",
     "reference": "index public.employees_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_accounts_employee_id_leave_type_id_unique on table public.leave_credit_accounts",
-    "reference": "column employee_id of table public.leave_credit_accounts",
+    "object": "constraint dtr_daily_summaries_pkey on table public.dtr_daily_summaries",
+    "reference": "column id of table public.dtr_daily_summaries",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_credit_accounts_employee_id_leave_type_id_unique on table public.leave_credit_accounts",
-    "reference": "column leave_type_id of table public.leave_credit_accounts",
+    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
+    "reference": "column generated_by_user_id of table public.dtr_periods",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_credit_accounts_leave_type_id_foreign on table public.leave_credit_accounts",
-    "reference": "column id of table public.leave_types",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint leave_credit_accounts_leave_type_id_foreign on table public.leave_credit_accounts",
-    "reference": "column leave_type_id of table public.leave_credit_accounts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint leave_credit_accounts_leave_type_id_foreign on table public.leave_credit_accounts",
-    "reference": "index public.leave_types_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint leave_credit_accounts_pkey on table public.leave_credit_accounts",
-    "reference": "column id of table public.leave_credit_accounts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint leave_credit_transactions_actor_user_id_foreign on table public.leave_credit_transactions",
-    "reference": "column actor_user_id of table public.leave_credit_transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint leave_credit_transactions_actor_user_id_foreign on table public.leave_credit_transactions",
+    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_transactions_actor_user_id_foreign on table public.leave_credit_transactions",
+    "object": "constraint dtr_periods_generated_by_user_id_foreign on table public.dtr_periods",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_transactions_leave_credit_account_id_foreign on table public.leave_credit_transactions",
-    "reference": "column id of table public.leave_credit_accounts",
+    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_transactions_leave_credit_account_id_foreign on table public.leave_credit_transactions",
-    "reference": "column leave_credit_account_id of table public.leave_credit_transactions",
+    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
+    "reference": "column locked_by_user_id of table public.dtr_periods",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_credit_transactions_leave_credit_account_id_foreign on table public.leave_credit_transactions",
-    "reference": "index public.leave_credit_accounts_pkey",
+    "object": "constraint dtr_periods_locked_by_user_id_foreign on table public.dtr_periods",
+    "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_credit_transactions_pkey on table public.leave_credit_transactions",
-    "reference": "column id of table public.leave_credit_transactions",
+    "object": "constraint dtr_periods_period_start_period_end_unique on table public.dtr_periods",
+    "reference": "column period_end of table public.dtr_periods",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_requests_employee_id_foreign on table public.leave_requests",
-    "reference": "column employee_id of table public.leave_requests",
+    "object": "constraint dtr_periods_period_start_period_end_unique on table public.dtr_periods",
+    "reference": "column period_start of table public.dtr_periods",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_requests_employee_id_foreign on table public.leave_requests",
+    "object": "constraint dtr_periods_pkey on table public.dtr_periods",
+    "reference": "column id of table public.dtr_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
+    "reference": "column created_by_user_id of table public.employee_development_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_development_records_created_by_user_id_foreign on table public.employee_development_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
+    "reference": "column employee_id of table public.employee_development_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
     "reference": "column id of table public.employees",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_requests_employee_id_foreign on table public.leave_requests",
+    "object": "constraint employee_development_records_employee_id_foreign on table public.employee_development_records",
     "reference": "index public.employees_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_requests_leave_type_id_foreign on table public.leave_requests",
-    "reference": "column id of table public.leave_types",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint leave_requests_leave_type_id_foreign on table public.leave_requests",
-    "reference": "column leave_type_id of table public.leave_requests",
+    "object": "constraint employee_development_records_pkey on table public.employee_development_records",
+    "reference": "column id of table public.employee_development_records",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_requests_leave_type_id_foreign on table public.leave_requests",
-    "reference": "index public.leave_types_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint leave_requests_pkey on table public.leave_requests",
-    "reference": "column id of table public.leave_requests",
+    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
+    "reference": "column employee_id of table public.employee_health_access_grants",
     "deptype": "a"
   },
   {
-    "object": "constraint leave_requests_reviewed_by_user_id_foreign on table public.leave_requests",
+    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_access_grants_employee_id_foreign on table public.employee_health_access_grants",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "column granted_by_user_id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_requests_reviewed_by_user_id_foreign on table public.leave_requests",
-    "reference": "column reviewed_by_user_id of table public.leave_requests",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint leave_requests_reviewed_by_user_id_foreign on table public.leave_requests",
+    "object": "constraint employee_health_access_grants_granted_by_user_id_foreign on table public.employee_health_access_grants",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint leave_types_code_unique on table public.leave_types",
-    "reference": "column code of table public.leave_types",
+    "object": "constraint employee_health_access_grants_pkey on table public.employee_health_access_grants",
+    "reference": "column id of table public.employee_health_access_grants",
     "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "column revoked_by_user_id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_access_grants_revoked_by_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "column user_id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_access_grants_user_id_foreign on table public.employee_health_access_grants",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_records_created_by_user_id_foreign on table public.employee_health_records",
+    "reference": "column created_by_user_id of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_records_created_by_user_id_foreign on table public.employee_health_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_records_created_by_user_id_foreign on table public.employee_health_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_records_employee_id_foreign on table public.employee_health_records",
+    "reference": "column employee_id of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_health_records_employee_id_foreign on table public.employee_health_records",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_records_employee_id_foreign on table public.employee_health_records",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_health_records_pkey on table public.employee_health_records",
+    "reference": "column id of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_completed_by_user_id_foreign on table public.employee_movement_tasks",
+    "reference": "column completed_by_user_id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_completed_by_user_id_foreign on table public.employee_movement_tasks",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_completed_by_user_id_foreign on table public.employee_movement_tasks",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_employee_movement_id_foreign on table public.employee_movement_tasks",
+    "reference": "column employee_movement_id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_employee_movement_id_foreign on table public.employee_movement_tasks",
+    "reference": "column id of table public.employee_movements",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_employee_movement_id_foreign on table public.employee_movement_tasks",
+    "reference": "index public.employee_movements_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_employee_movement_id_task_key_unique on table public.employee_movement_tasks",
+    "reference": "column employee_movement_id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_employee_movement_id_task_key_unique on table public.employee_movement_tasks",
+    "reference": "column task_key of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_owner_department_id_foreign on table public.employee_movement_tasks",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_owner_department_id_foreign on table public.employee_movement_tasks",
+    "reference": "column owner_department_id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movement_tasks_owner_department_id_foreign on table public.employee_movement_tasks",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movement_tasks_pkey on table public.employee_movement_tasks",
+    "reference": "column id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movements_employee_id_foreign on table public.employee_movements",
+    "reference": "column employee_id of table public.employee_movements",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movements_employee_id_foreign on table public.employee_movements",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movements_employee_id_foreign on table public.employee_movements",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
   }
 ]

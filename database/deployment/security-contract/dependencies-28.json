@@ -1,0 +1,502 @@
+[
+  {
+    "object": "type public.development_plans",
+    "reference": "table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.development_plans[]",
+    "reference": "type public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_collections",
+    "reference": "table public.dms_collections",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_collections[]",
+    "reference": "type public.dms_collections",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_custodians",
+    "reference": "table public.dms_custodians",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_custodians[]",
+    "reference": "type public.dms_custodians",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_document_versions",
+    "reference": "table public.dms_document_versions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_document_versions[]",
+    "reference": "type public.dms_document_versions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_documents",
+    "reference": "table public.dms_documents",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_documents[]",
+    "reference": "type public.dms_documents",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_folders",
+    "reference": "table public.dms_folders",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_folders[]",
+    "reference": "type public.dms_folders",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_storage_operations",
+    "reference": "table public.dms_storage_operations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_storage_operations[]",
+    "reference": "type public.dms_storage_operations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.document_links",
+    "reference": "table public.document_links",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.document_links[]",
+    "reference": "type public.document_links",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.documents",
+    "reference": "table public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.documents[]",
+    "reference": "type public.documents",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dtr_daily_summaries",
+    "reference": "table public.dtr_daily_summaries",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dtr_daily_summaries[]",
+    "reference": "type public.dtr_daily_summaries",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dtr_periods",
+    "reference": "table public.dtr_periods",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dtr_periods[]",
+    "reference": "type public.dtr_periods",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_development_records",
+    "reference": "table public.employee_development_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_development_records[]",
+    "reference": "type public.employee_development_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_health_access_grants",
+    "reference": "table public.employee_health_access_grants",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_health_access_grants[]",
+    "reference": "type public.employee_health_access_grants",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_health_records",
+    "reference": "table public.employee_health_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_health_records[]",
+    "reference": "type public.employee_health_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_movement_tasks",
+    "reference": "table public.employee_movement_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_movement_tasks[]",
+    "reference": "type public.employee_movement_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_movements",
+    "reference": "table public.employee_movements",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employee_movements[]",
+    "reference": "type public.employee_movements",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employees",
+    "reference": "table public.employees",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.employees[]",
+    "reference": "type public.employees",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.initial_admin_bootstraps",
+    "reference": "table public.initial_admin_bootstraps",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.initial_admin_bootstraps[]",
+    "reference": "type public.initial_admin_bootstraps",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_client_credentials",
+    "reference": "table public.integration_client_credentials",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_client_credentials[]",
+    "reference": "type public.integration_client_credentials",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_clients",
+    "reference": "table public.integration_clients",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_clients[]",
+    "reference": "type public.integration_clients",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_idempotency_records",
+    "reference": "table public.integration_idempotency_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_idempotency_records[]",
+    "reference": "type public.integration_idempotency_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_proof_writes",
+    "reference": "table public.integration_proof_writes",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.integration_proof_writes[]",
+    "reference": "type public.integration_proof_writes",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_credit_accounts",
+    "reference": "table public.leave_credit_accounts",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_credit_accounts[]",
+    "reference": "type public.leave_credit_accounts",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_credit_transactions",
+    "reference": "table public.leave_credit_transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_credit_transactions[]",
+    "reference": "type public.leave_credit_transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_requests",
+    "reference": "table public.leave_requests",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_requests[]",
+    "reference": "type public.leave_requests",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_types",
+    "reference": "table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.leave_types[]",
+    "reference": "type public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_agenda_items",
+    "reference": "table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_agenda_items[]",
+    "reference": "type public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_records",
+    "reference": "table public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_records[]",
+    "reference": "type public.legislative_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_sessions",
+    "reference": "table public.legislative_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.legislative_sessions[]",
+    "reference": "type public.legislative_sessions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.memo_recipients",
+    "reference": "table public.memo_recipients",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.memo_recipients[]",
+    "reference": "type public.memo_recipients",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.memoranda",
+    "reference": "table public.memoranda",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.memoranda[]",
+    "reference": "type public.memoranda",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.migrations",
+    "reference": "table public.migrations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.migrations[]",
+    "reference": "type public.migrations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.offboarding_cases",
+    "reference": "table public.offboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.offboarding_cases[]",
+    "reference": "type public.offboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.offboarding_tasks",
+    "reference": "table public.offboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.offboarding_tasks[]",
+    "reference": "type public.offboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.onboarding_cases",
+    "reference": "table public.onboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.onboarding_cases[]",
+    "reference": "type public.onboarding_cases",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.onboarding_tasks",
+    "reference": "table public.onboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.onboarding_tasks[]",
+    "reference": "type public.onboarding_tasks",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.operational_items",
+    "reference": "table public.operational_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.operational_items[]",
+    "reference": "type public.operational_items",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_close_audit_bindings",
+    "reference": "table public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_close_audit_bindings[]",
+    "reference": "type public.ops009_close_audit_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_origin_delivery_exception_actions",
+    "reference": "table public.ops009_origin_delivery_exception_actions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_origin_delivery_exception_actions[]",
+    "reference": "type public.ops009_origin_delivery_exception_actions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_origin_delivery_exceptions",
+    "reference": "table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.ops009_origin_delivery_exceptions[]",
+    "reference": "type public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.outbox_messages",
+    "reference": "table public.outbox_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.outbox_messages[]",
+    "reference": "type public.outbox_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.password_reset_tokens",
+    "reference": "table public.password_reset_tokens",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.password_reset_tokens[]",
+    "reference": "type public.password_reset_tokens",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.payroll_entries",
+    "reference": "table public.payroll_entries",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.payroll_entries[]",
+    "reference": "type public.payroll_entries",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.payroll_periods",
+    "reference": "table public.payroll_periods",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.payroll_periods[]",
+    "reference": "type public.payroll_periods",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.performance_records",
+    "reference": "table public.performance_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.performance_records[]",
+    "reference": "type public.performance_records",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_events",
+    "reference": "table public.plan_custody_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_events[]",
+    "reference": "type public.plan_custody_events",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_generations",
+    "reference": "table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_generations[]",
+    "reference": "type public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_scan_evidence",
+    "reference": "table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_custody_scan_evidence[]",
+    "reference": "type public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_document_bindings",
+    "reference": "table public.plan_document_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_document_bindings[]",
+    "reference": "type public.plan_document_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_document_origin_receipts",
+    "reference": "table public.plan_document_origin_receipts",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_document_origin_receipts[]",
+    "reference": "type public.plan_document_origin_receipts",
+    "deptype": "i"
+  }
+]

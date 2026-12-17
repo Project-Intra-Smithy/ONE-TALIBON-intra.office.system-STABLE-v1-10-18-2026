@@ -1,6 +1,491 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_cases.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_cases.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.completed_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.completed_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.due_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.is_required",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.notes",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.offboarding_case_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.owner_department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.task_key",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.title",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.offboarding_tasks.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.appointment_reference",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.completed_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.completed_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.employee_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.planned_start_date",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.started_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.started_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.supervisor_employee_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.target_department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.target_position_title",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_cases.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.category",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.completed_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.completed_by_user_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.due_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.is_required",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.notes",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.onboarding_case_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.owner_department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.task_key",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.title",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.onboarding_tasks.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.allocated_amount",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.department_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.item_type",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.priority",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.progress_percent",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.reference_no",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.remarks",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.responsible_employee_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.target_date",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.title",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.operational_items.utilized_amount",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_close_audit_bindings.audit_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_close_audit_bindings.operation_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.aggregate_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.aggregate_type",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.attempt_count",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.available_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.claimed_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.claimed_by",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.event_type",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.last_error",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.occurred_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.payload",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.public_id",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.status",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.outbox_messages.updated_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.password_reset_tokens.created_at",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.password_reset_tokens.email",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.password_reset_tokens.token",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.payroll_entries.allowances",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.payroll_entries.approved_leave_units",
+    "rights": "{t,t,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.payroll_entries.basic_pay",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
@@ -13,490 +498,5 @@
     "rolname": "kirion_g1b_app",
     "name": "public.payroll_entries.dtr_complete_days",
     "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.dtr_days_with_logs",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.dtr_partial_days",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.dtr_snapshot_status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.employee_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.gross_pay",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.gsis",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.net_pay",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.other_deductions",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.pagibig",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.payroll_period_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.philhealth",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.total_deductions",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_entries.withholding_tax",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.approved_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.calculation_mode",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.created_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.dtr_period_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.label",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.period_end",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.period_start",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.processed_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.released_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.source_notes",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.payroll_periods.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.created_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.created_by_user_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.employee_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.evaluator_user_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.period_end",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.period_start",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.rating",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.rating_scale",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.reviewed_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.status",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.summary",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.performance_records.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.actor_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.details",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.event_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.event_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.occurred_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.office_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.plan_custody_generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_events.service_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.actor_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.custody_state",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.idempotency_key_hash",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.integrity_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.media_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.office_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.service_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.sha256",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.size_bytes",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.storage_disk",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_generations.storage_locator",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.decision",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.engine_version",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.evidence_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.received_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.scanned_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.scanned_sha256",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.scanner_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.signature_version",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_custody_scan_evidence.trusted",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.binding_state",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.document_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.plan_edition_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.revision_no",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.role",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_bindings.updated_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_origin_receipts.document_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_origin_receipts.origin",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_document_origin_receipts.sealed_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.edition_label",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.plan_family_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.public_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_editions.updated_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_families.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.plan_families.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
   }
 ]

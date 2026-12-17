@@ -4086,7 +4086,7 @@
     "definition": "CREATE UNIQUE INDEX development_plans_plan_key_unique ON public.development_plans USING btree (plan_key)"
   },
   {
-    "name": "public.document_links",
+    "name": "public.dms_collections",
     "relkind": "r",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -4097,696 +4097,6 @@
       [
         "kirion_g1b_owner",
         "kirion_g1b_app",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_custody",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": null
-  },
-  {
-    "name": "public.document_links_id_seq",
-    "relkind": "S",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "USAGE",
-        false
-      ]
-    ],
-    "definition": null
-  },
-  {
-    "name": "public.document_links_linkable_type_linkable_id_index",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE INDEX document_links_linkable_type_linkable_id_index ON public.document_links USING btree (linkable_type, linkable_id)"
-  },
-  {
-    "name": "public.document_links_pkey",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX document_links_pkey ON public.document_links USING btree (id)"
-  },
-  {
-    "name": "public.document_links_unique",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX document_links_unique ON public.document_links USING btree (document_id, linkable_type, linkable_id, relationship)"
-  },
-  {
-    "name": "public.documents",
-    "relkind": "r",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_custody",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": null
-  },
-  {
-    "name": "public.documents_classification_index",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE INDEX documents_classification_index ON public.documents USING btree (classification)"
-  },
-  {
-    "name": "public.documents_document_type_index",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE INDEX documents_document_type_index ON public.documents USING btree (document_type)"
-  },
-  {
-    "name": "public.documents_id_seq",
-    "relkind": "S",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "USAGE",
-        false
-      ]
-    ],
-    "definition": null
-  },
-  {
-    "name": "public.documents_pkey",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX documents_pkey ON public.documents USING btree (id)"
-  },
-  {
-    "name": "public.documents_public_id_unique",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX documents_public_id_unique ON public.documents USING btree (public_id)"
-  },
-  {
-    "name": "public.dtr_daily_employee_date_unique",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX dtr_daily_employee_date_unique ON public.dtr_daily_summaries USING btree (dtr_period_id, employee_id, work_date)"
-  },
-  {
-    "name": "public.dtr_daily_summaries",
-    "relkind": "r",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
         "INSERT",
         false
       ],
@@ -4848,7 +4158,7 @@
     "definition": null
   },
   {
-    "name": "public.dtr_daily_summaries_employee_id_work_date_index",
+    "name": "public.dms_collections_active_name_unique_idx",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -4899,10 +4209,64 @@
         false
       ]
     ],
-    "definition": "CREATE INDEX dtr_daily_summaries_employee_id_work_date_index ON public.dtr_daily_summaries USING btree (employee_id, work_date)"
+    "definition": "CREATE UNIQUE INDEX dms_collections_active_name_unique_idx ON public.dms_collections USING btree (scope_type, COALESCE(department_id, (0)::bigint), normalized_name) WHERE (archived_at IS NULL)"
   },
   {
-    "name": "public.dtr_daily_summaries_id_seq",
+    "name": "public.dms_collections_archived_at_index",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_collections_archived_at_index ON public.dms_collections USING btree (archived_at)"
+  },
+  {
+    "name": "public.dms_collections_id_seq",
     "relkind": "S",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -4944,7 +4308,7 @@
     "definition": null
   },
   {
-    "name": "public.dtr_daily_summaries_pkey",
+    "name": "public.dms_collections_pkey",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -4995,10 +4359,10 @@
         false
       ]
     ],
-    "definition": "CREATE UNIQUE INDEX dtr_daily_summaries_pkey ON public.dtr_daily_summaries USING btree (id)"
+    "definition": "CREATE UNIQUE INDEX dms_collections_pkey ON public.dms_collections USING btree (id)"
   },
   {
-    "name": "public.dtr_daily_summaries_source_status_index",
+    "name": "public.dms_collections_public_id_unique",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5049,10 +4413,10 @@
         false
       ]
     ],
-    "definition": "CREATE INDEX dtr_daily_summaries_source_status_index ON public.dtr_daily_summaries USING btree (source_status)"
+    "definition": "CREATE UNIQUE INDEX dms_collections_public_id_unique ON public.dms_collections USING btree (public_id)"
   },
   {
-    "name": "public.dtr_daily_summaries_work_date_index",
+    "name": "public.dms_collections_scope_dept_arch_idx",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5103,10 +4467,64 @@
         false
       ]
     ],
-    "definition": "CREATE INDEX dtr_daily_summaries_work_date_index ON public.dtr_daily_summaries USING btree (work_date)"
+    "definition": "CREATE INDEX dms_collections_scope_dept_arch_idx ON public.dms_collections USING btree (scope_type, department_id, archived_at)"
   },
   {
-    "name": "public.dtr_periods",
+    "name": "public.dms_collections_scope_type_index",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_collections_scope_type_index ON public.dms_collections USING btree (scope_type)"
+  },
+  {
+    "name": "public.dms_custodians",
     "relkind": "r",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5117,12 +4535,6 @@
       [
         "kirion_g1b_owner",
         "kirion_g1b_app",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
         "INSERT",
         false
       ],
@@ -5130,12 +4542,6 @@
         "kirion_g1b_owner",
         "kirion_g1b_app",
         "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
         false
       ],
       [
@@ -5184,7 +4590,115 @@
     "definition": null
   },
   {
-    "name": "public.dtr_periods_id_seq",
+    "name": "public.dms_custodians_active_unique_idx",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE UNIQUE INDEX dms_custodians_active_unique_idx ON public.dms_custodians USING btree (user_id, scope_type, COALESCE(department_id, (0)::bigint), COALESCE(collection_id, (0)::bigint)) WHERE (revoked_at IS NULL)"
+  },
+  {
+    "name": "public.dms_custodians_dept_scope_active_idx",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_custodians_dept_scope_active_idx ON public.dms_custodians USING btree (department_id, scope_type, revoked_at)"
+  },
+  {
+    "name": "public.dms_custodians_id_seq",
     "relkind": "S",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5226,7 +4740,7 @@
     "definition": null
   },
   {
-    "name": "public.dtr_periods_period_end_index",
+    "name": "public.dms_custodians_pkey",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5277,10 +4791,10 @@
         false
       ]
     ],
-    "definition": "CREATE INDEX dtr_periods_period_end_index ON public.dtr_periods USING btree (period_end)"
+    "definition": "CREATE UNIQUE INDEX dms_custodians_pkey ON public.dms_custodians USING btree (id)"
   },
   {
-    "name": "public.dtr_periods_period_start_index",
+    "name": "public.dms_custodians_scope_type_index",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5331,10 +4845,10 @@
         false
       ]
     ],
-    "definition": "CREATE INDEX dtr_periods_period_start_index ON public.dtr_periods USING btree (period_start)"
+    "definition": "CREATE INDEX dms_custodians_scope_type_index ON public.dms_custodians USING btree (scope_type)"
   },
   {
-    "name": "public.dtr_periods_period_start_period_end_unique",
+    "name": "public.dms_custodians_user_scope_active_idx",
     "relkind": "i",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5385,118 +4899,10 @@
         false
       ]
     ],
-    "definition": "CREATE UNIQUE INDEX dtr_periods_period_start_period_end_unique ON public.dtr_periods USING btree (period_start, period_end)"
+    "definition": "CREATE INDEX dms_custodians_user_scope_active_idx ON public.dms_custodians USING btree (user_id, scope_type, revoked_at)"
   },
   {
-    "name": "public.dtr_periods_pkey",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE UNIQUE INDEX dtr_periods_pkey ON public.dtr_periods USING btree (id)"
-  },
-  {
-    "name": "public.dtr_periods_status_index",
-    "relkind": "i",
-    "relpersistence": "p",
-    "owner": "kirion_g1b_owner",
-    "relrowsecurity": false,
-    "relforcerowsecurity": false,
-    "reloptions": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "DELETE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "INSERT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "REFERENCES",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRIGGER",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "TRUNCATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "UPDATE",
-        false
-      ]
-    ],
-    "definition": "CREATE INDEX dtr_periods_status_index ON public.dtr_periods USING btree (status)"
-  },
-  {
-    "name": "public.employee_development_records",
+    "name": "public.dms_document_versions",
     "relkind": "r",
     "relpersistence": "p",
     "owner": "kirion_g1b_owner",
@@ -5507,9 +4913,381 @@
       [
         "kirion_g1b_owner",
         "kirion_g1b_app",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
         "DELETE",
         false
       ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": null
+  },
+  {
+    "name": "public.dms_document_versions_doc_created_idx",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_document_versions_doc_created_idx ON public.dms_document_versions USING btree (dms_document_id, created_at)"
+  },
+  {
+    "name": "public.dms_document_versions_doc_ver_unique",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE UNIQUE INDEX dms_document_versions_doc_ver_unique ON public.dms_document_versions USING btree (dms_document_id, version_number)"
+  },
+  {
+    "name": "public.dms_document_versions_id_seq",
+    "relkind": "S",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ],
+    "definition": null
+  },
+  {
+    "name": "public.dms_document_versions_pkey",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE UNIQUE INDEX dms_document_versions_pkey ON public.dms_document_versions USING btree (id)"
+  },
+  {
+    "name": "public.dms_document_versions_public_id_unique",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE UNIQUE INDEX dms_document_versions_public_id_unique ON public.dms_document_versions USING btree (public_id)"
+  },
+  {
+    "name": "public.dms_document_versions_storage_path_unique",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE UNIQUE INDEX dms_document_versions_storage_path_unique ON public.dms_document_versions USING btree (storage_path)"
+  },
+  {
+    "name": "public.dms_documents",
+    "relkind": "r",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
       [
         "kirion_g1b_owner",
         "kirion_g1b_app",
@@ -5572,5 +5350,167 @@
       ]
     ],
     "definition": null
+  },
+  {
+    "name": "public.dms_documents_archived_at_index",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_documents_archived_at_index ON public.dms_documents USING btree (archived_at)"
+  },
+  {
+    "name": "public.dms_documents_col_folder_arch_idx",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_documents_col_folder_arch_idx ON public.dms_documents USING btree (collection_id, folder_id, archived_at)"
+  },
+  {
+    "name": "public.dms_documents_confidentiality_index",
+    "relkind": "i",
+    "relpersistence": "p",
+    "owner": "kirion_g1b_owner",
+    "relrowsecurity": false,
+    "relforcerowsecurity": false,
+    "reloptions": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "DELETE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "REFERENCES",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "SELECT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRIGGER",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "TRUNCATE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "UPDATE",
+        false
+      ]
+    ],
+    "definition": "CREATE INDEX dms_documents_confidentiality_index ON public.dms_documents USING btree (confidentiality)"
   }
 ]

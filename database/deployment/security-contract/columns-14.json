@@ -1,7 +1,7 @@
 [
   {
-    "name": "public.plan_custody_events.plan_custody_generation_id",
-    "type": "bigint",
+    "name": "public.operational_items.item_type",
+    "type": "character varying(32)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
@@ -9,169 +9,25 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_events.service_identity",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_events_event_id_unique.event_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_events_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_events_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_events_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_events_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.actor_id",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "CURRENT_TIMESTAMP",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.custody_state",
+    "name": "public.operational_items.priority",
     "type": "character varying(24)",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "'QUARANTINED'::character varying",
+    "default_expression": "'normal'::character varying",
     "acl": []
   },
   {
-    "name": "public.plan_custody_generations.generation_id",
-    "type": "uuid",
+    "name": "public.operational_items.progress_percent",
+    "type": "smallint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": null,
+    "default_expression": "'0'::smallint",
     "acl": []
   },
   {
-    "name": "public.plan_custody_generations.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.plan_custody_generations_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.idempotency_key_hash",
-    "type": "character(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.integrity_status",
-    "type": "character varying(24)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'VERIFIED'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.media_type",
-    "type": "character varying(96)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.office_id",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.service_identity",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.sha256",
-    "type": "character(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.size_bytes",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations.storage_disk",
+    "name": "public.operational_items.reference_no",
     "type": "character varying(64)",
     "attnotnull": true,
     "attidentity": "",
@@ -180,70 +36,7 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_generations.storage_locator",
-    "type": "text",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_generation_id_unique.generation_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_idempotency_key_hash_unique.idempotency_key_hash",
-    "type": "character(64)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_generations_storage_locator_unique.storage_locator",
+    "name": "public.operational_items.remarks",
     "type": "text",
     "attnotnull": false,
     "attidentity": "",
@@ -252,125 +45,8 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_evidence.decision",
-    "type": "character varying(24)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.engine_version",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.evidence_id",
-    "type": "uuid",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.evidence_signature_hash",
-    "type": "character(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.id",
+    "name": "public.operational_items.responsible_employee_id",
     "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.plan_custody_scan_evidence_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.plan_custody_generation_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.received_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "CURRENT_TIMESTAMP",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.scanned_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.scanned_sha256",
-    "type": "character(64)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.scanned_size_bytes",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.scanner_identity",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.signature_version",
-    "type": "character varying(128)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence.trusted",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "true",
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_evidence_evidence_id_unique.evidence_id",
-    "type": "uuid",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -378,7 +54,70 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_evidence_id_seq.is_called",
+    "name": "public.operational_items.status",
+    "type": "character varying(48)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items.target_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items.title",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items.utilized_amount",
+    "type": "numeric(16,2)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_department_id_status_index.department_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_department_id_status_index.status",
+    "type": "character varying(48)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -387,7 +126,7 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_evidence_id_seq.last_value",
+    "name": "public.operational_items_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -396,7 +135,7 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_evidence_id_seq.log_cnt",
+    "name": "public.operational_items_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -405,7 +144,34 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_evidence_pkey.id",
+    "name": "public.operational_items_item_type_index.item_type",
+    "type": "character varying(32)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_item_type_status_index.item_type",
+    "type": "character varying(32)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_item_type_status_index.status",
+    "type": "character varying(48)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -414,35 +180,8 @@
     "acl": []
   },
   {
-    "name": "public.plan_custody_scan_generation_evidence_unique.evidence_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_custody_scan_generation_evidence_unique.plan_custody_generation_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings.binding_state",
+    "name": "public.operational_items_priority_index.priority",
     "type": "character varying(24)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'QUARANTINED'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings.created_at",
-    "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -450,7 +189,34 @@
     "acl": []
   },
   {
-    "name": "public.plan_document_bindings.document_id",
+    "name": "public.operational_items_reference_no_unique.reference_no",
+    "type": "character varying(64)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_status_index.status",
+    "type": "character varying(48)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.operational_items_target_date_index.target_date",
+    "type": "date",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -460,28 +226,246 @@
       [
         "kirion_g1b_owner",
         "n03_command",
-        "SELECT",
+        "INSERT",
         false
       ],
       [
         "kirion_g1b_owner",
-        "n03_reader",
+        "n03_command",
         "SELECT",
         false
       ]
     ]
   },
   {
-    "name": "public.plan_document_bindings.id",
+    "name": "public.ops009_close_audit_bindings.operation_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": "nextval('public.plan_document_bindings_id_seq'::regclass)",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_close_audit_bindings.transaction_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_close_audit_bindings_operation_id_key.operation_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
     "acl": []
   },
   {
-    "name": "public.plan_document_bindings.plan_edition_id",
+    "name": "public.ops009_close_audit_bindings_pkey.audit_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_close_audit_bindings_transaction_event_id_key.transaction_event_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_close_audit_bindings_transaction_id_key.transaction_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_action_exception_id_action_key.action",
+    "type": "text",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_action_exception_id_action_key.exception_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.action",
+    "type": "text",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
+    "type": "timestamp with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "now()",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.ops009_origin_delivery_exception_actions_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions.note",
+    "type": "text",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_app",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -490,353 +474,215 @@
     "acl": []
   },
   {
-    "name": "public.plan_document_bindings.revision_no",
+    "name": "public.ops009_origin_delivery_exception_actions_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exception_actions_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
+    "type": "timestamp with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "now()",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
+    "type": "text",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'department_head'::text",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.ops009_origin_delivery_exceptions_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.reason",
+    "type": "text",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'NO_ELIGIBLE_ORIGIN_RECIPIENT'::text",
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_operation_id_key.operation_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_transaction_event_id_key.transaction_event_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.ops009_origin_delivery_exceptions_transaction_id_key.transaction_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.aggregate_id",
+    "type": "character varying(191)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.aggregate_type",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.attempt_count",
     "type": "integer",
     "attnotnull": true,
     "attidentity": "",
     "attgenerated": "",
-    "default_expression": null,
+    "default_expression": "0",
     "acl": []
   },
   {
-    "name": "public.plan_document_bindings.role",
-    "type": "character varying(16)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings_document_id_unique.document_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_bindings_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_origin_receipts.document_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_reader",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.plan_document_origin_receipts.origin",
-    "type": "character varying(16)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "'EVER_PLAN'::character varying",
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_origin_receipts.sealed_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "CURRENT_TIMESTAMP",
-    "acl": []
-  },
-  {
-    "name": "public.plan_document_origin_receipts_pkey.document_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.edition_label",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.plan_editions_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.plan_family_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.public_id",
-    "type": "uuid",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_family_label_unique.edition_label",
-    "type": "character varying(255)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_family_label_unique.plan_family_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_editions_public_id_unique.public_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families.created_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.plan_families_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.plan_families.public_id",
-    "type": "uuid",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families.title",
-    "type": "character varying(255)",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.plan_families_public_id_unique.public_id",
-    "type": "uuid",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations.actor_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations.attachment_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations.created_at",
+    "name": "public.outbox_messages.available_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": true,
     "attidentity": "",
@@ -845,35 +691,53 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachment_reconciliations.evidence_reference",
+    "name": "public.outbox_messages.claimed_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.claimed_by",
+    "type": "character varying(160)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.event_type",
+    "type": "character varying(160)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.outbox_messages_id_seq'::regclass)",
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.last_error",
     "type": "text",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.planning_attachment_reconciliations_id_seq'::regclass)",
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations.parent_record_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.planning_attachment_reconciliations_attachment_id_unique.attachment_id",
-    "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
@@ -881,7 +745,61 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachment_reconciliations_id_seq.is_called",
+    "name": "public.outbox_messages.occurred_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.payload",
+    "type": "json",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.public_id",
+    "type": "uuid",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.status",
+    "type": "character varying(24)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages_available_at_index.available_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages_id_seq.is_called",
     "type": "boolean",
     "attnotnull": true,
     "attidentity": "",
@@ -890,7 +808,7 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachment_reconciliations_id_seq.last_value",
+    "name": "public.outbox_messages_id_seq.last_value",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -899,7 +817,7 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachment_reconciliations_id_seq.log_cnt",
+    "name": "public.outbox_messages_id_seq.log_cnt",
     "type": "bigint",
     "attnotnull": true,
     "attidentity": "",
@@ -908,7 +826,7 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachment_reconciliations_pkey.id",
+    "name": "public.outbox_messages_pkey.id",
     "type": "bigint",
     "attnotnull": false,
     "attidentity": "",
@@ -917,12 +835,183 @@
     "acl": []
   },
   {
-    "name": "public.planning_attachments.archived_at",
+    "name": "public.outbox_messages_public_id_unique.public_id",
+    "type": "uuid",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_messages_status_index.status",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_pending_dispatch_idx.available_at",
     "type": "timestamp(0) with time zone",
     "attnotnull": false,
     "attidentity": "",
     "attgenerated": "",
     "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.outbox_pending_dispatch_idx.status",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.password_reset_tokens.created_at",
+    "type": "timestamp(0) without time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.password_reset_tokens.email",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.password_reset_tokens.token",
+    "type": "character varying(255)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.password_reset_tokens_pkey.email",
+    "type": "character varying(255)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.allowances",
+    "type": "numeric(14,2)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'0'::numeric",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.approved_leave_units",
+    "type": "numeric(10,3)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'0'::numeric",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.basic_pay",
+    "type": "numeric(14,2)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.dtr_complete_days",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "0",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.dtr_days_with_logs",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "0",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.dtr_partial_days",
+    "type": "integer",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "0",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.dtr_snapshot_status",
+    "type": "character varying(32)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'not_linked'::character varying",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.employee_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.gross_pay",
+    "type": "numeric(14,2)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.gsis",
+    "type": "numeric(14,2)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "'0'::numeric",
+    "acl": []
+  },
+  {
+    "name": "public.payroll_entries.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.payroll_entries_id_seq'::regclass)",
     "acl": []
   }
 ]

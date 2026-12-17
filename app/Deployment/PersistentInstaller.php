@@ -27,8 +27,19 @@ final class PersistentInstaller
         '2026_11_23_020000_ops009_origin_delivery_exception_queue',
     ];
 
-    private const REGISTERED_FORWARD_MIGRATIONS = [
-        '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
+    private const REGISTERED_FORWARD_MIGRATION_SETS = [
+        [
+            '2026_12_15_020001_create_institutional_dms_tables',
+        ],
+        [
+            '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
+            '2026_12_15_020001_create_institutional_dms_tables',
+        ],
+        [
+            '2026_12_15_000001_create_calendar_authorities_table',
+            '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
+            '2026_12_15_020001_create_institutional_dms_tables',
+        ],
     ];
 
     public static function active(): bool
@@ -132,6 +143,7 @@ final class PersistentInstaller
                 $security = app(PersistentSecurity::class);
                 $authority = $security->authority($target);
                 $isForwardUpgrade = false;
+                $pending = [];
                 if ($installed) {
                     $rows = DB::select('SELECT * FROM deployment_control.installations');
                     $row = count($rows) === 1 ? (array) $rows[0] : null;
@@ -146,7 +158,7 @@ final class PersistentInstaller
                     $pending = array_values(array_diff(array_keys($files), $existing));
                     $isForwardUpgrade = ($target['registered_successor_upgrade'] ?? false) === true
                         && ! $samePackage
-                        && $pending === self::REGISTERED_FORWARD_MIGRATIONS
+                        && in_array($pending, self::REGISTERED_FORWARD_MIGRATION_SETS, true)
                         && array_diff($existing, array_keys($files)) === []
                         && array_diff(self::GUARDED, $existing) === [];
 
@@ -156,7 +168,7 @@ final class PersistentInstaller
                         throw new RuntimeException('Untrusted installation identity, package or ledger lineage.');
                     }
                     if ($isForwardUpgrade) {
-                        app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
+                        app(SecurityCatalog::class)->verifyPredecessor($target['bootstrap_role'], $security->restrictiveDefaults($target, true), $pending);
                     } else {
                         app(SecurityCatalog::class)->verify($target['bootstrap_role'], $security->restrictiveDefaults($target, true));
                     }
@@ -166,7 +178,7 @@ final class PersistentInstaller
                 } elseif ($target['previous_installation'] !== null) {
                     throw new RuntimeException('Unexpected prior installation lineage.');
                 }
-                $legacy = $security->preflight($target, $installed, $isForwardUpgrade);
+                $legacy = $security->preflight($target, $installed, $isForwardUpgrade, $pending);
                 if (! $installed && DB::selectOne("SELECT count(*) AS n FROM pg_roles WHERE rolname LIKE 'kirion_g1b_%' OR rolname LIKE 'n03_%'")->n > 0) {
                     throw new RuntimeException('Protected role collision outside registered installation.');
                 }

@@ -7,6 +7,36 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "dms_custodians_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "dms_document_versions_immutable_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "dms_documents_collection_folder_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "dms_folders_hierarchy_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "dms_storage_operations_terminal_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -163,6 +193,36 @@
   },
   {
     "rolname": "kirion_g1b_custody",
+    "name": "dms_custodians_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "dms_document_versions_immutable_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "dms_documents_collection_folder_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "dms_folders_hierarchy_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "dms_storage_operations_terminal_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -319,6 +379,36 @@
   },
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "dms_custodians_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "dms_document_versions_immutable_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "dms_documents_collection_folder_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "dms_folders_hierarchy_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "dms_storage_operations_terminal_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "kirion_plan_custody_append_only_guard()",
     "execute": false,
     "grantable": false
@@ -475,127 +565,37 @@
   },
   {
     "rolname": "kirion_g1b_owner",
+    "name": "dms_custodians_terminal_revocation_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "dms_document_versions_immutable_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "dms_documents_collection_folder_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "dms_folders_hierarchy_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "dms_storage_operations_terminal_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "kirion_plan_custody_append_only_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_custody_generation_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_custody_scan_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_document_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_generic_link_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_origin_receipt_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_stamp_origin()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_typed_binding_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.command_complete()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.expected_links(uuid)",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.g3_extensions_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.k2_compensation_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.lock_pending(uuid,bigint,text)",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.private_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.public_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.reservation_complete()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.zero_artifacts(uuid)",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "ops009_deny_exception_mutation()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "ops009_guard_close_notice()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "ops009_guard_delivery_action()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "ops009_guard_delivery_exception()",
     "execute": true,
     "grantable": true
   }

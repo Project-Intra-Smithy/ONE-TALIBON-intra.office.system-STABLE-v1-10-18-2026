@@ -210,6 +210,96 @@
     ]
   },
   {
+    "name": "public.dms_custodians_terminal_revocation_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.dms_custodians_terminal_revocation_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    BEGIN\n        IF OLD.revoked_at IS NOT NULL THEN\n            RAISE EXCEPTION 'Revoked institutional custodian records are terminal and cannot be reactivated or modified'\n                USING ERRCODE = '23514';\n        END IF;\n        IF NEW.revoked_at IS NULL THEN\n            RAISE EXCEPTION 'Active institutional custodian updates must record a terminal revocation timestamp'\n                USING ERRCODE = '23514';\n        END IF;\n        IF NEW.user_id <> OLD.user_id\n            OR NEW.scope_type <> OLD.scope_type\n            OR NEW.department_id IS DISTINCT FROM OLD.department_id\n            OR NEW.collection_id IS DISTINCT FROM OLD.collection_id\n            OR NEW.granted_by_user_id <> OLD.granted_by_user_id\n            OR NEW.granted_at <> OLD.granted_at\n            OR NEW.authorization_reference IS DISTINCT FROM OLD.authorization_reference THEN\n            RAISE EXCEPTION 'Immutable institutional custodian grant fields cannot be modified'\n                USING ERRCODE = '23514';\n        END IF;\n        RETURN NEW;\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_document_versions_immutable_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.dms_document_versions_immutable_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    BEGIN\n        RAISE EXCEPTION 'Institutional document versions are strictly immutable and cannot be modified or deleted'\n            USING ERRCODE = '23514';\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_documents_collection_folder_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.dms_documents_collection_folder_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    DECLARE\n        folder_col bigint;\n    BEGIN\n        IF TG_OP = 'UPDATE' THEN\n            IF NEW.collection_id <> OLD.collection_id THEN\n                RAISE EXCEPTION 'Institutional documents cannot be relocated across collections'\n                    USING ERRCODE = '23514';\n            END IF;\n            IF NEW.owner_department_id IS DISTINCT FROM OLD.owner_department_id THEN\n                RAISE EXCEPTION 'Institutional document owning department cannot be reassigned'\n                    USING ERRCODE = '23514';\n            END IF;\n            IF NEW.public_id <> OLD.public_id THEN\n                RAISE EXCEPTION 'Institutional document public identity is immutable'\n                    USING ERRCODE = '23514';\n            END IF;\n        END IF;\n\n        IF NEW.folder_id IS NOT NULL THEN\n            SELECT collection_id INTO folder_col\n            FROM public.dms_folders\n            WHERE id = NEW.folder_id;\n\n            IF folder_col IS NULL OR folder_col <> NEW.collection_id THEN\n                RAISE EXCEPTION 'Document folder must belong to the same institutional collection'\n                    USING ERRCODE = '23514';\n            END IF;\n        END IF;\n\n        RETURN NEW;\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_folders_hierarchy_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.dms_folders_hierarchy_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    DECLARE\n        parent_col bigint;\n        parent_depth smallint;\n        cursor_id bigint;\n        hops integer := 0;\n    BEGIN\n        IF TG_OP = 'UPDATE' AND NEW.collection_id <> OLD.collection_id THEN\n            RAISE EXCEPTION 'Institutional folders cannot move across collections'\n                USING ERRCODE = '23514';\n        END IF;\n\n        IF NEW.parent_folder_id IS NULL THEN\n            IF NEW.depth <> 0 THEN\n                RAISE EXCEPTION 'Root institutional folders must have depth 0'\n                    USING ERRCODE = '23514';\n            END IF;\n            RETURN NEW;\n        END IF;\n\n        IF NEW.id IS NOT NULL AND NEW.parent_folder_id = NEW.id THEN\n            RAISE EXCEPTION 'Folder cannot be its own parent'\n                USING ERRCODE = '23514';\n        END IF;\n\n        SELECT collection_id, depth INTO parent_col, parent_depth\n        FROM public.dms_folders\n        WHERE id = NEW.parent_folder_id;\n\n        IF parent_col IS NULL THEN\n            RAISE EXCEPTION 'Parent institutional folder does not exist'\n                USING ERRCODE = '23503';\n        END IF;\n\n        IF parent_col <> NEW.collection_id THEN\n            RAISE EXCEPTION 'Parent institutional folder must belong to the same collection'\n                USING ERRCODE = '23514';\n        END IF;\n\n        IF NEW.depth <> parent_depth + 1 OR NEW.depth > 12 THEN\n            RAISE EXCEPTION 'Invalid institutional folder depth'\n                USING ERRCODE = '23514';\n        END IF;\n\n        cursor_id := NEW.parent_folder_id;\n        WHILE cursor_id IS NOT NULL LOOP\n            hops := hops + 1;\n            IF hops > 14 THEN\n                RAISE EXCEPTION 'Institutional folder hierarchy cycle or depth overflow detected'\n                    USING ERRCODE = '23514';\n            END IF;\n            IF NEW.id IS NOT NULL AND cursor_id = NEW.id THEN\n                RAISE EXCEPTION 'Institutional folder cycle detected'\n                    USING ERRCODE = '23514';\n            END IF;\n            SELECT parent_folder_id INTO cursor_id\n            FROM public.dms_folders\n            WHERE id = cursor_id;\n        END LOOP;\n\n        RETURN NEW;\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.dms_storage_operations_terminal_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{\"search_path=pg_catalog, public\"}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.dms_storage_operations_terminal_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n    BEGIN\n        IF TG_OP = 'DELETE' THEN\n            RAISE EXCEPTION 'Institutional storage operation records cannot be deleted'\n                USING ERRCODE = '23514';\n        END IF;\n        IF OLD.status <> 'staged' THEN\n            RAISE EXCEPTION 'Finalized institutional storage operation records are immutable'\n                USING ERRCODE = '23514';\n        END IF;\n        IF NEW.operation_id <> OLD.operation_id\n            OR NEW.storage_disk <> OLD.storage_disk\n            OR NEW.storage_path <> OLD.storage_path\n            OR NEW.actor_user_id <> OLD.actor_user_id THEN\n            RAISE EXCEPTION 'Immutable institutional storage operation fields cannot be modified'\n                USING ERRCODE = '23514';\n        END IF;\n        RETURN NEW;\n    END;\n    $function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.kirion_plan_custody_append_only_guard()",
     "owner": "kirion_g1b_owner",
     "prosecdef": false,

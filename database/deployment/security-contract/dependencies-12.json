@@ -1,502 +1,502 @@
 [
   {
-    "object": "constraint terminal_receipts_operation_id_fkey on table legacy_custody.terminal_receipts",
-    "reference": "index legacy_custody.operations_pkey",
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "column document_id of table public.plan_document_origin_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "column id of table public.documents",
     "deptype": "n"
   },
   {
-    "object": "constraint terminal_receipts_pkey on table legacy_custody.terminal_receipts",
-    "reference": "column operation_id of table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint terminal_receipts_receipt_uuid_key on table legacy_custody.terminal_receipts",
-    "reference": "column receipt_uuid of table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint terminal_receipts_service_identity_check on table legacy_custody.terminal_receipts",
-    "reference": "column service_identity of table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint terminal_receipts_service_identity_check on table legacy_custody.terminal_receipts",
-    "reference": "column service_identity of table legacy_custody.terminal_receipts",
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "index public.documents_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
-    "reference": "column actor_user_id of table public.transaction_events",
+    "object": "constraint plan_document_origin_receipts_pkey on table public.plan_document_origin_receipts",
+    "reference": "column document_id of table public.plan_document_origin_receipts",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
+    "object": "constraint plan_editions_family_label_unique on table public.plan_editions",
+    "reference": "column edition_label of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_editions_family_label_unique on table public.plan_editions",
+    "reference": "column plan_family_id of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_editions_pkey on table public.plan_editions",
+    "reference": "column id of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_editions_plan_family_id_foreign on table public.plan_editions",
+    "reference": "column id of table public.plan_families",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint plan_editions_plan_family_id_foreign on table public.plan_editions",
+    "reference": "column plan_family_id of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_editions_plan_family_id_foreign on table public.plan_editions",
+    "reference": "index public.plan_families_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint plan_editions_public_id_unique on table public.plan_editions",
+    "reference": "column public_id of table public.plan_editions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_families_pkey on table public.plan_families",
+    "reference": "column id of table public.plan_families",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_families_public_id_unique on table public.plan_families",
+    "reference": "column public_id of table public.plan_families",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_origin_receipt_only_check on table public.plan_document_origin_receipts",
+    "reference": "column origin of table public.plan_document_origin_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_origin_receipt_only_check on table public.plan_document_origin_receipts",
+    "reference": "column origin of table public.plan_document_origin_receipts",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_attachment_reconciliations_actor_user_id_foreign on table public.planning_attachment_reconciliations",
+    "reference": "column actor_user_id of table public.planning_attachment_reconciliations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_attachment_reconciliations_actor_user_id_foreign on table public.planning_attachment_reconciliations",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_actor_user_id_foreign on table public.transaction_events",
+    "object": "constraint planning_attachment_reconciliations_actor_user_id_foreign on table public.planning_attachment_reconciliations",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "column from_assigned_employee_id of table public.transaction_events",
+    "object": "constraint planning_attachment_reconciliations_attachment_id_foreign on table public.planning_attachment_reconciliations",
+    "reference": "column attachment_id of table public.planning_attachment_reconciliations",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "column id of table public.employees",
+    "object": "constraint planning_attachment_reconciliations_attachment_id_foreign on table public.planning_attachment_reconciliations",
+    "reference": "column id of table public.planning_attachments",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_from_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "index public.employees_pkey",
+    "object": "constraint planning_attachment_reconciliations_attachment_id_foreign on table public.planning_attachment_reconciliations",
+    "reference": "index public.planning_attachments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
-    "reference": "column from_department_id of table public.transaction_events",
+    "object": "constraint planning_attachment_reconciliations_attachment_id_unique on table public.planning_attachment_reconciliations",
+    "reference": "column attachment_id of table public.planning_attachment_reconciliations",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
+    "object": "constraint planning_attachment_reconciliations_pkey on table public.planning_attachment_reconciliations",
+    "reference": "column id of table public.planning_attachment_reconciliations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_attachments_owner_department_id_foreign on table public.planning_attachments",
     "reference": "column id of table public.departments",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_from_department_id_foreign on table public.transaction_events",
+    "object": "constraint planning_attachments_owner_department_id_foreign on table public.planning_attachments",
+    "reference": "column owner_department_id of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_attachments_owner_department_id_foreign on table public.planning_attachments",
     "reference": "index public.departments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_pkey on table public.transaction_events",
-    "reference": "column id of table public.transaction_events",
+    "object": "constraint planning_attachments_pkey on table public.planning_attachments",
+    "reference": "column id of table public.planning_attachments",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "column to_assigned_employee_id of table public.transaction_events",
+    "object": "constraint planning_attachments_public_id_unique on table public.planning_attachments",
+    "reference": "column public_id of table public.planning_attachments",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_to_assigned_employee_id_foreign on table public.transaction_events",
-    "reference": "index public.employees_pkey",
+    "object": "constraint planning_attachments_uploaded_by_user_id_foreign on table public.planning_attachments",
+    "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
+    "object": "constraint planning_attachments_uploaded_by_user_id_foreign on table public.planning_attachments",
+    "reference": "column uploaded_by_user_id of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_attachments_uploaded_by_user_id_foreign on table public.planning_attachments",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_maps_created_by_user_id_foreign on table public.planning_maps",
+    "reference": "column created_by_user_id of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_maps_created_by_user_id_foreign on table public.planning_maps",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_maps_created_by_user_id_foreign on table public.planning_maps",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_maps_development_plan_id_foreign on table public.planning_maps",
+    "reference": "column development_plan_id of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_maps_development_plan_id_foreign on table public.planning_maps",
+    "reference": "column id of table public.development_plans",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_maps_development_plan_id_foreign on table public.planning_maps",
+    "reference": "index public.development_plans_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_maps_lead_department_id_foreign on table public.planning_maps",
     "reference": "column id of table public.departments",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
-    "reference": "column to_department_id of table public.transaction_events",
+    "object": "constraint planning_maps_lead_department_id_foreign on table public.planning_maps",
+    "reference": "column lead_department_id of table public.planning_maps",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_to_department_id_foreign on table public.transaction_events",
+    "object": "constraint planning_maps_lead_department_id_foreign on table public.planning_maps",
     "reference": "index public.departments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
-    "reference": "column id of table public.transactions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
-    "reference": "column transaction_id of table public.transaction_events",
+    "object": "constraint planning_maps_map_code_unique on table public.planning_maps",
+    "reference": "column map_code of table public.planning_maps",
     "deptype": "a"
   },
   {
-    "object": "constraint transaction_events_transaction_id_foreign on table public.transaction_events",
-    "reference": "index public.transactions_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transactions_ack_sequence_nonneg_chk on table public.transactions",
-    "reference": "column assignment_acknowledged_sequence of table public.transactions",
+    "object": "constraint planning_maps_pkey on table public.planning_maps",
+    "reference": "column id of table public.planning_maps",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_ack_sequence_nonneg_chk on table public.transactions",
-    "reference": "column assignment_acknowledged_sequence of table public.transactions",
+    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
+    "reference": "column id of table public.planning_attachments",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
-    "reference": "column assigned_employee_id of table public.transactions",
+    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
+    "reference": "column plate_attachment_id of table public.planning_maps",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
-    "reference": "column id of table public.employees",
+    "object": "constraint planning_maps_plate_attachment_id_foreign on table public.planning_maps",
+    "reference": "index public.planning_attachments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
-    "reference": "column assigned_to_user_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
+    "object": "constraint planning_maps_updated_by_user_id_foreign on table public.planning_maps",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
+    "object": "constraint planning_maps_updated_by_user_id_foreign on table public.planning_maps",
+    "reference": "column updated_by_user_id of table public.planning_maps",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_maps_updated_by_user_id_foreign on table public.planning_maps",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
-    "reference": "column assignment_acknowledged_by_user_id of table public.transactions",
+    "object": "constraint planning_plan_map_links_development_plan_id_foreign on table public.planning_plan_map_links",
+    "reference": "column development_plan_id of table public.planning_plan_map_links",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
-    "reference": "column id of table public.users",
+    "object": "constraint planning_plan_map_links_development_plan_id_foreign on table public.planning_plan_map_links",
+    "reference": "column id of table public.development_plans",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
-    "reference": "index public.users_pkey",
+    "object": "constraint planning_plan_map_links_development_plan_id_foreign on table public.planning_plan_map_links",
+    "reference": "index public.development_plans_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_assignment_sequence_nonneg_chk on table public.transactions",
-    "reference": "column assignment_sequence of table public.transactions",
+    "object": "constraint planning_plan_map_links_pkey on table public.planning_plan_map_links",
+    "reference": "column development_plan_id of table public.planning_plan_map_links",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_assignment_sequence_nonneg_chk on table public.transactions",
-    "reference": "column assignment_sequence of table public.transactions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
-    "reference": "column created_by_user_id of table public.transactions",
+    "object": "constraint planning_plan_map_links_pkey on table public.planning_plan_map_links",
+    "reference": "column planning_map_id of table public.planning_plan_map_links",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
-    "reference": "column id of table public.users",
+    "object": "constraint planning_plan_map_links_planning_map_id_foreign on table public.planning_plan_map_links",
+    "reference": "column id of table public.planning_maps",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_created_by_user_id_foreign on table public.transactions",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
-    "reference": "column current_department_id of table public.transactions",
+    "object": "constraint planning_plan_map_links_planning_map_id_foreign on table public.planning_plan_map_links",
+    "reference": "column planning_map_id of table public.planning_plan_map_links",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
+    "object": "constraint planning_plan_map_links_planning_map_id_foreign on table public.planning_plan_map_links",
+    "reference": "index public.planning_maps_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint planning_ppa_identifiers_pkey on table public.planning_ppa_identifiers",
+    "reference": "column code of table public.planning_ppa_identifiers",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint planning_reference_counters_pkey on table public.planning_reference_counters",
+    "reference": "column year of table public.planning_reference_counters",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_department_id_foreign on table public.platform_notifications",
+    "reference": "column department_id of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_department_id_foreign on table public.platform_notifications",
     "reference": "column id of table public.departments",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_current_department_id_foreign on table public.transactions",
+    "object": "constraint platform_notifications_department_id_foreign on table public.platform_notifications",
     "reference": "index public.departments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
+    "object": "constraint platform_notifications_pkey on table public.platform_notifications",
+    "reference": "column id of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_user_id_event_key_unique on table public.platform_notifications",
+    "reference": "column event_key of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_user_id_event_key_unique on table public.platform_notifications",
+    "reference": "column user_id of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_user_id_foreign on table public.platform_notifications",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint platform_notifications_user_id_foreign on table public.platform_notifications",
+    "reference": "column user_id of table public.platform_notifications",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint platform_notifications_user_id_foreign on table public.platform_notifications",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint portal_presence_sessions_pkey on table public.portal_presence_sessions",
+    "reference": "column id of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint portal_presence_sessions_user_id_foreign on table public.portal_presence_sessions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint portal_presence_sessions_user_id_foreign on table public.portal_presence_sessions",
+    "reference": "column user_id of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint portal_presence_sessions_user_id_foreign on table public.portal_presence_sessions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint portal_presence_sessions_user_id_session_hash_unique on table public.portal_presence_sessions",
+    "reference": "column session_hash of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint portal_presence_sessions_user_id_session_hash_unique on table public.portal_presence_sessions",
+    "reference": "column user_id of table public.portal_presence_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_created_by_user_id_foreign on table public.ppa_records",
+    "reference": "column created_by_user_id of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_created_by_user_id_foreign on table public.ppa_records",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_created_by_user_id_foreign on table public.ppa_records",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_development_plan_id_foreign on table public.ppa_records",
+    "reference": "column development_plan_id of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_development_plan_id_foreign on table public.ppa_records",
+    "reference": "column id of table public.development_plans",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_development_plan_id_foreign on table public.ppa_records",
+    "reference": "index public.development_plans_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_implementing_department_id_foreign on table public.ppa_records",
     "reference": "column id of table public.departments",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
-    "reference": "column origin_department_id of table public.transactions",
+    "object": "constraint ppa_records_implementing_department_id_foreign on table public.ppa_records",
+    "reference": "column implementing_department_id of table public.ppa_records",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_origin_department_id_foreign on table public.transactions",
+    "object": "constraint ppa_records_implementing_department_id_foreign on table public.ppa_records",
     "reference": "index public.departments_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "object": "constraint ppa_records_pkey on table public.ppa_records",
+    "reference": "column id of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_planning_map_id_foreign on table public.ppa_records",
+    "reference": "column id of table public.planning_maps",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_planning_map_id_foreign on table public.ppa_records",
+    "reference": "column planning_map_id of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_planning_map_id_foreign on table public.ppa_records",
+    "reference": "index public.planning_maps_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ppa_records_ppa_code_unique on table public.ppa_records",
+    "reference": "column ppa_code of table public.ppa_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ppa_records_updated_by_user_id_foreign on table public.ppa_records",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
-    "reference": "column output_submitted_by_user_id of table public.transactions",
+    "object": "constraint ppa_records_updated_by_user_id_foreign on table public.ppa_records",
+    "reference": "column updated_by_user_id of table public.ppa_records",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "object": "constraint ppa_records_updated_by_user_id_foreign on table public.ppa_records",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint transactions_pkey on table public.transactions",
-    "reference": "column id of table public.transactions",
+    "object": "constraint prototype_messages_pkey on table public.prototype_messages",
+    "reference": "column id of table public.prototype_messages",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_reference_no_unique on table public.transactions",
-    "reference": "column reference_no of table public.transactions",
+    "object": "constraint prototype_messages_public_id_unique on table public.prototype_messages",
+    "reference": "column public_id of table public.prototype_messages",
     "deptype": "a"
   },
   {
-    "object": "constraint transactions_request_mode_chk on table public.transactions",
-    "reference": "column request_mode of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint transactions_request_mode_chk on table public.transactions",
-    "reference": "column request_mode of table public.transactions",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
-    "reference": "column employee_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
-    "reference": "index public.employees_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_employee_pkey on table public.travel_order_employee",
-    "reference": "column id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
-    "reference": "column employee_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
-    "reference": "column travel_order_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
-    "reference": "column travel_order_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
-    "reference": "index public.travel_orders_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "column actor_user_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "object": "constraint prototype_messages_sender_user_id_foreign on table public.prototype_messages",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "object": "constraint prototype_messages_sender_user_id_foreign on table public.prototype_messages",
+    "reference": "column sender_user_id of table public.prototype_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint prototype_messages_sender_user_id_foreign on table public.prototype_messages",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint travel_order_events_pkey on table public.travel_order_events",
-    "reference": "column id of table public.travel_order_events",
+    "object": "constraint staff_activation_invitations_code_digest_unique on table public.staff_activation_invitations",
+    "reference": "column code_digest of table public.staff_activation_invitations",
     "deptype": "a"
   },
   {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "column travel_order_id of table public.travel_order_events",
+    "object": "constraint staff_activation_invitations_created_by_user_id_foreign on table public.staff_activation_invitations",
+    "reference": "column created_by_user_id of table public.staff_activation_invitations",
     "deptype": "a"
   },
   {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "index public.travel_orders_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "column department_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_pkey on table public.travel_orders",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_public_id_unique on table public.travel_orders",
-    "reference": "column public_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
+    "object": "constraint staff_activation_invitations_created_by_user_id_foreign on table public.staff_activation_invitations",
     "reference": "column id of table public.users",
     "deptype": "n"
   },
   {
-    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
-    "reference": "column recorded_by_user_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_recorded_by_user_id_foreign on table public.travel_orders",
+    "object": "constraint staff_activation_invitations_created_by_user_id_foreign on table public.staff_activation_invitations",
     "reference": "index public.users_pkey",
     "deptype": "n"
   },
   {
-    "object": "constraint travel_orders_reference_number_unique on table public.travel_orders",
-    "reference": "column reference_number of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
-    "reference": "column status_updated_by_user_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint users_email_unique on table public.users",
-    "reference": "column email of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint users_pkey on table public.users",
-    "reference": "column id of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
-    "reference": "column suspended_by_user_id of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint users_suspended_by_user_id_foreign on table public.users",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint users_username_unique on table public.users",
-    "reference": "column username of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "column actor_user_id of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_actor_user_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_checkpoint_seq_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_checkpoint_seq_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_epoch_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column epoch of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_epoch_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column epoch of table legacy_custody.watermark_checkpoints",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_event_kind_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column event_kind of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_event_kind_check on table legacy_custody.watermark_checkpoints",
-    "reference": "column event_kind of table legacy_custody.watermark_checkpoints",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "column namespace_id of table legacy_custody.namespaces",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "column namespace_id of table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint watermark_checkpoints_namespace_id_fkey on table legacy_custody.watermark_checkpoints",
-    "reference": "index legacy_custody.namespaces_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint watermark_checkpoints_pkey on table legacy_custody.watermark_checkpoints",
-    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
+    "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
+    "reference": "column department_id of table public.staff_activation_invitations",
     "deptype": "a"
   }
 ]

@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_year",
+    "name": "public.asset_inventory_sessions.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_plan_map_links.development_plan_id",
+    "name": "public.asset_inventory_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_plan_map_links.planning_map_id",
+    "name": "public.asset_inventory_sessions.inventory_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.code",
+    "name": "public.asset_inventory_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.observation_source",
+    "name": "public.asset_inventory_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.observed_at",
+    "name": "public.asset_inventory_sessions.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_reference_counters.last_number",
+    "name": "public.asset_inventory_sessions.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_reference_counters.year",
+    "name": "public.asset_inventory_sessions.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.acknowledged_at",
+    "name": "public.asset_inventory_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.action_url",
+    "name": "public.asset_maintenance_records.actual_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.created_at",
+    "name": "public.asset_maintenance_records.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.department_id",
+    "name": "public.asset_maintenance_records.completed_on",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.event_key",
+    "name": "public.asset_maintenance_records.condition_after",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.expires_at",
+    "name": "public.asset_maintenance_records.condition_before",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.id",
+    "name": "public.asset_maintenance_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.message",
+    "name": "public.asset_maintenance_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.priority",
+    "name": "public.asset_maintenance_records.estimated_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.read_at",
+    "name": "public.asset_maintenance_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.requires_acknowledgement",
+    "name": "public.asset_maintenance_records.issue_description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_domain",
+    "name": "public.asset_maintenance_records.maintenance_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_id",
+    "name": "public.asset_maintenance_records.service_provider",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_type",
+    "name": "public.asset_maintenance_records.started_on",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.title",
+    "name": "public.asset_maintenance_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.updated_at",
+    "name": "public.asset_maintenance_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.user_id",
+    "name": "public.asset_reconciliations.accounting_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.created_at",
+    "name": "public.asset_reconciliations.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.id",
+    "name": "public.asset_reconciliations.book_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.last_seen_at",
+    "name": "public.asset_reconciliations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.session_hash",
+    "name": "public.asset_reconciliations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.updated_at",
+    "name": "public.asset_reconciliations.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.user_id",
+    "name": "public.asset_reconciliations.reconciled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.aip_reference_code",
+    "name": "public.asset_reconciliations.reconciled_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.appropriation_amount",
+    "name": "public.asset_reconciliations.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.barangay",
+    "name": "public.asset_reconciliations.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.climate_adaptation_amount",
+    "name": "public.assets.accountable_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.climate_mitigation_amount",
+    "name": "public.assets.acquisition_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.co_amount",
+    "name": "public.assets.acquisition_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.covered_barangays",
+    "name": "public.assets.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.created_at",
+    "name": "public.assets.condition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.created_by_user_id",
+    "name": "public.assets.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.development_plan_id",
+    "name": "public.assets.current_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.drrm_tagged",
+    "name": "public.assets.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.expected_outputs",
+    "name": "public.assets.funding_source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.funding_source",
+    "name": "public.assets.ics_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.gad_attributed",
+    "name": "public.assets.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.id",
+    "name": "public.assets.par_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.implementation_context",
+    "name": "public.assets.physical_location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.implementing_department_id",
+    "name": "public.assets.property_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.location",
+    "name": "public.assets.qr_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.map_code",
+    "name": "public.assets.reconciliation_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.mooe_amount",
+    "name": "public.assets.serial_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.planning_map_id",
+    "name": "public.assets.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.ppa_code",
+    "name": "public.assets.supplier",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.priority",
+    "name": "public.assets.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.provenance_status",
+    "name": "public.assets.warranty_until",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.ps_amount",
+    "name": "public.attendance_logs.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.related_development_plan",
+    "name": "public.attendance_logs.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.related_project_count",
+    "name": "public.attendance_logs.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.responsible_office",
+    "name": "public.attendance_logs.external_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.schedule_end",
+    "name": "public.attendance_logs.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.schedule_start",
+    "name": "public.attendance_logs.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.sector",
+    "name": "public.attendance_logs.source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.status",
+    "name": "public.audit_logs.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.target_quarter",
+    "name": "public.audit_logs.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.title",
+    "name": "public.audit_logs.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.updated_at",
+    "name": "public.audit_logs.correlation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.updated_by_user_id",
+    "name": "public.audit_logs.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.ppa_records.year",
+    "name": "public.audit_logs.custody_operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.body",
+    "name": "public.audit_logs.entity_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.channel",
+    "name": "public.audit_logs.entity_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.created_at",
+    "name": "public.audit_logs.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.id",
+    "name": "public.audit_logs.integration_client_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.public_id",
+    "name": "public.audit_logs.ip_address",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.sender_user_id",
+    "name": "public.audit_logs.outcome",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.prototype_messages.updated_at",
+    "name": "public.audit_logs.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.code_digest",
+    "name": "public.audit_logs.user_agent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.consumed_at",
+    "name": "public.calendar_authorities.authority_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.contact_email",
+    "name": "public.calendar_authorities.authorization_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.created_at",
+    "name": "public.calendar_authorities.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.created_by_user_id",
+    "name": "public.calendar_authorities.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.department_id",
+    "name": "public.calendar_authorities.granted_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.disclosed_at",
+    "name": "public.calendar_authorities.granted_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.employee_id",
+    "name": "public.calendar_authorities.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.expires_at",
+    "name": "public.calendar_authorities.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.id",
+    "name": "public.calendar_authorities.revocation_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.revocation_reason",
+    "name": "public.calendar_authorities.revoked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.revoked_at",
+    "name": "public.calendar_authorities.revoked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.role",
+    "name": "public.calendar_authorities.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.updated_at",
+    "name": "public.calendar_authorities.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.user_id",
+    "name": "public.calendar_events.action_url",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.staff_activation_invitations.username",
+    "name": "public.calendar_events.all_day",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.action",
+    "name": "public.calendar_events.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.actor_user_id",
+    "name": "public.calendar_events.archived_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.created_at",
+    "name": "public.calendar_events.cancelled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.id",
+    "name": "public.calendar_events.cancelled_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.new_state",
+    "name": "public.calendar_events.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.previous_state",
+    "name": "public.calendar_events.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.task_events.task_id",
+    "name": "public.calendar_events.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.tasks.assigned_to_user_id",
+    "name": "public.calendar_events.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.tasks.completed_at",
+    "name": "public.calendar_events.ends_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

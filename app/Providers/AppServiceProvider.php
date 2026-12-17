@@ -20,6 +20,7 @@ use App\Policies\TransactionPolicy;
 use App\Services\CalendarAuthorityLifecycle;
 use App\Services\Custody\Broker\ProcessStorageBrokerClient;
 use App\Services\Custody\Contracts\StorageBrokerClient;
+use App\Services\InstitutionalDms\InstitutionalDmsCustodianLifecycle;
 use App\Services\WorkRequestValidationDelegateLifecycle;
 use App\Support\ViteHotFileGuard;
 use Illuminate\Support\Facades\Event;
@@ -51,6 +52,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(WorkflowTransaction::class, TransactionPolicy::class);
         $this->registerWorkflowListeners();
         CalendarAuthorityLifecycle::register();
+        InstitutionalDmsCustodianLifecycle::register();
         WorkRequestValidationDelegateLifecycle::register();
     }
 

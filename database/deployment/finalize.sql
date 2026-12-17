@@ -20,6 +20,20 @@ REVOKE ALL ON TABLE public.calendar_authorities FROM PUBLIC,kirion_g1b_app,kirio
 GRANT SELECT,INSERT ON TABLE public.calendar_authorities TO kirion_g1b_app;
 GRANT UPDATE (revoked_by_user_id,revoked_at,revocation_reason,updated_at) ON TABLE public.calendar_authorities TO kirion_g1b_app;
 GRANT USAGE,SELECT ON SEQUENCE public.calendar_authorities_id_seq TO kirion_g1b_app;
+REVOKE ALL ON TABLE public.dms_collections,public.dms_custodians,public.dms_folders,public.dms_documents,public.dms_document_versions,public.dms_storage_operations FROM PUBLIC,kirion_g1b_app,kirion_g1b_custody,n03_stage,n03_command,n03_reconcile,n03_reader;
+GRANT SELECT,INSERT,UPDATE ON TABLE public.dms_collections TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.dms_collections_id_seq TO kirion_g1b_app;
+GRANT SELECT,INSERT ON TABLE public.dms_custodians TO kirion_g1b_app;
+GRANT UPDATE (revoked_by_user_id,revoked_at,revocation_reason,updated_at) ON TABLE public.dms_custodians TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.dms_custodians_id_seq TO kirion_g1b_app;
+GRANT SELECT,INSERT,UPDATE ON TABLE public.dms_folders TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.dms_folders_id_seq TO kirion_g1b_app;
+GRANT SELECT,INSERT,UPDATE ON TABLE public.dms_documents TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.dms_documents_id_seq TO kirion_g1b_app;
+GRANT SELECT,INSERT ON TABLE public.dms_document_versions TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.dms_document_versions_id_seq TO kirion_g1b_app;
+GRANT SELECT,INSERT ON TABLE public.dms_storage_operations TO kirion_g1b_app;
+GRANT UPDATE (dms_document_id,target_version_number,checksum_sha256,size_bytes,status,failure_reason,finalized_at) ON TABLE public.dms_storage_operations TO kirion_g1b_app;
 REVOKE ALL ON TABLE public.work_request_validation_delegates FROM PUBLIC,kirion_g1b_app,kirion_g1b_custody,n03_stage,n03_command,n03_reconcile,n03_reader;
 GRANT SELECT,INSERT ON TABLE public.work_request_validation_delegates TO kirion_g1b_app;
 GRANT UPDATE (revoked_by_user_id,revoked_at,revocation_reason,updated_at) ON TABLE public.work_request_validation_delegates TO kirion_g1b_app;
@@ -138,6 +152,22 @@ BEGIN
  OR has_table_privilege('kirion_g1b_app','public.calendar_authorities','TRUNCATE')
  OR has_column_privilege('kirion_g1b_app','public.calendar_authorities','user_id','UPDATE')
  OR has_column_privilege('kirion_g1b_app','public.calendar_authorities','authorization_reference','UPDATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_collections','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_collections','TRUNCATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_custodians','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_custodians','TRUNCATE')
+ OR has_column_privilege('kirion_g1b_app','public.dms_custodians','user_id','UPDATE')
+ OR has_column_privilege('kirion_g1b_app','public.dms_custodians','authorization_reference','UPDATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_folders','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_folders','TRUNCATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_documents','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_documents','TRUNCATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_document_versions','UPDATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_document_versions','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_document_versions','TRUNCATE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_storage_operations','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.dms_storage_operations','TRUNCATE')
+ OR has_column_privilege('kirion_g1b_app','public.dms_storage_operations','storage_path','UPDATE')
  OR has_table_privilege('kirion_g1b_app','public.work_request_validation_delegates','DELETE')
  OR has_table_privilege('kirion_g1b_app','public.work_request_validation_delegates','TRUNCATE')
  OR has_column_privilege('kirion_g1b_app','public.work_request_validation_delegates','user_id','UPDATE')

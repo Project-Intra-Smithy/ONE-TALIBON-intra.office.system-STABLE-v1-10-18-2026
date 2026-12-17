@@ -150,6 +150,22 @@ final class SecurityCatalog
         return $out;
     }
 
+    private const CALENDAR_ADDED_EVENT_COLUMNS = [
+        'revision',
+        'updated_by_user_id',
+        'cancelled_by_user_id',
+        'cancelled_at',
+        'archived_at',
+        'archived_by_user_id',
+    ];
+
+    private const CALENDAR_ADDED_EVENT_CONSTRAINTS = [
+        'calendar_events_archived_by_user_id_foreign',
+        'calendar_events_cancelled_by_user_id_foreign',
+        'calendar_events_updated_by_user_id_foreign',
+        'calendar_events_revision_positive_chk',
+    ];
+
     private const WORK_REQUEST_ADDED_COLUMNS = [
         'request_mode',
         'assignment_sequence',
@@ -165,6 +181,23 @@ final class SecurityCatalog
         'transactions_request_mode_chk',
         'transactions_assignment_sequence_nonneg_chk',
         'transactions_ack_sequence_nonneg_chk',
+    ];
+
+    private const DMS_TABLES = [
+        'dms_collections',
+        'dms_custodians',
+        'dms_folders',
+        'dms_documents',
+        'dms_document_versions',
+        'dms_storage_operations',
+    ];
+
+    private const DMS_TRIGGER_FUNCTIONS = [
+        'dms_custodians_terminal_revocation_guard()',
+        'dms_folders_hierarchy_guard()',
+        'dms_documents_collection_folder_guard()',
+        'dms_document_versions_immutable_guard()',
+        'dms_storage_operations_terminal_guard()',
     ];
 
     private const PREDECESSOR_OPS009_CLOSE_AUDIT_DEF = <<<'SQL'
@@ -240,16 +273,33 @@ END $function$
 
 SQL;
 
-    public static function predecessorContract(): array
+    /** @param array<int, string> $pendingMigrations */
+    public static function predecessorContract(array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): array
     {
+        $stripCalendar = in_array('2026_12_15_000001_create_calendar_authorities_table', $pendingMigrations, true);
+        $stripWorkRequests = in_array('2026_12_15_010001_add_work_request_assignment_and_validation_fields', $pendingMigrations, true);
+        $stripDms = in_array('2026_12_15_020001_create_institutional_dms_tables', $pendingMigrations, true);
+
         $contract = self::contract();
         foreach ($contract as $section => $rows) {
             $filtered = array_values(array_filter(
                 $rows,
-                static fn (array $row): bool => ! self::isWorkRequestAdditiveRow($section, $row),
+                static function (array $row) use ($section, $stripCalendar, $stripWorkRequests, $stripDms): bool {
+                    if ($stripCalendar && self::isCalendarAdditiveRow($section, $row)) {
+                        return false;
+                    }
+                    if ($stripWorkRequests && self::isWorkRequestAdditiveRow($section, $row)) {
+                        return false;
+                    }
+                    if ($stripDms && self::isInstitutionalDmsAdditiveRow($section, $row)) {
+                        return false;
+                    }
+
+                    return true;
+                },
             ));
 
-            if ($section === 'routines') {
+            if ($stripWorkRequests && $section === 'routines') {
                 foreach ($filtered as &$row) {
                     if (($row['name'] ?? '') === 'public.ops009_verify_close_audit()') {
                         $row['definition'] = self::PREDECESSOR_OPS009_CLOSE_AUDIT_DEF;
@@ -263,6 +313,158 @@ SQL;
         }
 
         return $contract;
+    }
+
+    private static function isInstitutionalDmsAdditiveRow(string $section, array $row): bool
+    {
+        if (in_array($section, ['relations', 'effective_relations', 'columns', 'effective_columns', 'constraints', 'triggers'], true)) {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if (str_starts_with($name, 'public.'.$table)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'types' || $section === 'effective_types') {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if ($name === 'public.'.$table || $name === 'public._'.$table) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'routines' || $section === 'effective_routines') {
+            $name = (string) ($row['name'] ?? '');
+            foreach (self::DMS_TRIGGER_FUNCTIONS as $fn) {
+                if ($name === 'public.'.$fn || $name === $fn) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'internal_triggers') {
+            $rel = (string) ($row['constraint_relation'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if ($rel === 'public.'.$table) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'dependencies') {
+            $object = (string) ($row['object'] ?? '');
+            $reference = (string) ($row['reference'] ?? '');
+            foreach (self::DMS_TABLES as $table) {
+                if (str_contains($object, $table) || str_contains($reference, $table)) {
+                    return true;
+                }
+            }
+            foreach (self::DMS_TRIGGER_FUNCTIONS as $fn) {
+                $fnBase = str_replace('()', '', $fn);
+                if (str_contains($object, $fnBase) || str_contains($reference, $fnBase)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return false;
+    }
+
+    private static function isCalendarAdditiveRow(string $section, array $row): bool
+    {
+        if ($section === 'relations' || $section === 'effective_relations') {
+            $name = (string) ($row['name'] ?? '');
+
+            return str_starts_with($name, 'public.calendar_authorities')
+                || $name === 'public.calendar_events_archived_at_index';
+        }
+
+        if ($section === 'columns' || $section === 'effective_columns') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.calendar_authorities') || str_starts_with($name, 'public.calendar_events_archived_at_index.')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
+                if ($name === 'public.calendar_events.'.$column) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'types' || $section === 'effective_types') {
+            return in_array((string) ($row['name'] ?? ''), ['public.calendar_authorities', 'public._calendar_authorities'], true);
+        }
+
+        if ($section === 'constraints') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.calendar_authorities.')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
+                if ($name === 'public.calendar_events.'.$constraint) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'routines' || $section === 'effective_routines') {
+            $name = (string) ($row['name'] ?? '');
+
+            return $name === 'public.calendar_authorities_terminal_revocation_guard()'
+                || $name === 'calendar_authorities_terminal_revocation_guard()';
+        }
+
+        if ($section === 'triggers') {
+            return (string) ($row['name'] ?? '') === 'public.calendar_authorities.calendar_authorities_terminal_revocation_trigger';
+        }
+
+        if ($section === 'internal_triggers') {
+            return (string) ($row['constraint_relation'] ?? '') === 'public.calendar_authorities'
+                || in_array((string) ($row['conname'] ?? ''), self::CALENDAR_ADDED_EVENT_CONSTRAINTS, true);
+        }
+
+        if ($section === 'dependencies') {
+            $object = (string) ($row['object'] ?? '');
+            $reference = (string) ($row['reference'] ?? '');
+            if (str_contains($object, 'calendar_authorities') || str_contains($reference, 'calendar_authorities')) {
+                return true;
+            }
+            if (str_contains($object, 'calendar_events_archived_at_index') || str_contains($reference, 'calendar_events_archived_at_index')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_CONSTRAINTS as $constraint) {
+                if (str_contains($object, $constraint) || str_contains($reference, $constraint)) {
+                    return true;
+                }
+            }
+            if (str_contains($object, 'default value for column revision of table public.calendar_events')) {
+                return true;
+            }
+            foreach (self::CALENDAR_ADDED_EVENT_COLUMNS as $column) {
+                $marker = 'column '.$column.' of table public.calendar_events';
+                if (str_contains($object, $marker) || str_contains($reference, $marker)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private static function isWorkRequestAdditiveRow(string $section, array $row): bool
@@ -360,9 +562,10 @@ SQL;
         $this->verifyAgainstContract(self::contract(), $bootstrap, $additionalRestrictiveDefaults);
     }
 
-    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = []): void
+    /** @param array<int, string> $pendingMigrations */
+    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): void
     {
-        $this->verifyAgainstContract(self::predecessorContract(), $bootstrap, $additionalRestrictiveDefaults);
+        $this->verifyAgainstContract(self::predecessorContract($pendingMigrations), $bootstrap, $additionalRestrictiveDefaults);
     }
 
     private function verifyAgainstContract(array $expected, string $bootstrap, array $additionalRestrictiveDefaults = []): void

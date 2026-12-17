@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.location",
+    "name": "public.asset_inventory_scans.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.notes",
+    "name": "public.asset_inventory_scans.verification_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.scheduled_at",
+    "name": "public.asset_inventory_sessions.closed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.session_code",
+    "name": "public.asset_inventory_sessions.closed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.session_type",
+    "name": "public.asset_inventory_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.status",
+    "name": "public.asset_inventory_sessions.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.title",
+    "name": "public.asset_inventory_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.legislative_sessions.updated_at",
+    "name": "public.asset_inventory_sessions.inventory_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.acknowledged_at",
+    "name": "public.asset_inventory_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.delivered_at",
+    "name": "public.asset_inventory_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.id",
+    "name": "public.asset_inventory_sessions.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.memorandum_id",
+    "name": "public.asset_inventory_sessions.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.user_id",
+    "name": "public.asset_inventory_sessions.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memo_recipients.viewed_at",
+    "name": "public.asset_inventory_sessions.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.audience_type",
+    "name": "public.asset_maintenance_records.actual_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.body",
+    "name": "public.asset_maintenance_records.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.classification",
+    "name": "public.asset_maintenance_records.completed_on",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.created_at",
+    "name": "public.asset_maintenance_records.condition_after",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.expires_at",
+    "name": "public.asset_maintenance_records.condition_before",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.id",
+    "name": "public.asset_maintenance_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.issued_by_department_id",
+    "name": "public.asset_maintenance_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.issued_by_user_id",
+    "name": "public.asset_maintenance_records.estimated_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.memo_number",
+    "name": "public.asset_maintenance_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.published_at",
+    "name": "public.asset_maintenance_records.issue_description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.requires_acknowledgement",
+    "name": "public.asset_maintenance_records.maintenance_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.status",
+    "name": "public.asset_maintenance_records.service_provider",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.title",
+    "name": "public.asset_maintenance_records.started_on",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.memoranda.updated_at",
+    "name": "public.asset_maintenance_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.migrations.batch",
+    "name": "public.asset_maintenance_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.migrations.id",
+    "name": "public.asset_reconciliations.accounting_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.migrations.migration",
+    "name": "public.asset_reconciliations.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.account_deactivated_at",
+    "name": "public.asset_reconciliations.book_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.archived_at",
+    "name": "public.asset_reconciliations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.completed_at",
+    "name": "public.asset_reconciliations.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.completed_by_user_id",
+    "name": "public.asset_reconciliations.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.created_at",
+    "name": "public.asset_reconciliations.reconciled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.effective_date",
+    "name": "public.asset_reconciliations.reconciled_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.employee_id",
+    "name": "public.asset_reconciliations.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.id",
+    "name": "public.asset_reconciliations.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.initiated_at",
+    "name": "public.assets.accountable_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.initiated_by_user_id",
+    "name": "public.assets.acquisition_cost",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.reason",
+    "name": "public.assets.acquisition_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.separation_type",
+    "name": "public.assets.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.status",
+    "name": "public.assets.condition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_cases.updated_at",
+    "name": "public.assets.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.completed_at",
+    "name": "public.assets.current_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.completed_by_user_id",
+    "name": "public.assets.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.created_at",
+    "name": "public.assets.funding_source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.due_at",
+    "name": "public.assets.ics_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.id",
+    "name": "public.assets.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.is_required",
+    "name": "public.assets.par_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.notes",
+    "name": "public.assets.physical_location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.offboarding_case_id",
+    "name": "public.assets.property_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.owner_department_id",
+    "name": "public.assets.qr_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.status",
+    "name": "public.assets.reconciliation_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.task_key",
+    "name": "public.assets.serial_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.title",
+    "name": "public.assets.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.offboarding_tasks.updated_at",
+    "name": "public.assets.supplier",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.appointment_reference",
+    "name": "public.assets.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.completed_at",
+    "name": "public.assets.warranty_until",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.completed_by_user_id",
+    "name": "public.attendance_logs.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.created_at",
+    "name": "public.attendance_logs.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.employee_id",
+    "name": "public.attendance_logs.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.id",
+    "name": "public.attendance_logs.external_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.planned_start_date",
+    "name": "public.attendance_logs.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.started_at",
+    "name": "public.attendance_logs.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.started_by_user_id",
+    "name": "public.attendance_logs.source",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.action",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.supervisor_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.actor_department_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.target_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.target_position_title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.correlation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_cases.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.created_at",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.category",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.custody_operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.completed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.entity_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.completed_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.entity_type",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.due_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.integration_client_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.ip_address",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.is_required",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.outcome",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.notes",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.summary",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.onboarding_case_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.user_agent",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.owner_department_id",
+    "name": "public.calendar_authorities.authority_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.status",
+    "name": "public.calendar_authorities.authorization_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.task_key",
+    "name": "public.calendar_authorities.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.title",
+    "name": "public.calendar_authorities.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.onboarding_tasks.updated_at",
+    "name": "public.calendar_authorities.granted_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.allocated_amount",
+    "name": "public.calendar_authorities.granted_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.created_at",
+    "name": "public.calendar_authorities.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.department_id",
+    "name": "public.calendar_authorities.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.id",
+    "name": "public.calendar_authorities.revocation_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.item_type",
+    "name": "public.calendar_authorities.revoked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.priority",
+    "name": "public.calendar_authorities.revoked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.progress_percent",
+    "name": "public.calendar_authorities.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.reference_no",
+    "name": "public.calendar_authorities.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.remarks",
+    "name": "public.calendar_events.action_url",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.responsible_employee_id",
+    "name": "public.calendar_events.all_day",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.status",
+    "name": "public.calendar_events.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.target_date",
+    "name": "public.calendar_events.archived_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.title",
+    "name": "public.calendar_events.cancelled_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.operational_items.updated_at",
+    "name": "public.calendar_events.cancelled_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.destination",
+    "name": "public.dms_documents.collection_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.id",
+    "name": "public.dms_documents.confidentiality",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.issuance_date",
+    "name": "public.dms_documents.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.public_id",
+    "name": "public.dms_documents.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.purpose",
+    "name": "public.dms_documents.current_version_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.recorded_by_user_id",
+    "name": "public.dms_documents.current_version_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.reference_number",
+    "name": "public.dms_documents.description",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.status",
+    "name": "public.dms_documents.document_type_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.status_updated_by_user_id",
+    "name": "public.dms_documents.external_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.travel_end_date",
+    "name": "public.dms_documents.folder_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.travel_start_date",
+    "name": "public.dms_documents.functional_classification_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.travel_orders.updated_at",
+    "name": "public.dms_documents.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.account_status",
+    "name": "public.dms_documents.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.created_at",
+    "name": "public.dms_documents.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.email",
+    "name": "public.dms_documents.restored_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.email_verified_at",
+    "name": "public.dms_documents.restored_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.id",
+    "name": "public.dms_documents.thematic_tags",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.is_active",
+    "name": "public.dms_documents.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.last_seen_at",
+    "name": "public.dms_documents.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.mfa_confirmed_at",
+    "name": "public.dms_documents.updated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.mfa_recovery_codes",
+    "name": "public.dms_folders.archive_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.mfa_recovery_codes_generated_at",
+    "name": "public.dms_folders.archived_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.mfa_secret",
+    "name": "public.dms_folders.archived_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.mfa_version",
+    "name": "public.dms_folders.collection_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.name",
+    "name": "public.dms_folders.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.password",
+    "name": "public.dms_folders.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.remember_token",
+    "name": "public.dms_folders.depth",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.role",
+    "name": "public.dms_folders.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.session_version",
+    "name": "public.dms_folders.name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.suspended_at",
+    "name": "public.dms_folders.normalized_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.suspended_by_user_id",
+    "name": "public.dms_folders.parent_folder_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.updated_at",
+    "name": "public.dms_folders.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.users.username",
+    "name": "public.dms_folders.restored_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.created_at",
+    "name": "public.dms_folders.restored_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.department_id",
+    "name": "public.dms_folders.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.granted_at",
+    "name": "public.dms_folders.updated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.granted_by_user_id",
+    "name": "public.dms_folders.version_lock",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.id",
+    "name": "public.dms_storage_operations.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.notes",
+    "name": "public.dms_storage_operations.checksum_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.revocation_reason",
+    "name": "public.dms_storage_operations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.revoked_at",
+    "name": "public.dms_storage_operations.dms_document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.revoked_by_user_id",
+    "name": "public.dms_storage_operations.failure_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.updated_at",
+    "name": "public.dms_storage_operations.finalized_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.work_request_validation_delegates.user_id",
+    "name": "public.dms_storage_operations.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.authority",
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.format",
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.installation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations.storage_disk",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.ledger_sha256",
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations.storage_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.package_sha256",
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations.target_version_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.singleton",
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.source_sha",
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.created_by_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.document_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.linkable_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.linkable_type",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.relationship",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "deployment_control.installations.tree_sha",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.checksum_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.document_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.document_public_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.fence_no",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.custody_mode",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.documents.custody_operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.documents.custody_ordinal",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.documents.document_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.generation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.documents.metadata",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.operation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.ordinal",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.original_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.bindings.upload_audit_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.actor_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.audit_log_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.retention_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.classification_event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.security_domain",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.correlation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.correspondence_event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.storage_disk",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.correspondence_record_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.storage_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.document_id",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.new_classification",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.occurred_at",
+    "rolname": "n03_reconcile",
+    "name": "public.documents.uploaded_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.office_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.classification_events.prior_classification",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.dtr_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.actor_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.correlation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.first_in_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.correspondence_event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.correspondence_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.last_out_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.event_action",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.leave_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.raw_event_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.fence_no",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.source_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.municipal_actor",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.office_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_daily_summaries.work_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.operation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.source_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.source_kind",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.generated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.transaction_event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.transaction_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.travel_event_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.locked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.command_results.travel_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.locked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_outcomes.broker_receipt_ref",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_outcomes.disposition",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_outcomes.outcome_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_outcomes.recorded_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_outcomes.tombstone_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.close_ack_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.generation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.locator",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.namespace_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.operation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.provider_object_identity",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones.tombstone_id",
+    "rolname": "n03_reconcile",
+    "name": "public.dtr_periods.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

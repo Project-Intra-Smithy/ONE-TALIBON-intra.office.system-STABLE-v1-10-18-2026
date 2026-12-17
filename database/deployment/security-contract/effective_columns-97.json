@@ -1,502 +1,502 @@
 [
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.can_manage_plans",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.can_manage_ppas",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.item_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.department_id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.designated_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.progress_percent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.employee_id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.revoked_at",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.responsible_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.revoked_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.target_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.designated_planning_staff.user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.adoption_date",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.adoption_reference",
+    "rolname": "n03_reconcile",
+    "name": "public.operational_items.utilized_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.authority",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.chapters",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_close_audit_bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.code",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.coordinating_offices",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.coverage_end",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.coverage_start",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.created_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.document_ref",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.higher_review_reference",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.horizon",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.id",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.last_action",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.last_action_date",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.lead_department_id",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.lead_office",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.mdc_reference",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.next_milestone",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.next_milestone_date",
+    "rolname": "n03_reconcile",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.plan_key",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.aggregate_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.provenance_status",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.aggregate_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.required_action",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.attempt_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.sections_complete",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.available_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.sections_total",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.claimed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.status",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.claimed_by",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.title",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.development_plans.updated_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.last_error",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.created_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.document_id",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.payload",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.id",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.linkable_id",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.linkable_type",
+    "rolname": "n03_reconcile",
+    "name": "public.outbox_messages.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.relationship",
+    "rolname": "n03_reconcile",
+    "name": "public.password_reset_tokens.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.document_links.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.password_reset_tokens.email",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.checksum_sha256",
+    "rolname": "n03_reconcile",
+    "name": "public.password_reset_tokens.token",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.classification",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.allowances",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.approved_leave_units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.custody_mode",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.basic_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.custody_operation_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.custody_ordinal",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.dtr_complete_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.document_type",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.dtr_days_with_logs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.dtr_partial_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.metadata",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.dtr_snapshot_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.mime_type",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.original_name",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.gross_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.owner_department_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.gsis",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.public_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.retention_code",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.net_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.security_domain",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.other_deductions",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.size_bytes",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.pagibig",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.storage_disk",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.payroll_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.storage_path",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.philhealth",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.title",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.total_deductions",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.documents.uploaded_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_entries.withholding_tax",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.dtr_period_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.approved_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.employee_id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.calculation_mode",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.first_in_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.generated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.dtr_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.id",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.last_out_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.leave_status",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.raw_event_count",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.source_status",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.processed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.released_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_daily_summaries.work_date",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.source_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.generated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.payroll_periods.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.generated_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.id",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.label",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.locked_at",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.evaluator_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.locked_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.period_end",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.period_start",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.status",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.rating",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.dtr_periods.updated_at",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.rating_scale",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.attained_at",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.reviewed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.created_at",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.created_by_user_id",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.summary",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.employee_id",
+    "rolname": "n03_reconcile",
+    "name": "public.performance_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.expires_at",
+    "rolname": "n03_reconcile",
+    "name": "public.plan_custody_events.actor_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.id",
+    "rolname": "n03_reconcile",
+    "name": "public.plan_custody_events.details",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
-    "rolname": "n03_stage",
-    "name": "public.employee_development_records.notes",
+    "rolname": "n03_reconcile",
+    "name": "public.plan_custody_events.event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

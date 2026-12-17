@@ -125,6 +125,31 @@
     "definition": "CREATE TRIGGER calendar_authorities_terminal_revocation_trigger BEFORE UPDATE ON public.calendar_authorities FOR EACH ROW EXECUTE FUNCTION public.calendar_authorities_terminal_revocation_guard()"
   },
   {
+    "name": "public.dms_custodians.dms_custodians_terminal_revocation_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER dms_custodians_terminal_revocation_trigger BEFORE UPDATE ON public.dms_custodians FOR EACH ROW EXECUTE FUNCTION public.dms_custodians_terminal_revocation_guard()"
+  },
+  {
+    "name": "public.dms_document_versions.dms_document_versions_immutable_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER dms_document_versions_immutable_trigger BEFORE DELETE OR UPDATE ON public.dms_document_versions FOR EACH ROW EXECUTE FUNCTION public.dms_document_versions_immutable_guard()"
+  },
+  {
+    "name": "public.dms_documents.dms_documents_collection_folder_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER dms_documents_collection_folder_trigger BEFORE INSERT OR UPDATE ON public.dms_documents FOR EACH ROW EXECUTE FUNCTION public.dms_documents_collection_folder_guard()"
+  },
+  {
+    "name": "public.dms_folders.dms_folders_hierarchy_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER dms_folders_hierarchy_trigger BEFORE INSERT OR UPDATE ON public.dms_folders FOR EACH ROW EXECUTE FUNCTION public.dms_folders_hierarchy_guard()"
+  },
+  {
+    "name": "public.dms_storage_operations.dms_storage_operations_terminal_trigger",
+    "tgenabled": "O",
+    "definition": "CREATE TRIGGER dms_storage_operations_terminal_trigger BEFORE DELETE OR UPDATE ON public.dms_storage_operations FOR EACH ROW EXECUTE FUNCTION public.dms_storage_operations_terminal_guard()"
+  },
+  {
     "name": "public.document_links.a_n03_public_guard",
     "tgenabled": "O",
     "definition": "CREATE TRIGGER a_n03_public_guard BEFORE INSERT OR DELETE OR UPDATE ON public.document_links FOR EACH ROW EXECUTE FUNCTION legacy_custody.public_guard()"

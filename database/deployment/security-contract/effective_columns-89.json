@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.planned_start_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_outcomes.outcome_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.started_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_outcomes.recorded_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.started_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_outcomes.tombstone_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.close_ack_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.supervisor_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.target_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.generation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.target_position_title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.locator",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_cases.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.namespace_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.category",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.completed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.provider_object_identity",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.completed_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.compensation_tombstones.tombstone_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.epoch",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.due_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.generation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.locator",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.is_required",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.mime_type",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.notes",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.namespace_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.onboarding_case_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.owner_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.ordinal",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.provider_object_identity",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.task_key",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.sha256",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.size_bytes",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.onboarding_tasks.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.staged_fence",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.allocated_amount",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.staging_receipt_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.generations.verified_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.namespaces.backend_kind",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.namespaces.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.item_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.namespaces.namespace_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.priority",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.namespaces.provider_identity",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.progress_percent",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.namespaces.root_claim",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.reference_no",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.event_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.remarks",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.evidence_ref",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.responsible_employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.fence_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.kind",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.target_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.occurred_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.title",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_events.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.fence_no",
+    "rights": "{t,f,t,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.operational_items.utilized_amount",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.lock_stub",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_close_audit_bindings.audit_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_close_audit_bindings.operation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_gates.state",
+    "rights": "{t,f,t,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_close_audit_bindings.transaction_event_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.epoch",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_close_audit_bindings.transaction_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.generation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.action",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.locator",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.mime_type",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.namespace_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.ordinal",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.sha256",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exception_actions.note",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operation_items.size_bytes",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.actor_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.command_action",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.command_kind",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.operation_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.correlation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.created_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.reason",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.epoch",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.idempotency_hash",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.item_count",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.aggregate_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.manifest_digest",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.aggregate_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.namespace_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.attempt_count",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.office_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.available_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.operation_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.claimed_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.operations.service_identity",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.claimed_by",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.binding_document_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.created_by_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.event_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.linkable_type",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.public_document_link_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.last_error",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.relationship",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.occurred_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.ownership_links.source_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.payload",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.public_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.evidence_ref",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.outbox_messages.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.fence_no",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.manifest_digest",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.email",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.operation_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.password_reset_tokens.token",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.outcome",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.allowances",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.receipt_uuid",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.approved_leave_units",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.terminal_receipts.service_identity",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.basic_pay",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.checkpoint_seq",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_complete_days",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.epoch",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_days_with_logs",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.event_kind",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_partial_days",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.namespace_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.dtr_snapshot_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.recorded_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
+    "name": "legacy_custody.watermark_checkpoints.state_anchor_digest",
+    "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.gross_pay",
+    "name": "public.asset_assignments.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.gsis",
+    "name": "public.asset_assignments.assigned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.id",
+    "name": "public.asset_assignments.assignment_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.net_pay",
+    "name": "public.asset_assignments.condition_at_issue",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.other_deductions",
+    "name": "public.asset_assignments.condition_at_return",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.pagibig",
+    "name": "public.asset_assignments.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.payroll_period_id",
+    "name": "public.asset_assignments.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.philhealth",
+    "name": "public.asset_assignments.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.status",
+    "name": "public.asset_assignments.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.total_deductions",
+    "name": "public.asset_assignments.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.updated_at",
+    "name": "public.asset_assignments.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_entries.withholding_tax",
+    "name": "public.asset_assignments.returned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.approved_at",
+    "name": "public.asset_assignments.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.calculation_mode",
+    "name": "public.asset_disposals.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.created_at",
+    "name": "public.asset_disposals.authority_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.dtr_period_id",
+    "name": "public.asset_disposals.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_reconcile",
-    "name": "public.payroll_periods.id",
+    "name": "public.asset_disposals.decided_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]
