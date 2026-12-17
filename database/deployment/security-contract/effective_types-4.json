@@ -1,6 +1,24 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.planning_ppa_identifiers",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.planning_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.platform_notifications",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.portal_presence_sessions",
     "usage": true,
     "grantable": false
@@ -68,6 +86,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -572,30 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._operational_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._ops009_close_audit_bindings",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._ops009_origin_delivery_exception_actions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._ops009_origin_delivery_exceptions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._outbox_messages",
     "usage": true,
     "grantable": false
   }

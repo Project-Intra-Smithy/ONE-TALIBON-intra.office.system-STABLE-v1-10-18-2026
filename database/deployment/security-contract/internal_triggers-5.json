@@ -1,6 +1,26 @@
 [
   {
     "relation": "public.employees",
+    "constraint_relation": "public.designated_planning_staff",
+    "conname": "designated_planning_staff_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
+    "constraint_relation": "public.designated_planning_staff",
+    "conname": "designated_planning_staff_employee_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
     "constraint_relation": "public.dtr_daily_summaries",
     "conname": "dtr_daily_summaries_employee_id_foreign",
     "tgtype": 17,
@@ -975,26 +995,6 @@
     "conname": "leave_requests_reviewed_by_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_types",
-    "constraint_relation": "public.leave_credit_accounts",
-    "conname": "leave_credit_accounts_leave_type_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_types",
-    "constraint_relation": "public.leave_credit_accounts",
-    "conname": "leave_credit_accounts_leave_type_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

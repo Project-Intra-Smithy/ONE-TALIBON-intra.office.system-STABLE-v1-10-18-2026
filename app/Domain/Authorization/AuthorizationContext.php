@@ -25,6 +25,11 @@ final readonly class AuthorizationContext
         public ?string $workflowState,
         public string $requestedAction,
         public ?string $actionRequired = null,
+        public string $requestMode = 'inter_office',
+        public int $assignmentSequence = 0,
+        public ?int $assignmentAcknowledgedSequence = null,
+        public ?int $outputSubmittedByUserId = null,
+        public bool $actorIsValidationDelegate = false,
     ) {}
 
     public function hasRole(string ...$roles): bool
@@ -58,6 +63,24 @@ final readonly class AuthorizationContext
     {
         return $this->actorEmployeeId !== null
             && $this->actorEmployeeId === $this->resourceAssignedEmployeeId;
+    }
+
+    public function isIntraOfficeDirect(): bool
+    {
+        return $this->requestMode === 'intra_office_direct';
+    }
+
+    public function isActorOutputSubmitter(): bool
+    {
+        return $this->outputSubmittedByUserId !== null
+            && $this->actorUserId === $this->outputSubmittedByUserId;
+    }
+
+    public function isCurrentAssignmentAcknowledged(): bool
+    {
+        return $this->resourceAssignedEmployeeId !== null
+            && $this->assignmentSequence > 0
+            && $this->assignmentAcknowledgedSequence === $this->assignmentSequence;
     }
 
     public function hasResourceOfficeAuthority(): bool

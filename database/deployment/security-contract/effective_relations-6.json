@@ -1,6 +1,36 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "public.development_plans",
+    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.development_plans_id_seq",
+    "rights": "{t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_collections",
+    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_collections_id_seq",
+    "rights": "{t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_custodians",
+    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_custodians_id_seq",
+    "rights": "{t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "public.dms_document_versions",
     "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
   },
@@ -467,36 +497,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public.planning_attachment_reconciliations",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_attachment_reconciliations_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_attachments",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_attachments_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_maps",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_maps_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.planning_plan_map_links",
     "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
   }
 ]

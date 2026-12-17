@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_stage",
-    "name": "public.employees.contract_end_date",
+    "name": "public.dms_folders.updated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.created_at",
+    "name": "public.dms_folders.version_lock",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.date_of_birth",
+    "name": "public.dms_storage_operations.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.department_id",
+    "name": "public.dms_storage_operations.checksum_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.emergency_contact_name",
+    "name": "public.dms_storage_operations.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.emergency_contact_phone",
+    "name": "public.dms_storage_operations.dms_document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.emergency_contact_relationship",
+    "name": "public.dms_storage_operations.failure_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.employee_number",
+    "name": "public.dms_storage_operations.finalized_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.employment_start_date",
+    "name": "public.dms_storage_operations.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.employment_status",
+    "name": "public.dms_storage_operations.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.employment_type",
+    "name": "public.dms_storage_operations.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.full_name",
+    "name": "public.dms_storage_operations.storage_disk",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.gsis_number",
+    "name": "public.dms_storage_operations.storage_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.home_address",
+    "name": "public.dms_storage_operations.target_version_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.id",
+    "name": "public.document_links.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.mobile_number",
+    "name": "public.document_links.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.pagibig_number",
+    "name": "public.document_links.document_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.personal_email",
+    "name": "public.document_links.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.philhealth_number",
+    "name": "public.document_links.linkable_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.position_title",
+    "name": "public.document_links.linkable_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.separation_date",
+    "name": "public.document_links.relationship",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.supervisor_employee_id",
+    "name": "public.document_links.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.tin_number",
+    "name": "public.documents.checksum_sha256",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.updated_at",
+    "name": "public.documents.classification",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.user_id",
+    "name": "public.documents.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.employees.work_email",
+    "name": "public.documents.custody_mode",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.initial_admin_bootstraps.created_at",
+    "name": "public.documents.custody_operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.initial_admin_bootstraps.id",
+    "name": "public.documents.custody_ordinal",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.initial_admin_bootstraps.user_id",
+    "name": "public.documents.document_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.created_at",
+    "name": "public.documents.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.expires_at",
+    "name": "public.documents.metadata",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.id",
+    "name": "public.documents.mime_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.integration_client_id",
+    "name": "public.documents.original_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.issued_at",
+    "name": "public.documents.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.issued_by_user_id",
+    "name": "public.documents.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.last_used_at",
+    "name": "public.documents.retention_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.public_id",
+    "name": "public.documents.security_domain",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.revoked_at",
+    "name": "public.documents.size_bytes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.scopes",
+    "name": "public.documents.storage_disk",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.secret_hash",
+    "name": "public.documents.storage_path",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_client_credentials.updated_at",
+    "name": "public.documents.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.contact_email",
+    "name": "public.documents.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.contact_name",
+    "name": "public.documents.uploaded_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.created_at",
+    "name": "public.dtr_daily_summaries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.created_by_user_id",
+    "name": "public.dtr_daily_summaries.dtr_period_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.description",
+    "name": "public.dtr_daily_summaries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.id",
+    "name": "public.dtr_daily_summaries.first_in_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.is_active",
+    "name": "public.dtr_daily_summaries.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.name",
+    "name": "public.dtr_daily_summaries.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.public_id",
+    "name": "public.dtr_daily_summaries.last_out_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.requests_per_minute",
+    "name": "public.dtr_daily_summaries.leave_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_clients.updated_at",
+    "name": "public.dtr_daily_summaries.raw_event_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.completed_at",
+    "name": "public.dtr_daily_summaries.source_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.created_at",
+    "name": "public.dtr_daily_summaries.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.execution_attempts",
+    "name": "public.dtr_daily_summaries.work_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.failed_at",
+    "name": "public.dtr_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.id",
+    "name": "public.dtr_periods.generated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.idempotency_key_hash",
+    "name": "public.dtr_periods.generated_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.integration_client_credential_id",
+    "name": "public.dtr_periods.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.integration_client_id",
+    "name": "public.dtr_periods.label",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.operation",
+    "name": "public.dtr_periods.locked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.processing_token",
+    "name": "public.dtr_periods.locked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.request_fingerprint",
+    "name": "public.dtr_periods.period_end",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.response_body",
+    "name": "public.dtr_periods.period_start",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.response_status",
+    "name": "public.dtr_periods.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.started_at",
+    "name": "public.dtr_periods.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.status",
+    "name": "public.employee_development_records.attained_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_idempotency_records.updated_at",
+    "name": "public.employee_development_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.created_at",
+    "name": "public.employee_development_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.id",
+    "name": "public.employee_development_records.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.integration_client_credential_id",
+    "name": "public.employee_development_records.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.integration_client_id",
+    "name": "public.employee_development_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.operation",
+    "name": "public.employee_development_records.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.public_id",
+    "name": "public.employee_development_records.provider",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.updated_at",
+    "name": "public.employee_development_records.record_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.integration_proof_writes.value",
+    "name": "public.employee_development_records.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.balance",
+    "name": "public.employee_development_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.created_at",
+    "name": "public.employee_development_records.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.employee_id",
+    "name": "public.employee_development_records.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.id",
+    "name": "public.employee_health_access_grants.can_manage",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.leave_type_id",
+    "name": "public.employee_health_access_grants.can_view",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_accounts.updated_at",
+    "name": "public.employee_health_access_grants.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.actor_user_id",
+    "name": "public.employee_health_access_grants.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.amount",
+    "name": "public.employee_health_access_grants.expires_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.created_at",
+    "name": "public.employee_health_access_grants.granted_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.entry_type",
+    "name": "public.employee_health_access_grants.granted_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.id",
+    "name": "public.employee_health_access_grants.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.leave_credit_account_id",
+    "name": "public.employee_health_access_grants.purpose",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.notes",
+    "name": "public.employee_health_access_grants.revoked_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.source_id",
+    "name": "public.employee_health_access_grants.revoked_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_credit_transactions.source_type",
+    "name": "public.employee_health_access_grants.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.created_at",
+    "name": "public.employee_health_access_grants.user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.employee_id",
+    "name": "public.employee_health_records.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.end_date",
+    "name": "public.employee_health_records.created_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.id",
+    "name": "public.employee_health_records.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.leave_type_id",
+    "name": "public.employee_health_records.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.reason",
+    "name": "public.employee_health_records.issued_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.review_notes",
+    "name": "public.employee_health_records.record_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.reviewed_at",
+    "name": "public.employee_health_records.restriction_notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.leave_requests.reviewed_by_user_id",
+    "name": "public.employee_health_records.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

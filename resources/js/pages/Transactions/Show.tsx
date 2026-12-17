@@ -40,6 +40,7 @@ type Tx = {
     title: string;
     description?: string;
     transaction_type: string;
+    request_mode?: string;
     priority: string;
     status: string;
     created_at: string;
@@ -50,6 +51,13 @@ type Tx = {
     current_department: Dept;
     creator: { name: string };
     assigned_employee?: Employee | null;
+    assignment_sequence?: number;
+    assignment_acknowledged_at?: string | null;
+    assignment_acknowledged_by?: { id: number; name: string } | null;
+    is_assignment_acknowledged?: boolean;
+    output_submitted_by_user_id?: number | null;
+    output_submitted_by?: { id: number; name: string } | null;
+    pending_alternate_validator?: boolean;
     events: Event[];
 };
 type Accountability = {
@@ -63,6 +71,7 @@ type Permissions = {
     canTransition: boolean;
     canMayorDecision: boolean;
     canAssign: boolean;
+    canAcknowledge?: boolean;
     canClose: boolean;
     canSubmitOutput?: boolean;
     canReturnForRevision?: boolean;
@@ -77,8 +86,16 @@ type AllowedActions = Record<string, ActionCapability>;
 type LivePayload = {
     transaction: {
         status: string;
+        request_mode?: string;
         current_department: Dept;
         assigned_employee?: Employee | null;
+        assignment_sequence?: number;
+        assignment_acknowledged_at?: string | null;
+        assignment_acknowledged_by?: { id: number; name: string } | null;
+        is_assignment_acknowledged?: boolean;
+        output_submitted_by_user_id?: number | null;
+        output_submitted_by?: { id: number; name: string } | null;
+        pending_alternate_validator?: boolean;
         received_at?: string | null;
         due_at?: string | null;
         completed_at?: string | null;
@@ -93,6 +110,7 @@ type WorkflowForm = {
     action: string;
     target_department_id: number | '';
     assigned_employee_id: number | '';
+    expected_assignment_sequence?: number | '';
     remarks: string;
     evidence: File[];
 };
@@ -551,8 +569,16 @@ export default function Show({
                     return {
                         ...current,
                         status: payload.transaction.status,
+                        request_mode: payload.transaction.request_mode ?? current.request_mode,
                         current_department: payload.transaction.current_department,
                         assigned_employee: payload.transaction.assigned_employee,
+                        assignment_sequence: payload.transaction.assignment_sequence ?? current.assignment_sequence,
+                        assignment_acknowledged_at: payload.transaction.assignment_acknowledged_at ?? null,
+                        assignment_acknowledged_by: payload.transaction.assignment_acknowledged_by ?? null,
+                        is_assignment_acknowledged: payload.transaction.is_assignment_acknowledged ?? false,
+                        output_submitted_by_user_id: payload.transaction.output_submitted_by_user_id ?? null,
+                        output_submitted_by: payload.transaction.output_submitted_by ?? null,
+                        pending_alternate_validator: payload.transaction.pending_alternate_validator ?? false,
                         received_at: payload.transaction.received_at ?? undefined,
                         due_at: payload.transaction.due_at ?? undefined,
                         completed_at: payload.transaction.completed_at ?? undefined,
@@ -613,7 +639,13 @@ export default function Show({
         if (liveState === 'expired' || liveLifecycleRef.current?.getState().expired) {
             return;
         }
-        form.transform((data) => ({ ...data, action }));
+        form.transform((data) => ({
+            ...data,
+            action,
+            ...(action === 'acknowledge' || action === 'assign'
+                ? { expected_assignment_sequence: tx.assignment_sequence ?? 0 }
+                : {}),
+        }));
         form.post(`/transactions/${tx.id}/transition`, {
             preserveScroll: true,
             forceFormData: true,
@@ -621,17 +653,31 @@ export default function Show({
         });
     };
 
+    const isIntraOfficeDirect = tx.request_mode === 'intra_office_direct';
+
+    const canAcknowledge = allowedActions?.acknowledge
+        ? allowedActions.acknowledge.allowed
+        : Boolean(permissions.canAcknowledge);
+
     const canMarkReview = allowedActions?.mark_review
         ? allowedActions.mark_review.allowed
         : permissions.canTransition && MARK_REVIEW_ELIGIBLE_STATES.includes(tx.status);
 
     const canSendToMayor = allowedActions?.send_to_mayor
         ? allowedActions.send_to_mayor.allowed
-        : permissions.canTransition && tx.status === 'for_review';
+        : !isIntraOfficeDirect && permissions.canTransition && tx.status === 'for_review';
 
     const canRequestInformation = allowedActions?.request_information
         ? allowedActions.request_information.allowed
-        : (permissions.canTransition || permissions.canMayorDecision) && !['approved', 'disapproved', 'closed'].includes(tx.status);
+        : !isIntraOfficeDirect && (permissions.canTransition || permissions.canMayorDecision) && !['approved', 'disapproved', 'closed'].includes(tx.status);
+
+    const canReturnOrigin = allowedActions?.return_origin
+        ? allowedActions.return_origin.allowed
+        : !isIntraOfficeDirect && permissions.canTransition;
+
+    const canForward = allowedActions?.forward
+        ? allowedActions.forward.allowed
+        : !isIntraOfficeDirect && permissions.canTransition;
 
     const canSubmitOutput = allowedActions?.submit_output
         ? allowedActions.submit_output.allowed
@@ -648,7 +694,8 @@ export default function Show({
         || permissions.canClose
         || canSubmitOutput
         || canReturnForRevision
-        || permissions.canAssign;
+        || permissions.canAssign
+        || canAcknowledge;
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
@@ -697,6 +744,11 @@ export default function Show({
                                     {tx.reference_no}
                                 </span>
                                 <span className="text-xs text-[var(--ink-secondary)]">· {humanizeSlug(tx.transaction_type)}</span>
+                                {isIntraOfficeDirect && (
+                                    <span className="rounded-full border border-[var(--border-default)] bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-ink)]">
+                                        Same-Office Request
+                                    </span>
+                                )}
                             </div>
                             <h1 className="mt-1 text-xl font-extrabold leading-snug tracking-tight text-[var(--ink-primary)] sm:text-2xl">
                                 {tx.title}
@@ -723,7 +775,16 @@ export default function Show({
                         </div>
                         <div className="min-w-0">
                             <dt className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Responsible Officer</dt>
-                            <dd className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">{tx.assigned_employee?.full_name || 'Unassigned'}</dd>
+                            <dd className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
+                                {tx.assigned_employee?.full_name || 'Unassigned'}
+                            </dd>
+                            {tx.assigned_employee && (tx.is_assignment_acknowledged || !['closed', 'approved', 'disapproved'].includes(tx.status)) && (
+                                <dd className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                                    {tx.is_assignment_acknowledged
+                                        ? `Acknowledged${tx.assignment_acknowledged_at ? ` · ${formatDateTimePH(tx.assignment_acknowledged_at)}` : ''}`
+                                        : 'Awaiting acknowledgment'}
+                                </dd>
+                            )}
                         </div>
                         <div className="min-w-0">
                             <dt className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Due</dt>
@@ -740,6 +801,20 @@ export default function Show({
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_290px] xl:grid-cols-[minmax(0,1.45fr)_320px] lg:items-start">
                     <div className="min-w-0 space-y-4">
+                        {tx.status === 'for_acceptance' && tx.pending_alternate_validator && (
+                            <section
+                                role="status"
+                                data-validation-state="pending-alternate-validator"
+                                className="tcds-card border-l-4 border-l-[var(--status-warn-border)] p-4 sm:p-5"
+                            >
+                                <div className="text-sm font-bold text-[var(--status-warn-fg)]">
+                                    Awaiting independent validation
+                                </div>
+                                <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                                    The output submitter cannot self-approve this work request. No other eligible non-submitting validator is currently designated in {originName}. Designate an eligible alternate validator in Work Requests to complete validation safely.
+                                </p>
+                            </section>
+                        )}
                         {hasWorkflowActions && !liveLifecycleActive && (
                             <section
                                 role="alert"
@@ -789,6 +864,20 @@ export default function Show({
                                     <p role="alert" className="mt-2 text-sm font-semibold text-[var(--status-danger-fg)]">
                                         {form.errors.remarks || form.errors.action}
                                     </p>
+                                )}
+
+                                {canAcknowledge && liveState !== 'expired' && (
+                                    <div className="mt-3">
+                                        <button
+                                            type="button"
+                                            disabled={form.processing}
+                                            onClick={() => transition('acknowledge')}
+                                            className="municipal-primary-button disabled:opacity-50"
+                                        >
+                                            <CheckCircle2 size={15} aria-hidden="true" />
+                                            <span>Acknowledge Assignment</span>
+                                        </button>
+                                    </div>
                                 )}
 
                                 {permissions.canClose && tx.status === 'for_review' && liveState !== 'expired' && (
@@ -907,33 +996,37 @@ export default function Show({
                                                 <span>Request Information</span>
                                             </button>
                                         )}
-                                        <button type="button" disabled={form.processing} onClick={() => transition('return_origin')} className="municipal-secondary-button">
-                                            <RotateCcw size={14} aria-hidden="true" />
-                                            <span>Return to Origin</span>
-                                        </button>
-                                        <div className="flex min-w-0 basis-full gap-2 sm:min-w-[260px] sm:flex-1 sm:basis-auto">
-                                            <select
-                                                aria-label="Forward to department"
-                                                value={form.data.target_department_id}
-                                                onChange={(e) => form.setData('target_department_id', e.target.value ? Number(e.target.value) : '')}
-                                                className="tcds-input min-w-0 flex-1"
-                                            >
-                                                <option value="">Forward to department…</option>
-                                                {departments
-                                                    .filter((d) => d.id !== tx.current_department.id)
-                                                    .map((d) => (
-                                                        <option key={d.id} value={d.id}>{d.name}</option>
-                                                    ))}
-                                            </select>
-                                            <button
-                                                type="button"
-                                                disabled={!form.data.target_department_id || form.processing}
-                                                onClick={() => transition('forward')}
-                                                className="municipal-secondary-button disabled:opacity-40"
-                                            >
-                                                Forward
+                                        {canReturnOrigin && (
+                                            <button type="button" disabled={form.processing} onClick={() => transition('return_origin')} className="municipal-secondary-button">
+                                                <RotateCcw size={14} aria-hidden="true" />
+                                                <span>Return to Origin</span>
                                             </button>
-                                        </div>
+                                        )}
+                                        {canForward && (
+                                            <div className="flex min-w-0 basis-full gap-2 sm:min-w-[260px] sm:flex-1 sm:basis-auto">
+                                                <select
+                                                    aria-label="Forward to department"
+                                                    value={form.data.target_department_id}
+                                                    onChange={(e) => form.setData('target_department_id', e.target.value ? Number(e.target.value) : '')}
+                                                    className="tcds-input min-w-0 flex-1"
+                                                >
+                                                    <option value="">Forward to department…</option>
+                                                    {departments
+                                                        .filter((d) => d.id !== tx.current_department.id)
+                                                        .map((d) => (
+                                                            <option key={d.id} value={d.id}>{d.name}</option>
+                                                        ))}
+                                                </select>
+                                                <button
+                                                    type="button"
+                                                    disabled={!form.data.target_department_id || form.processing}
+                                                    onClick={() => transition('forward')}
+                                                    className="municipal-secondary-button disabled:opacity-40"
+                                                >
+                                                    Forward
+                                                </button>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
 

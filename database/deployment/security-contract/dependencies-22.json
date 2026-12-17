@@ -1,5 +1,160 @@
 [
   {
+    "object": "index public.ops009_origin_delivery_exceptions_pkey",
+    "reference": "constraint ops009_origin_delivery_exceptions_pkey on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_transaction_event_id_key",
+    "reference": "constraint ops009_origin_delivery_exceptions_transaction_event_id_key on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_transaction_id_key",
+    "reference": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.outbox_messages_available_at_index",
+    "reference": "column available_at of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.outbox_messages_pkey",
+    "reference": "constraint outbox_messages_pkey on table public.outbox_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.outbox_messages_public_id_unique",
+    "reference": "constraint outbox_messages_public_id_unique on table public.outbox_messages",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.outbox_messages_status_index",
+    "reference": "column status of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.outbox_pending_dispatch_idx",
+    "reference": "column available_at of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.outbox_pending_dispatch_idx",
+    "reference": "column status of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.password_reset_tokens_pkey",
+    "reference": "constraint password_reset_tokens_pkey on table public.password_reset_tokens",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.payroll_entries_payroll_period_id_employee_id_unique",
+    "reference": "constraint payroll_entries_payroll_period_id_employee_id_unique on table public.payroll_entries",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.payroll_entries_pkey",
+    "reference": "constraint payroll_entries_pkey on table public.payroll_entries",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.payroll_entries_status_index",
+    "reference": "column status of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.payroll_periods_pkey",
+    "reference": "constraint payroll_periods_pkey on table public.payroll_periods",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.payroll_periods_status_index",
+    "reference": "column status of table public.payroll_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.performance_records_employee_id_period_end_index",
+    "reference": "column employee_id of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.performance_records_employee_id_period_end_index",
+    "reference": "column period_end of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.performance_records_period_end_index",
+    "reference": "column period_end of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.performance_records_period_start_index",
+    "reference": "column period_start of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.performance_records_pkey",
+    "reference": "constraint performance_records_pkey on table public.performance_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.performance_records_status_index",
+    "reference": "column status of table public.performance_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.plan_bindings_edition_role_revision_unique",
+    "reference": "constraint plan_bindings_edition_role_revision_unique on table public.plan_document_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_events_event_id_unique",
+    "reference": "constraint plan_custody_events_event_id_unique on table public.plan_custody_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_events_pkey",
+    "reference": "constraint plan_custody_events_pkey on table public.plan_custody_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_generation_id_unique",
+    "reference": "constraint plan_custody_generations_generation_id_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_idempotency_key_hash_unique",
+    "reference": "constraint plan_custody_generations_idempotency_key_hash_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_pkey",
+    "reference": "constraint plan_custody_generations_pkey on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_storage_locator_unique",
+    "reference": "constraint plan_custody_generations_storage_locator_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_evidence_evidence_id_unique",
+    "reference": "constraint plan_custody_scan_evidence_evidence_id_unique on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_evidence_pkey",
+    "reference": "constraint plan_custody_scan_evidence_pkey on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_generation_evidence_unique",
+    "reference": "constraint plan_custody_scan_generation_evidence_unique on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
     "object": "index public.plan_document_bindings_document_id_unique",
     "reference": "constraint plan_document_bindings_document_id_unique on table public.plan_document_bindings",
     "deptype": "i"
@@ -342,161 +497,6 @@
   {
     "object": "index public.transaction_events_created_at_index",
     "reference": "column created_at of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transaction_events_new_status_index",
-    "reference": "column new_status of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transaction_events_pkey",
-    "reference": "constraint transaction_events_pkey on table public.transaction_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.transactions_action_required_index",
-    "reference": "column action_required of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_assignee_status_due_idx",
-    "reference": "column assigned_employee_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_assignee_status_due_idx",
-    "reference": "column due_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_assignee_status_due_idx",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_completed_at_index",
-    "reference": "column completed_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_current_department_id_status_index",
-    "reference": "column current_department_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_current_department_id_status_index",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_due_at_index",
-    "reference": "column due_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_office_status_due_idx",
-    "reference": "column current_department_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_office_status_due_idx",
-    "reference": "column due_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_office_status_due_idx",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_origin_department_id_created_at_index",
-    "reference": "column created_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_origin_department_id_created_at_index",
-    "reference": "column origin_department_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_pkey",
-    "reference": "constraint transactions_pkey on table public.transactions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.transactions_priority_index",
-    "reference": "column priority of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_received_at_index",
-    "reference": "column received_at of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_reference_no_unique",
-    "reference": "constraint transactions_reference_no_unique on table public.transactions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.transactions_request_category_index",
-    "reference": "column request_category of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_request_type_index",
-    "reference": "column request_type of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_status_index",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_transaction_type_index",
-    "reference": "column transaction_type of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_employee_id_index",
-    "reference": "column employee_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_pkey",
-    "reference": "constraint travel_order_employee_pkey on table public.travel_order_employee",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_employee_travel_order_id_employee_id_unique",
-    "reference": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_events_pkey",
-    "reference": "constraint travel_order_events_pkey on table public.travel_order_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column occurred_at of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column travel_order_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column department_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column status of table public.travel_orders",
     "deptype": "a"
   }
 ]

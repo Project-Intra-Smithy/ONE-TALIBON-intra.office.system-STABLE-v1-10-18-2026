@@ -32,7 +32,12 @@ final class PersistentInstaller
             '2026_12_15_020001_create_institutional_dms_tables',
         ],
         [
+            '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
+            '2026_12_15_020001_create_institutional_dms_tables',
+        ],
+        [
             '2026_12_15_000001_create_calendar_authorities_table',
+            '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
             '2026_12_15_020001_create_institutional_dms_tables',
         ],
     ];

@@ -1,5 +1,215 @@
 [
   {
+    "object": "sequence public.dms_documents_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.dms_folders_id_seq",
+    "reference": "column id of table public.dms_folders",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.dms_folders_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.document_links_id_seq",
+    "reference": "column id of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.document_links_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.documents_id_seq",
+    "reference": "column id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.documents_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.dtr_daily_summaries_id_seq",
+    "reference": "column id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.dtr_daily_summaries_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.dtr_periods_id_seq",
+    "reference": "column id of table public.dtr_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.dtr_periods_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employee_development_records_id_seq",
+    "reference": "column id of table public.employee_development_records",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employee_development_records_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employee_health_access_grants_id_seq",
+    "reference": "column id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employee_health_access_grants_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employee_health_records_id_seq",
+    "reference": "column id of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employee_health_records_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employee_movement_tasks_id_seq",
+    "reference": "column id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employee_movement_tasks_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employee_movements_id_seq",
+    "reference": "column id of table public.employee_movements",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employee_movements_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.employees_id_seq",
+    "reference": "column id of table public.employees",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.employees_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.integration_client_credentials_id_seq",
+    "reference": "column id of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.integration_client_credentials_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.integration_clients_id_seq",
+    "reference": "column id of table public.integration_clients",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.integration_clients_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.integration_idempotency_records_id_seq",
+    "reference": "column id of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.integration_idempotency_records_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.integration_proof_writes_id_seq",
+    "reference": "column id of table public.integration_proof_writes",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.integration_proof_writes_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.leave_credit_accounts_id_seq",
+    "reference": "column id of table public.leave_credit_accounts",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.leave_credit_accounts_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.leave_credit_transactions_id_seq",
+    "reference": "column id of table public.leave_credit_transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.leave_credit_transactions_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.leave_requests_id_seq",
+    "reference": "column id of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.leave_requests_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.leave_types_id_seq",
+    "reference": "column id of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.leave_types_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.legislative_agenda_items_id_seq",
+    "reference": "column id of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.legislative_agenda_items_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.legislative_records_id_seq",
+    "reference": "column id of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
     "object": "sequence public.legislative_records_id_seq",
     "reference": "schema public",
     "deptype": "n"
@@ -288,215 +498,5 @@
     "object": "sequence public.staff_activation_invitations_id_seq",
     "reference": "column id of table public.staff_activation_invitations",
     "deptype": "a"
-  },
-  {
-    "object": "sequence public.staff_activation_invitations_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.task_events_id_seq",
-    "reference": "column id of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.task_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.tasks_id_seq",
-    "reference": "column id of table public.tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.tasks_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.transaction_events_id_seq",
-    "reference": "column id of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.transaction_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.transactions_id_seq",
-    "reference": "column id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.transactions_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.travel_order_employee_id_seq",
-    "reference": "column id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.travel_order_employee_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.travel_order_events_id_seq",
-    "reference": "column id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.travel_order_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.travel_orders_id_seq",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.travel_orders_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.users_id_seq",
-    "reference": "column id of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.users_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table deployment_control.installations",
-    "reference": "schema deployment_control",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.bindings",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.classification_events",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.command_results",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.compensation_outcomes",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.compensation_tombstones",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.generations",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.namespaces",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.operation_events",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.operation_gates",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.operation_items",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.operations",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.ownership_links",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.terminal_receipts",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table legacy_custody.watermark_checkpoints",
-    "reference": "schema legacy_custody",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_assignments",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_disposals",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_events",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_inventory_scans",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_inventory_sessions",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_maintenance_records",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.asset_reconciliations",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.assets",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.attendance_logs",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.audit_logs",
-    "reference": "schema public",
-    "deptype": "n"
   }
 ]

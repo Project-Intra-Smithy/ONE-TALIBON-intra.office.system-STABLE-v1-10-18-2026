@@ -220,6 +220,11 @@
     "definition": "FOREIGN KEY (transaction_id) REFERENCES public.transactions(id) ON DELETE CASCADE"
   },
   {
+    "name": "public.transactions.transactions_ack_sequence_nonneg_chk",
+    "convalidated": true,
+    "definition": "CHECK (assignment_acknowledged_sequence IS NULL OR assignment_acknowledged_sequence >= 1)"
+  },
+  {
     "name": "public.transactions.transactions_assigned_employee_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (assigned_employee_id) REFERENCES public.employees(id) ON DELETE SET NULL"
@@ -228,6 +233,16 @@
     "name": "public.transactions.transactions_assigned_to_user_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (assigned_to_user_id) REFERENCES public.users(id) ON DELETE SET NULL"
+  },
+  {
+    "name": "public.transactions.transactions_assignment_acknowledged_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (assignment_acknowledged_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.transactions.transactions_assignment_sequence_nonneg_chk",
+    "convalidated": true,
+    "definition": "CHECK (assignment_sequence >= 0)"
   },
   {
     "name": "public.transactions.transactions_created_by_user_id_foreign",
@@ -245,6 +260,11 @@
     "definition": "FOREIGN KEY (origin_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
   },
   {
+    "name": "public.transactions.transactions_output_submitted_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (output_submitted_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
     "name": "public.transactions.transactions_pkey",
     "convalidated": true,
     "definition": "PRIMARY KEY (id)"
@@ -253,6 +273,11 @@
     "name": "public.transactions.transactions_reference_no_unique",
     "convalidated": true,
     "definition": "UNIQUE (reference_no)"
+  },
+  {
+    "name": "public.transactions.transactions_request_mode_chk",
+    "convalidated": true,
+    "definition": "CHECK (request_mode::text = ANY (ARRAY['inter_office'::character varying, 'intra_office_direct'::character varying]::text[]))"
   },
   {
     "name": "public.travel_order_employee.travel_order_employee_employee_id_foreign",
@@ -343,5 +368,30 @@
     "name": "public.users.users_username_unique",
     "convalidated": true,
     "definition": "UNIQUE (username)"
+  },
+  {
+    "name": "public.work_request_validation_delegates.work_request_validation_delegates_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.work_request_validation_delegates.work_request_validation_delegates_granted_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (granted_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.work_request_validation_delegates.work_request_validation_delegates_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.work_request_validation_delegates.work_request_validation_delegates_revoked_by_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (revoked_by_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.work_request_validation_delegates.work_request_validation_delegates_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
   }
 ]

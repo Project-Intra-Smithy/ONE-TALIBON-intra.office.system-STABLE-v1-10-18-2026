@@ -1,6 +1,24 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "kirion_plan_custody_generation_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "kirion_plan_custody_scan_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "kirion_plan_document_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "kirion_plan_generic_link_guard()",
     "execute": true,
     "grantable": true
@@ -116,6 +134,12 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "planning_reconciliation_immutable()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": true,
     "grantable": true
   },
@@ -300,6 +324,12 @@
     "grantable": false
   },
   {
+    "rolname": "kirion_g1b_repair",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_command",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -480,6 +510,12 @@
     "grantable": false
   },
   {
+    "rolname": "n03_command",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_reader",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -560,42 +596,6 @@
   {
     "rolname": "n03_reader",
     "name": "kirion_plan_typed_binding_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.command_complete()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.expected_links(uuid)",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.g3_extensions_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.k2_compensation_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.lock_pending(uuid,bigint,text)",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "legacy_custody.private_guard()",
     "execute": false,
     "grantable": false
   }

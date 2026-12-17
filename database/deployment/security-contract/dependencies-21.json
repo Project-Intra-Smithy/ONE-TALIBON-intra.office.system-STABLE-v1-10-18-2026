@@ -1,5 +1,160 @@
 [
   {
+    "object": "index public.health_grant_lookup_idx",
+    "reference": "column user_id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.initial_admin_bootstraps_pkey",
+    "reference": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_client_credentials_expires_at_index",
+    "reference": "column expires_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
+    "reference": "column integration_client_id of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
+    "reference": "column revoked_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_pkey",
+    "reference": "constraint integration_client_credentials_pkey on table public.integration_client_credentials",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_client_credentials_public_id_unique",
+    "reference": "constraint integration_client_credentials_public_id_unique on table public.integration_client_credentials",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_client_credentials_revoked_at_index",
+    "reference": "column revoked_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_clients_is_active_index",
+    "reference": "column is_active of table public.integration_clients",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_clients_pkey",
+    "reference": "constraint integration_clients_pkey on table public.integration_clients",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_clients_public_id_unique",
+    "reference": "constraint integration_clients_public_id_unique on table public.integration_clients",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_idempotency_records_pkey",
+    "reference": "constraint integration_idempotency_records_pkey on table public.integration_idempotency_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_idempotency_records_status_index",
+    "reference": "column status of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_idempotency_scope_unique",
+    "reference": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_proof_writes_pkey",
+    "reference": "constraint integration_proof_writes_pkey on table public.integration_proof_writes",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_proof_writes_public_id_unique",
+    "reference": "constraint integration_proof_writes_public_id_unique on table public.integration_proof_writes",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_credit_accounts_employee_id_leave_type_id_unique",
+    "reference": "constraint leave_credit_accounts_employee_id_leave_type_id_unique on table public.leave_credit_accounts",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_credit_accounts_pkey",
+    "reference": "constraint leave_credit_accounts_pkey on table public.leave_credit_accounts",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_credit_transactions_created_at_index",
+    "reference": "column created_at of table public.leave_credit_transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_credit_transactions_pkey",
+    "reference": "constraint leave_credit_transactions_pkey on table public.leave_credit_transactions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_requests_employee_id_status_index",
+    "reference": "column employee_id of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_requests_employee_id_status_index",
+    "reference": "column status of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_requests_pkey",
+    "reference": "constraint leave_requests_pkey on table public.leave_requests",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_requests_status_index",
+    "reference": "column status of table public.leave_requests",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_types_code_unique",
+    "reference": "constraint leave_types_code_unique on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.leave_types_is_active_index",
+    "reference": "column is_active of table public.leave_types",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.leave_types_pkey",
+    "reference": "constraint leave_types_pkey on table public.leave_types",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_pkey",
+    "reference": "constraint legislative_agenda_items_pkey on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_agenda_items_status_index",
+    "reference": "column status of table public.legislative_agenda_items",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.legislative_agenda_sequence_unique",
+    "reference": "constraint legislative_agenda_sequence_unique on table public.legislative_agenda_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.legislative_records_approved_at_index",
+    "reference": "column approved_at of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
     "object": "index public.legislative_records_pkey",
     "reference": "constraint legislative_records_pkey on table public.legislative_records",
     "deptype": "i"
@@ -342,161 +497,6 @@
   {
     "object": "index public.ops009_origin_delivery_exceptions_operation_id_key",
     "reference": "constraint ops009_origin_delivery_exceptions_operation_id_key on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.ops009_origin_delivery_exceptions_pkey",
-    "reference": "constraint ops009_origin_delivery_exceptions_pkey on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.ops009_origin_delivery_exceptions_transaction_event_id_key",
-    "reference": "constraint ops009_origin_delivery_exceptions_transaction_event_id_key on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.ops009_origin_delivery_exceptions_transaction_id_key",
-    "reference": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.outbox_messages_available_at_index",
-    "reference": "column available_at of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.outbox_messages_pkey",
-    "reference": "constraint outbox_messages_pkey on table public.outbox_messages",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.outbox_messages_public_id_unique",
-    "reference": "constraint outbox_messages_public_id_unique on table public.outbox_messages",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.outbox_messages_status_index",
-    "reference": "column status of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.outbox_pending_dispatch_idx",
-    "reference": "column available_at of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.outbox_pending_dispatch_idx",
-    "reference": "column status of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.password_reset_tokens_pkey",
-    "reference": "constraint password_reset_tokens_pkey on table public.password_reset_tokens",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.payroll_entries_payroll_period_id_employee_id_unique",
-    "reference": "constraint payroll_entries_payroll_period_id_employee_id_unique on table public.payroll_entries",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.payroll_entries_pkey",
-    "reference": "constraint payroll_entries_pkey on table public.payroll_entries",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.payroll_entries_status_index",
-    "reference": "column status of table public.payroll_entries",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.payroll_periods_pkey",
-    "reference": "constraint payroll_periods_pkey on table public.payroll_periods",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.payroll_periods_status_index",
-    "reference": "column status of table public.payroll_periods",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.performance_records_employee_id_period_end_index",
-    "reference": "column employee_id of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.performance_records_employee_id_period_end_index",
-    "reference": "column period_end of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.performance_records_period_end_index",
-    "reference": "column period_end of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.performance_records_period_start_index",
-    "reference": "column period_start of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.performance_records_pkey",
-    "reference": "constraint performance_records_pkey on table public.performance_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.performance_records_status_index",
-    "reference": "column status of table public.performance_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.plan_bindings_edition_role_revision_unique",
-    "reference": "constraint plan_bindings_edition_role_revision_unique on table public.plan_document_bindings",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_events_event_id_unique",
-    "reference": "constraint plan_custody_events_event_id_unique on table public.plan_custody_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_events_pkey",
-    "reference": "constraint plan_custody_events_pkey on table public.plan_custody_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_generation_id_unique",
-    "reference": "constraint plan_custody_generations_generation_id_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_idempotency_key_hash_unique",
-    "reference": "constraint plan_custody_generations_idempotency_key_hash_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_pkey",
-    "reference": "constraint plan_custody_generations_pkey on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_generations_storage_locator_unique",
-    "reference": "constraint plan_custody_generations_storage_locator_unique on table public.plan_custody_generations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_evidence_evidence_id_unique",
-    "reference": "constraint plan_custody_scan_evidence_evidence_id_unique on table public.plan_custody_scan_evidence",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_evidence_pkey",
-    "reference": "constraint plan_custody_scan_evidence_pkey on table public.plan_custody_scan_evidence",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.plan_custody_scan_generation_evidence_unique",
-    "reference": "constraint plan_custody_scan_generation_evidence_unique on table public.plan_custody_scan_evidence",
     "deptype": "i"
   }
 ]

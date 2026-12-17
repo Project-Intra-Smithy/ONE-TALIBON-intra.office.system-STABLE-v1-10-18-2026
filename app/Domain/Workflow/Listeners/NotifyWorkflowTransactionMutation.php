@@ -10,6 +10,7 @@ use App\Models\Employee;
 use App\Models\TransactionEvent;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
+use App\Models\WorkRequestValidationDelegate;
 use App\Services\PlatformNotificationService;
 
 final readonly class NotifyWorkflowTransactionMutation
@@ -39,10 +40,29 @@ final readonly class NotifyWorkflowTransactionMutation
         TransactionEvent $event,
     ): void {
         $office = $this->activeOffice($transaction->current_department_id);
-
-        if ($office) {
-            $this->notifyOffice($office, $transaction, $event, true);
+        if (! $office) {
+            return;
         }
+
+        if ($transaction->isIntraOfficeDirect()) {
+            if ($transaction->assigned_employee_id) {
+                $this->notifyAssignedEmployee($transaction, $event, (int) $transaction->assigned_employee_id);
+            }
+            $this->notifyDepartmentHeads(
+                $office,
+                $transaction,
+                $event,
+                'Same-office work request issued',
+                excludeUserIds: array_filter([
+                    (int) $transaction->created_by_user_id,
+                    (int) ($transaction->assignedEmployee?->user_id ?? 0),
+                ]),
+            );
+
+            return;
+        }
+
+        $this->notifyOffice($office, $transaction, $event, true);
     }
 
     private function handleTransitioned(
@@ -53,10 +73,39 @@ final readonly class NotifyWorkflowTransactionMutation
         $rule = $this->definitions->resolve(
             (string) $transaction->transaction_type,
             (string) ($event->previous_status ?: $transaction->status),
+            (string) ($transaction->request_mode ?: WorkflowTransaction::MODE_INTER_OFFICE),
         )->transition($domainEvent->action);
+
+        if ($domainEvent->action === 'acknowledge') {
+            $this->notifyAssignmentAcknowledged($transaction, $event, $domainEvent->actorUserId);
+
+            return;
+        }
 
         if ($rule->requiresAssignment && $domainEvent->assignmentEmployeeId) {
             $this->notifyAssignedEmployee($transaction, $event, $domainEvent->assignmentEmployeeId);
+
+            return;
+        }
+
+        if ($transaction->isIntraOfficeDirect() && $domainEvent->action === 'submit_output') {
+            $office = $this->activeOffice($transaction->current_department_id);
+            if ($office) {
+                $this->notifyNonSubmittingValidators($office, $transaction, $event, $domainEvent->actorUserId);
+            }
+
+            return;
+        }
+
+        if ($transaction->isIntraOfficeDirect() && $domainEvent->action === 'return_for_revision') {
+            if ($transaction->assigned_employee_id) {
+                $this->notifyAssignedEmployee(
+                    $transaction,
+                    $event,
+                    (int) $transaction->assigned_employee_id,
+                    title: 'Returned for revision',
+                );
+            }
 
             return;
         }
@@ -79,9 +128,15 @@ final readonly class NotifyWorkflowTransactionMutation
         WorkflowTransaction $transaction,
         TransactionEvent $event,
         int $assignmentId,
+        string $title = 'Work assigned to you',
     ): void {
         $assigned = Employee::query()->with('user')->find($assignmentId);
-        if (! $assigned?->user) {
+        if (! $assigned?->user
+            || ! $assigned->user->is_active
+            || $assigned->user->account_status !== 'active'
+            || $assigned->user->suspended_at !== null
+            || $assigned->employment_status !== 'active'
+            || $assigned->separation_date !== null) {
             return;
         }
 
@@ -92,10 +147,131 @@ final readonly class NotifyWorkflowTransactionMutation
             'source_type' => WorkflowTransaction::class,
             'source_id' => $transaction->id,
             'priority' => 'action_required',
-            'title' => 'Work assigned to you',
+            'title' => $title,
             'message' => $transaction->reference_no.' · '.$transaction->title,
             'action_url' => '/transactions/'.$transaction->id,
         ]);
+    }
+
+    private function notifyAssignmentAcknowledged(
+        WorkflowTransaction $transaction,
+        TransactionEvent $event,
+        int $actorUserId,
+    ): void {
+        $creatorId = (int) ($transaction->created_by_user_id ?? 0);
+        if ($creatorId <= 0 || $creatorId === $actorUserId) {
+            return;
+        }
+
+        $creator = User::query()->with('employee')->find($creatorId);
+        if (! $creator
+            || ! $creator->is_active
+            || $creator->account_status !== 'active'
+            || $creator->suspended_at !== null
+            || ! $creator->employee
+            || $creator->employee->employment_status !== 'active'
+            || $creator->employee->separation_date !== null
+            || ! $creator->can('view', $transaction)) {
+            return;
+        }
+
+        $this->notifications->notifyUser($creator, [
+            'event_key' => 'transaction-event-'.$event->id,
+            'department_id' => $creator->employee->department_id,
+            'source_domain' => 'transaction',
+            'source_type' => WorkflowTransaction::class,
+            'source_id' => $transaction->id,
+            'priority' => 'info',
+            'title' => 'Assignment acknowledged',
+            'message' => $transaction->reference_no.' · '.$transaction->title,
+            'action_url' => '/transactions/'.$transaction->id,
+        ]);
+    }
+
+    /** @param array<int, int> $excludeUserIds */
+    private function notifyDepartmentHeads(
+        Department $office,
+        WorkflowTransaction $transaction,
+        TransactionEvent $event,
+        string $title,
+        array $excludeUserIds = [],
+    ): void {
+        $heads = User::query()
+            ->where('role', 'department_head')
+            ->where('is_active', true)
+            ->where('account_status', 'active')
+            ->whereNull('suspended_at')
+            ->when($excludeUserIds !== [], static fn ($q) => $q->whereNotIn('id', $excludeUserIds))
+            ->whereHas('employee', static fn ($q) => $q
+                ->where('department_id', $office->id)
+                ->where('employment_status', 'active')
+                ->whereNull('separation_date'))
+            ->get();
+
+        foreach ($heads as $head) {
+            $this->notifications->notifyUser($head, [
+                'event_key' => 'transaction-event-'.$event->id,
+                'department_id' => $office->id,
+                'source_domain' => 'transaction',
+                'source_type' => WorkflowTransaction::class,
+                'source_id' => $transaction->id,
+                'priority' => $this->notificationPriority($transaction->priority),
+                'title' => $title,
+                'message' => $transaction->reference_no.' · '.$transaction->title,
+                'action_url' => '/transactions/'.$transaction->id,
+            ]);
+        }
+    }
+
+    private function notifyNonSubmittingValidators(
+        Department $office,
+        WorkflowTransaction $transaction,
+        TransactionEvent $event,
+        int $submitterUserId,
+    ): void {
+        $this->notifyDepartmentHeads(
+            $office,
+            $transaction,
+            $event,
+            'Output submitted for acceptance',
+            excludeUserIds: [$submitterUserId],
+        );
+
+        $delegateUserIds = WorkRequestValidationDelegate::query()
+            ->active()
+            ->where('department_id', $office->id)
+            ->where('user_id', '!=', $submitterUserId)
+            ->pluck('user_id')
+            ->all();
+
+        if ($delegateUserIds === []) {
+            return;
+        }
+
+        $delegates = User::query()
+            ->whereIn('id', $delegateUserIds)
+            ->where('is_active', true)
+            ->where('account_status', 'active')
+            ->whereNull('suspended_at')
+            ->whereHas('employee', static fn ($q) => $q
+                ->where('department_id', $office->id)
+                ->where('employment_status', 'active')
+                ->whereNull('separation_date'))
+            ->get();
+
+        foreach ($delegates as $delegate) {
+            $this->notifications->notifyUser($delegate, [
+                'event_key' => 'transaction-event-'.$event->id,
+                'department_id' => $office->id,
+                'source_domain' => 'transaction',
+                'source_type' => WorkflowTransaction::class,
+                'source_id' => $transaction->id,
+                'priority' => 'action_required',
+                'title' => 'Output submitted for acceptance',
+                'message' => $transaction->reference_no.' · '.$transaction->title,
+                'action_url' => '/transactions/'.$transaction->id,
+            ]);
+        }
     }
 
     private function notifyOffice(

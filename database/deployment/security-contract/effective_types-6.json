@@ -1,6 +1,36 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_document_bindings",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_document_origin_receipts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_editions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_families",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.planning_attachment_reconciliations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public.planning_attachments",
     "usage": true,
     "grantable": false
@@ -104,6 +134,12 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -560,42 +596,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public._legislative_sessions",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._memo_recipients",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._memoranda",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._migrations",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._offboarding_cases",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._offboarding_tasks",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._onboarding_cases",
     "usage": true,
     "grantable": true
   }

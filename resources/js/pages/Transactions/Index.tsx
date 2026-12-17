@@ -1,10 +1,11 @@
 import Dialog from '../../components/ui/Dialog';
 import { WorkRequestCreateForm, type WorkRequestCreateProps } from './Create';
 import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowRight, FileText, Plus, RotateCcw, Search } from 'lucide-react';
+import { ArrowRight, FileText, Plus, RotateCcw, Search, ShieldCheck } from 'lucide-react';
 import { type FormEvent, useEffect, useId, useState } from 'react';
 import StaffWorkloadTable from '../../components/work-queue/StaffWorkloadTable';
-import type { Filters, Office, Paginator, ScopeGroup, StaffWorkload, WorkItem, WorkOverview } from '../../components/work-queue/types';
+import ValidationDelegatesDialog from '../../components/work-queue/ValidationDelegatesDialog';
+import type { Filters, Office, Paginator, ScopeGroup, StaffWorkload, ValidationDelegatesWorkspace, WorkItem, WorkOverview } from '../../components/work-queue/types';
 import { EmptyState, PageHeader, StatusBadge, toneForWorkState } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
 import { formatDatePH, humanizeSlug } from '../../lib/format';
@@ -23,14 +24,16 @@ type Props = {
     staffWorkload: StaffWorkload[];
     overview?: WorkOverview;
     originDeliveryQueueAvailable?: boolean;
-    creationOptions?: Pick<WorkRequestCreateProps, 'departments' | 'assignableEmployees' | 'requestCategories' | 'actionOptions'> | null;
+    creationOptions?: Pick<WorkRequestCreateProps, 'departments' | 'assignableEmployees' | 'actorDepartmentId' | 'actorEmployeeId' | 'intraOfficeDirectEnabled' | 'requestCategories' | 'actionOptions'> | null;
+    validationDelegates?: ValidationDelegatesWorkspace | null;
 };
 
 const TERMINAL_WORK_STATUSES = new Set(['closed', 'completed', 'cancelled', 'rejected', 'archived', 'disapproved', 'released']);
 
-export default function Index({ records, filters, scopeGroups, filterOptions, experience, staffWorkload, overview, originDeliveryQueueAvailable = false, creationOptions }: Props) {
+export default function Index({ records, filters, scopeGroups, filterOptions, experience, staffWorkload, overview, originDeliveryQueueAvailable = false, creationOptions, validationDelegates }: Props) {
     const page = usePage();
     const [showCreate, setShowCreate] = useState(false);
+    const [showDelegates, setShowDelegates] = useState(false);
     const currentView = filters.view || 'overview';
     const [search, setSearch] = useState(filters.search);
     const [status, setStatus] = useState(filters.status);
@@ -115,6 +118,12 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                                 <Plus size={16} aria-hidden="true" />
                                 <span>New Work Request</span>
                             </Link> : null}
+                            {validationDelegates?.can_manage && (
+                                <button type="button" onClick={() => setShowDelegates(true)} className="municipal-secondary-button">
+                                    <ShieldCheck size={15} aria-hidden="true" />
+                                    <span>Validation Alternates</span>
+                                </button>
+                            )}
                             {originDeliveryQueueAvailable && (
                                 <Link href="/work-requests/origin-delivery-exceptions" className="municipal-secondary-button">
                                     Origin notice exceptions
@@ -335,6 +344,14 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
             {creationOptions && <Dialog open={showCreate} onClose={() => setShowCreate(false)} title="New Work Request" description="Route accountable work directly to an authorized municipal office." variant="drawer-right">
                 <WorkRequestCreateForm {...creationOptions} compact onCancel={() => setShowCreate(false)} />
             </Dialog>}
+            {validationDelegates?.can_manage && (
+                <ValidationDelegatesDialog
+                    open={showDelegates}
+                    onClose={() => setShowDelegates(false)}
+                    workspace={validationDelegates}
+                    departmentName={experience.department.shortName || experience.department.name}
+                />
+            )}
         </AppLayout>
     );
 }
@@ -361,8 +378,13 @@ function WorkRequestTable({ items, pageUrl, labelId }: { items: WorkItem[]; page
                         return (
                             <tr key={item.reference}>
                                 <th scope="row" className="max-w-xs font-normal xl:max-w-md">
-                                    <div className="font-mono text-xs font-bold text-[var(--brand-ink)]">
-                                        {item.reference}
+                                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold text-[var(--brand-ink)]">
+                                        <span>{item.reference}</span>
+                                        {item.requestMode === 'intra_office_direct' && (
+                                            <span className="rounded bg-[var(--brand-soft)] px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wide text-[var(--brand-ink)]">
+                                                Same-office
+                                            </span>
+                                        )}
                                     </div>
                                     <Link
                                         href={href}

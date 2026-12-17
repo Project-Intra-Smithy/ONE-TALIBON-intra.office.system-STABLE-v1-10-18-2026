@@ -1,6 +1,72 @@
 [
   {
     "rolname": "n03_command",
+    "name": "public.leave_requests",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.leave_types",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.legislative_agenda_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.legislative_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.legislative_sessions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.memo_recipients",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.memoranda",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.migrations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.offboarding_cases",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.offboarding_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.onboarding_cases",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "public.onboarding_tasks",
     "usage": true,
     "grantable": false
@@ -212,6 +278,12 @@
   {
     "rolname": "n03_command",
     "name": "public.users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -524,78 +596,6 @@
   {
     "rolname": "n03_reader",
     "name": "public._dms_documents",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._dms_folders",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._dms_storage_operations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._document_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._documents",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._dtr_daily_summaries",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._dtr_periods",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employee_development_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employee_health_access_grants",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employee_health_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employee_movement_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employee_movements",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public._employees",
     "usage": true,
     "grantable": false
   }

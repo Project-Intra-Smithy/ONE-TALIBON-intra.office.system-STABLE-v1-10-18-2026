@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Domain\Workflow\Authorization\WorkRequestRecipientEligibility;
 use App\Domain\Workflow\WorkflowDefinitionResolver;
-use App\Models\Employee;
 use App\Models\WorkflowTransaction;
 use App\Services\CoreEvidenceRules;
 use Illuminate\Foundation\Http\FormRequest;
@@ -28,6 +28,7 @@ class TransitionWorkRequestRequest extends FormRequest
             'submit_output' => $user->can('submitOutput', $transaction),
             'return_for_revision' => $user->can('returnForRevision', $transaction),
             'assign' => $user->can('assign', $transaction),
+            'acknowledge' => $user->can('acknowledge', $transaction),
             'approve', 'disapprove' => $user->can('mayorDecision', $transaction),
             'request_information' => $user->can('mayorDecision', $transaction)
                 || $user->can('transition', $transaction),
@@ -60,6 +61,7 @@ class TransitionWorkRequestRequest extends FormRequest
                 ),
             ],
             'assigned_employee_id' => ['nullable', 'integer', 'exists:employees,id'],
+            'expected_assignment_sequence' => ['nullable', 'integer', 'min:0'],
             'remarks' => ['required_if:action,close,submit_output,return_for_revision', 'nullable', 'string', 'max:2000'],
             ...CoreEvidenceRules::rules(),
         ];
@@ -82,14 +84,13 @@ class TransitionWorkRequestRequest extends FormRequest
                 return;
             }
 
-            if (! Employee::query()
-                ->whereKey($assignedEmployeeId)
-                ->where('department_id', $transaction->current_department_id)
-                ->where('employment_status', 'active')
-                ->exists()) {
+            if (! app(WorkRequestRecipientEligibility::class)->isEligibleEmployee(
+                $assignedEmployeeId,
+                (int) $transaction->current_department_id,
+            )) {
                 $validator->errors()->add(
                     'assigned_employee_id',
-                    'Choose an active employee from the current office.',
+                    'Choose an active, eligible employee from the current office.',
                 );
             }
         });

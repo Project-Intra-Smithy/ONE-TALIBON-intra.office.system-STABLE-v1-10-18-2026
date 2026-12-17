@@ -1,6 +1,26 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public.performance_records",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.performance_records_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_custody_events",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_custody_events_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public.plan_custody_generations",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -227,6 +247,16 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.users_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.work_request_validation_delegates",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.work_request_validation_delegates_id_seq",
     "rights": "{f,f,f,f,f,f}"
   },
   {
@@ -467,36 +497,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public.designated_planning_staff_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.development_plans",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.development_plans_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dms_collections",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dms_collections_id_seq",
-    "rights": "{t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dms_custodians",
-    "rights": "{t,t,t,t,t,t,t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dms_custodians_id_seq",
     "rights": "{t,t,t,t,t,t}"
   }
 ]

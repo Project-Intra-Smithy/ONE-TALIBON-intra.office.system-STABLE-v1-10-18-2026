@@ -26,6 +26,8 @@ final class WorkQueueItemPresenter
             'reference' => $transaction->reference_no,
             'title' => $transaction->title,
             'transactionType' => $transaction->transaction_type,
+            'requestMode' => (string) ($transaction->request_mode ?: WorkflowTransaction::MODE_INTER_OFFICE),
+            'isAssignmentAcknowledged' => $transaction->isCurrentAssignmentAcknowledged(),
             'priority' => $transaction->priority,
             'status' => $transaction->status,
             'originOffice' => $this->office($transaction->originDepartment),

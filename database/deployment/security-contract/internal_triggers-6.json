@@ -1,6 +1,26 @@
 [
   {
     "relation": "public.leave_types",
+    "constraint_relation": "public.leave_credit_accounts",
+    "conname": "leave_credit_accounts_leave_type_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_types",
+    "constraint_relation": "public.leave_credit_accounts",
+    "conname": "leave_credit_accounts_leave_type_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_types",
     "constraint_relation": "public.leave_requests",
     "conname": "leave_requests_leave_type_id_foreign",
     "tgtype": 17,
@@ -973,26 +993,6 @@
     "relation": "public.performance_records",
     "constraint_relation": "public.performance_records",
     "conname": "performance_records_employee_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_evaluator_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_evaluator_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

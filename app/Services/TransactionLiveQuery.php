@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domain\Workflow\Authorization\WorkRequestRecipientEligibility;
 use App\Domain\Workflow\WorkflowDefinition;
 use App\Domain\Workflow\WorkflowDefinitionResolver;
 use App\Models\Department;
@@ -15,6 +16,8 @@ final class TransactionLiveQuery
 {
     public function __construct(
         private readonly WorkflowDefinitionResolver $definitions,
+        private readonly WorkRequestRecipientEligibility $recipients,
+        private readonly WorkRequestValidationDelegateService $validationDelegates,
     ) {}
 
     /** @return array<string, mixed> */
@@ -27,6 +30,8 @@ final class TransactionLiveQuery
         $transaction->loadMissing([
             'currentDepartment:id,code,name,short_name',
             'assignedEmployee:id,employee_number,full_name,department_id,position_title',
+            'assignmentAcknowledgedBy:id,name',
+            'outputSubmittedBy:id,name',
         ]);
 
         $definition = $this->definitions->resolve($transaction);
@@ -41,6 +46,7 @@ final class TransactionLiveQuery
         $canSubmitOutput = ! $terminal && $actor->can('submitOutput', $transaction);
         $canReturnForRevision = ! $terminal && $actor->can('returnForRevision', $transaction);
         $canAssign = ! $terminal && $actor->can('assign', $transaction);
+        $canAcknowledge = ! $terminal && $actor->can('acknowledge', $transaction);
 
         $permissions = [
             'canTransition' => $canTransition,
@@ -49,6 +55,7 @@ final class TransactionLiveQuery
             'canSubmitOutput' => $canSubmitOutput,
             'canReturnForRevision' => $canReturnForRevision,
             'canAssign' => $canAssign,
+            'canAcknowledge' => $canAcknowledge,
         ];
 
         $allowedActions = [];
@@ -60,6 +67,7 @@ final class TransactionLiveQuery
                 'submit_output' => $canSubmitOutput,
                 'return_for_revision' => $canReturnForRevision,
                 'assign' => $canAssign,
+                'acknowledge' => $canAcknowledge,
                 'approve', 'disapprove' => $canMayorDecision,
                 'request_information' => $canMayorDecision || $canTransition,
                 default => $canTransition,
@@ -72,11 +80,46 @@ final class TransactionLiveQuery
             ];
         }
 
+        $pendingAlternateValidator = false;
+        if ($transaction->status === 'for_acceptance' && $transaction->origin_department_id !== null) {
+            $submitterId = $transaction->output_submitted_by_user_id !== null
+                ? (int) $transaction->output_submitted_by_user_id
+                : null;
+            if ($submitterId === null) {
+                $latestSubmitter = TransactionEvent::query()
+                    ->where('transaction_id', $transaction->id)
+                    ->where('action', 'submit_output')
+                    ->latest('id')
+                    ->value('actor_user_id');
+                $submitterId = $latestSubmitter !== null ? (int) $latestSubmitter : null;
+            }
+            $pendingAlternateValidator = ! $this->validationDelegates->hasEligibleNonSubmittingValidator(
+                (int) $transaction->origin_department_id,
+                $submitterId,
+            );
+        }
+
         return [
             'transaction' => [
                 'status' => $transaction->status,
+                'request_mode' => (string) ($transaction->request_mode ?: WorkflowTransaction::MODE_INTER_OFFICE),
                 'current_department' => $this->office($transaction->currentDepartment),
                 'assigned_employee' => $this->employee($transaction->assignedEmployee),
+                'assignment_sequence' => (int) $transaction->assignment_sequence,
+                'assignment_acknowledged_at' => $transaction->isCurrentAssignmentAcknowledged()
+                    ? $transaction->assignment_acknowledged_at?->toIso8601String()
+                    : null,
+                'assignment_acknowledged_by' => $transaction->isCurrentAssignmentAcknowledged() && $transaction->assignmentAcknowledgedBy
+                    ? ['id' => (int) $transaction->assignmentAcknowledgedBy->id, 'name' => $transaction->assignmentAcknowledgedBy->name]
+                    : null,
+                'is_assignment_acknowledged' => $transaction->isCurrentAssignmentAcknowledged(),
+                'output_submitted_by_user_id' => $transaction->output_submitted_by_user_id !== null
+                    ? (int) $transaction->output_submitted_by_user_id
+                    : null,
+                'output_submitted_by' => $transaction->outputSubmittedBy
+                    ? ['id' => (int) $transaction->outputSubmittedBy->id, 'name' => $transaction->outputSubmittedBy->name]
+                    : null,
+                'pending_alternate_validator' => $pendingAlternateValidator,
                 'received_at' => $transaction->received_at?->toIso8601String(),
                 'due_at' => $transaction->due_at?->toIso8601String(),
                 'completed_at' => $transaction->completed_at?->toIso8601String(),
@@ -96,9 +139,8 @@ final class TransactionLiveQuery
     /** @return array<int, array<string, mixed>> */
     private function assignableEmployees(WorkflowTransaction $transaction): array
     {
-        return Employee::query()
-            ->where('department_id', $transaction->current_department_id)
-            ->where('employment_status', 'active')
+        return $this->recipients
+            ->eligibleEmployeesQuery((int) $transaction->current_department_id)
             ->orderBy('full_name')
             ->limit(100)
             ->get(['id', 'employee_number', 'full_name', 'position_title'])

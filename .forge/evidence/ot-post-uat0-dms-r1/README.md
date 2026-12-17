@@ -87,4 +87,30 @@
 
 ## 7. Hosted Exact-Candidate Linux/POSIX PG16 Qualification
 
-Hosted GitHub Actions runs (`functional-completion-pg16.yml`, `tcds-phase-a-presentation.yml`, `persistent-install-pg16.yml`) execute on the frozen draft PR candidate head SHA on `feat/post-uat0-dms-r1` and are reported with exact Run IDs in the PR handoff receipt.
+Hosted GitHub Actions runs (`functional-completion-pg16.yml`, `tcds-phase-a-presentation.yml`, `persistent-install-pg16.yml`) execute on the frozen PR candidate head SHA on `feat/post-uat0-dms-r1` and are reported with exact Run IDs in the PR handoff receipt.
+
+---
+
+## 8. Alpha Consolidated Reconciliation Onto Integrated Cycle 2 `main` (`5b43db63ba766f36c4fc6344daf00d5b82a55e61`)
+
+- **Authority:** Engineer Kirch Ivan Balite — [engineering-hub#203#issuecomment-7814511014](https://github.com/Project-Intra-Smithy/engineering-hub/issues/203#issuecomment-7814511014) (continuing `#7783846841`, OperationForge `GLOBAL_SUPERVISED`/`L1_SUPERVISED` pin `86238cd6eb86aafa9477535014fab3e46a5573c7`, Ponytail Full).
+- **Executor:** Antigravity Alpha (Machine 1); Beta remains offline; prior candidate `243286b1bf6e764cd94a02dbc784eb572bef577b` (`NX-99-01`, `NX-99-02`, privileged workspace fix) preserved non-destructively as merge parent #1.
+- **Reconciled Shared-Source Surface (`243286b1` + `5b43db63`):**
+  - `app/Deployment/PersistentInstaller.php`: retained `REGISTERED_FORWARD_MIGRATION_SETS` covering all three registered forward upgrade paths (`70->71` from Cycle 2 `5b43db63`, `69->71` directly from live production `60295834`, and `68->71` from pre-Calendar `97b9bcdb`).
+  - `app/Deployment/SecurityCatalog.php`: combined `isCalendarAdditiveRow`, `isWorkRequestAdditiveRow`, and `isInstitutionalDmsAdditiveRow` in `predecessorContract($pendingMigrations)`, gating `PREDECESSOR_OPS009_CLOSE_AUDIT_DEF` routine replacement on `$stripWorkRequests` so `70->71` retains Cycle 2's `ops009_verify_close_audit()` while `69->71` and `68->71` match pre-Cycle-2 `ops009_verify_close_audit()`. Verified exact row-by-row parity against committed contracts at `5b43db63`, `60295834`, and `97b9bcdb` (`PASS 70->71`, `PASS 69->71`, `PASS 68->71`).
+  - `app/Providers/AppServiceProvider.php`: retained `CalendarAuthorityLifecycle::register()`, `InstitutionalDmsCustodianLifecycle::register()`, and `WorkRequestValidationDelegateLifecycle::register()`.
+  - `database/deployment/finalize.sql`: combined all `dms_*` least-privilege grants/assertions and Work Requests `work_request_validation_delegates` / `transactions` / `ops009_verify_close_audit()` grants/assertions.
+  - `database/deployment/security-contract.json` & `database/deployment/security-contract/*`: canonically regenerated against qualified PostgreSQL `16.15` (`--record-contract`, preserving `runtime_profiles`) and independently verified (`--compare-contract`: `Canonical policy contract derived: 2 checks`).
+  - `tests/Feature/LegacyCustodyFoundationTest.php`: updated foundation inventory to exact 71 migrations (`2026_12_15_000001`, `2026_12_15_010001`, `2026_12_15_020001`).
+  - `routes/web.php`: clean auto-merge preserving both Work Requests validation delegate routes and Institutional DMS routes.
+  - `composer.lock` & `scripts/ci/verify-persistent-successor.py`: refreshed `guzzlehttp/guzzle` (`8.7.0 => 8.8.1`) and `guzzlehttp/psr7` (`3.6.1 => 3.7.0`) — both already in `AUTHORIZED_COMPOSER_SECURITY_PACKAGES`, 0 removals — to clear newly disclosed high-severity advisory `PKSA-m2sm-vwsc-j9wy` / `GHSA-jxpx-53gf-mvvw` (`2026-12-17`); anchored `MAIN_PR98`, `MAIN_PR102`, and `MAIN_PR100` (`5b43db63`) in `verify-persistent-successor.py`.
+- **Local Machine 1 Verification on Reconciled Tree (PG `16.15`, PHP `8.4.25`):**
+  - `composer validate --strict --no-check-publish`, `composer audit --locked`, `composer audit --locked --no-dev`: `PASS` (`0` advisories); `php scripts/ci/dependency-security-regressions.php`: `14/14 PASS`.
+  - `php vendor/bin/pint --test` (all changed PHP files): `PASS`.
+  - `python tests/Manual/persistent-install-rehearsal.py --compare-contract --pg-bin "C:\Program Files\PostgreSQL\16\bin"`: `PASS (2 checks)`.
+  - `SecurityCatalog::predecessorContract()` parity check against `5b43db63` (`70->71`), `60295834` (`69->71`), and `97b9bcdb` (`68->71`): `3/3 PASS`.
+  - `npm run types:check`, `npm run types:preview`, `npm run test:contracts` (`156/156 pass`), `npm run test:ux` (`9/9 pass`, Playwright Chromium `320px`–`1440px`), `npm run build` (`2.03s`): all `PASS`.
+  - Native PG16.15 isolated cluster (`71` migrations + G1B/G2/N03 G2A/G2B/K2/G3-G5 roles + 5 OPS009 migrations):
+    - `InstitutionalDmsTest` + `MayorAccountLifecycleTest` + `OfficeDirectoryCatalogTest` + `Phase1OrganizationRoutingTest` + `PermanentIamLifecycleTest` + `CalendarManualEventCrudTest`: **`OK (69 tests, 1675 assertions)`**.
+    - `tests/Feature/WorkRequests`: `34/35 pass`; 1 expected Windows baseline `documents.download` failure (`WorkRequestRevocationTest::test_retained_session_cannot_read_or_mutate_work_request_or_download_evidence_after_separation`, line 305) — verified on Linux/POSIX hosted CI.
+- **Exact-Head Hosted Linux/POSIX Qualification:** Reported on PR #99 handoff comment with exact Commit SHA, Tree SHA, and GitHub Actions Run IDs (`functional-completion-pg16.yml`, `tcds-phase-a-presentation.yml`, `persistent-install-pg16.yml`).

@@ -54,6 +54,11 @@ final readonly class TransactionPolicy
         return $this->allows($user, TransactionAccessDecider::ASSIGN, $transaction);
     }
 
+    public function acknowledge(User $user, WorkflowTransaction $transaction): bool
+    {
+        return $this->allows($user, TransactionAccessDecider::ACKNOWLEDGE, $transaction);
+    }
+
     public function mayorDecision(User $user, WorkflowTransaction $transaction): bool
     {
         return $this->allows($user, TransactionAccessDecider::MAYOR_DECISION, $transaction);

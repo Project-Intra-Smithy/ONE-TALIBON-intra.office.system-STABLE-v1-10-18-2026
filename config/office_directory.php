@@ -1,12 +1,30 @@
 <?php
 
 /**
- * Immutable 40-entry focal-person directory display catalog.
- * Source: Kirch-approved R17 focal mock JSON (SHA-256 dea98decca5c28ce6a1f0147f95e81ba70bcb0f3ab6755b36095a0d98dd07e6a).
- * These entries do not create municipal actors, routing privileges, or records permissions.
+ * Municipal office directory display catalog.
+ * The original 40 display entries came from the Kirch-approved R17 focal mock JSON
+ * (SHA-256 dea98decca5c28ce6a1f0147f95e81ba70bcb0f3ab6755b36095a0d98dd07e6a).
+ * The 41st entry and backing-code reconciliation are authorized office enrollment.
+ * This catalog does not itself grant records access or create user accounts.
  */
 
 return [
+    // Shared with the structure seeder so fresh and enrolled offices use one classification.
+    'office_type_by_code' => [
+        'MAYOR' => 'executive_office',
+        'ADMIN' => 'executive_office',
+        'MUNICIPAL_ADMIN' => 'executive_office',
+        'VICE_MAYOR' => 'legislative_office',
+        'SB' => 'legislative_office',
+        'SB_SECRETARY' => 'legislative_office',
+        'INTERNAL_AUDIT' => 'oversight',
+        'DPO' => 'oversight',
+        'MARKET' => 'economic_enterprise',
+        'TRANSPORT' => 'economic_enterprise',
+        'TPC' => 'institution',
+        'BAC' => 'committee',
+        'CTC' => 'citizen_service',
+    ],
     'groups' => [
         'Planning',
         'Executive',
@@ -46,7 +64,7 @@ return [
             'shortName' => 'Vice Mayor / SB',
             'name' => 'Vice Mayor & Sangguniang Bayan',
             'responsibility' => 'Legislative coordination and committee matters',
-            'backendCode' => null,
+            'backendCode' => 'VICE_MAYOR',
         ],
         [
             'key' => 'FOCAL-004',
@@ -62,7 +80,7 @@ return [
             'shortName' => 'Municipal Administrator',
             'name' => 'Municipal Administrator’s Office',
             'responsibility' => 'Inter-office operations and coordination',
-            'backendCode' => 'ADMIN',
+            'backendCode' => 'MUNICIPAL_ADMIN',
         ],
         [
             'key' => 'FOCAL-006',
@@ -78,7 +96,7 @@ return [
             'shortName' => 'Building Official',
             'name' => 'Office of the Building Official',
             'responsibility' => 'Building permit and occupancy coordination',
-            'backendCode' => null,
+            'backendCode' => 'BUILDING_OFFICIAL',
         ],
         [
             'key' => 'FOCAL-008',
@@ -222,7 +240,7 @@ return [
             'shortName' => 'Economic Enterprises',
             'name' => 'Municipal Economic Enterprises',
             'responsibility' => 'Market, terminal and enterprise operations',
-            'backendCode' => null,
+            'backendCode' => 'ECON_ENTERPRISES',
         ],
         [
             'key' => 'FOCAL-026',
@@ -230,7 +248,7 @@ return [
             'shortName' => 'ICT / MIS',
             'name' => 'ICT / Management Information Systems',
             'responsibility' => 'Connectivity, systems access and digital services',
-            'backendCode' => null,
+            'backendCode' => 'ICT_MIS',
         ],
         [
             'key' => 'FOCAL-027',
@@ -238,7 +256,7 @@ return [
             'shortName' => 'GAD Focal Point',
             'name' => 'Gender & Development Focal Point System',
             'responsibility' => 'GAD planning, budgeting and monitoring',
-            'backendCode' => null,
+            'backendCode' => 'GAD',
         ],
         [
             'key' => 'FOCAL-028',
@@ -246,7 +264,7 @@ return [
             'shortName' => 'LYDO',
             'name' => 'Local Youth Development Office / Focal Point',
             'responsibility' => 'Youth development and participation',
-            'backendCode' => null,
+            'backendCode' => 'LYDO',
         ],
         [
             'key' => 'FOCAL-029',
@@ -254,7 +272,7 @@ return [
             'shortName' => 'PDAO',
             'name' => 'Persons with Disability Affairs Office / Focal Point',
             'responsibility' => 'Disability inclusion and service coordination',
-            'backendCode' => null,
+            'backendCode' => 'PDAO',
         ],
         [
             'key' => 'FOCAL-030',
@@ -262,7 +280,7 @@ return [
             'shortName' => 'OSCA',
             'name' => 'Office for Senior Citizens Affairs',
             'responsibility' => 'Senior citizen programs and coordination',
-            'backendCode' => null,
+            'backendCode' => 'OSCA',
         ],
         [
             'key' => 'FOCAL-031',
@@ -270,7 +288,7 @@ return [
             'shortName' => 'Municipal Nutrition Office',
             'name' => 'Municipal Nutrition Office',
             'responsibility' => 'Nutrition programs, monitoring and office records',
-            'backendCode' => null,
+            'backendCode' => 'NUTRITION',
         ],
         [
             'key' => 'FOCAL-032',
@@ -278,7 +296,7 @@ return [
             'shortName' => 'MPRAO',
             'name' => 'Municipal Poverty Reduction Action Office',
             'responsibility' => 'Poverty reduction programs and action coordination',
-            'backendCode' => null,
+            'backendCode' => 'MPRAO',
         ],
         [
             'key' => 'FOCAL-033',
@@ -310,7 +328,7 @@ return [
             'shortName' => 'Traffic and Management Office',
             'name' => 'Talibon Traffic and Management Office',
             'responsibility' => 'Traffic management, road safety and transport coordination',
-            'backendCode' => null,
+            'backendCode' => 'TRAFFIC',
         ],
         [
             'key' => 'FOCAL-037',
@@ -318,7 +336,7 @@ return [
             'shortName' => 'MLGOO / DILG',
             'name' => 'Municipal Local Government Operations Office / Department of the Interior and Local Government',
             'responsibility' => 'Local governance assistance and DILG coordination',
-            'backendCode' => null,
+            'backendCode' => 'MLGOO_DILG',
         ],
         [
             'key' => 'FOCAL-038',
@@ -326,7 +344,7 @@ return [
             'shortName' => 'Barangay Affairs',
             'name' => 'Barangay Affairs',
             'responsibility' => 'Barangay concerns, referrals and municipal coordination',
-            'backendCode' => null,
+            'backendCode' => 'BARANGAY_AFFAIRS',
         ],
         [
             'key' => 'FOCAL-039',
@@ -334,7 +352,7 @@ return [
             'shortName' => 'CSOs',
             'name' => 'Civil Society Organizations',
             'responsibility' => 'Civil society participation and partnership coordination',
-            'backendCode' => null,
+            'backendCode' => 'CSO',
         ],
         [
             'key' => 'FOCAL-040',
@@ -342,7 +360,15 @@ return [
             'shortName' => 'POs',
             'name' => 'People’s Organizations',
             'responsibility' => 'Community organization participation and partnership coordination',
-            'backendCode' => null,
+            'backendCode' => 'PO',
+        ],
+        [
+            'key' => 'FOCAL-041',
+            'group' => 'Planning',
+            'shortName' => 'Zoning',
+            'name' => 'Municipal Zoning Administration Office',
+            'responsibility' => 'Municipal zoning administration and coordination',
+            'backendCode' => 'ZONING',
         ],
     ],
 ];

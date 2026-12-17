@@ -109,6 +109,12 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.asset_assignments",
     "usage": true,
     "grantable": false
@@ -590,12 +596,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.task_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.tasks",
     "usage": true,
     "grantable": false
   }

@@ -1,6 +1,54 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public._integration_proof_writes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._leave_credit_accounts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._leave_credit_transactions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._leave_requests",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._leave_types",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._legislative_agenda_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._legislative_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._legislative_sessions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public._memo_recipients",
     "usage": true,
     "grantable": false
@@ -248,6 +296,12 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public._users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -542,60 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public.migrations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.offboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.offboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.onboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.onboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.operational_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_close_audit_bindings",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exception_actions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.ops009_origin_delivery_exceptions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.outbox_messages",
     "usage": true,
     "grantable": false
   }

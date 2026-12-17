@@ -1,6 +1,66 @@
 [
   {
     "rolname": "n03_command",
+    "name": "public._employee_health_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._employee_movement_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._employee_movements",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._employees",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._initial_admin_bootstraps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._integration_client_credentials",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._integration_clients",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._integration_idempotency_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._integration_proof_writes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public._leave_credit_accounts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "public._leave_credit_transactions",
     "usage": true,
     "grantable": false
@@ -289,6 +349,12 @@
   },
   {
     "rolname": "n03_command",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "public.asset_assignments",
     "usage": true,
     "grantable": false
@@ -530,72 +596,6 @@
   {
     "rolname": "n03_command",
     "name": "public.leave_credit_transactions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.leave_requests",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.leave_types",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.legislative_agenda_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.legislative_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.legislative_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.memo_recipients",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.memoranda",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.migrations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.offboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.offboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.onboarding_cases",
     "usage": true,
     "grantable": false
   }

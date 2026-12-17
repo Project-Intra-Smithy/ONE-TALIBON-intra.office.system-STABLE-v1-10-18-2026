@@ -41,6 +41,9 @@ type TransactionCreateForm = {
 export type WorkRequestCreateProps = {
     departments: Department[];
     assignableEmployees: Employee[];
+    actorDepartmentId?: number | null;
+    actorEmployeeId?: number | null;
+    intraOfficeDirectEnabled?: boolean;
     requestCategories: Record<string, string[]>;
     actionOptions: string[];
     onCancel?: () => void;
@@ -59,6 +62,9 @@ const PRIORITY_OPTIONS = [
 export function WorkRequestCreateForm({
     departments,
     assignableEmployees,
+    actorDepartmentId = null,
+    actorEmployeeId = null,
+    intraOfficeDirectEnabled = true,
     requestCategories,
     actionOptions,
     onCancel,
@@ -68,7 +74,10 @@ export function WorkRequestCreateForm({
 }: WorkRequestCreateProps) {
     const categoryNames = Object.keys(requestCategories);
     const initialCategory = categoryNames[0] ?? '';
-    const initialTargetDepartment = departments[0]?.id ?? '';
+    const initialTargetDepartment =
+        departments.find((department) => actorDepartmentId === null || department.id !== actorDepartmentId)?.id
+        ?? departments[0]?.id
+        ?? '';
 
     const { data, setData, post, processing, errors } = useForm<TransactionCreateForm>({
         transaction_type: 'internal_request',
@@ -85,8 +94,14 @@ export function WorkRequestCreateForm({
     });
 
     const requestTypes = requestCategories[data.request_category] ?? [];
+    const isSameOfficeRequest =
+        intraOfficeDirectEnabled
+        && actorDepartmentId !== null
+        && Number(data.target_department_id) === actorDepartmentId;
     const selectedEmployees = assignableEmployees.filter(
-        (employee) => employee.department_id === Number(data.target_department_id),
+        (employee) =>
+            employee.department_id === Number(data.target_department_id)
+            && (!isSameOfficeRequest || actorEmployeeId === null || employee.id !== actorEmployeeId),
     );
     const evidenceHasError = Object.keys(errors).some((key) => key === 'evidence' || key.startsWith('evidence.'));
 
@@ -173,15 +188,34 @@ export function WorkRequestCreateForm({
                     }}
                 />
 
-                <FormField label="Assigned Person" htmlFor="wr-assignee" optional error={errors.assigned_employee_id}>
+                {isSameOfficeRequest && (
+                    <div
+                        role="status"
+                        data-request-mode="intra_office_direct"
+                        className="rounded-lg border border-[var(--border-default)] bg-[var(--brand-soft)] px-3.5 py-2.5 text-xs leading-5 text-[var(--ink-primary)]"
+                    >
+                        <strong>Same-department colleague request:</strong> Select an eligible colleague in your department. Your department head retains full oversight, reassignment, and independent completion validation authority.
+                    </div>
+                )}
+
+                <FormField
+                    label="Assigned Person"
+                    htmlFor="wr-assignee"
+                    required={isSameOfficeRequest}
+                    optional={!isSameOfficeRequest}
+                    error={errors.assigned_employee_id}
+                >
                     <select
                         id="wr-assignee"
                         name="assigned_employee_id"
                         value={data.assigned_employee_id}
                         onChange={(event) => setData('assigned_employee_id', event.target.value ? Number(event.target.value) : '')}
                         className="tcds-input"
+                        required={isSameOfficeRequest}
                     >
-                        <option value="">Unassigned / office queue</option>
+                        <option value="">
+                            {isSameOfficeRequest ? 'Select eligible colleague…' : 'Unassigned / office queue'}
+                        </option>
                         {selectedEmployees.map((employee) => (
                             <option key={employee.id} value={employee.id}>
                                 {employee.full_name || employee.employee_number} · {employee.position_title}

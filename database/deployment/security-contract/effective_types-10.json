@@ -1,6 +1,60 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public.offboarding_cases",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.offboarding_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.onboarding_cases",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.onboarding_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.operational_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ops009_close_audit_bindings",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ops009_origin_delivery_exception_actions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.ops009_origin_delivery_exceptions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.outbox_messages",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public.password_reset_tokens",
     "usage": true,
     "grantable": false
@@ -176,6 +230,12 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public.users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -536,66 +596,6 @@
   {
     "rolname": "n03_command",
     "name": "public._employee_health_access_grants",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._employee_health_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._employee_movement_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._employee_movements",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._employees",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._initial_admin_bootstraps",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._integration_client_credentials",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._integration_clients",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._integration_idempotency_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._integration_proof_writes",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public._leave_credit_accounts",
     "usage": true,
     "grantable": false
   }

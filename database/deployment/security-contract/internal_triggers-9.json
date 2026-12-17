@@ -1,6 +1,66 @@
 [
   {
     "relation": "public.users",
+    "constraint_relation": "public.correspondence_events",
+    "conname": "correspondence_events_actor_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.correspondence_events",
+    "conname": "correspondence_events_actor_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.correspondence_records",
+    "conname": "correspondence_records_action_started_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.correspondence_records",
+    "conname": "correspondence_records_action_started_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.correspondence_records",
+    "conname": "correspondence_records_classified_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.correspondence_records",
+    "conname": "correspondence_records_classified_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
     "constraint_relation": "public.correspondence_records",
     "conname": "correspondence_records_registered_by_user_id_foreign",
     "tgtype": 17,
@@ -935,66 +995,6 @@
     "conname": "offboarding_cases_initiated_by_user_id_foreign",
     "tgtype": 9,
     "function": "\"RI_FKey_noaction_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.offboarding_tasks",
-    "conname": "offboarding_tasks_completed_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.offboarding_tasks",
-    "conname": "offboarding_tasks_completed_by_user_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_setnull_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.onboarding_cases",
-    "conname": "onboarding_cases_completed_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.onboarding_cases",
-    "conname": "onboarding_cases_completed_by_user_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_setnull_del\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.onboarding_cases",
-    "conname": "onboarding_cases_started_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.users",
-    "constraint_relation": "public.onboarding_cases",
-    "conname": "onboarding_cases_started_by_user_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

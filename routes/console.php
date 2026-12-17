@@ -11,3 +11,8 @@ Schedule::command('work-requests:send-due-reminders')
     ->hourly()
     ->timezone((string) config('app.timezone', 'Asia/Manila'))
     ->withoutOverlapping();
+
+Schedule::command('work-requests:reconcile-calendar-projections')
+    ->everyFifteenMinutes()
+    ->timezone((string) config('app.timezone', 'Asia/Manila'))
+    ->withoutOverlapping();

@@ -1,6 +1,16 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.asset_assignments_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.asset_disposals",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.asset_disposals_id_seq",
     "rights": "{f,f,f,f,f,f}"
   },
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.onboarding_cases_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.onboarding_tasks",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.onboarding_tasks_id_seq",
     "rights": "{f,f,f,f,f,f}"
   }
 ]

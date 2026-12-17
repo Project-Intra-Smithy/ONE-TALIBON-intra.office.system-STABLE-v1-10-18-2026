@@ -315,6 +315,16 @@
     "deptype": "n"
   },
   {
+    "object": "constraint transactions_ack_sequence_nonneg_chk on table public.transactions",
+    "reference": "column assignment_acknowledged_sequence of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_ack_sequence_nonneg_chk on table public.transactions",
+    "reference": "column assignment_acknowledged_sequence of table public.transactions",
+    "deptype": "n"
+  },
+  {
     "object": "constraint transactions_assigned_employee_id_foreign on table public.transactions",
     "reference": "column assigned_employee_id of table public.transactions",
     "deptype": "a"
@@ -342,6 +352,31 @@
   {
     "object": "constraint transactions_assigned_to_user_id_foreign on table public.transactions",
     "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
+    "reference": "column assignment_acknowledged_by_user_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assignment_acknowledged_by_user_id_foreign on table public.transactions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_assignment_sequence_nonneg_chk on table public.transactions",
+    "reference": "column assignment_sequence of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_assignment_sequence_nonneg_chk on table public.transactions",
+    "reference": "column assignment_sequence of table public.transactions",
     "deptype": "n"
   },
   {
@@ -390,6 +425,21 @@
     "deptype": "n"
   },
   {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "column output_submitted_by_user_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
     "object": "constraint transactions_pkey on table public.transactions",
     "reference": "column id of table public.transactions",
     "deptype": "a"
@@ -398,6 +448,16 @@
     "object": "constraint transactions_reference_no_unique on table public.transactions",
     "reference": "column reference_no of table public.transactions",
     "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_request_mode_chk on table public.transactions",
+    "reference": "column request_mode of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_request_mode_chk on table public.transactions",
+    "reference": "column request_mode of table public.transactions",
+    "deptype": "n"
   },
   {
     "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
@@ -437,66 +497,6 @@
   {
     "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
     "reference": "column travel_order_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
-    "reference": "index public.travel_orders_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "column actor_user_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_pkey on table public.travel_order_events",
-    "reference": "column id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "column travel_order_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_events_travel_order_id_foreign on table public.travel_order_events",
-    "reference": "index public.travel_orders_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "column department_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_department_id_foreign on table public.travel_orders",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_orders_pkey on table public.travel_orders",
-    "reference": "column id of table public.travel_orders",
     "deptype": "a"
   }
 ]

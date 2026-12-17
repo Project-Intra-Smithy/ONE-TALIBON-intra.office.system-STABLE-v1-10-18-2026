@@ -1,5 +1,150 @@
 [
   {
+    "object": "function legacy_custody.public_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.public_guard()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.reservation_complete()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.reservation_complete()",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function legacy_custody.zero_artifacts(uuid)",
+    "reference": "schema legacy_custody",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.calendar_authorities_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.calendar_authorities_terminal_revocation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_custodians_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_custodians_terminal_revocation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_document_versions_immutable_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_document_versions_immutable_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_documents_collection_folder_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_documents_collection_folder_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_folders_hierarchy_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_folders_hierarchy_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_storage_operations_terminal_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.dms_storage_operations_terminal_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_append_only_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_append_only_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_generation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_generation_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_scan_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_custody_scan_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_document_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_document_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_generic_link_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_generic_link_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_origin_receipt_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.kirion_plan_origin_receipt_guard()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
     "object": "function public.kirion_plan_stamp_origin()",
     "reference": "language plpgsql",
     "deptype": "n"
@@ -86,6 +231,16 @@
   },
   {
     "object": "function public.planning_reconciliation_immutable()",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.wr_val_delegates_terminal_revocation_guard()",
+    "reference": "language plpgsql",
+    "deptype": "n"
+  },
+  {
+    "object": "function public.wr_val_delegates_terminal_revocation_guard()",
     "reference": "schema public",
     "deptype": "n"
   },
@@ -343,160 +498,5 @@
     "object": "index public.asset_assignments_returned_at_index",
     "reference": "column returned_at of table public.asset_assignments",
     "deptype": "a"
-  },
-  {
-    "object": "index public.asset_disposals_pkey",
-    "reference": "constraint asset_disposals_pkey on table public.asset_disposals",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_events_event_type_index",
-    "reference": "column event_type of table public.asset_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.asset_events_pkey",
-    "reference": "constraint asset_events_pkey on table public.asset_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_scan_unique",
-    "reference": "constraint asset_inventory_scan_unique on table public.asset_inventory_scans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_scans_pkey",
-    "reference": "constraint asset_inventory_scans_pkey on table public.asset_inventory_scans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_sessions_pkey",
-    "reference": "constraint asset_inventory_sessions_pkey on table public.asset_inventory_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_inventory_sessions_session_code_unique",
-    "reference": "constraint asset_inventory_sessions_session_code_unique on table public.asset_inventory_sessions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_maintenance_records_pkey",
-    "reference": "constraint asset_maintenance_records_pkey on table public.asset_maintenance_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.asset_reconciliations_pkey",
-    "reference": "constraint asset_reconciliations_pkey on table public.asset_reconciliations",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_category_index",
-    "reference": "column category of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_condition_index",
-    "reference": "column condition of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_pkey",
-    "reference": "constraint assets_pkey on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_property_number_unique",
-    "reference": "constraint assets_property_number_unique on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_qr_value_unique",
-    "reference": "constraint assets_qr_value_unique on table public.assets",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.assets_reconciliation_status_index",
-    "reference": "column reconciliation_status of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_serial_number_index",
-    "reference": "column serial_number of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_status_index",
-    "reference": "column status of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.assets_warranty_until_index",
-    "reference": "column warranty_until of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_employee_id_occurred_at_index",
-    "reference": "column employee_id of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_employee_id_occurred_at_index",
-    "reference": "column occurred_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_event_type_index",
-    "reference": "column event_type of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_external_reference_index",
-    "reference": "column external_reference of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_occurred_at_index",
-    "reference": "column occurred_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.attendance_logs_pkey",
-    "reference": "constraint attendance_logs_pkey on table public.attendance_logs",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.audit_logs_action_index",
-    "reference": "column action of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_correlation_id_index",
-    "reference": "column correlation_id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_created_at_index",
-    "reference": "column created_at of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_entity_id_index",
-    "reference": "column entity_id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_entity_type_index",
-    "reference": "column entity_type of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_outcome_index",
-    "reference": "column outcome of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.audit_logs_pkey",
-    "reference": "constraint audit_logs_pkey on table public.audit_logs",
-    "deptype": "i"
   }
 ]

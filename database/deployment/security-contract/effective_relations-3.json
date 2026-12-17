@@ -1,6 +1,16 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.onboarding_tasks",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.onboarding_tasks_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.operational_items",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -320,6 +330,16 @@
     "rights": "{f,f,f,f,f,f}"
   },
   {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
     "rolname": "kirion_g1b_migrator",
     "name": "deployment_control.installations",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
@@ -477,26 +497,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.attendance_logs",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.attendance_logs_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.audit_logs_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.calendar_authorities",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   }
 ]

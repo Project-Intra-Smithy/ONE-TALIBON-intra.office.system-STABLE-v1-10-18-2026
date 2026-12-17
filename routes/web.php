@@ -52,6 +52,7 @@ use App\Http\Controllers\Tasks\IndividualTaskController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransactionLiveController;
 use App\Http\Controllers\TravelOrderController;
+use App\Http\Controllers\WorkRequestValidationDelegateController;
 use App\Http\Middleware\DenyUnapprovedMessaging;
 use App\Http\Middleware\DenyUnverifiedCorrespondenceMutations;
 use Illuminate\Support\Facades\Route;
@@ -233,6 +234,10 @@ Route::middleware(['auth', 'active', 'mfa.assured'])->group(function (): void {
         ->name('origin-delivery-exceptions.index');
     Route::post('/work-requests/origin-delivery-exceptions/{exception}/actions', [OriginDeliveryExceptionController::class, 'act'])
         ->middleware('throttle:30,1')->whereNumber('exception')->name('origin-delivery-exceptions.act');
+    Route::post('/work-requests/validation-delegates', [WorkRequestValidationDelegateController::class, 'store'])
+        ->middleware('throttle:60,1')->name('work-requests.validation-delegates.store');
+    Route::delete('/work-requests/validation-delegates/{delegate}', [WorkRequestValidationDelegateController::class, 'destroy'])
+        ->middleware('throttle:60,1')->whereNumber('delegate')->name('work-requests.validation-delegates.destroy');
 
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::get('/transactions/create', [TransactionController::class, 'create'])->name('transactions.create');

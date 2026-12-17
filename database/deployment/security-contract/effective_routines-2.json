@@ -1,6 +1,42 @@
 [
   {
     "rolname": "n03_reader",
+    "name": "legacy_custody.command_complete()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "legacy_custody.expected_links(uuid)",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "legacy_custody.g3_extensions_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "legacy_custody.k2_compensation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "legacy_custody.lock_pending(uuid,bigint,text)",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "legacy_custody.private_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "legacy_custody.public_guard()",
     "execute": false,
     "grantable": false
@@ -56,6 +92,12 @@
   {
     "rolname": "n03_reader",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
   },
@@ -240,6 +282,12 @@
     "grantable": false
   },
   {
+    "rolname": "n03_reconcile",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
     "rolname": "n03_stage",
     "name": "calendar_authorities_terminal_revocation_guard()",
     "execute": false,
@@ -416,6 +464,12 @@
   {
     "rolname": "n03_stage",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
   }

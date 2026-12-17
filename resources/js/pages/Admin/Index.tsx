@@ -305,7 +305,7 @@ function AccountCard({ row }: { row: RegistryRow }) {
 
 function AccountActions({ row }: { row: RegistryRow }) {
     const [dialogMode, setDialogMode] = useState<null | 'suspend' | 'recover'>(null);
-    if (row.role === 'system_admin' || row.role === 'system_administrator' || row.accountStatus === 'pending' || row.accountStatus === 'deactivated') {
+    if (row.role === 'system_admin' || row.role === 'system_administrator' || row.role === 'mayor_approver' || row.accountStatus === 'pending' || row.accountStatus === 'deactivated') {
         return <span className="whitespace-nowrap text-xs text-[var(--ink-secondary)]">Operator controlled</span>;
     }
     return (

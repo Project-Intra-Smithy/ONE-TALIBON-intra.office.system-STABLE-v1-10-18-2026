@@ -1,6 +1,18 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public._plan_custody_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._plan_custody_generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public._plan_custody_scan_evidence",
     "usage": true,
     "grantable": false
@@ -140,6 +152,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -578,24 +596,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.planning_plan_map_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.planning_ppa_identifiers",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.planning_reference_counters",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.platform_notifications",
     "usage": true,
     "grantable": false
   }
