@@ -1,6 +1,26 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public.dtr_daily_summaries",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dtr_daily_summaries_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dtr_periods",
+    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.dtr_periods_id_seq",
+    "rights": "{f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public.employee_development_records",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -477,26 +497,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.staff_activation_invitations",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.staff_activation_invitations_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.task_events",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.task_events_id_seq",
-    "rights": "{f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.tasks",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   }
 ]

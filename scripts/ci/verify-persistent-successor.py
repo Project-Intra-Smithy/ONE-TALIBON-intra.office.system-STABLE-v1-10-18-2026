@@ -15,7 +15,10 @@ MAIN_PR89 = '4472bf980bac4504f7da1deabbca6086bf707ac0'
 MAIN_PR90 = '5f42f9c01950271d9e12ae79e2aab048b9e470ea'
 MAIN_PR91 = '97b9bcdbabcc2a961211b6b140faf370667ef943'
 MAIN_PR92 = '7831482610126df0b60e146034feb8c8e0e78b2d'
+MAIN_PR94 = '18f5a286a072b6fc298bd8f275198dbcf373e7e0'
+MAIN_PR95 = 'e7cb30ca5e326dd2421291ce2e9d1b95aeaf5216'
 MAIN_PR98 = '3596c720a41a45755daf29d55edb00ff95f92489'
+MAIN_PR102 = '6029583459fa7e2e39dc454321e49b6d1b489683'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -106,6 +109,7 @@ CALENDAR_START_SYNC_PATHS = frozenset({
 
 AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
     'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php',
+    'database/migrations/2026_12_15_010001_add_work_request_assignment_and_validation_fields.php',
 })
 
 CALENDAR_MANAGEMENT_PATHS = frozenset({
@@ -144,6 +148,10 @@ CALENDAR_CLOSE_SYNC_PATHS = frozenset({
     'scripts/ci/verify-persistent-successor.py',
 })
 
+DUAL_START_SYNC_PATHS = frozenset({
+    '.forge/memory/WORK-PACKAGE-REGISTER.md',
+})
+
 OFFICE_ENROLLMENT_PATHS = frozenset({
     'app/Console/Commands/EnrollDirectoryOffices.php',
     'app/Services/DirectoryOfficeEnrollment.php',
@@ -161,6 +169,53 @@ MAYOR_LIFECYCLE_PATHS = frozenset({
     'resources/js/pages/Admin/Index.tsx',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/MayorAccountLifecycleTest.php',
+})
+
+WORK_REQUESTS_CYCLE2_PATHS = frozenset({
+    'app/Console/Commands/ReconcileWorkRequestCalendarProjectionsCommand.php',
+    'app/Deployment/PersistentInstaller.php',
+    'app/Deployment/SecurityCatalog.php',
+    'app/Domain/Authorization/AuthorizationContext.php',
+    'app/Domain/Workflow/Authorization/TransactionAccessDecider.php',
+    'app/Domain/Workflow/Authorization/TransactionActorEligibility.php',
+    'app/Domain/Workflow/Authorization/TransactionAuthorizationContextFactory.php',
+    'app/Domain/Workflow/Authorization/WorkRequestRecipientEligibility.php',
+    'app/Domain/Workflow/Listeners/NotifyWorkflowTransactionMutation.php',
+    'app/Domain/Workflow/WorkflowDefinitionResolver.php',
+    'app/Http/Controllers/TransactionController.php',
+    'app/Http/Controllers/WorkRequestValidationDelegateController.php',
+    'app/Http/Requests/StoreWorkRequestRequest.php',
+    'app/Http/Requests/TransitionWorkRequestRequest.php',
+    'app/Models/WorkRequestValidationDelegate.php',
+    'app/Models/WorkflowTransaction.php',
+    'app/Policies/TransactionPolicy.php',
+    'app/Providers/AppServiceProvider.php',
+    'app/Services/TransactionEvidenceService.php',
+    'app/Services/TransactionLiveQuery.php',
+    'app/Services/TransactionWorkflowService.php',
+    'app/Services/WorkQueueItemPresenter.php',
+    'app/Services/WorkQueueQuery.php',
+    'app/Services/WorkRequestCalendarProjectionReconciler.php',
+    'app/Services/WorkRequestCreationOptions.php',
+    'app/Services/WorkRequestValidationDelegateLifecycle.php',
+    'app/Services/WorkRequestValidationDelegateService.php',
+    'config/workflow.php',
+    'database/deployment/finalize.sql',
+    'database/deployment/security-contract.json',
+    'database/migrations/2026_12_15_010001_add_work_request_assignment_and_validation_fields.php',
+    'resources/js/components/work-queue/ValidationDelegatesDialog.tsx',
+    'resources/js/components/work-queue/types.ts',
+    'resources/js/lib/format.ts',
+    'resources/js/pages/Transactions/Create.tsx',
+    'resources/js/pages/Transactions/Index.tsx',
+    'resources/js/pages/Transactions/Show.tsx',
+    'routes/console.php',
+    'routes/web.php',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
+    'tests/Feature/WorkRequests/WorkRequestCreationOptionsTest.php',
+    'tests/Feature/WorkRequests/WorkRequestDirectAssignmentAndValidationTest.php',
+    'tests/Frontend/work-request-direct-assignment-and-validation.test.mjs',
 })
 
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
@@ -215,6 +270,19 @@ def assert_post_pr98_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr94_bounded(paths: set[str]) -> None:
+    unexpected = paths - DUAL_START_SYNC_PATHS
+    assert not unexpected, unexpected
+
+
+def assert_post_pr95_bounded(paths: set[str]) -> None:
+    unexpected = {
+        p for p in paths
+        if p not in WORK_REQUESTS_CYCLE2_PATHS and not SECURITY_CONTRACT_SHARD_RE.match(p)
+    }
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
@@ -226,6 +294,8 @@ def run_self_test() -> None:
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS))
     assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | set(OFFICE_ENROLLMENT_PATHS) | {'composer.lock'})
     assert_post_pr98_bounded(set(MAYOR_LIFECYCLE_PATHS))
+    assert_post_pr94_bounded(set(DUAL_START_SYNC_PATHS))
+    assert_post_pr95_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | {'database/deployment/security-contract/columns-4.json'})
     try:
         assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
     except AssertionError:
@@ -238,6 +308,20 @@ def run_self_test() -> None:
         except AssertionError:
             continue
         raise SystemExit('Self-test failed: pre-PR92 verifier accepted premature CLOSE metadata')
+    for rejected in (
+        {'app/Http/Controllers/CalendarController.php'},
+        {'app/Http/Controllers/DocumentCenterController.php'},
+        {'app/Services/Custody/WorkRequestN03CloseService.php'},
+        {'database/migrations/2026_12_15_000001_create_calendar_authorities_table.php'},
+        {'database/migrations/2026_12_15_020001_create_dms_tables.php'},
+        {'database/deployment/g2b.sql'},
+        {'.forge/memory/WORK-PACKAGE-REGISTER.md'},
+    ):
+        try:
+            assert_post_pr95_bounded(set(WORK_REQUESTS_CYCLE2_PATHS) | rejected)
+        except AssertionError:
+            continue
+        raise SystemExit(f'Self-test failed: post-PR95 verifier did not reject {rejected}')
     for rejected in ({'app/Http/Controllers/CalendarController.php'}, {'database/deployment/security-contract/columns-4.json'}, {'database/deployment/finalize.sql'}):
         try:
             assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | rejected)
@@ -251,7 +335,6 @@ def run_self_test() -> None:
         pass
     for rejected in (
         {'app/Models/User.php'},
-        {'app/Http/Controllers/TransactionController.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
         {'database/deployment/g1b.sql'},
@@ -269,7 +352,9 @@ def run_self_test() -> None:
             (assert_post_pr90_bounded, CALENDAR_START_SYNC_PATHS),
             (assert_post_pr91_bounded, CALENDAR_MANAGEMENT_PATHS),
             (assert_post_pr92_bounded, CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS),
+            (assert_post_pr94_bounded, DUAL_START_SYNC_PATHS),
             (assert_post_pr98_bounded, MAYOR_LIFECYCLE_PATHS),
+            (assert_post_pr95_bounded, WORK_REQUESTS_CYCLE2_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -284,8 +369,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR98
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR98):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR94 -> MAIN_PR95 -> MAIN_PR98 -> MAIN_PR102 -> Cycle 2 Work Requests
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR94, MAIN_PR95, MAIN_PR98, MAIN_PR102):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -320,11 +405,20 @@ assert_post_pr90_bounded(pr91_changed)
 pr92_changed = set(git('diff', '--name-only', MAIN_PR91, MAIN_PR92).decode().splitlines())
 assert_post_pr91_bounded(pr92_changed)
 
-pr98_changed = set(git('diff', '--name-only', MAIN_PR92, MAIN_PR98).decode().splitlines())
+pr94_changed = set(git('diff', '--name-only', MAIN_PR92, MAIN_PR94).decode().splitlines())
+assert_post_pr92_bounded(pr94_changed)
+
+pr95_changed = set(git('diff', '--name-only', MAIN_PR94, MAIN_PR95).decode().splitlines())
+assert_post_pr94_bounded(pr95_changed)
+
+pr98_changed = set(git('diff', '--name-only', MAIN_PR95, MAIN_PR98).decode().splitlines())
 assert_post_pr92_bounded(pr98_changed)
 
-post_pr98_changed = set(git('diff', '--name-only', MAIN_PR98, 'HEAD').decode().splitlines())
-assert_post_pr98_bounded(post_pr98_changed)
+pr102_changed = set(git('diff', '--name-only', MAIN_PR98, MAIN_PR102).decode().splitlines())
+assert_post_pr98_bounded(pr102_changed)
+
+post_pr102_changed = set(git('diff', '--name-only', MAIN_PR102, 'HEAD').decode().splitlines())
+assert_post_pr95_bounded(post_pr102_changed)
 
 
 allowed = {
@@ -386,7 +480,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | DUAL_START_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS | WORK_REQUESTS_CYCLE2_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

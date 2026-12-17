@@ -1,6 +1,36 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public._travel_order_employee",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._travel_order_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._travel_orders",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public.asset_assignments",
     "usage": true,
     "grantable": false
@@ -492,6 +522,12 @@
     "grantable": false
   },
   {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
     "rolname": "kirion_g1b_owner",
     "name": "deployment_control._installations",
     "usage": true,
@@ -560,42 +596,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "legacy_custody._operation_items",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._operations",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._ownership_links",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._terminal_receipts",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody._watermark_checkpoints",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.bindings",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "legacy_custody.classification_events",
     "usage": true,
     "grantable": true
   }

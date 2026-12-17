@@ -1,6 +1,108 @@
 [
   {
     "rolname": "n03_stage",
+    "name": "public.documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.dtr_daily_summaries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.dtr_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employee_development_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employee_health_access_grants",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employee_health_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employee_movement_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employee_movements",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.employees",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.initial_admin_bootstraps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.integration_client_credentials",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.integration_clients",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.integration_idempotency_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.integration_proof_writes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.leave_credit_accounts",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.leave_credit_transactions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.leave_requests",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
     "name": "public.leave_types",
     "usage": true,
     "grantable": false
@@ -272,6 +374,12 @@
   {
     "rolname": "n03_stage",
     "name": "public.users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.work_request_validation_delegates",
     "usage": true,
     "grantable": false
   }

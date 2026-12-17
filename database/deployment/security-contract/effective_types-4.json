@@ -1,6 +1,30 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._namespaces",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._operation_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._operation_gates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "legacy_custody._operation_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "legacy_custody._operations",
     "usage": true,
     "grantable": false
@@ -572,30 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._transactions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._travel_order_employee",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._travel_order_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._travel_orders",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._users",
     "usage": true,
     "grantable": false
   }

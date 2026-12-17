@@ -1,6 +1,54 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.bindings",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.classification_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.command_results",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.compensation_outcomes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.compensation_tombstones",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.namespaces",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "legacy_custody.operation_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "legacy_custody.operation_gates",
     "usage": true,
     "grantable": false
@@ -529,6 +577,12 @@
   },
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public._work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public.asset_assignments",
     "usage": true,
     "grantable": false
@@ -542,60 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public.asset_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.asset_inventory_scans",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.asset_inventory_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.asset_maintenance_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.asset_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.assets",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.attendance_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.audit_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.calendar_authorities",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.calendar_events",
     "usage": true,
     "grantable": false
   }

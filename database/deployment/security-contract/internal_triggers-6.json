@@ -2,6 +2,26 @@
   {
     "relation": "public.ops009_origin_delivery_exception_actions",
     "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_actor_user_id_fkey",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
+    "conname": "ops009_origin_delivery_exception_actions_actor_user_id_fkey",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.ops009_origin_delivery_exception_actions",
+    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
     "conname": "ops009_origin_delivery_exception_actions_exception_id_fkey",
     "tgtype": 17,
     "function": "\"RI_FKey_check_upd\"()",
@@ -973,26 +993,6 @@
     "relation": "public.staff_activation_invitations",
     "constraint_relation": "public.staff_activation_invitations",
     "conname": "staff_activation_invitations_department_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_employee_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.staff_activation_invitations",
-    "constraint_relation": "public.staff_activation_invitations",
-    "conname": "staff_activation_invitations_employee_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

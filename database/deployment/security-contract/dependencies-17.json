@@ -1,5 +1,160 @@
 [
   {
+    "object": "index legacy_custody.n03_classification_events_doc_occurred",
+    "reference": "column classification_event_id of table legacy_custody.classification_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_classification_events_doc_occurred",
+    "reference": "column document_id of table legacy_custody.classification_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_classification_events_doc_occurred",
+    "reference": "column occurred_at of table legacy_custody.classification_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_command_results_unique_correspondence_event",
+    "reference": "constraint n03_command_results_unique_correspondence_event on table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.n03_command_results_unique_transaction_event",
+    "reference": "constraint n03_command_results_unique_transaction_event on table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.n03_command_results_unique_travel_event",
+    "reference": "constraint n03_command_results_unique_travel_event on table legacy_custody.command_results",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.n03_compensation_tombstones_operation",
+    "reference": "column operation_id of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_generation_compensation_tuple",
+    "reference": "constraint n03_generation_compensation_tuple on table legacy_custody.generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.n03_generation_operation",
+    "reference": "column operation_id of table legacy_custody.generations",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_operation_event_operation",
+    "reference": "column operation_id of table legacy_custody.operation_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_watermark_checkpoints_ns_seq",
+    "reference": "column checkpoint_seq of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.n03_watermark_checkpoints_ns_seq",
+    "reference": "column namespace_id of table legacy_custody.watermark_checkpoints",
+    "deptype": "a"
+  },
+  {
+    "object": "index legacy_custody.namespaces_backend_kind_provider_identity_key",
+    "reference": "constraint namespaces_backend_kind_provider_identity_key on table legacy_custody.namespaces",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.namespaces_backend_kind_root_claim_key",
+    "reference": "constraint namespaces_backend_kind_root_claim_key on table legacy_custody.namespaces",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.namespaces_pkey",
+    "reference": "constraint namespaces_pkey on table legacy_custody.namespaces",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_events_pkey",
+    "reference": "constraint operation_events_pkey on table legacy_custody.operation_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_gates_pkey",
+    "reference": "constraint operation_gates_pkey on table legacy_custody.operation_gates",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_items_generation_id_key",
+    "reference": "constraint operation_items_generation_id_key on table legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_items_namespace_id_locator_key",
+    "reference": "constraint operation_items_namespace_id_locator_key on table legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_items_operation_id_ordinal_generation_id_namespac_key",
+    "reference": "constraint operation_items_operation_id_ordinal_generation_id_namespac_key on table legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operation_items_pkey",
+    "reference": "constraint operation_items_pkey on table legacy_custody.operation_items",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operations_namespace_id_actor_user_id_office_id_service_ide_key",
+    "reference": "constraint operations_namespace_id_actor_user_id_office_id_service_ide_key on table legacy_custody.operations",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operations_operation_id_actor_user_id_office_id_correlation_key",
+    "reference": "constraint operations_operation_id_actor_user_id_office_id_correlation_key on table legacy_custody.operations",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operations_operation_id_namespace_id_epoch_key",
+    "reference": "constraint operations_operation_id_namespace_id_epoch_key on table legacy_custody.operations",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.operations_pkey",
+    "reference": "constraint operations_pkey on table legacy_custody.operations",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.ownership_links_pkey",
+    "reference": "constraint ownership_links_pkey on table legacy_custody.ownership_links",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.ownership_links_public_document_link_id_key",
+    "reference": "constraint ownership_links_public_document_link_id_key on table legacy_custody.ownership_links",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.terminal_receipts_pkey",
+    "reference": "constraint terminal_receipts_pkey on table legacy_custody.terminal_receipts",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.terminal_receipts_receipt_uuid_key",
+    "reference": "constraint terminal_receipts_receipt_uuid_key on table legacy_custody.terminal_receipts",
+    "deptype": "i"
+  },
+  {
+    "object": "index legacy_custody.watermark_checkpoints_pkey",
+    "reference": "constraint watermark_checkpoints_pkey on table legacy_custody.watermark_checkpoints",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.asset_assignments_assignment_type_index",
+    "reference": "column assignment_type of table public.asset_assignments",
+    "deptype": "a"
+  },
+  {
     "object": "index public.asset_assignments_pkey",
     "reference": "constraint asset_assignments_pkey on table public.asset_assignments",
     "deptype": "i"
@@ -343,160 +498,5 @@
     "object": "index public.correspondence_records_lifecycle_state_index",
     "reference": "column lifecycle_state of table public.correspondence_records",
     "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_municipal_reference_no_unique",
-    "reference": "constraint correspondence_records_municipal_reference_no_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_originating_external_reference_index",
-    "reference": "column originating_external_reference of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_pkey",
-    "reference": "constraint correspondence_records_pkey on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_public_id_unique",
-    "reference": "constraint correspondence_records_public_id_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_records_received_at_index",
-    "reference": "column received_at of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
-    "reference": "column lifecycle_state of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
-    "reference": "column receiving_department_id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
-    "reference": "column lifecycle_state of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
-    "reference": "column receiving_integration_client_id of table public.correspondence_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.correspondence_records_workflow_transaction_id_unique",
-    "reference": "constraint correspondence_records_workflow_transaction_id_unique on table public.correspondence_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.correspondence_reference_counters_pkey",
-    "reference": "constraint correspondence_reference_counters_pkey on table public.correspondence_reference_counters",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_branch_index",
-    "reference": "column branch of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_code_unique",
-    "reference": "constraint departments_code_unique on table public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_is_active_index",
-    "reference": "column is_active of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_is_routable_index",
-    "reference": "column is_routable of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_office_type_index",
-    "reference": "column office_type of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.departments_pkey",
-    "reference": "constraint departments_pkey on table public.departments",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.departments_sort_order_index",
-    "reference": "column sort_order of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.designated_planning_staff_pkey",
-    "reference": "constraint designated_planning_staff_pkey on table public.designated_planning_staff",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
-    "reference": "column revoked_at of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
-    "reference": "column user_id of table public.designated_planning_staff",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.development_plans_code_unique",
-    "reference": "constraint development_plans_code_unique on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.development_plans_pkey",
-    "reference": "constraint development_plans_pkey on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.development_plans_plan_key_unique",
-    "reference": "constraint development_plans_plan_key_unique on table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.document_links_linkable_type_linkable_id_index",
-    "reference": "column linkable_id of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.document_links_linkable_type_linkable_id_index",
-    "reference": "column linkable_type of table public.document_links",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.document_links_pkey",
-    "reference": "constraint document_links_pkey on table public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.document_links_unique",
-    "reference": "constraint document_links_unique on table public.document_links",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.documents_classification_index",
-    "reference": "column classification of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.documents_document_type_index",
-    "reference": "column document_type of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.documents_pkey",
-    "reference": "constraint documents_pkey on table public.documents",
-    "deptype": "i"
   }
 ]

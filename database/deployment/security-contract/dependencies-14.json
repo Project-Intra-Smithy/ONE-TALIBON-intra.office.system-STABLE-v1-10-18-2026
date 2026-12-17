@@ -1,5 +1,135 @@
 [
   {
+    "object": "default value for column id of table public.correspondence_records",
+    "reference": "sequence public.correspondence_records_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.departments",
+    "reference": "column id of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.departments",
+    "reference": "sequence public.departments_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.designated_planning_staff",
+    "reference": "column id of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.designated_planning_staff",
+    "reference": "sequence public.designated_planning_staff_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.development_plans",
+    "reference": "column id of table public.development_plans",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.development_plans",
+    "reference": "sequence public.development_plans_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.document_links",
+    "reference": "column id of table public.document_links",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.document_links",
+    "reference": "sequence public.document_links_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.documents",
+    "reference": "column id of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.documents",
+    "reference": "sequence public.documents_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.dtr_daily_summaries",
+    "reference": "column id of table public.dtr_daily_summaries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.dtr_daily_summaries",
+    "reference": "sequence public.dtr_daily_summaries_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.dtr_periods",
+    "reference": "column id of table public.dtr_periods",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.dtr_periods",
+    "reference": "sequence public.dtr_periods_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employee_development_records",
+    "reference": "column id of table public.employee_development_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.employee_development_records",
+    "reference": "sequence public.employee_development_records_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employee_health_access_grants",
+    "reference": "column id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.employee_health_access_grants",
+    "reference": "sequence public.employee_health_access_grants_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employee_health_records",
+    "reference": "column id of table public.employee_health_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.employee_health_records",
+    "reference": "sequence public.employee_health_records_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employee_movement_tasks",
+    "reference": "column id of table public.employee_movement_tasks",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.employee_movement_tasks",
+    "reference": "sequence public.employee_movement_tasks_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employee_movements",
+    "reference": "column id of table public.employee_movements",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.employee_movements",
+    "reference": "sequence public.employee_movements_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.employees",
+    "reference": "column id of table public.employees",
+    "deptype": "a"
+  },
+  {
     "object": "default value for column id of table public.employees",
     "reference": "sequence public.employees_id_seq",
     "deptype": "n"
@@ -367,136 +497,6 @@
   {
     "object": "default value for column id of table public.ppa_records",
     "reference": "column id of table public.ppa_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.ppa_records",
-    "reference": "sequence public.ppa_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.prototype_messages",
-    "reference": "column id of table public.prototype_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.prototype_messages",
-    "reference": "sequence public.prototype_messages_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.staff_activation_invitations",
-    "reference": "column id of table public.staff_activation_invitations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.staff_activation_invitations",
-    "reference": "sequence public.staff_activation_invitations_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.task_events",
-    "reference": "column id of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.task_events",
-    "reference": "sequence public.task_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.tasks",
-    "reference": "column id of table public.tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.tasks",
-    "reference": "sequence public.tasks_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.transaction_events",
-    "reference": "column id of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.transaction_events",
-    "reference": "sequence public.transaction_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.transactions",
-    "reference": "column id of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.transactions",
-    "reference": "sequence public.transactions_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_employee",
-    "reference": "column id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_employee",
-    "reference": "sequence public.travel_order_employee_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_events",
-    "reference": "column id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_order_events",
-    "reference": "sequence public.travel_order_events_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.travel_orders",
-    "reference": "column id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.travel_orders",
-    "reference": "sequence public.travel_orders_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.users",
-    "reference": "column id of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.users",
-    "reference": "sequence public.users_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column integrity_status of table public.plan_custody_generations",
-    "reference": "column integrity_status of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_active of table public.departments",
-    "reference": "column is_active of table public.departments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_active of table public.integration_clients",
-    "reference": "column is_active of table public.integration_clients",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_active of table public.leave_types",
-    "reference": "column is_active of table public.leave_types",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column is_active of table public.users",
-    "reference": "column is_active of table public.users",
     "deptype": "a"
   }
 ]

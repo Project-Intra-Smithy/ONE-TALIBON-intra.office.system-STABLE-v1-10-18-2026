@@ -13,6 +13,7 @@ use App\Services\TransactionLiveQuery;
 use App\Services\TransactionVisibilityQuery;
 use App\Services\WorkQueueQuery;
 use App\Services\WorkRequestCreationOptions;
+use App\Services\WorkRequestValidationDelegateService;
 use App\Support\ValidatedListReturn;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +29,7 @@ class TransactionController extends Controller
         TransactionIndexRequest $request,
         WorkQueueQuery $queue,
         WorkRequestCreationOptions $creationOptions,
+        WorkRequestValidationDelegateService $validationDelegates,
     ): Response {
         $this->authorize('viewAny', WorkflowTransaction::class);
 
@@ -39,6 +41,7 @@ class TransactionController extends Controller
         $workspace['creationOptions'] = $request->user()->can('create', WorkflowTransaction::class)
             ? $creationOptions->for($request->user())
             : null;
+        $workspace['validationDelegates'] = $validationDelegates->workspace($request->user());
 
         return Inertia::render('Transactions/Index', $workspace);
     }
@@ -72,6 +75,8 @@ class TransactionController extends Controller
             'currentDepartment:id,code,name,short_name',
             'creator:id,name,email',
             'assignedEmployee:id,employee_number,full_name,department_id,position_title',
+            'assignmentAcknowledgedBy:id,name',
+            'outputSubmittedBy:id,name',
             'events.actor:id,name',
             'events.fromDepartment:id,code,name,short_name',
             'events.toDepartment:id,code,name,short_name',
@@ -90,7 +95,16 @@ class TransactionController extends Controller
             : '/transactions';
 
         return Inertia::render('Transactions/Show', [
-            'transaction' => $transaction,
+            'transaction' => array_merge($transaction->toArray(), [
+                'request_mode' => $mutable['transaction']['request_mode'],
+                'assignment_sequence' => $mutable['transaction']['assignment_sequence'],
+                'assignment_acknowledged_at' => $mutable['transaction']['assignment_acknowledged_at'],
+                'assignment_acknowledged_by' => $mutable['transaction']['assignment_acknowledged_by'],
+                'is_assignment_acknowledged' => $mutable['transaction']['is_assignment_acknowledged'],
+                'output_submitted_by_user_id' => $mutable['transaction']['output_submitted_by_user_id'],
+                'output_submitted_by' => $mutable['transaction']['output_submitted_by'],
+                'pending_alternate_validator' => $mutable['transaction']['pending_alternate_validator'],
+            ]),
             'returnTo' => $returnTo,
             'departments' => Department::query()
                 ->activeRoutable()
@@ -124,6 +138,7 @@ class TransactionController extends Controller
             $data['assigned_employee_id'] ?? null,
             $data['remarks'] ?? null,
             $this->evidenceFiles($request),
+            isset($data['expected_assignment_sequence']) ? (int) $data['expected_assignment_sequence'] : null,
         );
 
         if (! $request->user()->can('view', $updated)) {

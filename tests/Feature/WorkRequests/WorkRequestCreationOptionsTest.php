@@ -34,9 +34,10 @@ final class WorkRequestCreationOptionsTest extends TestCase
         $props = json_decode(json_encode($response->viewData('page')['props']), true);
         $officeIds = array_column($props['departments'], 'id');
         $this->assertContains($foreign->id, $officeIds);
-        $this->assertNotContains($originId, $officeIds);
+        $this->assertContains($originId, $officeIds);
         $this->assertNotContains($inactive->id, $officeIds);
         $this->assertNotContains($separated->id, array_column($props['assignableEmployees'], 'id'));
+        $this->assertNotContains($actor->employee->id, array_column($props['assignableEmployees'], 'id'));
         foreach ($props['assignableEmployees'] as $employee) {
             $this->assertContains($employee['department_id'], $officeIds);
             $this->assertArrayNotHasKey('email', $employee);
@@ -48,6 +49,13 @@ final class WorkRequestCreationOptionsTest extends TestCase
             ->where('creationOptions.assignableEmployees', $props['assignableEmployees'])
             ->where('creationOptions.requestCategories', $props['requestCategories'])
             ->where('creationOptions.actionOptions', $props['actionOptions']));
+
+        // Non-destructive feature reversal excludes own department cleanly.
+        config(['workflow.intra_office_direct.enabled' => false]);
+        $reversedResponse = $this->actingAs($actor)->get('/transactions/create')->assertOk();
+        $reversedProps = json_decode(json_encode($reversedResponse->viewData('page')['props']), true);
+        $this->assertNotContains($originId, array_column($reversedProps['departments'], 'id'));
+        config(['workflow.intra_office_direct.enabled' => true]);
     }
 
     public function test_denied_creation_does_not_serialize_options_on_the_register(): void
@@ -67,6 +75,10 @@ final class WorkRequestCreationOptionsTest extends TestCase
         $this->seed();
         $actor = User::query()->where('email', 'employee@talibon.demo')->firstOrFail();
         Department::query()->where('id', '!=', $actor->employee->department_id)->update(['is_routable' => false]);
+        Employee::query()
+            ->where('department_id', $actor->employee->department_id)
+            ->where('id', '!=', $actor->employee->id)
+            ->update(['employment_status' => 'separated']);
         $this->actingAs($actor)->get('/transactions')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->where('creationOptions.departments', [])
             ->where('creationOptions.assignableEmployees', []));

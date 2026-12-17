@@ -1,6 +1,60 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public.asset_inventory_scans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.asset_inventory_sessions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.asset_maintenance_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.asset_reconciliations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.assets",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.attendance_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.audit_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.calendar_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public.correspondence_events",
     "usage": true,
     "grantable": false
@@ -420,6 +474,12 @@
     "grantable": false
   },
   {
+    "rolname": "kirion_g1b_repair",
+    "name": "public.work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
     "rolname": "n03_command",
     "name": "deployment_control._installations",
     "usage": true,
@@ -536,66 +596,6 @@
   {
     "rolname": "n03_command",
     "name": "legacy_custody.compensation_outcomes",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.compensation_tombstones",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.generations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.namespaces",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.operation_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.operation_gates",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.operation_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.operations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.ownership_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.terminal_receipts",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_command",
-    "name": "legacy_custody.watermark_checkpoints",
     "usage": true,
     "grantable": false
   }

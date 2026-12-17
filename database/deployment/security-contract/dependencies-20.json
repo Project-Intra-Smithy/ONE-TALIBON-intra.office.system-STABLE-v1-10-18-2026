@@ -1,5 +1,160 @@
 [
   {
+    "object": "index public.plan_custody_events_pkey",
+    "reference": "constraint plan_custody_events_pkey on table public.plan_custody_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_generation_id_unique",
+    "reference": "constraint plan_custody_generations_generation_id_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_idempotency_key_hash_unique",
+    "reference": "constraint plan_custody_generations_idempotency_key_hash_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_pkey",
+    "reference": "constraint plan_custody_generations_pkey on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_generations_storage_locator_unique",
+    "reference": "constraint plan_custody_generations_storage_locator_unique on table public.plan_custody_generations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_evidence_evidence_id_unique",
+    "reference": "constraint plan_custody_scan_evidence_evidence_id_unique on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_evidence_pkey",
+    "reference": "constraint plan_custody_scan_evidence_pkey on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_custody_scan_generation_evidence_unique",
+    "reference": "constraint plan_custody_scan_generation_evidence_unique on table public.plan_custody_scan_evidence",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_document_bindings_document_id_unique",
+    "reference": "constraint plan_document_bindings_document_id_unique on table public.plan_document_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_document_bindings_pkey",
+    "reference": "constraint plan_document_bindings_pkey on table public.plan_document_bindings",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_document_origin_receipts_pkey",
+    "reference": "constraint plan_document_origin_receipts_pkey on table public.plan_document_origin_receipts",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_editions_family_label_unique",
+    "reference": "constraint plan_editions_family_label_unique on table public.plan_editions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_editions_pkey",
+    "reference": "constraint plan_editions_pkey on table public.plan_editions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_editions_public_id_unique",
+    "reference": "constraint plan_editions_public_id_unique on table public.plan_editions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_families_pkey",
+    "reference": "constraint plan_families_pkey on table public.plan_families",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.plan_families_public_id_unique",
+    "reference": "constraint plan_families_public_id_unique on table public.plan_families",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_attachment_reconciliations_attachment_id_unique",
+    "reference": "constraint planning_attachment_reconciliations_attachment_id_unique on table public.planning_attachment_reconciliations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_attachment_reconciliations_pkey",
+    "reference": "constraint planning_attachment_reconciliations_pkey on table public.planning_attachment_reconciliations",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_attachments_parent_record_id_index",
+    "reference": "column parent_record_id of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
+    "reference": "column archived_at of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
+    "reference": "column parent_code of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.planning_attachments_parent_type_parent_code_archived_at_index",
+    "reference": "column parent_type of table public.planning_attachments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.planning_attachments_pkey",
+    "reference": "constraint planning_attachments_pkey on table public.planning_attachments",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_attachments_public_id_unique",
+    "reference": "constraint planning_attachments_public_id_unique on table public.planning_attachments",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_maps_map_code_unique",
+    "reference": "constraint planning_maps_map_code_unique on table public.planning_maps",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_maps_pkey",
+    "reference": "constraint planning_maps_pkey on table public.planning_maps",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_plan_map_links_pkey",
+    "reference": "constraint planning_plan_map_links_pkey on table public.planning_plan_map_links",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_ppa_identifiers_pkey",
+    "reference": "constraint planning_ppa_identifiers_pkey on table public.planning_ppa_identifiers",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_reference_counters_pkey",
+    "reference": "constraint planning_reference_counters_pkey on table public.planning_reference_counters",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.planning_staff_one_active_user",
+    "reference": "column revoked_at of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.planning_staff_one_active_user",
+    "reference": "column user_id of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
     "object": "index public.platform_notifications_acknowledged_at_index",
     "reference": "column acknowledged_at of table public.platform_notifications",
     "deptype": "a"
@@ -280,6 +435,21 @@
     "deptype": "a"
   },
   {
+    "object": "index public.transactions_mode_dept_status_idx",
+    "reference": "column current_department_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_mode_dept_status_idx",
+    "reference": "column request_mode of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_mode_dept_status_idx",
+    "reference": "column status of table public.transactions",
+    "deptype": "a"
+  },
+  {
     "object": "index public.transactions_office_status_due_idx",
     "reference": "column current_department_id of table public.transactions",
     "deptype": "a"
@@ -328,175 +498,5 @@
     "object": "index public.transactions_request_category_index",
     "reference": "column request_category of table public.transactions",
     "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_request_type_index",
-    "reference": "column request_type of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_status_index",
-    "reference": "column status of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_transaction_type_index",
-    "reference": "column transaction_type of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_employee_id_index",
-    "reference": "column employee_id of table public.travel_order_employee",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_employee_pkey",
-    "reference": "constraint travel_order_employee_pkey on table public.travel_order_employee",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_employee_travel_order_id_employee_id_unique",
-    "reference": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_events_pkey",
-    "reference": "constraint travel_order_events_pkey on table public.travel_order_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column occurred_at of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_order_events_travel_order_id_occurred_at_index",
-    "reference": "column travel_order_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column department_id of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_department_id_status_index",
-    "reference": "column status of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_issuance_date_index",
-    "reference": "column issuance_date of table public.travel_orders",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.travel_orders_pkey",
-    "reference": "constraint travel_orders_pkey on table public.travel_orders",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_orders_public_id_unique",
-    "reference": "constraint travel_orders_public_id_unique on table public.travel_orders",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.travel_orders_reference_number_unique",
-    "reference": "constraint travel_orders_reference_number_unique on table public.travel_orders",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.users_account_status_index",
-    "reference": "column account_status of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_email_unique",
-    "reference": "constraint users_email_unique on table public.users",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "column email of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "column email of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_email_normalized_unique",
-    "reference": "table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "column username of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "column username of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_iam_username_normalized_unique",
-    "reference": "table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_is_active_index",
-    "reference": "column is_active of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_last_seen_at_index",
-    "reference": "column last_seen_at of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_pkey",
-    "reference": "constraint users_pkey on table public.users",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.users_role_index",
-    "reference": "column role of table public.users",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.users_username_unique",
-    "reference": "constraint users_username_unique on table public.users",
-    "deptype": "i"
-  },
-  {
-    "object": "sequence public.asset_assignments_id_seq",
-    "reference": "column id of table public.asset_assignments",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_assignments_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_disposals_id_seq",
-    "reference": "column id of table public.asset_disposals",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_disposals_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.asset_events_id_seq",
-    "reference": "column id of table public.asset_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.asset_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
   }
 ]

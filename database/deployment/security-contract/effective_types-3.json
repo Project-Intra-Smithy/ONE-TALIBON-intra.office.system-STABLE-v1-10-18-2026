@@ -1,6 +1,18 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public._task_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public._transaction_events",
     "usage": true,
     "grantable": false
@@ -32,6 +44,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._users",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._work_request_validation_delegates",
     "usage": true,
     "grantable": false
   },
@@ -528,6 +546,12 @@
     "grantable": false
   },
   {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.work_request_validation_delegates",
+    "usage": true,
+    "grantable": false
+  },
+  {
     "rolname": "kirion_g1b_migrator",
     "name": "deployment_control._installations",
     "usage": true,
@@ -572,30 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "legacy_custody._generations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "legacy_custody._namespaces",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "legacy_custody._operation_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "legacy_custody._operation_gates",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "legacy_custody._operation_items",
     "usage": true,
     "grantable": false
   }

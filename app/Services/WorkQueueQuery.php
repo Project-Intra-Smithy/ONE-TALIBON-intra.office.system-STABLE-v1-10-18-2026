@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Department;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
+use App\Models\WorkRequestValidationDelegate;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -146,19 +147,34 @@ final class WorkQueueQuery
         $employeeId = (int) ($actor->employee?->id ?? 0);
         $departmentId = (int) ($actor->employee?->department_id ?? 0);
         $actorId = (int) $actor->id;
+        $canValidateOffice = $departmentId > 0 && (
+            $actor->isRole('department_head')
+            || WorkRequestValidationDelegate::query()
+                ->active()
+                ->where('department_id', $departmentId)
+                ->where('user_id', $actorId)
+                ->exists()
+        );
         $now = now();
         $dueSoonEnd = $now->copy()->addDay();
         $recentlyUpdatedStart = $now->copy()->subDays(7);
         $recentlyCompletedStart = $now->copy()->subDays(30);
         $municipalScope = $profile === 'executive_oversight';
 
+        $needsMyActionCondition = $profile === 'executive_oversight'
+            ? ["{$active} AND status = ?", [...$terminal, 'for_approval']]
+            : ($canValidateOffice
+                ? [
+                    "{$active} AND ((assigned_employee_id = ? AND status != ?) OR (status = ? AND current_department_id = ? AND (output_submitted_by_user_id IS NULL OR output_submitted_by_user_id != ?)))",
+                    [...$terminal, $employeeId, 'for_acceptance', 'for_acceptance', $departmentId, $actorId],
+                ]
+                : ["{$personal} AND {$active} AND assigned_employee_id = ? AND status != ?", [$actorId, $employeeId, ...$terminal, $employeeId, 'for_acceptance']]);
+
         $definitions = [
             'all' => $municipalScope
                 ? [$active, $terminal]
                 : ["{$personal} AND {$active}", [$actorId, $employeeId, ...$terminal]],
-            'needs_my_action' => $profile === 'executive_oversight'
-                ? ["{$active} AND status = ?", [...$terminal, 'for_approval']]
-                : ["{$personal} AND {$active} AND assigned_employee_id = ?", [$actorId, $employeeId, ...$terminal, $employeeId]],
+            'needs_my_action' => $needsMyActionCondition,
             'assigned_to_me' => [
                 "{$personal} AND {$active} AND assigned_employee_id = ?",
                 [$actorId, $employeeId, ...$terminal, $employeeId],
@@ -177,8 +193,8 @@ final class WorkQueueQuery
                 ? ["{$active} AND updated_at >= ?", [...$terminal, $recentlyUpdatedStart]]
                 : ["{$personal} AND {$active} AND updated_at >= ?", [$actorId, $employeeId, ...$terminal, $recentlyUpdatedStart]],
             'waiting_on_others' => [
-                "{$active} AND created_by_user_id = ? AND origin_department_id = ? AND current_department_id != ?",
-                [...$terminal, $actorId, $departmentId, $departmentId],
+                "{$active} AND created_by_user_id = ? AND origin_department_id = ? AND (current_department_id != ? OR (request_mode = ? AND assigned_employee_id IS NOT NULL AND assigned_employee_id != ?))",
+                [...$terminal, $actorId, $departmentId, $departmentId, WorkflowTransaction::MODE_INTRA_OFFICE_DIRECT, $employeeId],
             ],
             'recently_completed' => $municipalScope
                 ? ["status IN ({$terminalPlaceholders}) AND completed_at IS NOT NULL AND completed_at >= ?", [...$terminal, $recentlyCompletedStart]]
@@ -266,9 +282,11 @@ final class WorkQueueQuery
     {
         return $query
             ->select([
-                'id', 'reference_no', 'transaction_type', 'title', 'priority',
+                'id', 'reference_no', 'transaction_type', 'request_mode', 'title', 'priority',
                 'origin_department_id', 'current_department_id',
-                'assigned_employee_id', 'status', 'received_at', 'due_at', 'completed_at',
+                'assigned_employee_id', 'assignment_sequence', 'assignment_acknowledged_sequence',
+                'assignment_acknowledged_at', 'output_submitted_by_user_id',
+                'status', 'received_at', 'due_at', 'completed_at',
                 'updated_at',
             ])
             ->with([
@@ -289,10 +307,21 @@ final class WorkQueueQuery
         $employeeId = $actor->employee?->id;
         $municipalScope = $profile === 'executive_oversight';
 
+        $canValidateOffice = $departmentId && (
+            $actor->isRole('department_head')
+            || WorkRequestValidationDelegate::query()
+                ->active()
+                ->where('department_id', (int) $departmentId)
+                ->where('user_id', (int) $actor->id)
+                ->exists()
+        );
+
         if (! $municipalScope && in_array($view, [
-            'all', 'needs_my_action', 'assigned_to_me', 'due_soon', 'overdue',
+            'all', 'assigned_to_me', 'due_soon', 'overdue',
             'recently_updated', 'waiting_on_others', 'recently_completed',
         ], true)) {
+            $query = $this->personalScope($query, $actor);
+        } elseif (! $municipalScope && $view === 'needs_my_action' && ! $canValidateOffice) {
             $query = $this->personalScope($query, $actor);
         }
 
@@ -301,7 +330,25 @@ final class WorkQueueQuery
             'all' => $this->active($query, $terminal),
             'needs_my_action' => $profile === 'executive_oversight'
                 ? $this->active($query, $terminal)->where('status', 'for_approval')
-                : $this->active($query, $terminal)->where('assigned_employee_id', $employeeId),
+                : ($canValidateOffice
+                    ? $this->active($query, $terminal)->where(function (Builder $actionable) use ($employeeId, $departmentId, $actor): void {
+                        $actionable
+                            ->where(function (Builder $assigned) use ($employeeId): void {
+                                $assigned->where('assigned_employee_id', $employeeId)
+                                    ->where('status', '!=', 'for_acceptance');
+                            })
+                            ->orWhere(function (Builder $validate) use ($departmentId, $actor): void {
+                                $validate->where('status', 'for_acceptance')
+                                    ->where('current_department_id', $departmentId)
+                                    ->where(function (Builder $nonSubmitter) use ($actor): void {
+                                        $nonSubmitter->whereNull('output_submitted_by_user_id')
+                                            ->orWhere('output_submitted_by_user_id', '!=', $actor->id);
+                                    });
+                            });
+                    })
+                    : $this->active($query, $terminal)
+                        ->where('assigned_employee_id', $employeeId)
+                        ->where('status', '!=', 'for_acceptance')),
             'assigned_to_me' => $this->active($query, $terminal)
                 ->where('assigned_employee_id', $employeeId),
             'my_requests' => $this->active($query, $terminal)
@@ -318,7 +365,14 @@ final class WorkQueueQuery
             'waiting_on_others' => $this->active($query, $terminal)
                 ->where('created_by_user_id', $actor->id)
                 ->where('origin_department_id', $departmentId)
-                ->where('current_department_id', '!=', $departmentId),
+                ->where(function (Builder $waiting) use ($departmentId, $employeeId): void {
+                    $waiting->where('current_department_id', '!=', $departmentId)
+                        ->orWhere(function (Builder $peer) use ($employeeId): void {
+                            $peer->where('request_mode', WorkflowTransaction::MODE_INTRA_OFFICE_DIRECT)
+                                ->whereNotNull('assigned_employee_id')
+                                ->where('assigned_employee_id', '!=', $employeeId);
+                        });
+                }),
             'recently_completed' => $this->recentlyCompleted($query, $terminal),
             'office_queue' => $this->active($query, $terminal)
                 ->where('current_department_id', $departmentId),

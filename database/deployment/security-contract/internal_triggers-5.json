@@ -1,5 +1,25 @@
 [
   {
+    "relation": "public.integration_clients",
+    "constraint_relation": "public.integration_proof_writes",
+    "conname": "integration_proof_writes_integration_client_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.integration_clients",
+    "constraint_relation": "public.integration_proof_writes",
+    "conname": "integration_proof_writes_integration_client_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
     "relation": "public.integration_idempotency_records",
     "constraint_relation": "public.integration_idempotency_records",
     "conname": "integration_idempotency_records_integration_client_credential_i",
@@ -973,26 +993,6 @@
     "relation": "public.ops009_origin_delivery_exception_actions",
     "constraint_relation": "public.ops009_origin_delivery_exception_actions",
     "conname": "ops009_origin_delivery_exception_actio_actor_department_id_fkey",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ops009_origin_delivery_exception_actions",
-    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
-    "conname": "ops009_origin_delivery_exception_actions_actor_user_id_fkey",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.ops009_origin_delivery_exception_actions",
-    "constraint_relation": "public.ops009_origin_delivery_exception_actions",
-    "conname": "ops009_origin_delivery_exception_actions_actor_user_id_fkey",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

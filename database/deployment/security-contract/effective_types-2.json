@@ -1,6 +1,18 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "legacy_custody._command_results",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "legacy_custody._compensation_outcomes",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "legacy_custody._compensation_tombstones",
     "usage": true,
     "grantable": false
@@ -584,18 +596,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._staff_activation_invitations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._task_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._tasks",
     "usage": true,
     "grantable": false
   }

@@ -6,6 +6,8 @@ export type WorkItem = {
     reference: string;
     title: string;
     transactionType: string;
+    requestMode?: string;
+    isAssignmentAcknowledged?: boolean;
     priority: string;
     status: string;
     originOffice?: Office | null;
@@ -54,4 +56,27 @@ export type StaffWorkload = {
 
 export type WorkOverview = {
     previews: Record<string, WorkItem[]>;
+};
+
+export type ValidationDelegate = {
+    id: number;
+    user_id: number;
+    name: string;
+    position_title?: string | null;
+    granted_by?: string | null;
+    granted_at?: string | null;
+    notes?: string | null;
+    is_currently_eligible: boolean;
+};
+
+export type ValidationDelegateCandidate = {
+    user_id: number;
+    name: string;
+    position_title?: string | null;
+};
+
+export type ValidationDelegatesWorkspace = {
+    can_manage: boolean;
+    delegates: ValidationDelegate[];
+    candidates: ValidationDelegateCandidate[];
 };
