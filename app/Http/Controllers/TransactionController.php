@@ -114,6 +114,7 @@ class TransactionController extends Controller
                 ->get(['id', 'code', 'name', 'short_name', 'branch', 'office_type']),
             'assignableEmployees' => $mutable['assignableEmployees'],
             'accountability' => $mutable['accountability'],
+            'closureStatus' => $mutable['closureStatus'],
             'transactionPermissions' => $mutable['permissions'],
             'allowedActions' => $mutable['allowedActions'],
             'evidence' => $evidence->forTransaction($transaction),

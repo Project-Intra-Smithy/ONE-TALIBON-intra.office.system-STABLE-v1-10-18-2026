@@ -37,6 +37,7 @@ final readonly class TransactionAuthorizationContextFactory
             && in_array($requestedAction, [
                 TransactionAccessDecider::CLOSE,
                 TransactionAccessDecider::RETURN_FOR_REVISION,
+                TransactionAccessDecider::CANCEL,
             ], true)) {
             $actorIsValidationDelegate = WorkRequestValidationDelegate::query()
                 ->active()
@@ -86,6 +87,9 @@ final readonly class TransactionAuthorizationContextFactory
                 : null,
             outputSubmittedByUserId: $outputSubmittedByUserId,
             actorIsValidationDelegate: $actorIsValidationDelegate,
+            resourceCreatedByUserId: $transaction?->created_by_user_id !== null
+                ? (int) $transaction->created_by_user_id
+                : null,
         );
     }
 

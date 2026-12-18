@@ -17,7 +17,9 @@ class WorkflowDefinitionNormalizationTest extends TestCase
         $this->assertSame([
             'assign',
             'mark_review',
+            'record_note',
             'close',
+            'cancel',
             'forward',
             'send_to_mayor',
             'return_origin',
@@ -29,6 +31,7 @@ class WorkflowDefinitionNormalizationTest extends TestCase
         $this->assertSame('for_approval', $definition->transition('send_to_mayor')->status);
         $this->assertSame('MAYOR', $definition->transition('send_to_mayor')->officeCode);
         $this->assertTrue($definition->isTerminal('approved'));
+        $this->assertTrue($definition->isTerminal('cancelled'));
         $this->assertFalse($definition->isTerminal('for_review'));
     }
 

@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Domain\Workflow\Authorization\WorkRequestRecipientEligibility;
 use App\Models\Department;
+use App\Models\Employee;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
 use Illuminate\Support\Facades\Gate;
@@ -57,6 +58,36 @@ final class WorkRequestCreationOptions
                     ->values();
             }
         }
+
+        // Annotate each receiving office with active staffing counts so employees see
+        // an immediate heads-up before routing to an unstaffed or technical-only office.
+        $staffCounts = Employee::query()
+            ->join('users', 'users.id', '=', 'employees.user_id')
+            ->whereIn('employees.department_id', $departmentIds)
+            ->where('employees.employment_status', 'active')
+            ->whereNull('employees.separation_date')
+            ->where('users.is_active', true)
+            ->where('users.account_status', 'active')
+            ->whereNull('users.suspended_at')
+            ->groupBy('employees.department_id')
+            ->selectRaw("employees.department_id, count(*) as active_users, sum(case when users.role = 'department_head' then 1 else 0 end) as active_heads")
+            ->get()
+            ->keyBy('department_id');
+
+        $departments = $departments->map(static function (Department $department) use ($staffCounts): array {
+            $counts = $staffCounts->get($department->id);
+
+            return [
+                'id' => (int) $department->id,
+                'code' => (string) $department->code,
+                'name' => (string) $department->name,
+                'short_name' => $department->short_name,
+                'branch' => $department->branch,
+                'office_type' => $department->office_type,
+                'active_user_count' => (int) ($counts->active_users ?? 0),
+                'active_head_count' => (int) ($counts->active_heads ?? 0),
+            ];
+        })->values();
 
         return [
             'departments' => $departments,

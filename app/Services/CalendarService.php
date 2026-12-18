@@ -10,9 +10,7 @@ use App\Models\WorkflowTransaction;
 
 class CalendarService
 {
-    public function __construct(private readonly WorkflowDefinitionResolver $definitions)
-    {
-    }
+    public function __construct(private readonly WorkflowDefinitionResolver $definitions) {}
 
     public function syncTransactionDue(WorkflowTransaction $transaction): ?CalendarEvent
     {
@@ -39,7 +37,9 @@ class CalendarService
                 'starts_at' => $transaction->due_at,
                 'all_day' => false,
                 'action_url' => '/transactions/'.$transaction->id,
-                'status' => $terminal ? 'completed' : 'scheduled',
+                'status' => $transaction->status === 'cancelled'
+                    ? 'cancelled'
+                    : ($terminal ? 'completed' : 'scheduled'),
                 'created_by_user_id' => $transaction->created_by_user_id,
             ],
         );

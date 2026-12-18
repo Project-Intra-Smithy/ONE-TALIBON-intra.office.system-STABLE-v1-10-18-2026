@@ -26,6 +26,10 @@ final class TransactionAccessDecider
 
     public const MAYOR_DECISION = 'mayor_decision';
 
+    public const RECORD_NOTE = 'record_note';
+
+    public const CANCEL = 'cancel';
+
     public function allows(AuthorizationContext $context): bool
     {
         // Actor eligibility is mandatory before *every* ability, including
@@ -45,6 +49,8 @@ final class TransactionAccessDecider
             self::ASSIGN => $this->canAssign($context),
             self::ACKNOWLEDGE => $this->canAcknowledge($context),
             self::MAYOR_DECISION => $this->canMayorDecision($context),
+            self::RECORD_NOTE => $this->canRecordNote($context),
+            self::CANCEL => $this->canCancel($context),
             default => false,
         };
     }
@@ -97,7 +103,7 @@ final class TransactionAccessDecider
                 && $this->hasOriginValidationAuthority($context);
         }
 
-        if ($context->actionRequired !== 'For Information') {
+        if (! $this->isOrdinaryClosableAction($context->actionRequired)) {
             return false;
         }
 
@@ -141,7 +147,7 @@ final class TransactionAccessDecider
             && $context->can(TransactionCapabilities::TRANSITION)
             && $context->hasResourceOfficeAuthority()
             && ! $context->isActorOriginOffice()
-            && $context->actionRequired === 'For Information';
+            && $this->isOrdinaryClosableAction($context->actionRequired);
     }
 
     private function canReturnForRevision(AuthorizationContext $context): bool
@@ -155,7 +161,7 @@ final class TransactionAccessDecider
             return false;
         }
 
-        if (! $context->isIntraOfficeDirect() && $context->actionRequired !== 'For Information') {
+        if (! $context->isIntraOfficeDirect() && ! $this->isOrdinaryClosableAction($context->actionRequired)) {
             return false;
         }
 
@@ -200,6 +206,58 @@ final class TransactionAccessDecider
         return $context->can(TransactionCapabilities::MAYOR_DECISION)
             && $context->actorOfficeCode === 'MAYOR'
             && $context->resourceOfficeCode === 'MAYOR';
+    }
+
+    private function canRecordNote(AuthorizationContext $context): bool
+    {
+        if (in_array($context->workflowState, config('workflow.default.terminal_statuses', ['approved', 'disapproved', 'closed', 'cancelled']), true)) {
+            return false;
+        }
+
+        $isOperationalParticipant = $context->can(TransactionCapabilities::TRANSITION)
+            || ($context->can(TransactionCapabilities::MAYOR_DECISION) && $context->resourceOfficeCode === 'MAYOR');
+
+        if (! $isOperationalParticipant) {
+            return false;
+        }
+
+        return $context->hasResourceOfficeAuthority() || $context->isActorOriginOffice();
+    }
+
+    private function canCancel(AuthorizationContext $context): bool
+    {
+        if (in_array($context->workflowState, config('workflow.default.terminal_statuses', ['approved', 'disapproved', 'closed', 'cancelled']), true)
+            || $context->workflowState === 'for_approval') {
+            return false;
+        }
+
+        if (! $context->isActorOriginOffice()) {
+            return false;
+        }
+
+        // Originating office head or active validation alternate can withdraw/cancel
+        // any non-terminal request that is no longer needed, duplicate, or stuck.
+        if ($this->hasOriginValidationAuthority($context)) {
+            return true;
+        }
+
+        // Originating creator can withdraw their own request while still submitted
+        // and not yet acknowledged by an assigned officer.
+        return $context->isActorCreator()
+            && $context->can(TransactionCapabilities::TRANSITION)
+            && $context->workflowState === 'submitted'
+            && ! $context->isCurrentAssignmentAcknowledged();
+    }
+
+    private function isOrdinaryClosableAction(?string $actionRequired): bool
+    {
+        if ($actionRequired === null || $actionRequired === '') {
+            return false;
+        }
+
+        $allowed = (array) config('workflow.ordinary_closable_actions', ['For Information']);
+
+        return in_array($actionRequired, $allowed, true);
     }
 
     private function hasOriginValidationAuthority(AuthorizationContext $context): bool
