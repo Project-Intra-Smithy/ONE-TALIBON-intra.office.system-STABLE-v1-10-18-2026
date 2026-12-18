@@ -302,6 +302,7 @@ OPERATIONAL_UX_SIMPLIFICATION_PATHS = frozenset({
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/CalendarManualEventCrudTest.php',
+    'tests/Feature/CommonWork/UnifiedMyWorkQueryExtendedTest.php',
     'tests/Feature/InstitutionalDmsTest.php',
     'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Feature/OperationalUxSimplificationTest.php',
