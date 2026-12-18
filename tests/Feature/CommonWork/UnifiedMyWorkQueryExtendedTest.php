@@ -273,7 +273,7 @@ final class UnifiedMyWorkQueryExtendedTest extends TestCase
         $taskCases = TaskLifecycleState::cases();
         $this->assertSame(['open', 'in_progress', 'completed'], array_column($taskCases, 'value'));
         $requestStates = $this->requestStates();
-        $this->assertEqualsCanonicalizing(['submitted', 'for_review', 'for_approval', 'returned', 'information_requested', 'approved', 'disapproved', 'closed', 'cancelled'], $requestStates);
+        $this->assertEqualsCanonicalizing(['submitted', 'for_review', 'for_approval', 'for_acceptance', 'returned', 'information_requested', 'approved', 'disapproved', 'closed', 'cancelled'], $requestStates);
         $this->assertSame([], config('workflow.types'), 'This baseline has no type-specific workflow overrides.');
         $records = [];
         foreach ($taskCases as $state) {
