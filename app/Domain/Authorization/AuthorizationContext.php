@@ -30,6 +30,7 @@ final readonly class AuthorizationContext
         public ?int $assignmentAcknowledgedSequence = null,
         public ?int $outputSubmittedByUserId = null,
         public bool $actorIsValidationDelegate = false,
+        public ?int $resourceCreatedByUserId = null,
     ) {}
 
     public function hasRole(string ...$roles): bool
@@ -81,6 +82,12 @@ final readonly class AuthorizationContext
         return $this->resourceAssignedEmployeeId !== null
             && $this->assignmentSequence > 0
             && $this->assignmentAcknowledgedSequence === $this->assignmentSequence;
+    }
+
+    public function isActorCreator(): bool
+    {
+        return $this->resourceCreatedByUserId !== null
+            && $this->actorUserId === $this->resourceCreatedByUserId;
     }
 
     public function hasResourceOfficeAuthority(): bool

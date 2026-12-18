@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
-    "reference": "index public.travel_orders_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "column actor_user_id of table public.travel_order_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
     "object": "constraint travel_order_events_pkey on table public.travel_order_events",
     "reference": "column id of table public.travel_order_events",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "default value for column created_at of table public.transaction_events",
     "reference": "column created_at of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column current_version_number of table public.dms_documents",
+    "reference": "column current_version_number of table public.dms_documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custodian_role of table public.ops009_origin_delivery_exceptions",
+    "reference": "column custodian_role of table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custody_mode of table public.documents",
+    "reference": "column custody_mode of table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column custody_state of table public.plan_custody_generations",
+    "reference": "column custody_state of table public.plan_custody_generations",
     "deptype": "a"
   }
 ]

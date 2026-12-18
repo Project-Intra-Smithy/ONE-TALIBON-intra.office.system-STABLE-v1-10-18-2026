@@ -29,16 +29,22 @@ final class PersistentInstaller
 
     private const REGISTERED_FORWARD_MIGRATION_SETS = [
         [
+            '2026_12_19_000001_simplify_operational_delegations_and_work_request_closure',
+        ],
+        [
             '2026_12_15_020001_create_institutional_dms_tables',
+            '2026_12_19_000001_simplify_operational_delegations_and_work_request_closure',
         ],
         [
             '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
             '2026_12_15_020001_create_institutional_dms_tables',
+            '2026_12_19_000001_simplify_operational_delegations_and_work_request_closure',
         ],
         [
             '2026_12_15_000001_create_calendar_authorities_table',
             '2026_12_15_010001_add_work_request_assignment_and_validation_fields',
             '2026_12_15_020001_create_institutional_dms_tables',
+            '2026_12_19_000001_simplify_operational_delegations_and_work_request_closure',
         ],
     ];
 

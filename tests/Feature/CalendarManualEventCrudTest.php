@@ -244,13 +244,22 @@ final class CalendarManualEventCrudTest extends TestCase
             ])->assertForbidden();
         }
 
-        // System admin MUST supply a documented LGU authorization reference (fail closed without it).
+        // System admin can designate a municipal publisher directly without external paperwork.
+        $otherPublisher = $this->actor($office, 'department_staff');
         $this->actingAs($admin)->post('/calendar/authorities', [
             'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
-            'user_id' => $publisher->id,
-        ])->assertStatus(422);
+            'user_id' => $otherPublisher->id,
+            'return_to' => 'calendar',
+        ])->assertRedirect('/calendar');
 
-        // System admin assigns publisher with LGU authorization reference -> redirects to /admin.
+        $directAuthority = CalendarAuthority::query()->where('user_id', $otherPublisher->id)->sole();
+        $this->assertNull($directAuthority->authorization_reference);
+        $this->actingAs($admin)->delete("/calendar/authorities/{$directAuthority->id}", ['return_to' => 'calendar'])
+            ->assertRedirect('/calendar');
+        $directAuthority->refresh();
+        $this->assertNotNull($directAuthority->revoked_at);
+
+        // Optional / historical LGU authorization references remain preserved when provided.
         $this->actingAs($admin)->post('/calendar/authorities', [
             'authority_type' => CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER,
             'user_id' => $publisher->id,
@@ -258,7 +267,7 @@ final class CalendarManualEventCrudTest extends TestCase
             'return_to' => 'admin',
         ])->assertRedirect('/admin');
 
-        $authority = CalendarAuthority::query()->sole();
+        $authority = CalendarAuthority::query()->where('user_id', $publisher->id)->sole();
         $this->assertSame('EO-2026-14 / Mayor Memo', $authority->authorization_reference);
         $this->assertDatabaseHas('audit_logs', [
             'action' => 'calendar.authority.granted',

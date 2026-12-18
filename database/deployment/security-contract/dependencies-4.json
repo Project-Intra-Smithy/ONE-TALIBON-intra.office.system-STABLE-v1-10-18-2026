@@ -1,15 +1,5 @@
 [
   {
-    "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
-    "reference": "column updated_by_user_id of table public.dms_collections",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
     "object": "constraint dms_custodians_collection_id_foreign on table public.dms_custodians",
     "reference": "column collection_id of table public.dms_custodians",
     "deptype": "a"
@@ -122,16 +112,6 @@
   {
     "object": "constraint dms_custodians_revoked_by_user_id_foreign on table public.dms_custodians",
     "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dms_custodians_scope_chk on table public.dms_custodians",
-    "reference": "column authorization_reference of table public.dms_custodians",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dms_custodians_scope_chk on table public.dms_custodians",
-    "reference": "column authorization_reference of table public.dms_custodians",
     "deptype": "n"
   },
   {
@@ -498,5 +478,25 @@
     "object": "constraint dms_folders_restored_by_user_id_foreign on table public.dms_folders",
     "reference": "column restored_by_user_id of table public.dms_folders",
     "deptype": "a"
+  },
+  {
+    "object": "constraint dms_folders_restored_by_user_id_foreign on table public.dms_folders",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
+    "reference": "column updated_by_user_id of table public.dms_folders",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
   }
 ]

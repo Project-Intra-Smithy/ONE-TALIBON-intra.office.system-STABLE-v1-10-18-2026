@@ -273,12 +273,17 @@ END $function$
 
 SQL;
 
+    private const PREDECESSOR_CALENDAR_SCOPE_CHK_DEF = "CHECK (authority_type::text = 'department_manager'::text AND department_id IS NOT NULL OR authority_type::text = 'municipality_publisher'::text AND department_id IS NULL AND authorization_reference IS NOT NULL AND length(btrim(authorization_reference::text)) >= 3)";
+
+    private const PREDECESSOR_DMS_CUSTODIAN_SCOPE_CHK_DEF = "CHECK (scope_type::text = 'department'::text AND department_id IS NOT NULL OR scope_type::text = 'municipal'::text AND department_id IS NULL AND authorization_reference IS NOT NULL AND length(btrim(authorization_reference::text)) >= 3)";
+
     /** @param array<int, string> $pendingMigrations */
-    public static function predecessorContract(array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): array
+    public static function predecessorContract(array $pendingMigrations = ['2026_12_19_000001_simplify_operational_delegations_and_work_request_closure']): array
     {
         $stripCalendar = in_array('2026_12_15_000001_create_calendar_authorities_table', $pendingMigrations, true);
         $stripWorkRequests = in_array('2026_12_15_010001_add_work_request_assignment_and_validation_fields', $pendingMigrations, true);
         $stripDms = in_array('2026_12_15_020001_create_institutional_dms_tables', $pendingMigrations, true);
+        $stripDelegationSimplification = in_array('2026_12_19_000001_simplify_operational_delegations_and_work_request_closure', $pendingMigrations, true);
 
         $contract = self::contract();
         foreach ($contract as $section => $rows) {
@@ -298,6 +303,47 @@ SQL;
                     return true;
                 },
             ));
+
+            if ($stripDelegationSimplification && $section === 'constraints') {
+                foreach ($filtered as &$row) {
+                    if (! $stripCalendar && ($row['name'] ?? '') === 'public.calendar_authorities.calendar_authorities_type_scope_chk') {
+                        $row['definition'] = self::PREDECESSOR_CALENDAR_SCOPE_CHK_DEF;
+                    }
+                    if (! $stripDms && ($row['name'] ?? '') === 'public.dms_custodians.dms_custodians_scope_chk') {
+                        $row['definition'] = self::PREDECESSOR_DMS_CUSTODIAN_SCOPE_CHK_DEF;
+                    }
+                }
+                unset($row);
+                usort($filtered, static fn ($a, $b) => strcmp(json_encode($a), json_encode($b)));
+            }
+
+            if ($stripDelegationSimplification && $section === 'dependencies') {
+                if (! $stripCalendar) {
+                    $filtered[] = [
+                        'object' => 'constraint calendar_authorities_type_scope_chk on table public.calendar_authorities',
+                        'reference' => 'column authorization_reference of table public.calendar_authorities',
+                        'deptype' => 'a',
+                    ];
+                    $filtered[] = [
+                        'object' => 'constraint calendar_authorities_type_scope_chk on table public.calendar_authorities',
+                        'reference' => 'column authorization_reference of table public.calendar_authorities',
+                        'deptype' => 'n',
+                    ];
+                }
+                if (! $stripDms) {
+                    $filtered[] = [
+                        'object' => 'constraint dms_custodians_scope_chk on table public.dms_custodians',
+                        'reference' => 'column authorization_reference of table public.dms_custodians',
+                        'deptype' => 'a',
+                    ];
+                    $filtered[] = [
+                        'object' => 'constraint dms_custodians_scope_chk on table public.dms_custodians',
+                        'reference' => 'column authorization_reference of table public.dms_custodians',
+                        'deptype' => 'n',
+                    ];
+                }
+                usort($filtered, static fn ($a, $b) => strcmp(json_encode($a), json_encode($b)));
+            }
 
             if ($stripWorkRequests && $section === 'routines') {
                 foreach ($filtered as &$row) {
@@ -563,7 +609,7 @@ SQL;
     }
 
     /** @param array<int, string> $pendingMigrations */
-    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_15_020001_create_institutional_dms_tables']): void
+    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_19_000001_simplify_operational_delegations_and_work_request_closure']): void
     {
         $this->verifyAgainstContract(self::predecessorContract($pendingMigrations), $bootstrap, $additionalRestrictiveDefaults);
     }

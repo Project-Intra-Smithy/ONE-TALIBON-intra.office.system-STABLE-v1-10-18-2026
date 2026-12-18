@@ -1,25 +1,5 @@
 [
   {
-    "object": "default value for column id of table public.legislative_records",
-    "reference": "column id of table public.legislative_records",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.legislative_records",
-    "reference": "sequence public.legislative_records_id_seq",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column id of table public.legislative_sessions",
-    "reference": "column id of table public.legislative_sessions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column id of table public.legislative_sessions",
-    "reference": "sequence public.legislative_sessions_id_seq",
-    "deptype": "n"
-  },
-  {
     "object": "default value for column id of table public.memo_recipients",
     "reference": "column id of table public.memo_recipients",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "default value for column occurred_at of table public.plan_custody_events",
     "reference": "column occurred_at of table public.plan_custody_events",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column office_type of table public.departments",
+    "reference": "column office_type of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column origin of table public.plan_document_origin_receipts",
+    "reference": "column origin of table public.plan_document_origin_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column other_deductions of table public.payroll_entries",
+    "reference": "column other_deductions of table public.payroll_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column outcome of table public.audit_logs",
+    "reference": "column outcome of table public.audit_logs",
     "deptype": "a"
   }
 ]

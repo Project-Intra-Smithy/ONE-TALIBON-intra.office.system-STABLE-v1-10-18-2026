@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint ops009_origin_delivery_exceptions_transaction_id_fkey on table public.ops009_origin_delivery_exceptions",
-    "reference": "index public.transactions_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
-    "reference": "column transaction_id of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint outbox_messages_pkey on table public.outbox_messages",
-    "reference": "column id of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint outbox_messages_public_id_unique on table public.outbox_messages",
-    "reference": "column public_id of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
     "object": "constraint ownership_links_binding_document_id_fkey on table legacy_custody.ownership_links",
     "reference": "column binding_document_id of table legacy_custody.ownership_links",
     "deptype": "a"
@@ -498,5 +478,25 @@
     "object": "constraint plan_document_bindings_plan_edition_id_foreign on table public.plan_document_bindings",
     "reference": "index public.plan_editions_pkey",
     "deptype": "n"
+  },
+  {
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "column document_id of table public.plan_document_origin_receipts",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "column id of table public.documents",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
+    "reference": "index public.documents_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint plan_document_origin_receipts_pkey on table public.plan_document_origin_receipts",
+    "reference": "column document_id of table public.plan_document_origin_receipts",
+    "deptype": "a"
   }
 ]

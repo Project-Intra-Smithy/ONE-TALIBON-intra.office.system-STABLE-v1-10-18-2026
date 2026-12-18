@@ -24,6 +24,7 @@ final class RecordsIndexRequest extends FormRequest
         return [
             'view' => ['nullable', Rule::in(['overview', 'register'])],
             'mode' => ['nullable', Rule::in(['files', 'records', 'managed'])],
+            'managed_scope' => ['nullable', Rule::in(['department', 'municipal'])],
             'collection' => ['nullable', 'uuid'],
             'folder' => ['nullable', 'uuid'],
             'managed_search' => ['nullable', 'string', 'max:160'],

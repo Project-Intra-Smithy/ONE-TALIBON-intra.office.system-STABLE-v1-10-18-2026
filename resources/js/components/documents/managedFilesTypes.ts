@@ -44,6 +44,7 @@ export type ManagedVersionItem = {
     uploadedByName?: string | null;
     createdAt: string | null;
     downloadUrl: string;
+    previewUrl?: string | null;
 };
 
 export type ManagedDocumentItem = {
@@ -116,6 +117,7 @@ export type ManagedFilesAbilities = {
 };
 
 export type ManagedFilesFilters = {
+    managed_scope?: 'department' | 'municipal' | null;
     collection: string | null;
     folder: string | null;
     managed_search: string;
@@ -130,6 +132,9 @@ export type ManagedFilesFilters = {
 export type ManagedFilesWorkspaceData = {
     enabled: boolean;
     abilities: ManagedFilesAbilities;
+    actorDepartment?: { id: number; code: string; name: string; shortName?: string | null } | null;
+    activeScope?: 'department' | 'municipal' | null;
+    defaultCollections?: { department: string | null; municipal: string | null };
     collections: ManagedCollectionItem[];
     selectedCollection: Omit<ManagedCollectionItem, 'departmentId' | 'archiveReason'> | null;
     selectedFolder: ManagedFolderItem | null;
@@ -166,8 +171,24 @@ export function formatByteSize(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export function formatConfidentialityLabel(value: string): string {
+    switch (value) {
+        case 'public':
+            return 'All Municipal Offices';
+        case 'internal':
+            return 'My Office Only';
+        case 'restricted':
+            return 'Managers Only';
+        case 'confidential':
+            return 'Strictly Confidential';
+        default:
+            return value;
+    }
+}
+
 export function buildManagedQueryParams(filters: Partial<ManagedFilesFilters>): Record<string, string> {
     const params: Record<string, string> = { mode: 'managed' };
+    if (filters.managed_scope) params.managed_scope = filters.managed_scope;
     if (filters.collection) params.collection = filters.collection;
     if (filters.folder) params.folder = filters.folder;
     if (filters.managed_search) params.managed_search = filters.managed_search;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\InstitutionalDms;
 
 use App\Models\AuditLog;
+use App\Models\Department;
 use App\Models\DmsCollection;
 use App\Models\DmsCustodian;
 use App\Models\DmsDocument;
@@ -37,14 +38,54 @@ final class InstitutionalDmsWorkspaceQuery
         $classification = trim((string) ($filters['managed_classification'] ?? ''));
 
         $collections = $this->visibleCollections($claimed, $actor, $includeArchived);
+        $requestedScope = isset($filters['managed_scope']) && in_array($filters['managed_scope'], [DmsCollection::SCOPE_DEPARTMENT, DmsCollection::SCOPE_MUNICIPAL], true)
+            ? (string) $filters['managed_scope']
+            : null;
         $selectedCollectionPublicId = isset($filters['collection']) && is_string($filters['collection'])
             ? $filters['collection']
             : null;
 
+        /** @var DmsCollection|null $defaultDepartmentCollection */
+        $defaultDepartmentCollection = $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_DEPARTMENT && $c->archived_at === null,
+        ) ?? $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_DEPARTMENT,
+        );
+
+        /** @var DmsCollection|null $defaultMunicipalCollection */
+        $defaultMunicipalCollection = $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_MUNICIPAL && $c->archived_at === null,
+        ) ?? $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_MUNICIPAL,
+        );
+
         /** @var DmsCollection|null $selectedCollection */
-        $selectedCollection = $selectedCollectionPublicId !== null
-            ? $collections->firstWhere('public_id', $selectedCollectionPublicId)
-            : $collections->first();
+        if ($selectedCollectionPublicId !== null) {
+            $selectedCollection = $collections->firstWhere('public_id', $selectedCollectionPublicId);
+        } elseif ($requestedScope === DmsCollection::SCOPE_DEPARTMENT) {
+            $selectedCollection = $defaultDepartmentCollection;
+        } elseif ($requestedScope === DmsCollection::SCOPE_MUNICIPAL) {
+            $selectedCollection = $defaultMunicipalCollection;
+        } else {
+            $selectedCollection = $defaultDepartmentCollection ?? $defaultMunicipalCollection ?? $collections->first();
+        }
+
+        $activeScope = $selectedCollection?->scope_type
+            ?? $requestedScope
+            ?? ($actor !== null ? DmsCollection::SCOPE_DEPARTMENT : DmsCollection::SCOPE_MUNICIPAL);
+
+        $actorDepartment = null;
+        if ($actor !== null && isset($actor['office_id'])) {
+            $dept = Department::query()->find($actor['office_id'], ['id', 'code', 'name', 'short_name']);
+            if ($dept !== null) {
+                $actorDepartment = [
+                    'id' => (int) $dept->id,
+                    'code' => (string) $dept->code,
+                    'name' => (string) $dept->name,
+                    'shortName' => $dept->short_name,
+                ];
+            }
+        }
 
         $canManageSelected = $selectedCollection !== null
             && $this->access->canManageCollection($claimed, $selectedCollection);
@@ -183,6 +224,9 @@ final class InstitutionalDmsWorkspaceQuery
                     'checksumSha256' => (string) $doc->currentVersion->checksum_sha256,
                     'createdAt' => $doc->currentVersion->created_at?->toIso8601String(),
                     'downloadUrl' => route('documents.managed.versions.download', ['version' => $doc->currentVersion->public_id]),
+                    'previewUrl' => InstitutionalDmsStorageService::isPreviewableMime($doc->currentVersion->mime_type)
+                        ? route('documents.managed.versions.preview', ['version' => $doc->currentVersion->public_id])
+                        : null,
                 ] : null,
             ])->values()->all();
 
@@ -207,6 +251,12 @@ final class InstitutionalDmsWorkspaceQuery
         return [
             'enabled' => $abilities['enabled'],
             'abilities' => $abilities,
+            'actorDepartment' => $actorDepartment,
+            'activeScope' => $activeScope,
+            'defaultCollections' => [
+                'department' => $defaultDepartmentCollection?->public_id,
+                'municipal' => $defaultMunicipalCollection?->public_id,
+            ],
             'collections' => $collections->map(fn (DmsCollection $c): array => [
                 'id' => (int) $c->id,
                 'publicId' => (string) $c->public_id,
@@ -258,6 +308,7 @@ final class InstitutionalDmsWorkspaceQuery
             'custodians' => $custodiansPayload['records'],
             'custodianCandidates' => $custodiansPayload['candidates'],
             'filters' => [
+                'managed_scope' => $activeScope,
                 'collection' => $selectedCollection?->public_id,
                 'folder' => $selectedFolder?->public_id,
                 'managed_search' => $search,
@@ -295,6 +346,12 @@ final class InstitutionalDmsWorkspaceQuery
                 'can_designate_municipal_custodian' => false,
                 'office_id' => null,
                 'office_code' => null,
+            ],
+            'actorDepartment' => null,
+            'activeScope' => null,
+            'defaultCollections' => [
+                'department' => null,
+                'municipal' => null,
             ],
             'collections' => [],
             'selectedCollection' => null,
@@ -468,6 +525,9 @@ final class InstitutionalDmsWorkspaceQuery
                 'uploadedByName' => $v->uploadedBy?->name,
                 'createdAt' => $v->created_at?->toIso8601String(),
                 'downloadUrl' => route('documents.managed.versions.download', ['version' => $v->public_id]),
+                'previewUrl' => InstitutionalDmsStorageService::isPreviewableMime($v->mime_type)
+                    ? route('documents.managed.versions.preview', ['version' => $v->public_id])
+                    : null,
             ])->values()->all(),
             'auditHistory' => $auditHistory,
         ];

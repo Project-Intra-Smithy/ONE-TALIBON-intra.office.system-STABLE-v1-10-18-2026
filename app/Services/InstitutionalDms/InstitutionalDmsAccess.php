@@ -423,10 +423,8 @@ final class InstitutionalDmsAccess
                 throw new AuthorizationException('Only an active system administrator may record municipal custodian designations.');
             }
 
-            $ref = $authorizationReference !== null ? trim($authorizationReference) : '';
-            if (strlen($ref) < 3) {
-                throw new AuthorizationException('Municipal custodian designation requires a documented LGU authorization reference.');
-            }
+            $trimmedRef = $authorizationReference !== null ? trim($authorizationReference) : '';
+            $ref = $trimmedRef !== '' ? $trimmedRef : null;
 
             if ($collection !== null && $collection->scope_type !== DmsCollection::SCOPE_MUNICIPAL) {
                 throw new AuthorizationException('Selected collection is not a municipal collection.');

@@ -480,10 +480,40 @@ final class InstitutionalDmsStorageService
         ];
     }
 
+    private const PREVIEWABLE_MIMES = [
+        'application/pdf',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+    ];
+
+    public static function isPreviewableMime(?string $mimeType): bool
+    {
+        return $mimeType !== null && in_array($mimeType, self::PREVIEWABLE_MIMES, true);
+    }
+
     /**
-     * Read and integrity-verify immutable version bytes before serving.
+     * Read and integrity-verify immutable version bytes before serving as an attachment download.
      */
     public function verifiedDownloadResponse(DmsDocumentVersion $version): Response
+    {
+        return $this->verifiedBytesResponse($version, inline: false);
+    }
+
+    /**
+     * Read and integrity-verify immutable version bytes before serving an inline preview
+     * for browser-safe document types (PDF and verified raster images).
+     */
+    public function verifiedPreviewResponse(DmsDocumentVersion $version): Response
+    {
+        if (! self::isPreviewableMime($version->mime_type)) {
+            abort(404);
+        }
+
+        return $this->verifiedBytesResponse($version, inline: true);
+    }
+
+    private function verifiedBytesResponse(DmsDocumentVersion $version, bool $inline): Response
     {
         $disk = Storage::disk($version->storage_disk);
         if (! $disk->exists($version->storage_path)) {
@@ -497,7 +527,9 @@ final class InstitutionalDmsStorageService
             abort(404);
         }
 
-        $disposition = $this->attachmentDisposition($version->original_name);
+        $disposition = $inline
+            ? $this->inlineDisposition($version->original_name)
+            : $this->attachmentDisposition($version->original_name);
 
         return new Response($bytes, 200, [
             ...self::SECURITY_HEADERS,
@@ -506,6 +538,13 @@ final class InstitutionalDmsStorageService
             'Content-Length' => (string) strlen($bytes),
             'X-Content-SHA256' => $version->checksum_sha256,
         ]);
+    }
+
+    private function inlineDisposition(string $originalName): string
+    {
+        $clean = preg_replace('/[\r\n"\\\\]/', '_', trim($originalName)) ?: 'document';
+
+        return 'inline; filename="'.$clean.'"';
     }
 
     private function acquireStageLock(string $operationId): void

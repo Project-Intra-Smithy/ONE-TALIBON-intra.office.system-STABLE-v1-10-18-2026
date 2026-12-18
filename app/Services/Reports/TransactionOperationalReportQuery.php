@@ -20,14 +20,17 @@ final class TransactionOperationalReportQuery
     /** @return Collection<int, array<string, mixed>> */
     public function workload(User $actor, array $filters): Collection
     {
+        $terminal = $this->terminal();
+        $placeholders = $this->terminalPlaceholders($terminal);
+
         $query = $this->filteredBase($actor, $filters, false)
             ->join('departments', 'departments.id', '=', 'transactions.current_department_id')
             ->select(['departments.id', 'departments.code', 'departments.name', 'departments.short_name'])
-            ->selectRaw('SUM(CASE WHEN status NOT IN (?, ?, ?) THEN 1 ELSE 0 END) AS active', $this->terminal())
-            ->selectRaw('SUM(CASE WHEN status NOT IN (?, ?, ?) AND due_at IS NOT NULL AND due_at < ? THEN 1 ELSE 0 END) AS overdue', [...$this->terminal(), now()])
-            ->selectRaw('SUM(CASE WHEN status NOT IN (?, ?, ?) AND assigned_employee_id IS NOT NULL THEN 1 ELSE 0 END) AS assigned', $this->terminal())
-            ->selectRaw('SUM(CASE WHEN status NOT IN (?, ?, ?) AND assigned_employee_id IS NULL THEN 1 ELSE 0 END) AS unassigned', $this->terminal())
-            ->selectRaw($this->completedExpression($filters), $this->completedBindings($filters))
+            ->selectRaw("SUM(CASE WHEN status NOT IN ({$placeholders}) THEN 1 ELSE 0 END) AS active", $terminal)
+            ->selectRaw("SUM(CASE WHEN status NOT IN ({$placeholders}) AND due_at IS NOT NULL AND due_at < ? THEN 1 ELSE 0 END) AS overdue", [...$terminal, now()])
+            ->selectRaw("SUM(CASE WHEN status NOT IN ({$placeholders}) AND assigned_employee_id IS NOT NULL THEN 1 ELSE 0 END) AS assigned", $terminal)
+            ->selectRaw("SUM(CASE WHEN status NOT IN ({$placeholders}) AND assigned_employee_id IS NULL THEN 1 ELSE 0 END) AS unassigned", $terminal)
+            ->selectRaw($this->completedExpression($filters, $placeholders), $this->completedBindings($filters))
             ->groupBy(['departments.id', 'departments.code', 'departments.name', 'departments.short_name'])
             ->orderByDesc('overdue')
             ->orderByDesc('active')
@@ -182,9 +185,9 @@ final class TransactionOperationalReportQuery
         ];
     }
 
-    private function completedExpression(array $filters): string
+    private function completedExpression(array $filters, string $placeholders): string
     {
-        $conditions = 'status IN (?, ?, ?) AND completed_at IS NOT NULL';
+        $conditions = "status IN ({$placeholders}) AND completed_at IS NOT NULL";
         if (isset($filters['date_from'])) {
             $conditions .= ' AND completed_at >= ?';
         }
@@ -219,5 +222,11 @@ final class TransactionOperationalReportQuery
     private function terminal(): array
     {
         return array_values(config('workflow.default.terminal_statuses'));
+    }
+
+    /** @param array<int, string> $terminal */
+    private function terminalPlaceholders(array $terminal): string
+    {
+        return implode(', ', array_fill(0, count($terminal), '?'));
     }
 }

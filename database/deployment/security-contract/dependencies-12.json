@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
-    "reference": "column document_id of table public.plan_document_origin_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
-    "reference": "column id of table public.documents",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint plan_document_origin_receipts_document_id_foreign on table public.plan_document_origin_receipts",
-    "reference": "index public.documents_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint plan_document_origin_receipts_pkey on table public.plan_document_origin_receipts",
-    "reference": "column document_id of table public.plan_document_origin_receipts",
-    "deptype": "a"
-  },
-  {
     "object": "constraint plan_editions_family_label_unique on table public.plan_editions",
     "reference": "column edition_label of table public.plan_editions",
     "deptype": "a"
@@ -498,5 +478,25 @@
     "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
     "reference": "column department_id of table public.staff_activation_invitations",
     "deptype": "a"
+  },
+  {
+    "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint staff_activation_invitations_employee_id_foreign on table public.staff_activation_invitations",
+    "reference": "column employee_id of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint staff_activation_invitations_employee_id_foreign on table public.staff_activation_invitations",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
   }
 ]

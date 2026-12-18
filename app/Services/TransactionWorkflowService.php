@@ -558,7 +558,7 @@ class TransactionWorkflowService
         $access = $this->access ?? app(TransactionAccessDecider::class);
 
         $actorIsValidationDelegate = false;
-        if (in_array($action, ['close', 'return_for_revision'], true)
+        if (in_array($action, ['close', 'return_for_revision', 'cancel'], true)
             && (int) $lockedTransaction->origin_department_id === $actor->officeId) {
             $canReadDelegates = (bool) ($connection->selectOne(
                 "SELECT has_table_privilege(current_user, 'public.work_request_validation_delegates', 'SELECT') AS ok",
@@ -611,6 +611,9 @@ class TransactionWorkflowService
                 : null,
             outputSubmittedByUserId: $outputSubmittedByUserId,
             actorIsValidationDelegate: $actorIsValidationDelegate,
+            resourceCreatedByUserId: isset($lockedTransaction->created_by_user_id)
+                ? (int) $lockedTransaction->created_by_user_id
+                : null,
         );
 
         $allowed = match ($action) {
@@ -619,6 +622,8 @@ class TransactionWorkflowService
             'return_for_revision' => $access->allows($buildContext(TransactionAccessDecider::RETURN_FOR_REVISION)),
             'assign' => $access->allows($buildContext(TransactionAccessDecider::ASSIGN)),
             'acknowledge' => $access->allows($buildContext(TransactionAccessDecider::ACKNOWLEDGE)),
+            'record_note' => $access->allows($buildContext(TransactionAccessDecider::RECORD_NOTE)),
+            'cancel' => $access->allows($buildContext(TransactionAccessDecider::CANCEL)),
             'approve', 'disapprove' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION)),
             'request_information' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION))
                 || $access->allows($buildContext(TransactionAccessDecider::TRANSITION)),
@@ -795,7 +800,7 @@ class TransactionWorkflowService
 
     private function validateCompletionRemarks(string $action, ?string $remarks): ?string
     {
-        if (! in_array($action, ['close', 'submit_output', 'return_for_revision'], true)) {
+        if (! in_array($action, ['close', 'submit_output', 'return_for_revision', 'cancel', 'record_note'], true)) {
             return $remarks;
         }
 
@@ -804,6 +809,8 @@ class TransactionWorkflowService
             $message = match ($action) {
                 'submit_output' => 'Enter an output summary of 1 to 2000 characters.',
                 'return_for_revision' => 'Enter a revision reason of 1 to 2000 characters.',
+                'cancel' => 'Enter a cancellation reason of 1 to 2000 characters.',
+                'record_note' => 'Enter an operational status or hold note of 1 to 2000 characters.',
                 default => 'Enter a completion outcome of 1 to 2000 characters.',
             };
 
@@ -826,6 +833,8 @@ class TransactionWorkflowService
             'return_for_revision' => 'returnForRevision',
             'assign' => 'assign',
             'acknowledge' => 'acknowledge',
+            'record_note' => 'recordNote',
+            'cancel' => 'cancel',
             'approve', 'disapprove' => 'mayorDecision',
             'request_information' => Gate::forUser($actor)->allows('mayorDecision', $transaction)
                 ? 'mayorDecision'

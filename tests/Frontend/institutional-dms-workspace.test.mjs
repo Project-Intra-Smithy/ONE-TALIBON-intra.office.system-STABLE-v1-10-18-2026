@@ -31,12 +31,16 @@ test('Managed Files workspace provides breadcrumbs, list/grid toggle, immutable 
     assert.match(workspaceSource, /does not alter access authority/);
 });
 
-test('Managed Files workspace preserves separate document type, functional classification, confidentiality, and external reference fields', () => {
+test('Managed Files workspace provides shared-drive navigation, preview, edit, progressive-disclosure upload, and direct manager designation without LGU paperwork', () => {
+    assert.match(workspaceSource, /My Office/);
+    assert.match(workspaceSource, /Municipal Files/);
     assert.match(workspaceSource, /Document Type \(Optional\)/);
     assert.match(workspaceSource, /Functional Classification \(Optional\)/);
     assert.match(workspaceSource, /Confidentiality/);
     assert.match(workspaceSource, /External Reference \(Optional\)/);
-    assert.match(workspaceSource, /LGU Authorization Reference \(Required\)/);
+    assert.match(workspaceSource, /Open Preview/);
+    assert.match(workspaceSource, /Edit Details/);
+    assert.doesNotMatch(workspaceSource, /LGU Authorization Reference \(Required\)/);
 });
 
 test('managedFilesTypes helpers format bytes and construct bounded query parameters', () => {

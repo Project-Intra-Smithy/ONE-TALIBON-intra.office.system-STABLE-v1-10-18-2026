@@ -76,7 +76,7 @@ final class OrdinaryWorkRequestClosureTest extends TestCase
         $origin = User::query()->where('email', 'engineering@talibon.demo')->firstOrFail();
         $head = User::query()->where('email', 'planning@talibon.demo')->firstOrFail();
         $workflow = app(TransactionWorkflowService::class);
-        foreach (['For Approval', 'For Signature', 'For Review', 'for information', null] as $label) {
+        foreach (['For Approval', 'For Signature', 'for information', 'Unknown Action', null] as $label) {
             $transaction = $workflow->create($origin, [
                 'transaction_type' => 'internal_request',
                 'title' => 'Synthetic ineligible closure',

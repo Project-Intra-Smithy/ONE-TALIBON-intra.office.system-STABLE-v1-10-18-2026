@@ -49,6 +49,9 @@ class WorkflowDefinitionResolver
                     'allowed_from' => ['submitted', 'returned'],
                     'destination' => 'current',
                 ],
+                'record_note' => [
+                    'destination' => 'current',
+                ],
                 'submit_output' => [
                     'status' => 'for_acceptance',
                     'allowed_from' => ['for_review'],
@@ -68,6 +71,12 @@ class WorkflowDefinitionResolver
                     'allowed_from' => ['for_acceptance'],
                     'destination' => 'current',
                     'completes' => true,
+                ],
+                'cancel' => [
+                    'status' => 'cancelled',
+                    'allowed_from' => ['submitted', 'for_review', 'returned', 'for_acceptance'],
+                    'destination' => 'current',
+                    'clear_assignment' => true,
                 ],
             ];
 

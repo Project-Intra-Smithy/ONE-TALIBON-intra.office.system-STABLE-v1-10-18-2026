@@ -1,25 +1,5 @@
 [
   {
-    "object": "sequence public.dms_documents_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.dms_folders_id_seq",
-    "reference": "column id of table public.dms_folders",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.dms_folders_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.document_links_id_seq",
-    "reference": "column id of table public.document_links",
-    "deptype": "a"
-  },
-  {
     "object": "sequence public.document_links_id_seq",
     "reference": "schema public",
     "deptype": "n"
@@ -497,6 +477,26 @@
   {
     "object": "sequence public.staff_activation_invitations_id_seq",
     "reference": "column id of table public.staff_activation_invitations",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.staff_activation_invitations_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.task_events_id_seq",
+    "reference": "column id of table public.task_events",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.task_events_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.tasks_id_seq",
+    "reference": "column id of table public.tasks",
     "deptype": "a"
   }
 ]
