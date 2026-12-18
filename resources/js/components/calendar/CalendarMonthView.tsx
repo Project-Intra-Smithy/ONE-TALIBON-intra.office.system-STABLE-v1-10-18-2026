@@ -1,7 +1,5 @@
 import type { Calendar, CalendarEvent } from '../../pages/Calendar/Index';
 import { dateKey, monthDays } from '../dashboard/schedulePresentation';
-import { StatusBadge } from '../ui';
-import { formatDatePH, humanizeSlug } from '../../lib/format';
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function eventOnDay(event: CalendarEvent, day: string, timezone: string) {
     const start = dateKey(event.starts_at, timezone),
@@ -103,12 +101,15 @@ export default function CalendarMonthView({
                                 <div className="hidden items-center justify-between sm:flex">
                                     <button
                                         type="button"
-                                        onClick={() => updateNavigation('day', day)}
-                                        aria-label={`View day ${day}`}
+                                        onClick={() => setMobileSelectedDay(day)}
+                                        aria-label={`Select day ${day}`}
+                                        aria-pressed={day === mobileSelectedDay}
                                         className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                                             isToday
                                                 ? 'bg-[var(--brand-primary)] text-white'
-                                                : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
+                                                : day === mobileSelectedDay
+                                                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] ring-1 ring-[var(--brand-primary)]'
+                                                  : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
                                         }`}
                                     >
                                         {dayNum}
@@ -131,9 +132,11 @@ export default function CalendarMonthView({
                                                 className={`flex w-full min-w-0 items-center justify-start gap-1 overflow-hidden rounded-md border px-1.5 py-1 text-left text-xs font-semibold transition-colors ${
                                                     isCancelled
                                                         ? 'border-rose-300 bg-rose-50/80 text-rose-900/80 dark:border-rose-900 dark:bg-rose-950/35 dark:text-rose-200/80'
-                                                        : ev.event_type === 'deadline'
-                                                          ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-fg)]'
-                                                          : 'border-[var(--brand-soft-border)] bg-[var(--brand-soft)] text-[var(--ink-primary)]'
+                                                        : ev.calendar_bucket === 'personal'
+                                                          ? 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
+                                                          : ev.calendar_bucket === 'office'
+                                                            ? 'border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200'
+                                                            : 'border-[var(--brand-soft-border)] bg-[var(--brand-soft)] text-[var(--ink-primary)]'
                                                 } hover:border-[var(--brand-primary)]`}
                                             >
                                                 {isCancelled && (
@@ -163,62 +166,6 @@ export default function CalendarMonthView({
                             </div>
                         );
                     })}
-                </div>
-            </section>
-
-            {/* Mobile Selected Day Agenda Card */}
-            <section aria-label="Selected day agenda" className="tcds-card p-4 sm:hidden">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-default)] pb-2.5">
-                    <h2 className="text-sm font-bold text-[var(--ink-primary)]">
-                        {formatDatePH(`${mobileSelectedDay}T12:00:00+08:00`)}
-                    </h2>
-                    <span className="text-xs font-semibold text-[var(--ink-secondary)]">
-                        {sortedEvents.filter((ev) => eventOnDay(ev, mobileSelectedDay, tz)).length} events
-                    </span>
-                </div>
-                <div className="mt-3 space-y-2">
-                    {sortedEvents
-                        .filter((ev) => eventOnDay(ev, mobileSelectedDay, tz))
-                        .map((ev) => {
-                            const isCancelled = ev.status === 'cancelled';
-                            return (
-                                <button
-                                    key={ev.id}
-                                    type="button"
-                                    data-event-status={ev.status}
-                                    onClick={() => setSelectedEvent(ev)}
-                                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors hover:border-[var(--brand-primary)] ${
-                                        isCancelled
-                                            ? 'border-rose-300 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/30'
-                                            : 'border-[var(--border-default)] bg-[var(--surface-recessed)]'
-                                    }`}
-                                >
-                                    <div className="min-w-0">
-                                        <div
-                                            className={`truncate text-sm font-semibold ${
-                                                isCancelled
-                                                    ? 'text-rose-900/80 line-through dark:text-rose-200/80'
-                                                    : 'text-[var(--ink-primary)]'
-                                            }`}
-                                        >
-                                            {ev.title}
-                                        </div>
-                                        <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                                            {ev.all_day ? 'All day' : formatTime(ev.starts_at, tz)}
-                                            {ev.department?.name ? ` · ${ev.department.name}` : ''}
-                                        </div>
-                                    </div>
-                                    <StatusBadge tone={isCancelled ? 'danger' : ev.event_type === 'deadline' ? 'warn' : 'ok'}>
-                                        {isCancelled ? 'Cancelled' : humanizeSlug(ev.event_type)}
-                                    </StatusBadge>
-                                </button>
-                            );
-                        })}
-                    {sortedEvents.filter((ev) => eventOnDay(ev, mobileSelectedDay, tz)).length === 0 && (
-                        <p className="py-2 text-center text-xs text-[var(--ink-secondary)]">
-                            No municipal events scheduled for this date.
-                        </p>
-                    )}
                 </div>
             </section>
         </div>

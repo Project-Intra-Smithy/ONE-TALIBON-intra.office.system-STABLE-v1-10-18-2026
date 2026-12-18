@@ -73,12 +73,12 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
     const registerEmployee = (event: FormEvent) => { event.preventDefault(); registration.post('/admin/employees', { preserveScroll: true, onSuccess: () => registration.reset() }); };
     const create = useForm({ employee_id: '', username: '', contact_email: '', role: 'employee' });
     const submitAccount = (event: FormEvent) => { event.preventDefault(); create.post('/admin/accounts', { preserveScroll: true, onSuccess: () => create.reset() }); };
-    const globalCalendar = useForm({ authority_type: 'municipality_publisher', user_id: '', authorization_reference: '', return_to: 'admin' });
+    const globalCalendar = useForm({ authority_type: 'municipality_publisher', user_id: '', notes: '', return_to: 'admin' });
     const assignGlobalCalendar = (event: FormEvent) => {
         event.preventDefault();
         globalCalendar.post('/calendar/authorities', {
             preserveScroll: true,
-            onSuccess: () => globalCalendar.reset('user_id', 'authorization_reference'),
+            onSuccess: () => globalCalendar.reset('user_id', 'notes'),
         });
     };
     const revokeGlobalCalendar = (authorityId: number) => {
@@ -185,7 +185,7 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                     </Section>
                 </div>
 
-                <Section title="Calendar Management — Global Publishers" icon={<CalendarDays size={17} />} description="Assign or revoke Global (Municipal) Calendar publishers strictly under documented LGU authorization. System Administrators act as technical custodians only and do not automatically publish to the global calendar.">
+                <Section title="Calendar Management — Municipal Publishers" icon={<CalendarDays size={17} />} description="Designate eligible employees who can publish and manage Municipal Calendar events. Changes are automatically audited with actor, recipient, scope, and timestamp.">
                     {!calendarGlobalAssignment?.enabled ? (
                         <p className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3 text-sm text-[var(--ink-secondary)]">
                             Manual Calendar management is currently disabled. Existing records remain preserved read-only.
@@ -193,10 +193,10 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                     ) : (
                         <div id="calendar-management" className="space-y-4">
                             <div>
-                                <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Assigned global calendar managers ({calendarGlobalAssignment.publishers.length})</h3>
+                                <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Assigned municipal calendar publishers ({calendarGlobalAssignment.publishers.length})</h3>
                                 {calendarGlobalAssignment.publishers.length === 0 ? (
                                     <p className="mt-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3 text-xs text-[var(--ink-secondary)]">
-                                        No global calendar managers are currently assigned. Global calendar publishing remains closed until an authorized assignment is recorded.
+                                        No municipal calendar publishers are currently assigned. Select an eligible employee below to grant publishing access.
                                     </p>
                                 ) : (
                                     <div className="mt-2 divide-y divide-[var(--border-default)] rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)]">
@@ -210,12 +210,14 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                                                     <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                                                         {[pub.department, pub.position_title].filter(Boolean).join(' · ') || 'Active municipal personnel'}
                                                     </div>
-                                                    <div className="mt-1 text-xs font-medium text-[var(--ink-primary)]">
-                                                        LGU authorization ref: <span className="font-mono">{pub.authorization_reference || '—'}</span>
-                                                    </div>
+                                                    {pub.authorization_reference && (
+                                                        <div className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
+                                                            Historical reference: <span className="font-mono">{pub.authorization_reference}</span>
+                                                        </div>
+                                                    )}
                                                     {pub.granted_at && (
                                                         <div className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-                                                            Recorded {formatDateTimePH(pub.granted_at)}{pub.granted_by ? ` by ${pub.granted_by}` : ''}
+                                                            Assigned {formatDateTimePH(pub.granted_at)}{pub.granted_by ? ` by ${pub.granted_by}` : ''}
                                                         </div>
                                                     )}
                                                 </div>
@@ -232,8 +234,8 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                                 )}
                             </div>
 
-                            <form onSubmit={assignGlobalCalendar} aria-label="Assign global calendar manager" className="grid gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3.5 sm:grid-cols-2">
-                                <Filter label="Eligible municipal personnel" value={globalCalendar.data.user_id} onChange={(value) => globalCalendar.setData('user_id', value)}>
+                            <form onSubmit={assignGlobalCalendar} aria-label="Assign municipal calendar publisher" className="grid gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3.5 sm:grid-cols-2">
+                                <Filter label="Eligible municipal employee" value={globalCalendar.data.user_id} onChange={(value) => globalCalendar.setData('user_id', value)}>
                                     <option value="">Select eligible employee…</option>
                                     {calendarGlobalAssignment.candidates.map((candidate) => (
                                         <option key={candidate.user_id} value={candidate.user_id}>
@@ -242,15 +244,13 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                                     ))}
                                 </Filter>
                                 <label className="text-xs font-semibold text-[var(--ink-secondary)]">
-                                    Documented LGU authorization reference
+                                    Note (optional)
                                     <input
                                         type="text"
-                                        required
-                                        minLength={3}
                                         maxLength={255}
-                                        placeholder="e.g., EO-2026-14 / Office Order No. 2026-08"
-                                        value={globalCalendar.data.authorization_reference}
-                                        onChange={(e) => globalCalendar.setData('authorization_reference', e.target.value)}
+                                        placeholder="Optional context (not required)"
+                                        value={globalCalendar.data.notes}
+                                        onChange={(e) => globalCalendar.setData('notes', e.target.value)}
                                         className={`mt-1.5 ${fieldClass}`}
                                     />
                                 </label>
@@ -260,11 +260,11 @@ export default function AdminIndex({ overview, registry, registryFilters, depart
                                     ))}
                                     <button
                                         type="submit"
-                                        disabled={globalCalendar.processing || !globalCalendar.data.user_id || globalCalendar.data.authorization_reference.trim().length < 3}
+                                        disabled={globalCalendar.processing || !globalCalendar.data.user_id}
                                         className="municipal-primary-button disabled:opacity-60"
                                     >
                                         <UserCheck size={16} />
-                                        {globalCalendar.processing ? 'Assigning…' : 'Assign Global Calendar Manager'}
+                                        {globalCalendar.processing ? 'Assigning…' : 'Assign Municipal Calendar Publisher'}
                                     </button>
                                 </div>
                             </form>

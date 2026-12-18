@@ -15,8 +15,7 @@ import {
     ShieldCheck,
 } from 'lucide-react';
 import { useState, useEffect, useMemo, type FormEvent } from 'react';
-import PageFrame from '../../components/PageFrame';
-import PageHeader from '../../components/PageHeader';
+import { PageHeader } from '../../components/ui';
 import { calendarAnchor } from '../../compat/uiContracts';
 import { dateKey, monthDays } from '../../components/dashboard/schedulePresentation';
 import AppLayout from '../../layouts/AppLayout';
@@ -90,6 +89,24 @@ export type CalendarDelegations = {
     office_candidates: CalendarDelegationCandidate[];
 };
 
+export type CalendarGlobalPublisherEntry = {
+    id: number;
+    user_id: number;
+    name: string;
+    department?: string | null;
+    position_title?: string | null;
+    authorization_reference?: string | null;
+    granted_at?: string | null;
+    granted_by?: string | null;
+    is_currently_eligible: boolean;
+};
+
+export type CalendarGlobalAssignment = {
+    enabled: boolean;
+    publishers: CalendarGlobalPublisherEntry[];
+    candidates: Array<{ user_id: number; name: string; department?: string | null; position_title?: string | null }>;
+};
+
 export type CalendarRecordSet = {
     items: CalendarEvent[];
     pagination: { current_page: number; last_page: number; per_page: number; total: number };
@@ -130,10 +147,10 @@ const defaultRecordFilters: CalendarRecordFilters = {
     scopes: ['municipality', 'office', 'personal'],
 };
 
-const calendarFilterMeta: { key: CalendarBucket; label: string; accent: string }[] = [
-    { key: 'municipality', label: 'Municipality', accent: 'accent-[#145a43]' },
-    { key: 'office', label: 'My Office', accent: 'accent-sky-700' },
-    { key: 'personal', label: 'My Events', accent: 'accent-amber-700' },
+const calendarFilterMeta: { key: CalendarBucket; label: string; accent: string; chipTone: string }[] = [
+    { key: 'personal', label: 'Personal', accent: 'accent-amber-700', chipTone: 'border-amber-300 bg-amber-50/75 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200' },
+    { key: 'office', label: 'My Office', accent: 'accent-sky-700', chipTone: 'border-sky-300 bg-sky-50/75 text-sky-950 dark:border-sky-800 dark:bg-sky-950/35 dark:text-sky-200' },
+    { key: 'municipality', label: 'Municipal', accent: 'accent-[#145a43]', chipTone: 'border-emerald-300 bg-emerald-50/75 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-200' },
 ];
 
 const formatDate = (value: string, timezone?: string) =>
@@ -163,7 +180,7 @@ const humanize = (value: string) =>
 const bucketLabel = (bucket?: CalendarBucket) => {
     if (bucket === 'personal') return 'Personal';
     if (bucket === 'office') return 'My Office';
-    return 'Municipality';
+    return 'Municipal';
 };
 
 const dateOnly = (value: string, timezone: string) => dateKey(value, timezone);
@@ -255,6 +272,7 @@ export default function CalendarIndex({
     archiveRecords,
     calendarPermissions,
     calendarDelegations,
+    calendarGlobalAssignment,
 }: {
     events: CalendarEvent[];
     calendar: Calendar;
@@ -264,6 +282,7 @@ export default function CalendarIndex({
     archiveRecords?: CalendarRecordSet;
     calendarPermissions?: CalendarPermissions;
     calendarDelegations?: CalendarDelegations;
+    calendarGlobalAssignment?: CalendarGlobalAssignment | null;
 }) {
     if (!Array.isArray(events) || !calendar) return <WorkspaceUnavailable title="Calendar" />;
 
@@ -277,6 +296,7 @@ export default function CalendarIndex({
             archiveRecords={archiveRecords ?? emptyRecordSet}
             permissions={calendarPermissions ?? defaultPermissions}
             delegations={calendarDelegations ?? defaultDelegations}
+            globalAssignment={calendarGlobalAssignment ?? null}
         />
     );
 }
@@ -290,6 +310,7 @@ function CalendarWorkspace({
     archiveRecords,
     permissions,
     delegations,
+    globalAssignment,
 }: {
     events: CalendarEvent[];
     calendar: Calendar;
@@ -299,6 +320,7 @@ function CalendarWorkspace({
     archiveRecords: CalendarRecordSet;
     permissions: CalendarPermissions;
     delegations: CalendarDelegations;
+    globalAssignment: CalendarGlobalAssignment | null;
 }) {
     const page = usePage<{ flash?: { success?: string | null; error?: string | null } }>();
     const flashStatus = page.props.flash?.success ?? null;
@@ -572,17 +594,10 @@ function CalendarWorkspace({
           : `${dateHeading(rangeStart, { month: 'short', day: 'numeric', year: 'numeric' })} – ${dateHeading(rangeEnd, { month: 'short', day: 'numeric', year: 'numeric' })}`;
     const periodName = view === 'month' ? 'calendar month' : view === 'schedule' ? 'schedule window' : view;
 
-    const eventsByDate = new Map<string, CalendarEvent[]>();
-    for (const event of filteredEvents) {
-        const startKey = dateKey(event.starts_at, timezone);
-        if (startKey) {
-            const list = eventsByDate.get(startKey) ?? [];
-            list.push(event);
-            eventsByDate.set(startKey, list);
-        }
-    }
-
-    const selectedDayEvents = eventsByDate.get(selectedDate) ?? [];
+    const selectedDayEvents = useMemo(
+        () => filteredEvents.filter((event) => eventOccursOn(event, selectedDate, timezone)),
+        [filteredEvents, selectedDate, timezone],
+    );
 
     const getPriorityBadgeClass = (priority: string) => {
         switch (priority) {
@@ -595,61 +610,65 @@ function CalendarWorkspace({
         }
     };
 
-    const getEventChipClass = (priority: string) => {
-        switch (priority) {
-            case 'urgent':
-                return 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-200';
-            case 'high':
-                return 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200';
+    const getEventChipClass = (bucket?: CalendarBucket) => {
+        switch (bucket) {
+            case 'personal':
+                return 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800';
+            case 'office':
+                return 'bg-sky-50 text-sky-950 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-200 dark:border-sky-800';
             default:
-                return 'bg-emerald-50 text-[#145a43] border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200';
+                return 'bg-emerald-50 text-[#145a43] border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800';
         }
     };
 
+    const canManageAccess = canDelegateOffice || (permissions.enabled && permissions.can_admin_global_assignments);
     const activeRecordSet = section === 'archive' ? archiveRecords : historyRecords;
+    const historyTotal = historyRecords.counts.municipality + historyRecords.counts.office + historyRecords.counts.personal;
+    const archiveTotal = archiveRecords.counts.municipality + archiveRecords.counts.office + archiveRecords.counts.personal;
+
+    const headerTitle =
+        section === 'history'
+            ? 'Past & Cancelled Events'
+            : section === 'archive'
+                ? 'Archived Calendar Events'
+                : 'Schedule & Deadlines';
+    const headerSubtitle =
+        section === 'history'
+            ? 'Review past or cancelled events across your Personal, My Office, and Municipal calendars.'
+            : section === 'archive'
+                ? 'Archived manual events kept out of the active calendar. Authorized managers can restore them anytime.'
+                : 'View and schedule Personal, My Office, and Municipal events alongside Work Request deadlines.';
 
     return (
         <AppLayout workspaceRefinement title="Calendar">
-            <PageFrame width="wide" density="comfortable" className="aj-calendar mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
+            <div className="aj-calendar mx-auto max-w-[1440px] space-y-4 px-4 py-5 sm:px-6">
                 <PageHeader
-                    eyebrow="Shared municipal calendar"
-                    title="Events, deadlines & schedules"
-                    description="A single operational view of visible municipal, office, and private personal schedules, past history, and reversible archive within your current access."
-                    icon={CalendarDays}
-                    aside={
-                        (canCreateAny || canDelegateOffice || permissions.can_admin_global_assignments) ? (
-                            <div className="flex flex-wrap items-center gap-2">
-                                {canDelegateOffice && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setAuthorityOpen(true)}
-                                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-100"
-                                    >
-                                        <ShieldCheck size={16} aria-hidden="true" />
-                                        Manage Access
-                                    </button>
-                                )}
-                                {permissions.can_admin_global_assignments && (
-                                    <Link
-                                        href="/admin#calendar-management"
-                                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-100"
-                                    >
-                                        <ShieldCheck size={16} aria-hidden="true" />
-                                        Global Publishers
-                                    </Link>
-                                )}
-                                {canCreateAny && (
-                                    <button
-                                        type="button"
-                                        onClick={openCreateDialog}
-                                        className="municipal-primary-button inline-flex min-h-[44px] items-center gap-2"
-                                    >
-                                        <Plus size={16} aria-hidden="true" />
-                                        New Event
-                                    </button>
-                                )}
-                            </div>
-                        ) : undefined
+                    eyebrow="Calendar"
+                    title={headerTitle}
+                    subtitle={headerSubtitle}
+                    actions={
+                        <div className="flex flex-wrap items-center gap-2">
+                            {canCreateAny && (
+                                <button
+                                    type="button"
+                                    onClick={openCreateDialog}
+                                    className="municipal-primary-button"
+                                >
+                                    <Plus size={16} aria-hidden="true" />
+                                    <span>New Event</span>
+                                </button>
+                            )}
+                            {canManageAccess && (
+                                <button
+                                    type="button"
+                                    onClick={() => setAuthorityOpen(true)}
+                                    className="municipal-secondary-button"
+                                >
+                                    <ShieldCheck size={15} aria-hidden="true" />
+                                    <span>Manage Access</span>
+                                </button>
+                            )}
+                        </div>
                     }
                 />
 
@@ -679,149 +698,128 @@ function CalendarWorkspace({
                     </div>
                 )}
 
-                {/* Unified Section Tabs (Calendar / History / Archive) + Independent Three-Scope Filters */}
-                <section aria-label="Calendar sections, range, and filters" className="municipal-panel p-4 sm:p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-700">
-                        <nav aria-label="Calendar sections" className="flex flex-wrap gap-2">
-                            <button
-                                type="button"
-                                onClick={() => navigateSection('calendar')}
-                                aria-current={section === 'calendar' ? 'page' : undefined}
-                                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                                    section === 'calendar'
-                                        ? 'bg-[#145a43] text-white shadow-sm'
-                                        : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-200'
-                                }`}
-                            >
-                                <CalendarDays size={15} aria-hidden="true" />
-                                Calendar
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => navigateSection('history')}
-                                aria-current={section === 'history' ? 'page' : undefined}
-                                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                                    section === 'history'
-                                        ? 'bg-[#145a43] text-white shadow-sm'
-                                        : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-200'
-                                }`}
-                            >
-                                <History size={15} aria-hidden="true" />
-                                History
-                                <span className="rounded-full bg-black/10 px-1.5 py-0.5 text-xs font-bold">
-                                    {historyRecords.counts.municipality + historyRecords.counts.office + historyRecords.counts.personal}
-                                </span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => navigateSection('archive')}
-                                aria-current={section === 'archive' ? 'page' : undefined}
-                                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                                    section === 'archive'
-                                        ? 'bg-[#145a43] text-white shadow-sm'
-                                        : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-200'
-                                }`}
-                            >
-                                <Archive size={15} aria-hidden="true" />
-                                Archive
-                                <span className="rounded-full bg-black/10 px-1.5 py-0.5 text-xs font-bold">
-                                    {archiveRecords.counts.municipality + archiveRecords.counts.office + archiveRecords.counts.personal}
-                                </span>
-                            </button>
-                        </nav>
-
-                        {section === 'calendar' && (
-                            <nav aria-label="Calendar views" className="flex flex-wrap gap-2">
+                {/* Compact Scheduling Bar: View Switcher + Scope Chips + Secondary History/Archive Controls */}
+                <section aria-label="Calendar controls and filters" className="tcds-card space-y-3 p-3.5 sm:p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                        {section === 'calendar' ? (
+                            <nav aria-label="Calendar views" className="inline-flex flex-wrap rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-1">
                                 {(['month', 'week', 'day', 'schedule'] as const).map((option) => (
-                                    <Link
+                                    <button
                                         key={option}
-                                        href={`/calendar?view=${option}${anchor ? `&date=${encodeURIComponent(anchor)}` : ''}`}
+                                        type="button"
+                                        onClick={() => navigateTo(option, anchor)}
                                         aria-current={view === option ? 'page' : undefined}
-                                        className={`inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                                        className={`inline-flex min-h-10 items-center rounded-md px-3.5 text-sm font-semibold capitalize transition-colors ${
                                             view === option
-                                                ? 'bg-[#145a43] text-white shadow-sm'
-                                                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-200'
+                                                ? 'bg-[var(--brand-primary)] text-white shadow-sm'
+                                                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                                         }`}
                                     >
                                         {option}
-                                    </Link>
+                                    </button>
                                 ))}
                             </nav>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => navigateSection('calendar')}
+                                className="municipal-secondary-button"
+                            >
+                                <CalendarDays size={15} aria-hidden="true" />
+                                <span>Back to Calendar</span>
+                            </button>
                         )}
+
+                        {/* Secondary contextual controls for History & Archive */}
+                        <nav aria-label="Calendar records" className="flex flex-wrap items-center gap-1.5">
+                            <button
+                                type="button"
+                                onClick={() => (section === 'history' ? navigateSection('calendar') : navigateSection('history'))}
+                                aria-current={section === 'history' ? 'page' : undefined}
+                                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                                    section === 'history'
+                                        ? 'border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-ink)]'
+                                        : 'border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
+                                }`}
+                            >
+                                <History size={14} aria-hidden="true" />
+                                <span>History</span>
+                                <span className="rounded-full bg-[var(--surface-recessed)] px-1.5 py-0.5 text-[11px] font-bold">
+                                    {historyTotal}
+                                </span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => (section === 'archive' ? navigateSection('calendar') : navigateSection('archive'))}
+                                aria-current={section === 'archive' ? 'page' : undefined}
+                                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                                    section === 'archive'
+                                        ? 'border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-ink)]'
+                                        : 'border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
+                                }`}
+                            >
+                                <Archive size={14} aria-hidden="true" />
+                                <span>Archive</span>
+                                <span className="rounded-full bg-[var(--surface-recessed)] px-1.5 py-0.5 text-[11px] font-bold">
+                                    {archiveTotal}
+                                </span>
+                            </button>
+                        </nav>
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                        <div className="space-y-1.5">
-                            {section === 'calendar' ? (
-                                <>
-                                    <div className="text-base font-semibold">
-                                        {filteredEvents.length} visible event{filteredEvents.length === 1 ? '' : 's'} in this range
-                                        {filteredEvents.length !== safeEvents.length ? ` (${safeEvents.length} total)` : ''}
-                                    </div>
-                                    <div className="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
-                                        {calendar?.range_start ? formatDate(calendar.range_start, timezone) : 'Range unavailable'} —{' '}
-                                        {calendar?.range_end ? formatDate(calendar.range_end, timezone) : 'Range unavailable'} •{' '}
-                                        {timezone}
-                                    </div>
-                                </>
-                            ) : (
-                                <>
-                                    <div className="text-base font-semibold">
-                                        {section === 'history'
-                                            ? `Past & cancelled events (${historyRecords.pagination.total})`
-                                            : `Archived manual events (${archiveRecords.pagination.total})`}
-                                    </div>
-                                    <div className="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
-                                        {section === 'history'
-                                            ? 'Past events are discovered automatically by Manila date without changing their original status. Archive past or cancelled manual events to move them out of active calendar views.'
-                                            : 'Archived manual records stay outside active Calendar views and can be restored to their original status and dates by authorized managers.'}
-                                    </div>
-                                </>
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-default)] pt-3">
+                        <fieldset className="flex flex-wrap items-center gap-2">
+                            <legend className="sr-only">Filter calendars</legend>
+                            {calendarFilterMeta.map((item) => (
+                                <label
+                                    key={item.key}
+                                    className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                                        filters[item.key]
+                                            ? item.chipTone
+                                            : 'border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--ink-secondary)] opacity-75 hover:opacity-100'
+                                    }`}
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={filters[item.key]}
+                                        onChange={() => toggleFilter(item.key)}
+                                        className={`h-4 w-4 rounded ${item.accent}`}
+                                    />
+                                    <span>{item.label}</span>
+                                    <span className="rounded-full bg-black/10 px-1.5 py-0.5 text-[11px] font-bold">
+                                        {bucketCounts[item.key]}
+                                    </span>
+                                </label>
+                            ))}
+                            {(!filters.municipality || !filters.office || !filters.personal) && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setFilters({ municipality: true, office: true, personal: true });
+                                        if (section !== 'calendar') {
+                                            router.get('/calendar', buildQuery({ scopes: 'municipality,office,personal', history_page: 1, archive_page: 1 }), {
+                                                preserveState: true,
+                                                preserveScroll: true,
+                                                replace: true,
+                                            });
+                                        }
+                                    }}
+                                    className="min-h-10 px-2 text-xs font-bold text-[var(--brand-ink)] underline underline-offset-2"
+                                >
+                                    Show all
+                                </button>
                             )}
+                        </fieldset>
 
-                            <fieldset className="flex flex-wrap items-center gap-2 pt-1">
-                                <legend className="sr-only">Filter calendars</legend>
-                                {calendarFilterMeta.map((item) => (
-                                    <label
-                                        key={item.key}
-                                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200 sm:text-sm"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={filters[item.key]}
-                                            onChange={() => toggleFilter(item.key)}
-                                            className={`h-4 w-4 rounded ${item.accent}`}
-                                        />
-                                        <span>{item.label}</span>
-                                        <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
-                                            {bucketCounts[item.key]}
-                                        </span>
-                                    </label>
-                                ))}
-                                {(!filters.municipality || !filters.office || !filters.personal) && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setFilters({ municipality: true, office: true, personal: true });
-                                            if (section !== 'calendar') {
-                                                router.get('/calendar', buildQuery({ scopes: 'municipality,office,personal', history_page: 1, archive_page: 1 }), {
-                                                    preserveState: true,
-                                                    preserveScroll: true,
-                                                    replace: true,
-                                                });
-                                            }
-                                        }}
-                                        className="min-h-[44px] px-2 text-xs font-bold text-[#145a43] underline underline-offset-2 dark:text-emerald-300"
-                                    >
-                                        Show all
-                                    </button>
-                                )}
-                            </fieldset>
-                        </div>
+                        <span className="text-xs font-medium text-[var(--ink-secondary)]">
+                            {section === 'calendar'
+                                ? `${filteredEvents.length} event${filteredEvents.length === 1 ? '' : 's'} shown · ${timezone}`
+                                : `${activeRecordSet.pagination.total} record${activeRecordSet.pagination.total === 1 ? '' : 's'}`}
+                        </span>
                     </div>
 
                     {section !== 'calendar' && (
-                        <form onSubmit={applyRecordSearch} aria-label="Search and filter calendar records" className="mt-4 grid gap-3 border-t border-slate-200 pt-4 dark:border-slate-700 sm:grid-cols-2 lg:grid-cols-5">
+                        <form onSubmit={applyRecordSearch} aria-label="Search and filter calendar records" className="grid gap-3 border-t border-[var(--border-default)] pt-3 sm:grid-cols-2 lg:grid-cols-5">
                             <label className="text-xs font-semibold text-[var(--ink-secondary)] lg:col-span-2">
                                 Search title, location, or notes
                                 <div className="relative mt-1">
@@ -831,7 +829,7 @@ function CalendarWorkspace({
                                         value={searchText}
                                         onChange={(e) => setSearchText(e.target.value)}
                                         placeholder="Search calendar records…"
-                                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                                        className="tcds-input pl-9"
                                     />
                                 </div>
                             </label>
@@ -841,7 +839,7 @@ function CalendarWorkspace({
                                     type="date"
                                     value={fromDate}
                                     onChange={(e) => setFromDate(e.target.value)}
-                                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                                    className="tcds-input mt-1"
                                 />
                             </label>
                             <label className="text-xs font-semibold text-[var(--ink-secondary)]">
@@ -850,18 +848,18 @@ function CalendarWorkspace({
                                     type="date"
                                     value={toDate}
                                     onChange={(e) => setToDate(e.target.value)}
-                                    className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                                    className="tcds-input mt-1"
                                 />
                             </label>
                             <div className="flex items-end gap-2">
-                                <button type="submit" className="municipal-primary-button min-h-[44px] flex-1">
+                                <button type="submit" className="municipal-primary-button flex-1">
                                     Apply
                                 </button>
                                 {(searchText || fromDate || toDate) && (
                                     <button
                                         type="button"
                                         onClick={clearRecordFilters}
-                                        className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+                                        className="municipal-secondary-button"
                                     >
                                         Clear
                                     </button>
@@ -872,9 +870,9 @@ function CalendarWorkspace({
                 </section>
 
                 {section === 'calendar' ? (
-                    <>
+                    <div className={view === 'month' ? 'grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start' : 'space-y-4'}>
                         {/* Calendar Workspace (Month / Week / Day / Schedule) */}
-                        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[var(--surface-card)]">
+                        <div className="min-w-0 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-sm">
                             <CalendarToolbar
                                 view={periodName}
                                 title={periodTitle}
@@ -920,13 +918,13 @@ function CalendarWorkspace({
                                                         {allDay.length > 0 && (
                                                             <div aria-label="All-day events" className="space-y-1 border-b border-slate-200 pb-2 dark:border-slate-700">
                                                                 {allDay.map((event) => (
-                                                                    <EventButton key={event.id} event={event} timezone={timezone} compact onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />
+                                                                    <EventButton key={event.id} event={event} timezone={timezone} compact onOpen={setActiveEvent} chipClass={getEventChipClass(event.calendar_bucket)} />
                                                                 ))}
                                                             </div>
                                                         )}
                                                         <div aria-label="Timed events" className="space-y-1.5">
                                                             {timed.map((event) => (
-                                                                <EventButton key={event.id} event={event} timezone={timezone} compact onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />
+                                                                <EventButton key={event.id} event={event} timezone={timezone} compact onOpen={setActiveEvent} chipClass={getEventChipClass(event.calendar_bucket)} />
                                                             ))}
                                                         </div>
                                                         {dayEvents.length === 0 && <p className="py-5 text-center text-xs text-slate-400">No events</p>}
@@ -949,7 +947,7 @@ function CalendarWorkspace({
                                                 <div>
                                                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">All-day events</h3>
                                                     <div className="mt-2 space-y-2">
-                                                        {allDay.length ? allDay.map((event) => <EventButton key={event.id} event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />) : <p className="text-sm text-slate-500">No all-day events.</p>}
+                                                        {allDay.length ? allDay.map((event) => <EventButton key={event.id} event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.calendar_bucket)} />) : <p className="text-sm text-slate-500">No all-day events.</p>}
                                                     </div>
                                                 </div>
                                                 <div>
@@ -958,7 +956,7 @@ function CalendarWorkspace({
                                                         {timed.length ? timed.map((event) => (
                                                             <div key={event.id} className="grid grid-cols-[6rem_1fr] gap-3 py-3 sm:grid-cols-[8rem_1fr]">
                                                                 <time className="text-sm font-bold text-[#145a43] dark:text-emerald-300">{formatTimeOnly(event.starts_at, timezone)}</time>
-                                                                <EventButton event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />
+                                                                <EventButton event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.calendar_bucket)} />
                                                             </div>
                                                         )) : <p className="py-6 text-center text-sm text-slate-500">No timed events.</p>}
                                                     </div>
@@ -983,7 +981,7 @@ function CalendarWorkspace({
                                                         </h3>
                                                         <div className="space-y-2">
                                                             {dayEvents.map((event) => (
-                                                                <EventButton key={event.id} event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.priority)} />
+                                                                <EventButton key={event.id} event={event} timezone={timezone} onOpen={setActiveEvent} chipClass={getEventChipClass(event.calendar_bucket)} />
                                                             ))}
                                                         </div>
                                                     </section>
@@ -995,19 +993,31 @@ function CalendarWorkspace({
                             )}
                         </div>
 
-                        {/* Selected Day Agenda Drawer / Section (for Month view) */}
+                        {/* Single Unified Selected Day Agenda Panel (Desktop side panel / Mobile stacked card) */}
                         {view === 'month' && (
-                            <section aria-label={`Events on ${selectedDate}`} className="municipal-panel p-4 sm:p-5">
-                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-700">
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                                        Events on {selectedDate} ({selectedDayEvents.length})
-                                    </h3>
-                                    <span className="text-xs font-semibold text-[var(--ink-secondary)]">
-                                        Click an event for complete details
-                                    </span>
+                            <aside aria-label={`Events on ${selectedDate}`} className="tcds-card space-y-3 p-4">
+                                <div className="flex items-start justify-between gap-2 border-b border-[var(--border-default)] pb-3">
+                                    <div>
+                                        <h3 className="text-sm font-bold text-[var(--ink-primary)]">
+                                            {dateHeading(selectedDate, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })}
+                                        </h3>
+                                        <p className="text-xs text-[var(--ink-secondary)]">
+                                            {selectedDayEvents.length} event{selectedDayEvents.length === 1 ? '' : 's'} · Click an item for details
+                                        </p>
+                                    </div>
+                                    {canCreateAny && (
+                                        <button
+                                            type="button"
+                                            onClick={openCreateDialog}
+                                            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-[var(--border-control)] bg-[var(--surface-card)] px-2.5 text-xs font-semibold text-[var(--brand-ink)] hover:border-[var(--brand-primary)] hover:bg-[var(--brand-soft)]"
+                                        >
+                                            <Plus size={13} aria-hidden="true" />
+                                            <span>Add</span>
+                                        </button>
+                                    )}
                                 </div>
 
-                                <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-700">
+                                <div className="space-y-2">
                                     {selectedDayEvents.length > 0 ? (
                                         selectedDayEvents.map((event) => {
                                             const isCancelled = event.status === 'cancelled';
@@ -1024,158 +1034,65 @@ function CalendarWorkspace({
                                                             setActiveEvent(event);
                                                         }
                                                     }}
-                                                    className={`group flex cursor-pointer flex-col justify-between gap-2 rounded-lg px-2 py-3.5 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center dark:hover:bg-slate-800/40 ${
-                                                        isCancelled ? 'bg-rose-50/40 dark:bg-rose-950/20' : ''
+                                                    className={`group cursor-pointer rounded-lg border p-3 transition-colors hover:border-[var(--brand-primary)] ${
+                                                        isCancelled
+                                                            ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900 dark:bg-rose-950/20'
+                                                            : 'border-[var(--border-default)] bg-[var(--surface-recessed)]'
                                                     }`}
                                                 >
-                                                    <div className="min-w-0">
-                                                        <div className="flex flex-wrap items-center gap-2">
-                                                            {isCancelled && (
-                                                                <span className="rounded-full border border-rose-300 bg-rose-100 px-2.5 py-0.5 text-xs font-bold uppercase text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
-                                                                    Cancelled
-                                                                </span>
-                                                            )}
-                                                            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${getPriorityBadgeClass(event.priority)}`}>
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span className="rounded-full bg-[var(--surface-card)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                                                            {bucketLabel(event.calendar_bucket)}
+                                                        </span>
+                                                        {isCancelled && (
+                                                            <span className="rounded-full border border-rose-300 bg-rose-100 px-2 py-0.5 text-[11px] font-bold uppercase text-rose-900">
+                                                                Cancelled
+                                                            </span>
+                                                        )}
+                                                        {event.priority !== 'normal' && (
+                                                            <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase ${getPriorityBadgeClass(event.priority)}`}>
                                                                 {humanize(event.priority)}
                                                             </span>
-                                                            <span className="text-xs font-semibold uppercase text-slate-500">
-                                                                {humanize(event.event_type)}
-                                                            </span>
-                                                        </div>
-                                                        <div className={`mt-1.5 font-bold ${isCancelled ? 'text-rose-900/80 line-through dark:text-rose-200/80' : 'text-slate-900 group-hover:text-[#145a43] dark:text-white dark:group-hover:text-emerald-300'}`}>
-                                                            {event.title}
-                                                        </div>
-                                                        <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                                            {formatDate(event.starts_at, timezone)}
-                                                            {event.location ? ` • ${event.location}` : ''}
-                                                        </div>
+                                                        )}
+                                                    </div>
+                                                    <div className={`mt-1.5 text-sm font-bold ${isCancelled ? 'text-rose-900/80 line-through dark:text-rose-200/80' : 'text-[var(--ink-primary)] group-hover:text-[var(--brand-ink)]'}`}>
+                                                        {event.title}
+                                                    </div>
+                                                    <div className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                                                        {event.all_day ? 'All day' : formatTimeOnly(event.starts_at, timezone)}
+                                                        {event.location ? ` · ${event.location}` : ''}
                                                     </div>
                                                     {event.action_url && (
                                                         <Link
                                                             href={event.action_url}
                                                             onClick={(e) => e.stopPropagation()}
-                                                            className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 sm:self-center dark:border-slate-600 dark:bg-[var(--surface-card)] dark:text-slate-200"
+                                                            className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[var(--brand-ink)] hover:underline"
                                                         >
-                                                            Open <ExternalLink size={13} aria-hidden="true" />
+                                                            <span>Open Work Request</span>
+                                                            <ExternalLink size={12} aria-hidden="true" />
                                                         </Link>
                                                     )}
                                                 </div>
                                             );
                                         })
                                     ) : (
-                                        <p className="py-4 text-sm text-slate-500 dark:text-slate-400">
-                                            No events scheduled on this date.
-                                        </p>
+                                        <div className="py-6 text-center">
+                                            <p className="text-xs text-[var(--ink-secondary)]">No events scheduled on this date.</p>
+                                            {canCreateAny && (
+                                                <button
+                                                    type="button"
+                                                    onClick={openCreateDialog}
+                                                    className="mt-2 text-xs font-semibold text-[var(--brand-ink)] hover:underline"
+                                                >
+                                                    + Schedule an event for this day
+                                                </button>
+                                            )}
+                                        </div>
                                     )}
                                 </div>
-                            </section>
+                            </aside>
                         )}
-
-                        {/* Canonical Schedule List Section */}
-                        <section aria-label="Calendar schedule" className="municipal-panel overflow-hidden">
-                            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-700 sm:px-5 sm:py-4">
-                                <h2 className="font-bold text-slate-950 dark:text-slate-100">Schedule</h2>
-                            </div>
-                            <div className="divide-y divide-slate-100 dark:divide-slate-700">
-                                {filteredEvents.map((event) => {
-                                    const isCancelled = event.status === 'cancelled';
-                                    return (
-                                        <article
-                                            key={event.id}
-                                            data-event-status={event.status}
-                                            className={`flex min-w-0 flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 ${
-                                                isCancelled ? 'bg-rose-50/40 dark:bg-rose-950/20' : ''
-                                            }`}
-                                        >
-                                            <div className="min-w-0">
-                                                <div className="flex flex-wrap items-center gap-2">
-                                                    {isCancelled && (
-                                                        <span className="rounded-full border border-rose-300 bg-rose-100 px-2.5 py-1 text-xs font-bold uppercase text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
-                                                            Cancelled
-                                                        </span>
-                                                    )}
-                                                    <span className={`rounded-full border px-2.5 py-1 text-xs font-bold uppercase ${getPriorityBadgeClass(event.priority)}`}>
-                                                        {humanize(event.priority)}
-                                                    </span>
-                                                    <span className="break-words text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-                                                        {humanize(event.event_type)}
-                                                    </span>
-                                                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                                                        {bucketLabel(event.calendar_bucket)}
-                                                    </span>
-                                                    {event.status !== 'scheduled' && !isCancelled && (
-                                                        <span className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">
-                                                            {humanize(event.status)}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <div className={`mt-2 break-words font-bold ${isCancelled ? 'text-rose-900/80 line-through dark:text-rose-200/80' : 'text-slate-950 dark:text-slate-100'}`}>
-                                                    {event.title}
-                                                </div>
-                                                <div className="mt-1 break-words text-sm text-slate-500 dark:text-slate-400 sm:text-base">
-                                                    {formatDate(event.starts_at, timezone)}
-                                                    {event.department ? ` • ${event.department.short_name || event.department.name}` : ''}
-                                                </div>
-                                                {event.ends_at && (
-                                                    <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                                                        Ends {formatDate(event.ends_at, timezone)}
-                                                    </div>
-                                                )}
-                                                {event.all_day && <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">All day</div>}
-                                                {event.location && (
-                                                    <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                                                        Location: {event.location}
-                                                    </div>
-                                                )}
-                                                {event.description && (
-                                                    <div className="mt-1 break-words text-sm leading-6 text-slate-600 dark:text-slate-300">
-                                                        {event.description}
-                                                    </div>
-                                                )}
-                                            </div>
-                                            <div className="flex shrink-0 flex-wrap items-center gap-2">
-                                                {event.can_manage && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openEditDialog(event)}
-                                                        className="inline-flex min-h-[40px] items-center rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
-                                                    >
-                                                        Edit
-                                                    </button>
-                                                )}
-                                                {event.can_archive && (
-                                                    <button
-                                                        type="button"
-                                                        disabled={mutating}
-                                                        onClick={() => handleArchiveEvent(event)}
-                                                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
-                                                    >
-                                                        <Archive size={14} aria-hidden="true" />
-                                                        Archive
-                                                    </button>
-                                                )}
-                                                {event.action_url && (
-                                                    <Link
-                                                        href={event.action_url}
-                                                        className="rounded-xl border border-slate-300 px-4 py-2 text-center text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
-                                                    >
-                                                        Open
-                                                    </Link>
-                                                )}
-                                            </div>
-                                        </article>
-                                    );
-                                })}
-                                {filteredEvents.length === 0 && (
-                                    <div className="municipal-empty m-4 text-base">
-                                        {safeEvents.length > 0
-                                            ? 'All events in this range are hidden by your active calendar filters.'
-                                            : 'No calendar events are visible in this range.'}
-                                    </div>
-                                )}
-                            </div>
-                        </section>
-                    </>
+                    </div>
                 ) : (
                     /* History / Archive Paginated List */
                     <section
@@ -1342,7 +1259,7 @@ function CalendarWorkspace({
                         )}
                     </section>
                 )}
-            </PageFrame>
+            </div>
 
             <CalendarEventDetails
                 event={activeEvent}
@@ -1376,6 +1293,7 @@ function CalendarWorkspace({
                 open={authorityOpen}
                 permissions={permissions}
                 delegations={delegations}
+                globalAssignment={globalAssignment}
                 onClose={() => setAuthorityOpen(false)}
             />
         </AppLayout>

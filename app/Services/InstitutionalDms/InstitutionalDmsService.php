@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\InstitutionalDms;
 
+use App\Models\Department;
 use App\Models\DmsCollection;
 use App\Models\DmsCustodian;
 use App\Models\DmsDocument;
@@ -35,6 +36,84 @@ final class InstitutionalDmsService
         private readonly InstitutionalDmsStorageService $storage,
         private readonly AuditLogger $audit,
     ) {}
+
+    /**
+     * Resolve or auto-provision the default shared-drive collection for the given scope
+     * on first authorized write, so municipal employees can upload files or create folders
+     * directly without manually creating internal collection objects first.
+     */
+    public function ensureDefaultCollection(User $claimed, string $scopeType): DmsCollection
+    {
+        try {
+            return DB::transaction(function () use ($claimed, $scopeType): DmsCollection {
+                $auth = $this->access->authorizeCreateCollection($claimed, $scopeType, lock: true);
+
+                $existing = DmsCollection::query()
+                    ->active()
+                    ->where('scope_type', $scopeType)
+                    ->when(
+                        $auth['department_id'] === null,
+                        fn ($q) => $q->whereNull('department_id'),
+                        fn ($q) => $q->where('department_id', $auth['department_id']),
+                    )
+                    ->orderBy('id')
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($existing instanceof DmsCollection) {
+                    return $existing;
+                }
+
+                if ($scopeType === DmsCollection::SCOPE_DEPARTMENT) {
+                    $deptName = Department::query()
+                        ->whereKey($auth['department_id'])
+                        ->value('name');
+                    $name = trim((string) ($deptName ?: 'Office')).' Files';
+                    $defaultConfidentiality = 'internal';
+                    $description = 'Default shared files workspace for '.($deptName ?: 'this office').'.';
+                } else {
+                    $name = 'Municipal Files';
+                    $defaultConfidentiality = 'public';
+                    $description = 'Shared municipal files accessible across Talibon offices.';
+                }
+
+                $collection = DmsCollection::query()->create([
+                    'scope_type' => $scopeType,
+                    'department_id' => $auth['department_id'],
+                    'name' => $name,
+                    'normalized_name' => Str::lower($name),
+                    'description' => $description,
+                    'default_confidentiality' => $defaultConfidentiality,
+                    'created_by_user_id' => $auth['user_id'],
+                    'updated_by_user_id' => $auth['user_id'],
+                ]);
+
+                $this->audit->record(
+                    $auth['user'],
+                    'dms.collection.created',
+                    "Initialized default {$collection->scope_type} files workspace '{$collection->name}'.",
+                    'allowed',
+                    'dms_collection',
+                    $collection->id,
+                );
+
+                return $collection;
+            });
+        } catch (UniqueConstraintViolationException) {
+            $auth = $this->access->authorizeCreateCollection($claimed, $scopeType);
+
+            return DmsCollection::query()
+                ->active()
+                ->where('scope_type', $scopeType)
+                ->when(
+                    $auth['department_id'] === null,
+                    fn ($q) => $q->whereNull('department_id'),
+                    fn ($q) => $q->where('department_id', $auth['department_id']),
+                )
+                ->orderBy('id')
+                ->firstOrFail();
+        }
+    }
 
     /**
      * @param  array{scope_type:string,name:string,description?:?string,default_confidentiality?:string}  $data

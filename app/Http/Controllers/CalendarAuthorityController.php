@@ -71,7 +71,9 @@ final class CalendarAuthorityController extends Controller
 
                 $scopeLabel = $data['authority_type'] === CalendarAuthority::TYPE_DEPARTMENT_MANAGER
                     ? 'department calendar manager ('.($grant['actor']['office_code'] ?? 'office').')'
-                    : 'municipal calendar publisher (ref: '.$grant['authorization_reference'].')';
+                    : ($grant['authorization_reference'] !== null
+                        ? 'municipal calendar publisher (ref: '.$grant['authorization_reference'].')'
+                        : 'municipal calendar publisher');
 
                 $this->audit->record(
                     $grant['actor']['user'],
@@ -86,9 +88,12 @@ final class CalendarAuthorityController extends Controller
             abort(422, 'Selected employee already holds this active calendar authority.');
         }
 
-        $targetRoute = ($data['return_to'] ?? null) === 'admin' || $data['authority_type'] === CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER
-            ? 'admin.index'
-            : 'calendar.index';
+        $returnTo = $data['return_to'] ?? null;
+        $targetRoute = $returnTo === 'calendar'
+            ? 'calendar.index'
+            : ($returnTo === 'admin' || $data['authority_type'] === CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER
+                ? 'admin.index'
+                : 'calendar.index');
 
         return redirect()->route($targetRoute)->with('success', 'Calendar authority granted.');
     }
@@ -122,9 +127,12 @@ final class CalendarAuthorityController extends Controller
             );
         });
 
-        $targetRoute = $request->input('return_to') === 'admin' || $authorityType === CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER
-            ? 'admin.index'
-            : 'calendar.index';
+        $returnTo = $request->input('return_to');
+        $targetRoute = $returnTo === 'calendar'
+            ? 'calendar.index'
+            : ($returnTo === 'admin' || $authorityType === CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER
+                ? 'admin.index'
+                : 'calendar.index');
 
         return redirect()->route($targetRoute)->with('success', 'Calendar authority revoked.');
     }

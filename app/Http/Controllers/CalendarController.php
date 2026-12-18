@@ -53,14 +53,19 @@ class CalendarController extends Controller
             'scopes' => $scopes,
         ];
 
+        $abilities = $manualAccess->abilities($user);
+
         return Inertia::render('Calendar/Index', [
             ...$workspace,
             'section' => $section,
             'recordFilters' => $recordFilters,
             'historyRecords' => $calendar->records($user, 'history', [...$recordFilters, 'page' => $historyPage], includeItems: $section === 'history'),
             'archiveRecords' => $calendar->records($user, 'archive', [...$recordFilters, 'page' => $archivePage], includeItems: $section === 'archive'),
-            'calendarPermissions' => $manualAccess->abilities($user),
+            'calendarPermissions' => $abilities,
             'calendarDelegations' => $manualAccess->departmentDelegationWorkspace($user),
+            'calendarGlobalAssignment' => $abilities['can_admin_global_assignments']
+                ? $manualAccess->globalAssignmentWorkspace($user)
+                : null,
         ]);
     }
 }

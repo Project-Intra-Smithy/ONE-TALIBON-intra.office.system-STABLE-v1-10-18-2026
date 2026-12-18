@@ -71,6 +71,24 @@ final class InstitutionalDmsController extends Controller
         ])->with('success', 'Institutional collection restored.');
     }
 
+    public function storeWorkspaceFolder(Request $request, string $scope): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:1', 'max:160'],
+            'parent_folder_id' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $collection = $this->dms->ensureDefaultCollection($request->user(), $scope);
+        $folder = $this->dms->createFolder($request->user(), $collection, $data);
+
+        return redirect()->route('document-center.index', [
+            'mode' => 'managed',
+            'managed_scope' => $scope,
+            'collection' => $collection->public_id,
+            'folder' => $folder->public_id,
+        ])->with('success', 'Folder created.');
+    }
+
     public function storeFolder(Request $request, string $collection): RedirectResponse
     {
         $model = $this->findCollectionOrFail($collection);
@@ -154,6 +172,35 @@ final class InstitutionalDmsController extends Controller
             'collection' => $restored->collection->public_id,
             'folder' => $restored->public_id,
         ])->with('success', 'Folder restored.');
+    }
+
+    public function storeWorkspaceDocument(Request $request, string $scope): RedirectResponse
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'min:2', 'max:200'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'folder_id' => ['nullable', 'integer', 'min:1'],
+            'document_type_code' => ['nullable', Rule::in(array_keys((array) config('institutional_dms.document_types', [])))],
+            'functional_classification_code' => ['nullable', Rule::in(array_keys((array) config('institutional_dms.functional_classifications', [])))],
+            'confidentiality' => ['nullable', Rule::in((array) config('institutional_dms.confidentialities', []))],
+            'external_reference' => ['nullable', 'string', 'max:120'],
+            'thematic_tags' => ['nullable', 'array', 'max:10'],
+            'thematic_tags.*' => ['string', 'max:48'],
+            'change_summary' => ['nullable', 'string', 'max:500'],
+            'file' => ['required', 'file'],
+        ]);
+
+        $collection = $this->dms->ensureDefaultCollection($request->user(), $scope);
+        $document = $this->dms->createDocument($request->user(), $collection, $request->file('file'), $data);
+        $document->loadMissing('folder');
+
+        return redirect()->route('document-center.index', array_filter([
+            'mode' => 'managed',
+            'managed_scope' => $scope,
+            'collection' => $collection->public_id,
+            'folder' => $document->folder?->public_id,
+            'managed_document' => $document->public_id,
+        ]))->with('success', 'Document uploaded.');
     }
 
     public function storeDocument(Request $request, string $collection): RedirectResponse
@@ -307,6 +354,41 @@ final class InstitutionalDmsController extends Controller
             $actor,
             'dms.document.download',
             "Downloaded institutional managed document version v{$record->version_number}.",
+            'allowed',
+            'dms_document',
+            $record->dms_document_id,
+        );
+
+        return $response;
+    }
+
+    public function previewVersion(Request $request, string $version): Response
+    {
+        $actor = $request->user();
+        $record = Str::isUuid($version)
+            ? DmsDocumentVersion::query()->where('public_id', $version)->first()
+            : null;
+
+        if (! $record instanceof DmsDocumentVersion
+            || ! InstitutionalDmsStorageService::isPreviewableMime($record->mime_type)
+            || ! $this->access->canDownloadVersion($actor, $record)) {
+            $this->audit->record(
+                $actor,
+                'dms.document.preview',
+                'Denied institutional managed document version preview.',
+                'denied',
+                'dms_document_version',
+                $record?->id,
+            );
+            abort(404);
+        }
+
+        $response = $this->storage->verifiedPreviewResponse($record);
+
+        $this->audit->record(
+            $actor,
+            'dms.document.preview',
+            "Previewed institutional managed document version v{$record->version_number}.",
             'allowed',
             'dms_document',
             $record->dms_document_id,
