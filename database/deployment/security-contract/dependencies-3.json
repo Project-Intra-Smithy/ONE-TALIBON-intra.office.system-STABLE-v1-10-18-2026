@@ -1,15 +1,5 @@
 [
   {
-    "object": "constraint compensation_tombstones_pkey on table legacy_custody.compensation_tombstones",
-    "reference": "column tombstone_id of table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint compensation_tombstones_provider_object_identity_check on table legacy_custody.compensation_tombstones",
-    "reference": "column provider_object_identity of table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
     "object": "constraint compensation_tombstones_provider_object_identity_check on table legacy_custody.compensation_tombstones",
     "reference": "column provider_object_identity of table legacy_custody.compensation_tombstones",
     "deptype": "n"
@@ -497,6 +487,16 @@
   {
     "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
     "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
+    "reference": "column updated_by_user_id of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint dms_collections_updated_by_user_id_foreign on table public.dms_collections",
+    "reference": "index public.users_pkey",
     "deptype": "n"
   }
 ]

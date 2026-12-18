@@ -1,25 +1,5 @@
 [
   {
-    "object": "index public.health_grant_lookup_idx",
-    "reference": "column user_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.initial_admin_bootstraps_pkey",
-    "reference": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.integration_client_credentials_expires_at_index",
-    "reference": "column expires_at of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
-    "reference": "column integration_client_id of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
     "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
     "reference": "column revoked_at of table public.integration_client_credentials",
     "deptype": "a"
@@ -498,5 +478,25 @@
     "object": "index public.ops009_origin_delivery_exceptions_operation_id_key",
     "reference": "constraint ops009_origin_delivery_exceptions_operation_id_key on table public.ops009_origin_delivery_exceptions",
     "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_pkey",
+    "reference": "constraint ops009_origin_delivery_exceptions_pkey on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_transaction_event_id_key",
+    "reference": "constraint ops009_origin_delivery_exceptions_transaction_event_id_key on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.ops009_origin_delivery_exceptions_transaction_id_key",
+    "reference": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.outbox_messages_available_at_index",
+    "reference": "column available_at of table public.outbox_messages",
+    "deptype": "a"
   }
 ]

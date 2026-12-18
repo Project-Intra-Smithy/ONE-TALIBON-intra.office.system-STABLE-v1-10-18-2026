@@ -1,25 +1,5 @@
 [
   {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "column custody_operation_id of table public.documents",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_public_link_complete on table public.document_links",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
     "object": "trigger n03_public_link_complete on table public.document_links",
     "reference": "table public.document_links",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "type public.designated_planning_staff[]",
     "reference": "type public.designated_planning_staff",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.development_plans",
+    "reference": "table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.development_plans[]",
+    "reference": "type public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_collections",
+    "reference": "table public.dms_collections",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.dms_collections[]",
+    "reference": "type public.dms_collections",
     "deptype": "i"
   }
 ]

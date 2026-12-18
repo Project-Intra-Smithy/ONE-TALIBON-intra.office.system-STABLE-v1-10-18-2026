@@ -1,25 +1,5 @@
 [
   {
-    "object": "index public.ops009_origin_delivery_exceptions_pkey",
-    "reference": "constraint ops009_origin_delivery_exceptions_pkey on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.ops009_origin_delivery_exceptions_transaction_event_id_key",
-    "reference": "constraint ops009_origin_delivery_exceptions_transaction_event_id_key on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.ops009_origin_delivery_exceptions_transaction_id_key",
-    "reference": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.outbox_messages_available_at_index",
-    "reference": "column available_at of table public.outbox_messages",
-    "deptype": "a"
-  },
-  {
     "object": "index public.outbox_messages_pkey",
     "reference": "constraint outbox_messages_pkey on table public.outbox_messages",
     "deptype": "i"
@@ -497,6 +477,26 @@
   {
     "object": "index public.transaction_events_created_at_index",
     "reference": "column created_at of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_new_status_index",
+    "reference": "column new_status of table public.transaction_events",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transaction_events_pkey",
+    "reference": "constraint transaction_events_pkey on table public.transaction_events",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.transactions_action_required_index",
+    "reference": "column action_required of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.transactions_assignee_status_due_idx",
+    "reference": "column assigned_employee_id of table public.transactions",
     "deptype": "a"
   }
 ]

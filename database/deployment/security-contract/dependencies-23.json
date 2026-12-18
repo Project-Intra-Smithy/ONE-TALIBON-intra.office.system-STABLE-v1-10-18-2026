@@ -1,25 +1,5 @@
 [
   {
-    "object": "index public.transaction_events_new_status_index",
-    "reference": "column new_status of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transaction_events_pkey",
-    "reference": "constraint transaction_events_pkey on table public.transaction_events",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.transactions_action_required_index",
-    "reference": "column action_required of table public.transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.transactions_assignee_status_due_idx",
-    "reference": "column assigned_employee_id of table public.transactions",
-    "deptype": "a"
-  },
-  {
     "object": "index public.transactions_assignee_status_due_idx",
     "reference": "column due_at of table public.transactions",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "sequence public.dms_documents_id_seq",
     "reference": "column id of table public.dms_documents",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.dms_documents_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.dms_folders_id_seq",
+    "reference": "column id of table public.dms_folders",
+    "deptype": "a"
+  },
+  {
+    "object": "sequence public.dms_folders_id_seq",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "sequence public.document_links_id_seq",
+    "reference": "column id of table public.document_links",
     "deptype": "a"
   }
 ]

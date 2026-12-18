@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint namespaces_root_claim_check on table legacy_custody.namespaces",
-    "reference": "column root_claim of table legacy_custody.namespaces",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
-    "reference": "column completed_by_user_id of table public.offboarding_cases",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
     "object": "constraint offboarding_cases_employee_id_foreign on table public.offboarding_cases",
     "reference": "column employee_id of table public.offboarding_cases",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "constraint operation_items_sha256_check on table legacy_custody.operation_items",
     "reference": "column sha256 of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_sha256_check on table legacy_custody.operation_items",
+    "reference": "column sha256 of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operation_items_size_bytes_check on table legacy_custody.operation_items",
+    "reference": "column size_bytes of table legacy_custody.operation_items",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint operation_items_size_bytes_check on table legacy_custody.operation_items",
+    "reference": "column size_bytes of table legacy_custody.operation_items",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint operational_items_department_id_foreign on table public.operational_items",
+    "reference": "column department_id of table public.operational_items",
     "deptype": "a"
   }
 ]

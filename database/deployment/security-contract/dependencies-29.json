@@ -1,25 +1,5 @@
 [
   {
-    "object": "type public.plan_editions",
-    "reference": "table public.plan_editions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.plan_editions[]",
-    "reference": "type public.plan_editions",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.plan_families",
-    "reference": "table public.plan_families",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.plan_families[]",
-    "reference": "type public.plan_families",
-    "deptype": "i"
-  },
-  {
     "object": "type public.planning_attachment_reconciliations",
     "reference": "table public.planning_attachment_reconciliations",
     "deptype": "i"

@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column idempotency_key_hash of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column integration_client_credential_id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column integration_client_id of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
-    "reference": "column operation of table public.integration_idempotency_records",
-    "deptype": "a"
-  },
-  {
     "object": "constraint integration_proof_writes_integration_client_credential_id_forei on table public.integration_proof_writes",
     "reference": "column id of table public.integration_client_credentials",
     "deptype": "n"
@@ -497,6 +477,26 @@
   {
     "object": "constraint n03_audit_marked on table public.audit_logs",
     "reference": "column integration_client_id of table public.audit_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_audit_marked on table public.audit_logs",
+    "reference": "column integration_client_id of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint n03_audit_marked on table public.audit_logs",
+    "reference": "column outcome of table public.audit_logs",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint n03_audit_marked on table public.audit_logs",
+    "reference": "column outcome of table public.audit_logs",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint n03_audit_tuple on table public.audit_logs",
+    "reference": "column custody_operation_id of table public.audit_logs",
     "deptype": "a"
   }
 ]
