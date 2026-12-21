@@ -40,6 +40,10 @@ test('Managed Files workspace provides shared-drive navigation, preview, edit, p
     assert.match(workspaceSource, /External Reference \(Optional\)/);
     assert.match(workspaceSource, /Open Preview/);
     assert.match(workspaceSource, /Edit Details/);
+    assert.match(workspaceSource, /describeEffectiveAudience/);
+    assert.match(workspaceSource, /data-upload-effective-audience="true"/);
+    assert.match(workspaceSource, /data-edit-effective-audience="true"/);
+    assert.match(workspaceSource, /data-document-effective-audience="true"/);
     assert.doesNotMatch(workspaceSource, /LGU Authorization Reference \(Required\)/);
 });
 

@@ -191,10 +191,14 @@ final class InstitutionalDmsWorkspaceQuery
                 ->limit(100)
                 ->get();
 
+            $selectedScopeType = (string) $selectedCollection->scope_type;
+            $selectedOfficeLabel = $selectedCollection->department?->code ?: $selectedCollection->department?->name;
+
             $documents = $docModels->map(static fn (DmsDocument $doc): array => [
                 'id' => (int) $doc->id,
                 'publicId' => (string) $doc->public_id,
                 'collectionId' => (int) $doc->collection_id,
+                'collectionScopeType' => $selectedScopeType,
                 'folderId' => $doc->folder_id !== null ? (int) $doc->folder_id : null,
                 'folderName' => $doc->folder?->name,
                 'title' => (string) $doc->title,
@@ -202,6 +206,11 @@ final class InstitutionalDmsWorkspaceQuery
                 'documentTypeCode' => $doc->document_type_code,
                 'functionalClassificationCode' => $doc->functional_classification_code,
                 'confidentiality' => (string) $doc->confidentiality,
+                'effectiveAudience' => InstitutionalDmsAccess::describeEffectiveAudience(
+                    $selectedScopeType,
+                    (string) $doc->confidentiality,
+                    $doc->ownerDepartment?->code ?: $doc->ownerDepartment?->name ?: $selectedOfficeLabel,
+                ),
                 'externalReference' => $doc->external_reference,
                 'thematicTags' => is_array($doc->thematic_tags) ? $doc->thematic_tags : [],
                 'currentVersionNumber' => (int) $doc->current_version_number,
@@ -235,7 +244,7 @@ final class InstitutionalDmsWorkspaceQuery
                 : null;
             if ($selectedDocPublicId !== null) {
                 $candidateDoc = DmsDocument::query()
-                    ->with(['collection', 'folder', 'ownerDepartment:id,code,name', 'createdBy:id,name', 'archivedBy:id,name', 'versions.uploadedBy:id,name'])
+                    ->with(['collection.department:id,code,name', 'folder', 'ownerDepartment:id,code,name', 'createdBy:id,name', 'archivedBy:id,name', 'versions.uploadedBy:id,name'])
                     ->where('public_id', $selectedDocPublicId)
                     ->where('collection_id', $selectedCollection->id)
                     ->first();
@@ -487,10 +496,17 @@ final class InstitutionalDmsWorkspaceQuery
             ->values()
             ->all();
 
+        $scopeType = (string) ($document->collection?->scope_type ?? DmsCollection::SCOPE_DEPARTMENT);
+        $officeLabel = $document->ownerDepartment?->code
+            ?: $document->ownerDepartment?->name
+            ?: $document->collection?->department?->code
+            ?: $document->collection?->department?->name;
+
         return [
             'id' => (int) $document->id,
             'publicId' => (string) $document->public_id,
             'collectionId' => (int) $document->collection_id,
+            'collectionScopeType' => $scopeType,
             'folderId' => $document->folder_id !== null ? (int) $document->folder_id : null,
             'folderName' => $document->folder?->name,
             'title' => (string) $document->title,
@@ -498,6 +514,11 @@ final class InstitutionalDmsWorkspaceQuery
             'documentTypeCode' => $document->document_type_code,
             'functionalClassificationCode' => $document->functional_classification_code,
             'confidentiality' => (string) $document->confidentiality,
+            'effectiveAudience' => InstitutionalDmsAccess::describeEffectiveAudience(
+                $scopeType,
+                (string) $document->confidentiality,
+                $officeLabel,
+            ),
             'externalReference' => $document->external_reference,
             'thematicTags' => is_array($document->thematic_tags) ? $document->thematic_tags : [],
             'currentVersionNumber' => (int) $document->current_version_number,

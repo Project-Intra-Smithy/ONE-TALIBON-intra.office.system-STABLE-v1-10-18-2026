@@ -40,17 +40,30 @@ Observed read-only on `srv2146360` (2026-12-19, zero production mutations):
 
 | Check | Scope | Result |
 | --- | --- | --- |
-| Native PG 16.15 PHPUnit (Transactional) | 14 feature suites (incl. new `OperationalUxSimplificationTest`) | **PASS** — 72 tests, 1,443 assertions |
+| Native PG 16.15 PHPUnit (Transactional) | 14 feature suites (incl. `OperationalUxSimplificationTest` P1-01 & P1-02 regressions) | **PASS** — 74 tests, 1,615 assertions |
 | Native PG 16.15 PHPUnit (Real N03 Cross-Session) | `WorkRequestDirectAssignmentAndValidationTest`, `WorkRequestOriginAcceptanceD01Test` | **PASS** — 8 tests, 246 assertions |
 | Native PG 16.15 `71 -> 72` Upgrade Rehearsal | Predecessor verify (71), migration #72 apply, post-upgrade verify (72), historical preservation | **PASS** |
 | Native PG 16.15 Fresh Security Contract Compare | `persistent-install-rehearsal.py --compare-contract` | **PASS** |
 | Frontend TypeScript & Vite Build | `types:check`, `types:preview`, `vite build` | **PASS** |
-| Frontend Contract Suite | `npm run test:contracts` (incl. new `operational-ux-simplification.test.mjs`) | **PASS** — 161 / 161 |
+| Frontend Contract Suite | `npm run test:contracts` (incl. scope-aware DMS audience coverage in `operational-ux-simplification.test.mjs`) | **PASS** — 161 / 161 |
 | Presentation & Responsive Playwright Suite | `npm run test:ux` (320/390/768/1024/1440px, focus traps, permissions) | **PASS** — 9 / 9 |
-| Authenticated Multi-Role Browser E2E (Package G) | All 20 mandatory employee journeys against isolated PG16 + `kirion_g1b_app` + real TOTP MFA + real isolated N03 custody broker | **PASS** — 0 console/page errors, 0 overflow across 1440/768/390px |
+| Authenticated Multi-Role Browser E2E (Package G + R2) | 20 mandatory employee journeys + 4 R2 DMS effective-audience upload/edit/reclassify journeys against isolated PG16 + `kirion_g1b_app` + real TOTP MFA + real isolated N03 custody broker | **PASS** — 0 console/page errors, 0 overflow across 1440/768/390px |
 | Code Style & Dependency Audit | `pint --dirty --test`, `composer audit --locked`, `verify-persistent-successor.py --self-test` | **PASS** |
 
-## 5. Known Limitations & Boundaries
+## 5. Corrective Successor (`OT-OPERATIONAL-UX-SIMPLIFICATION-R1-R2`)
+
+Addresses both blocking findings from `@Kirion-Nox` review (`pullrequestreview-6424394919`) on predecessor SHA `d17173c85951d000743c51859716e3e1f5fafe8d`:
+
+- **P1-01 — Unified Calendar Projection Reconciliation:**
+  - Added authoritative `CalendarService::expectedTransactionProjectionStatus()` and `CalendarService::terminalTransactionProjectionStatusSql()` (`CASE WHEN transactions.status = 'cancelled' THEN 'cancelled' ELSE 'completed' END`).
+  - Updated `WorkRequestCalendarProjectionReconciler::reconcileTransaction()` and `reconcilePending()` to consume the shared mapping so correctly cancelled projections are never re-selected, drifted `'completed'` or missing projections on cancelled requests are repaired to `'cancelled'`, bounded batches progress without starvation, and completed requests remain `'completed'`.
+  - Strengthened `OperationalUxSimplificationTest` to require the cancelled projection to exist and added full PG16 convergence/batch-starvation regression coverage.
+- **P1-02 — Scope-Aware DMS Effective Audience Presentation:**
+  - Added `InstitutionalDmsAccess::describeEffectiveAudience()` and projected `collectionScopeType` + `effectiveAudience` on listed and selected documents in `InstitutionalDmsWorkspaceQuery` without altering backend access policies or historical confidentiality values.
+  - Replaced scope-free confidentiality labels in `managedFilesTypes.ts` and `ManagedFilesWorkspace.tsx` with scope-aware effective-audience labels and live access explanations across Upload, Edit Details, Details drawer, list/grid badges, filter dropdown, and sidebar context hint.
+  - Verified listing, direct version download, inline preview, and reclassification across departmental and municipal scopes for all four confidentiality values in PG16 PHPUnit and authenticated Playwright browser verification.
+
+## 6. Known Limitations & Boundaries
 
 - Pre-existing Windows-only `WorkRequestRevocationTest` (`documents.download`) limitation remains documented and nonblocking for Linux production; Linux CI qualifies the full suite.
 - Cycle 4 (DRRAS), Internal Audit / Jocelyn Baron enrollment, and `WORK_REQUEST_REMINDERS_ENABLED=true` remain explicitly deferred / inactive.

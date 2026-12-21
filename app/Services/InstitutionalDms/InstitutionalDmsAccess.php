@@ -42,6 +42,128 @@ final class InstitutionalDmsAccess
         return (bool) config('institutional_dms.enabled', true);
     }
 
+    /**
+     * Authoritative presentation metadata describing who can actually list,
+     * preview, and download a document given its collection scope and
+     * confidentiality classification. Mirrors canViewCollection() and
+     * canViewDocument() without altering backend authorization rules.
+     *
+     * @return array{
+     *     scopeType:string,
+     *     confidentiality:string,
+     *     badgeLabel:string,
+     *     label:string,
+     *     explanation:string,
+     *     managersOnly:bool,
+     *     crossOfficeVisible:bool
+     * }
+     */
+    public static function describeEffectiveAudience(
+        string $scopeType,
+        string $confidentiality,
+        ?string $officeLabel = null,
+    ): array {
+        $office = trim((string) $officeLabel) !== '' ? trim((string) $officeLabel) : 'This Office';
+
+        if ($scopeType === DmsCollection::SCOPE_MUNICIPAL) {
+            return match ($confidentiality) {
+                'public' => [
+                    'scopeType' => $scopeType,
+                    'confidentiality' => $confidentiality,
+                    'badgeLabel' => 'All Municipal Offices · Public',
+                    'label' => 'All Municipal Offices — Public Municipal Reference',
+                    'explanation' => 'Visible to all active employees across all municipal offices (list, preview, and download).',
+                    'managersOnly' => false,
+                    'crossOfficeVisible' => true,
+                ],
+                'internal' => [
+                    'scopeType' => $scopeType,
+                    'confidentiality' => $confidentiality,
+                    'badgeLabel' => 'All Municipal Offices · Internal',
+                    'label' => 'All Municipal Offices — Municipal Internal (Cross-Office)',
+                    'explanation' => 'Visible to all active LGU employees across all municipal offices, including offices other than your own. Choose Restricted or Confidential to limit access to municipal managers, or upload in My Office to limit to one office.',
+                    'managersOnly' => false,
+                    'crossOfficeVisible' => true,
+                ],
+                'restricted' => [
+                    'scopeType' => $scopeType,
+                    'confidentiality' => $confidentiality,
+                    'badgeLabel' => 'Municipal Managers Only · Restricted',
+                    'label' => 'Municipal Document Managers Only — Restricted',
+                    'explanation' => 'Visible only to designated municipal document managers. Regular employees and non-manager department heads cannot list, preview, or download this file.',
+                    'managersOnly' => true,
+                    'crossOfficeVisible' => false,
+                ],
+                'confidential' => [
+                    'scopeType' => $scopeType,
+                    'confidentiality' => $confidentiality,
+                    'badgeLabel' => 'Municipal Managers Only · Confidential',
+                    'label' => 'Municipal Document Managers Only — Strictly Confidential',
+                    'explanation' => 'Strictly confidential. Visible only to designated municipal document managers. Regular employees and non-manager department heads cannot list, preview, or download this file.',
+                    'managersOnly' => true,
+                    'crossOfficeVisible' => false,
+                ],
+                default => [
+                    'scopeType' => $scopeType,
+                    'confidentiality' => $confidentiality,
+                    'badgeLabel' => 'Municipal · '.$confidentiality,
+                    'label' => 'Municipal — '.$confidentiality,
+                    'explanation' => 'Access follows municipal collection authorization rules.',
+                    'managersOnly' => false,
+                    'crossOfficeVisible' => true,
+                ],
+            };
+        }
+
+        return match ($confidentiality) {
+            'public' => [
+                'scopeType' => $scopeType,
+                'confidentiality' => $confidentiality,
+                'badgeLabel' => $office.' Members · General',
+                'label' => $office.' Members — General (Office-Only, Not Shared Across Offices)',
+                'explanation' => "Visible to active employees of {$office} only. Employees from other offices cannot list, preview, or download files stored in a departmental drive.",
+                'managersOnly' => false,
+                'crossOfficeVisible' => false,
+            ],
+            'internal' => [
+                'scopeType' => $scopeType,
+                'confidentiality' => $confidentiality,
+                'badgeLabel' => $office.' Members · Internal',
+                'label' => $office.' Members — Office Internal',
+                'explanation' => "Visible to active employees of {$office} only. Employees from other offices cannot list, preview, or download this file.",
+                'managersOnly' => false,
+                'crossOfficeVisible' => false,
+            ],
+            'restricted' => [
+                'scopeType' => $scopeType,
+                'confidentiality' => $confidentiality,
+                'badgeLabel' => $office.' Managers Only · Restricted',
+                'label' => $office.' Head & Managers Only — Restricted',
+                'explanation' => "Visible only to the {$office} head and designated office document managers. Regular office staff and other offices cannot access this file.",
+                'managersOnly' => true,
+                'crossOfficeVisible' => false,
+            ],
+            'confidential' => [
+                'scopeType' => $scopeType,
+                'confidentiality' => $confidentiality,
+                'badgeLabel' => $office.' Managers Only · Confidential',
+                'label' => $office.' Head & Managers Only — Strictly Confidential',
+                'explanation' => "Strictly confidential. Visible only to the {$office} head and designated office document managers. Regular office staff and other offices cannot access this file.",
+                'managersOnly' => true,
+                'crossOfficeVisible' => false,
+            ],
+            default => [
+                'scopeType' => $scopeType,
+                'confidentiality' => $confidentiality,
+                'badgeLabel' => $office.' · '.$confidentiality,
+                'label' => $office.' — '.$confidentiality,
+                'explanation' => "Access follows {$office} collection authorization rules.",
+                'managersOnly' => false,
+                'crossOfficeVisible' => false,
+            ],
+        };
+    }
+
     public function requireEnabled(): void
     {
         if (! $this->isEnabled()) {

@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { formatConfidentialityLabel } from '../../resources/js/components/documents/managedFilesTypes.ts';
+import {
+    describeEffectiveAudience,
+    formatConfidentialityLabel,
+} from '../../resources/js/components/documents/managedFilesTypes.ts';
 import { humanizeSlug } from '../../resources/js/lib/format.ts';
 
 const statusBadgeSource = await readFile(new URL('../../resources/js/components/ui/StatusBadge.tsx', import.meta.url), 'utf8');
+const managedWorkspaceSource = await readFile(new URL('../../resources/js/components/documents/ManagedFilesWorkspace.tsx', import.meta.url), 'utf8');
 
 const showSource = await readFile(new URL('../../resources/js/pages/Transactions/Show.tsx', import.meta.url), 'utf8');
 const createSource = await readFile(new URL('../../resources/js/pages/Transactions/Create.tsx', import.meta.url), 'utf8');
@@ -55,8 +59,54 @@ test('Plain-language formatters and status badge tones cover all operational Wor
     assert.match(statusBadgeSource, /'in_progress',\s*'routed',\s*'submitted',\s*'for_approval'/);
     assert.match(statusBadgeSource, /'for_review',\s*'for_acceptance',\s*'information_requested'/);
 
-    assert.equal(formatConfidentialityLabel('public'), 'All Municipal Offices');
-    assert.equal(formatConfidentialityLabel('internal'), 'My Office Only');
-    assert.equal(formatConfidentialityLabel('restricted'), 'Managers Only');
-    assert.equal(formatConfidentialityLabel('confidential'), 'Strictly Confidential');
+    // Scope-aware DMS effective audience labels must accurately reflect collection scope + confidentiality
+    const deptPublic = describeEffectiveAudience('department', 'public', 'MPDO');
+    assert.equal(deptPublic.crossOfficeVisible, false);
+    assert.equal(deptPublic.managersOnly, false);
+    assert.doesNotMatch(deptPublic.badgeLabel, /All Municipal Offices/i);
+    assert.doesNotMatch(deptPublic.label, /All Municipal Offices/i);
+    assert.match(deptPublic.explanation, /MPDO only/i);
+
+    const deptInternal = describeEffectiveAudience('department', 'internal', 'MPDO');
+    assert.equal(deptInternal.crossOfficeVisible, false);
+    assert.equal(deptInternal.managersOnly, false);
+    assert.equal(formatConfidentialityLabel('internal', 'department', 'MPDO'), 'MPDO Members · Internal');
+
+    const deptRestricted = describeEffectiveAudience('department', 'restricted', 'MPDO');
+    assert.equal(deptRestricted.managersOnly, true);
+    assert.equal(deptRestricted.crossOfficeVisible, false);
+    assert.equal(formatConfidentialityLabel('restricted', 'department', 'MPDO'), 'MPDO Managers Only · Restricted');
+
+    const deptConfidential = describeEffectiveAudience('department', 'confidential', 'MPDO');
+    assert.equal(deptConfidential.managersOnly, true);
+    assert.equal(deptConfidential.crossOfficeVisible, false);
+    assert.equal(formatConfidentialityLabel('confidential', 'department', 'MPDO'), 'MPDO Managers Only · Confidential');
+
+    const muniPublic = describeEffectiveAudience('municipal', 'public', 'MPDO');
+    assert.equal(muniPublic.crossOfficeVisible, true);
+    assert.equal(muniPublic.managersOnly, false);
+    assert.equal(formatConfidentialityLabel('public', 'municipal', 'MPDO'), 'All Municipal Offices · Public');
+
+    const muniInternal = describeEffectiveAudience('municipal', 'internal', 'MPDO');
+    assert.equal(muniInternal.crossOfficeVisible, true);
+    assert.equal(muniInternal.managersOnly, false);
+    assert.doesNotMatch(muniInternal.badgeLabel, /My Office Only/i);
+    assert.doesNotMatch(muniInternal.label, /My Office Only/i);
+    assert.match(muniInternal.label, /All Municipal Offices/i);
+    assert.match(muniInternal.explanation, /all municipal offices/i);
+
+    const muniRestricted = describeEffectiveAudience('municipal', 'restricted', 'MPDO');
+    assert.equal(muniRestricted.managersOnly, true);
+    assert.equal(muniRestricted.crossOfficeVisible, false);
+    assert.equal(formatConfidentialityLabel('restricted', 'municipal', 'MPDO'), 'Municipal Managers Only · Restricted');
+
+    const muniConfidential = describeEffectiveAudience('municipal', 'confidential', 'MPDO');
+    assert.equal(muniConfidential.managersOnly, true);
+    assert.equal(muniConfidential.crossOfficeVisible, false);
+    assert.equal(formatConfidentialityLabel('confidential', 'municipal', 'MPDO'), 'Municipal Managers Only · Confidential');
+
+    assert.match(managedWorkspaceSource, /data-upload-effective-audience="true"/);
+    assert.match(managedWorkspaceSource, /data-edit-effective-audience="true"/);
+    assert.match(managedWorkspaceSource, /data-document-effective-audience="true"/);
+    assert.doesNotMatch(managedWorkspaceSource, /My Office Only/);
 });

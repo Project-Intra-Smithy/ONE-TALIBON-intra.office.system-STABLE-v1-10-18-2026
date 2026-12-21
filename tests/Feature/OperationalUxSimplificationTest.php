@@ -12,13 +12,19 @@ use App\Models\DmsCustodian;
 use App\Models\DmsDocument;
 use App\Models\Employee;
 use App\Models\User;
+use App\Services\CalendarService;
+use App\Services\InstitutionalDms\InstitutionalDmsAccess;
 use App\Services\TransactionLiveQuery;
 use App\Services\TransactionWorkflowService;
+use App\Services\WorkRequestCalendarProjectionReconciler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 final class OperationalUxSimplificationTest extends TestCase
@@ -275,16 +281,317 @@ final class OperationalUxSimplificationTest extends TestCase
         // Cancellation MUST remain distinguishable from completion (completed_at stays null)
         $this->assertNull($tx->completed_at);
 
-        // Calendar deadline projection synced to cancelled
+        // Calendar deadline projection MUST exist and be synced to cancelled
         $calEvent = CalendarEvent::query()->where('event_key', "transaction-due-{$tx->id}")->first();
-        if ($calEvent !== null) {
-            $this->assertSame('cancelled', $calEvent->status);
-        }
+        $this->assertInstanceOf(CalendarEvent::class, $calEvent);
+        $this->assertSame('cancelled', $calEvent->status);
 
         // Terminal cancelled request rejects further notes/transitions
         $this->actingAs($receivingHead)->post("/transactions/{$tx->id}/transition", [
             'action' => 'mark_review',
         ])->assertForbidden();
+    }
+
+    public function test_calendar_projection_reconciliation_converges_for_cancelled_and_completed_requests_without_batch_starvation(): void
+    {
+        $this->seed();
+
+        $originHead = User::query()->where('email', 'engineering@talibon.demo')->firstOrFail();
+        $receivingHead = User::query()->where('email', 'planning@talibon.demo')->firstOrFail();
+        $workflow = app(TransactionWorkflowService::class);
+        $calendar = app(CalendarService::class);
+        $reconciler = app(WorkRequestCalendarProjectionReconciler::class);
+
+        // Create 3 earlier-ID cancelled transactions that already have accurate 'cancelled' projections.
+        $healthyCancelledIds = [];
+        for ($i = 1; $i <= 3; $i++) {
+            $tx = $workflow->create($originHead, [
+                'transaction_type' => 'internal_request',
+                'title' => "Healthy cancelled request {$i}",
+                'priority' => 'normal',
+                'target_department_id' => $receivingHead->employee->department_id,
+                'action_required' => 'For Compliance',
+                'due_at' => now()->addDays(2 + $i)->toDateString(),
+            ]);
+            $tx = $workflow->transition($originHead, $tx, 'cancel', remarks: "Cancelled cleanly #{$i}");
+            $event = CalendarEvent::query()->where('event_key', "transaction-due-{$tx->id}")->first();
+            $this->assertInstanceOf(CalendarEvent::class, $event);
+            $this->assertSame('cancelled', $event->status);
+            $this->assertFalse($reconciler->reconcileTransaction($tx->fresh()));
+            $healthyCancelledIds[] = $tx->id;
+        }
+
+        // Correctly cancelled projections are NOT selected for repair.
+        $this->assertSame(
+            ['checked' => 0, 'reconciled' => 0, 'failed' => 0],
+            $reconciler->reconcilePending(2),
+        );
+
+        // Create later-ID genuine drift cases behind the 3 healthy cancelled rows:
+        // (a) Cancelled request whose projection drifted to 'completed' with matching department_id.
+        $driftedCancelled = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Cancelled request with wrong completed projection',
+            'priority' => 'high',
+            'target_department_id' => $receivingHead->employee->department_id,
+            'action_required' => 'For Endorsement',
+            'due_at' => now()->addDays(6)->toDateString(),
+        ]);
+        $driftedCancelled = $workflow->transition($originHead, $driftedCancelled, 'cancel', remarks: 'Withdrawn after review.');
+        DB::table('calendar_events')
+            ->where('event_key', "transaction-due-{$driftedCancelled->id}")
+            ->update(['status' => 'completed']);
+
+        // (b) Cancelled request whose projection is completely missing.
+        $missingCancelled = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Cancelled request with missing projection',
+            'priority' => 'normal',
+            'target_department_id' => $receivingHead->employee->department_id,
+            'action_required' => 'For Information',
+            'due_at' => now()->addDays(7)->toDateString(),
+        ]);
+        $missingCancelled = $workflow->transition($originHead, $missingCancelled, 'cancel', remarks: 'Superseded.');
+        CalendarEvent::query()->where('event_key', "transaction-due-{$missingCancelled->id}")->delete();
+
+        // (c) Successfully completed (closed) request whose projection drifted to 'scheduled'.
+        $closedTx = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Completed request with drifted scheduled projection',
+            'priority' => 'normal',
+            'target_department_id' => $receivingHead->employee->department_id,
+            'action_required' => 'For Information',
+            'due_at' => now()->addDays(8)->toDateString(),
+        ]);
+        DB::table('transactions')
+            ->where('id', $closedTx->id)
+            ->update(['status' => 'closed', 'completed_at' => now()]);
+        $closedTx->refresh();
+        DB::table('calendar_events')
+            ->where('event_key', "transaction-due-{$closedTx->id}")
+            ->update(['status' => 'scheduled']);
+
+        // (d) Already-accurate completed request must stay untouched as 'completed'.
+        $healthyCompleted = $workflow->create($originHead, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Already accurate completed request',
+            'priority' => 'normal',
+            'target_department_id' => $receivingHead->employee->department_id,
+            'action_required' => 'For Information',
+            'due_at' => now()->addDays(9)->toDateString(),
+        ]);
+        DB::table('transactions')
+            ->where('id', $healthyCompleted->id)
+            ->update(['status' => 'approved', 'completed_at' => now()]);
+        $healthyCompleted->refresh();
+        $calendar->syncTransactionDue($healthyCompleted);
+        $this->assertSame(
+            'completed',
+            CalendarEvent::query()->where('event_key', "transaction-due-{$healthyCompleted->id}")->value('status'),
+        );
+
+        // Mixed bounded batch (limit = 2) must skip all 3 earlier-ID healthy cancelled rows
+        // and immediately repair the first 2 genuinely drifted rows without starvation.
+        $firstBatch = $reconciler->reconcilePending(2);
+        $this->assertSame(['checked' => 2, 'reconciled' => 2, 'failed' => 0], $firstBatch);
+
+        $this->assertSame(
+            'cancelled',
+            CalendarEvent::query()->where('event_key', "transaction-due-{$driftedCancelled->id}")->value('status'),
+        );
+        $this->assertSame(
+            'cancelled',
+            CalendarEvent::query()->where('event_key', "transaction-due-{$missingCancelled->id}")->value('status'),
+        );
+
+        // Next bounded batch repairs the remaining drifted closed request to 'completed'.
+        $secondBatch = $reconciler->reconcilePending(2);
+        $this->assertSame(['checked' => 1, 'reconciled' => 1, 'failed' => 0], $secondBatch);
+        $this->assertSame(
+            'completed',
+            CalendarEvent::query()->where('event_key', "transaction-due-{$closedTx->id}")->value('status'),
+        );
+        $this->assertSame(
+            'completed',
+            CalendarEvent::query()->where('event_key', "transaction-due-{$healthyCompleted->id}")->value('status'),
+        );
+
+        // Subsequent run performs zero unnecessary repairs (strict convergence).
+        $this->assertSame(
+            ['checked' => 0, 'reconciled' => 0, 'failed' => 0],
+            $reconciler->reconcilePending(2),
+        );
+        foreach ($healthyCancelledIds as $id) {
+            $this->assertSame(
+                'cancelled',
+                CalendarEvent::query()->where('event_key', "transaction-due-{$id}")->value('status'),
+            );
+        }
+
+        // Scheduled Artisan command reports zero drift cleanly.
+        $this->assertSame(0, Artisan::call('work-requests:reconcile-calendar-projections', ['--limit' => 2]));
+        $this->assertStringContainsString('checked=0 reconciled=0 failed=0', Artisan::output());
+    }
+
+    public function test_dms_effective_audience_matches_listing_download_and_preview_across_scopes_and_confidentialities(): void
+    {
+        Storage::fake('institutional_documents');
+        $this->seed();
+
+        $admin = User::query()->where('email', 'admin@talibon.demo')->firstOrFail();
+        $mpdoHead = User::query()->where('email', 'planning@talibon.demo')->firstOrFail();
+        $mpdoStaff = $this->createStaffInDepartment($mpdoHead->employee->department, 'mpdo_staff_aud');
+        $engHead = User::query()->where('email', 'engineering@talibon.demo')->firstOrFail();
+        $engStaff = $this->createStaffInDepartment($engHead->employee->department, 'eng_staff_aud');
+
+        // Designate MPDO head as municipal custodian so they can manage both My Office and Municipal Files.
+        $this->actingAs($admin)->post('/documents/managed/custodians', [
+            'scope_type' => DmsCustodian::SCOPE_MUNICIPAL,
+            'user_id' => $mpdoHead->id,
+        ])->assertRedirect();
+
+        $pdfBytes = "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF\n";
+
+        // 1. Departmental scope: upload all 4 confidentiality classifications into MPDO drive.
+        $deptDocs = [];
+        foreach (['public', 'internal', 'restricted', 'confidential'] as $level) {
+            $this->actingAs($mpdoHead)->post('/documents/managed/workspaces/department/documents', [
+                'title' => "MPDO {$level} brief",
+                'confidentiality' => $level,
+                'file' => UploadedFile::fake()->createWithContent("mpdo-{$level}.pdf", $pdfBytes),
+            ])->assertRedirect();
+
+            $deptDocs[$level] = DmsDocument::query()
+                ->with(['currentVersion', 'collection'])
+                ->where('title', "MPDO {$level} brief")
+                ->sole();
+        }
+        $deptCollection = $deptDocs['public']->collection;
+
+        // Verify departmental effectiveAudience never overstates cross-office access even for 'public'.
+        foreach (['public', 'internal', 'restricted', 'confidential'] as $level) {
+            $doc = $deptDocs[$level];
+            $version = $doc->currentVersion;
+            $this->assertNotNull($version);
+
+            $audience = InstitutionalDmsAccess::describeEffectiveAudience(
+                DmsCollection::SCOPE_DEPARTMENT,
+                $level,
+                'MPDO',
+            );
+            $this->assertFalse($audience['crossOfficeVisible']);
+            $this->assertStringNotContainsString('All Municipal Offices', $audience['badgeLabel']);
+            $this->assertStringNotContainsString('All Municipal Offices', $audience['label']);
+
+            $managersOnly = in_array($level, ['restricted', 'confidential'], true);
+            $this->assertSame($managersOnly, $audience['managersOnly']);
+
+            // Department head (manager) can preview and download all 4.
+            $this->actingAs($mpdoHead)->get("/documents/managed/versions/{$version->public_id}/preview")->assertOk();
+            $this->actingAs($mpdoHead)->get("/documents/managed/versions/{$version->public_id}/download")->assertOk();
+
+            // Same-office regular employee can access public & internal, denied on restricted & confidential.
+            $expectedStaffStatus = $managersOnly ? 404 : 200;
+            $this->actingAs($mpdoStaff)->get("/documents/managed/versions/{$version->public_id}/preview")->assertStatus($expectedStaffStatus);
+            $this->actingAs($mpdoStaff)->get("/documents/managed/versions/{$version->public_id}/download")->assertStatus($expectedStaffStatus);
+
+            // Cross-office employee is ALWAYS denied (404) on departmental files, even when classified 'public'.
+            $this->actingAs($engStaff)->get("/documents/managed/versions/{$version->public_id}/preview")->assertNotFound();
+            $this->actingAs($engStaff)->get("/documents/managed/versions/{$version->public_id}/download")->assertNotFound();
+        }
+
+        // Departmental listing matches effectiveAudience for same-office staff (sees public+internal only) & head (sees all 4).
+        $this->actingAs($mpdoStaff)
+            ->get("/documents?mode=managed&collection={$deptCollection->public_id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('managed.documents', 2)
+                ->where('managed.documents.0.effectiveAudience.crossOfficeVisible', false));
+
+        // 2. Municipal scope: upload all 4 confidentiality classifications into Municipal Files.
+        $muniDocs = [];
+        foreach (['public', 'internal', 'restricted', 'confidential'] as $level) {
+            $this->actingAs($mpdoHead)->post('/documents/managed/workspaces/municipal/documents', [
+                'title' => "Municipal {$level} circular",
+                'confidentiality' => $level,
+                'file' => UploadedFile::fake()->createWithContent("muni-{$level}.pdf", $pdfBytes),
+            ])->assertRedirect();
+
+            $muniDocs[$level] = DmsDocument::query()
+                ->with(['currentVersion', 'collection'])
+                ->where('title', "Municipal {$level} circular")
+                ->sole();
+        }
+        $muniCollection = $muniDocs['internal']->collection;
+
+        // Verify municipal effectiveAudience NEVER claims 'My Office Only' for 'internal' and matches actual access!
+        foreach (['public', 'internal', 'restricted', 'confidential'] as $level) {
+            $doc = $muniDocs[$level];
+            $version = $doc->currentVersion;
+            $this->assertNotNull($version);
+
+            $audience = InstitutionalDmsAccess::describeEffectiveAudience(
+                DmsCollection::SCOPE_MUNICIPAL,
+                $level,
+                'MPDO',
+            );
+            $this->assertStringNotContainsString('My Office Only', $audience['badgeLabel']);
+            $this->assertStringNotContainsString('My Office Only', $audience['label']);
+
+            $managersOnly = in_array($level, ['restricted', 'confidential'], true);
+            $this->assertSame($managersOnly, $audience['managersOnly']);
+            $this->assertSame(! $managersOnly, $audience['crossOfficeVisible']);
+
+            // Authorized municipal custodian can preview & download all 4.
+            $this->actingAs($mpdoHead)->get("/documents/managed/versions/{$version->public_id}/preview")->assertOk();
+            $this->actingAs($mpdoHead)->get("/documents/managed/versions/{$version->public_id}/download")->assertOk();
+
+            // Cross-office employee (ENG staff) AND non-custodian head (ENG head) CAN access public & internal,
+            // and are DENIED (404) on restricted & confidential.
+            $expectedNonCustodianStatus = $managersOnly ? 404 : 200;
+            foreach ([$engStaff, $engHead] as $nonCustodian) {
+                $this->actingAs($nonCustodian)->get("/documents/managed/versions/{$version->public_id}/preview")->assertStatus($expectedNonCustodianStatus);
+                $this->actingAs($nonCustodian)->get("/documents/managed/versions/{$version->public_id}/download")->assertStatus($expectedNonCustodianStatus);
+            }
+        }
+
+        // Cross-office listing of municipal collection returns public + internal with accurate crossOfficeVisible=true audience.
+        $this->actingAs($engStaff)
+            ->get("/documents?mode=managed&collection={$muniCollection->public_id}&managed_document={$muniDocs['internal']->public_id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('managed.documents', 2)
+                ->where('managed.selectedDocument.collectionScopeType', 'municipal')
+                ->where('managed.selectedDocument.effectiveAudience.badgeLabel', 'All Municipal Offices · Internal')
+                ->where('managed.selectedDocument.effectiveAudience.crossOfficeVisible', true));
+
+        // 3. Reclassify municipal 'internal' document to 'restricted' via Edit Details endpoint:
+        // cross-office access immediately flips to 404 across listing, preview, and download, and audience updates.
+        $internalMuni = $muniDocs['internal'];
+        $this->actingAs($mpdoHead)
+            ->put("/documents/managed/documents/{$internalMuni->public_id}", [
+                'title' => $internalMuni->title,
+                'confidentiality' => 'restricted',
+            ])
+            ->assertRedirect();
+
+        $this->actingAs($engStaff)
+            ->get("/documents/managed/versions/{$internalMuni->currentVersion->public_id}/preview")
+            ->assertNotFound();
+        $this->actingAs($engStaff)
+            ->get("/documents/managed/versions/{$internalMuni->currentVersion->public_id}/download")
+            ->assertNotFound();
+        $this->actingAs($engStaff)
+            ->get("/documents?mode=managed&collection={$muniCollection->public_id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->has('managed.documents', 1));
+        $this->actingAs($mpdoHead)
+            ->get("/documents?mode=managed&collection={$muniCollection->public_id}&managed_document={$internalMuni->public_id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('managed.selectedDocument.effectiveAudience.badgeLabel', 'Municipal Managers Only · Restricted')
+                ->where('managed.selectedDocument.effectiveAudience.managersOnly', true)
+                ->where('managed.selectedDocument.effectiveAudience.crossOfficeVisible', false));
     }
 
     private function createStaffInDepartment(Department $department, string $username): User

@@ -31,8 +31,8 @@ import {
     type ManagedFilesFilters,
     type ManagedFilesWorkspaceData,
     buildManagedQueryParams,
+    describeEffectiveAudience,
     formatByteSize,
-    formatConfidentialityLabel,
 } from './managedFilesTypes';
 
 type Props = {
@@ -124,6 +124,20 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
     );
 
     const officeLabel = managed.actorDepartment?.shortName || managed.actorDepartment?.name || 'My Office';
+    const activeOfficeLabel =
+        selectedCollection?.departmentCode ||
+        selectedCollection?.departmentName ||
+        managed.actorDepartment?.code ||
+        officeLabel;
+    const selectedDocScope = managed.selectedDocument?.collectionScopeType ?? activeScope;
+    const selectedDocOfficeLabel =
+        managed.selectedDocument?.ownerDepartment?.code ||
+        managed.selectedDocument?.ownerDepartment?.name ||
+        activeOfficeLabel;
+    const selectedDocAudience = managed.selectedDocument
+        ? managed.selectedDocument.effectiveAudience ??
+          describeEffectiveAudience(selectedDocScope, managed.selectedDocument.confidentiality, selectedDocOfficeLabel)
+        : null;
     const departmentCollections = managed.collections.filter((c) => c.scopeType === 'department');
     const municipalCollections = managed.collections.filter((c) => c.scopeType === 'municipal');
     const extraCollections = managed.collections.filter(
@@ -221,7 +235,7 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                 thematic_tags_input: (managed.selectedDocument.thematicTags ?? []).join(', '),
             });
         }
-    }, [managed.selectedDocument?.publicId, managed.selectedDocument?.folderId]);
+    }, [managed.selectedDocument?.publicId, managed.selectedDocument?.folderId, managed.selectedDocument?.confidentiality]);
 
     const submitCreateCollection = (event: FormEvent) => {
         event.preventDefault();
@@ -564,11 +578,11 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                     <div className="mt-auto rounded-lg bg-[var(--surface-recessed)] p-2.5 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
                         {activeScope === 'department' ? (
                             <>
-                                <strong>My Office</strong> files stay private to {officeLabel}. Only office heads and designated managers can upload, organize, or view restricted items.
+                                <strong>My Office</strong> files stay private to {officeLabel} (both General and Internal). Only office heads and designated managers can upload, organize, or view Restricted/Confidential items.
                             </>
                         ) : (
                             <>
-                                <strong>Municipal Files</strong> are shared across all Talibon offices. Designated municipal managers upload and maintain versions here.
+                                <strong>Municipal Files</strong> marked Public or Internal are visible to all active municipal employees across offices. Restricted and Confidential files stay limited to designated municipal managers.
                             </>
                         )}
                     </div>
@@ -742,7 +756,9 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                                         >
                                             <option value="">All access levels</option>
                                             {managed.vocabularies.confidentialities.map((c) => (
-                                                <option key={c} value={c}>{formatConfidentialityLabel(c)}</option>
+                                                <option key={c} value={c}>
+                                                    {describeEffectiveAudience(activeScope, c, activeOfficeLabel).badgeLabel}
+                                                </option>
                                             ))}
                                         </select>
                                     </div>
@@ -929,9 +945,22 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                                             {doc.currentVersion ? ` · ${formatByteSize(doc.currentVersion.sizeBytes)}` : ''}
                                         </p>
                                         <div className="flex flex-wrap gap-1.5 pt-1">
-                                            <StatusBadge tone={doc.confidentiality === 'restricted' || doc.confidentiality === 'confidential' ? 'warn' : 'info'}>
-                                                {formatConfidentialityLabel(doc.confidentiality)}
-                                            </StatusBadge>
+                                            {(() => {
+                                                const audience =
+                                                    doc.effectiveAudience ??
+                                                    describeEffectiveAudience(
+                                                        doc.collectionScopeType ?? activeScope,
+                                                        doc.confidentiality,
+                                                        doc.ownerDepartment?.code || doc.ownerDepartment?.name || activeOfficeLabel,
+                                                    );
+                                                return (
+                                                    <span title={audience.explanation}>
+                                                        <StatusBadge tone={audience.managersOnly ? 'warn' : 'info'}>
+                                                            {audience.badgeLabel}
+                                                        </StatusBadge>
+                                                    </span>
+                                                );
+                                            })()}
                                             {doc.archivedAt && <StatusBadge tone="warn">Archived</StatusBadge>}
                                         </div>
                                     </div>
@@ -1000,9 +1029,22 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                                             </th>
                                             <td data-label="Access" className="!px-3">
                                                 <div className="flex flex-wrap gap-1">
-                                                    <StatusBadge tone={doc.confidentiality === 'restricted' || doc.confidentiality === 'confidential' ? 'warn' : 'info'}>
-                                                        {formatConfidentialityLabel(doc.confidentiality)}
-                                                    </StatusBadge>
+                                                    {(() => {
+                                                        const audience =
+                                                            doc.effectiveAudience ??
+                                                            describeEffectiveAudience(
+                                                                doc.collectionScopeType ?? activeScope,
+                                                                doc.confidentiality,
+                                                                doc.ownerDepartment?.code || doc.ownerDepartment?.name || activeOfficeLabel,
+                                                            );
+                                                        return (
+                                                            <span title={audience.explanation}>
+                                                                <StatusBadge tone={audience.managersOnly ? 'warn' : 'info'}>
+                                                                    {audience.badgeLabel}
+                                                                </StatusBadge>
+                                                            </span>
+                                                        );
+                                                    })()}
                                                     {doc.archivedAt && <StatusBadge tone="warn">Archived</StatusBadge>}
                                                 </div>
                                             </td>
@@ -1064,11 +1106,23 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                     <div className="space-y-4 text-sm">
                         <div className="flex flex-wrap items-center gap-2">
                             <StatusBadge tone="neutral">v{managed.selectedDocument.currentVersionNumber}</StatusBadge>
-                            <StatusBadge tone={managed.selectedDocument.confidentiality === 'restricted' || managed.selectedDocument.confidentiality === 'confidential' ? 'warn' : 'info'}>
-                                {formatConfidentialityLabel(managed.selectedDocument.confidentiality)}
-                            </StatusBadge>
+                            {selectedDocAudience && (
+                                <StatusBadge tone={selectedDocAudience.managersOnly ? 'warn' : 'info'}>
+                                    {selectedDocAudience.badgeLabel}
+                                </StatusBadge>
+                            )}
                             {managed.selectedDocument.archivedAt && <StatusBadge tone="warn">Archived</StatusBadge>}
                         </div>
+
+                        {selectedDocAudience && (
+                            <div
+                                data-document-effective-audience="true"
+                                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-recessed)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-secondary)]"
+                            >
+                                <span className="font-semibold text-[var(--ink-primary)]">Who can access this file: </span>
+                                {selectedDocAudience.explanation}
+                            </div>
+                        )}
 
                         {/* Quick Preview & Download bar */}
                         {managed.selectedDocument.versions[0] && (
@@ -1207,14 +1261,16 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                                                 </label>
                                                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                                                     <label className="block font-semibold text-[var(--ink-secondary)]">
-                                                        Access Level
+                                                        Access Level (Effective Audience)
                                                         <select
                                                             value={editDocForm.data.confidentiality}
                                                             onChange={(e) => editDocForm.setData('confidentiality', e.target.value)}
                                                             className="tcds-input mt-1"
                                                         >
                                                             {managed.vocabularies.confidentialities.map((c) => (
-                                                                <option key={c} value={c}>{formatConfidentialityLabel(c)}</option>
+                                                                <option key={c} value={c}>
+                                                                    {describeEffectiveAudience(selectedDocScope, c, selectedDocOfficeLabel).label}
+                                                                </option>
                                                             ))}
                                                         </select>
                                                     </label>
@@ -1229,6 +1285,25 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                                                         />
                                                     </label>
                                                 </div>
+                                                {(() => {
+                                                    const editAudience = describeEffectiveAudience(
+                                                        selectedDocScope,
+                                                        editDocForm.data.confidentiality,
+                                                        selectedDocOfficeLabel,
+                                                    );
+                                                    return (
+                                                        <p
+                                                            data-edit-effective-audience="true"
+                                                            className={`rounded-md border px-2.5 py-2 text-[11px] leading-relaxed ${
+                                                                editAudience.crossOfficeVisible
+                                                                    ? 'border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100'
+                                                                    : 'border-[var(--border-subtle)] bg-[var(--surface-recessed)] text-[var(--ink-secondary)]'
+                                                            }`}
+                                                        >
+                                                            <strong className="font-semibold">Effective access:</strong> {editAudience.explanation}
+                                                        </p>
+                                                    );
+                                                })()}
                                                 <div className="flex justify-end gap-2">
                                                     <button type="button" onClick={() => setEditingDocument(false)} className="municipal-secondary-button">
                                                         Cancel
@@ -1545,10 +1620,31 @@ export default function ManagedFilesWorkspace({ managed }: Props) {
                             className="tcds-input mt-1"
                         >
                             {managed.vocabularies.confidentialities.map((c) => (
-                                <option key={c} value={c}>{formatConfidentialityLabel(c)}</option>
+                                <option key={c} value={c}>
+                                    {describeEffectiveAudience(activeScope, c, activeOfficeLabel).label}
+                                </option>
                             ))}
                         </select>
                     </label>
+                    {(() => {
+                        const uploadAudience = describeEffectiveAudience(
+                            activeScope,
+                            uploadDocForm.data.confidentiality,
+                            activeOfficeLabel,
+                        );
+                        return (
+                            <p
+                                data-upload-effective-audience="true"
+                                className={`rounded-md border px-3 py-2 text-xs leading-relaxed ${
+                                    uploadAudience.crossOfficeVisible
+                                        ? 'border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100'
+                                        : 'border-[var(--border-subtle)] bg-[var(--surface-recessed)] text-[var(--ink-secondary)]'
+                                }`}
+                            >
+                                <strong className="font-semibold">Effective access:</strong> {uploadAudience.explanation}
+                            </p>
+                        );
+                    })()}
 
                     <details className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3">
                         <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-primary)]">
