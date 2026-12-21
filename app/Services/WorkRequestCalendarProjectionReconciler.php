@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Domain\Workflow\WorkflowDefinitionResolver;
 use App\Models\CalendarEvent;
 use App\Models\WorkflowTransaction;
 use Carbon\CarbonInterface;
@@ -22,7 +21,6 @@ final class WorkRequestCalendarProjectionReconciler
 {
     public function __construct(
         private readonly CalendarService $calendar,
-        private readonly WorkflowDefinitionResolver $definitions,
     ) {}
 
     /**
@@ -62,8 +60,7 @@ final class WorkRequestCalendarProjectionReconciler
         $transaction->loadMissing('assignedEmployee:id,user_id');
 
         $eventKey = 'transaction-due-'.$transaction->id;
-        $terminal = $this->definitions->resolve($transaction)->isTerminal($transaction->status);
-        $expectedStatus = $terminal ? 'completed' : 'scheduled';
+        $expectedStatus = $this->calendar->expectedTransactionProjectionStatus($transaction);
         $expectedTitle = $transaction->reference_no.' due · '.$transaction->title;
         $expectedUserId = $transaction->assignedEmployee?->user_id !== null
             ? (int) $transaction->assignedEmployee->user_id
@@ -102,7 +99,9 @@ final class WorkRequestCalendarProjectionReconciler
             'approved',
             'disapproved',
             'closed',
+            'cancelled',
         ]));
+        $expectedStatusSql = CalendarService::terminalTransactionProjectionStatusSql();
 
         $candidates = WorkflowTransaction::query()
             ->select('transactions.*')
@@ -111,9 +110,9 @@ final class WorkRequestCalendarProjectionReconciler
             })
             ->whereNotNull('transactions.due_at')
             ->whereIn('transactions.status', $terminalStatuses)
-            ->where(function ($query): void {
+            ->where(function ($query) use ($expectedStatusSql): void {
                 $query->whereNull('calendar_events.id')
-                    ->orWhereRaw("calendar_events.status IS DISTINCT FROM 'completed'")
+                    ->orWhereRaw("calendar_events.status IS DISTINCT FROM ({$expectedStatusSql})")
                     ->orWhereRaw('calendar_events.department_id IS DISTINCT FROM transactions.current_department_id');
             })
             ->orderBy('transactions.id')

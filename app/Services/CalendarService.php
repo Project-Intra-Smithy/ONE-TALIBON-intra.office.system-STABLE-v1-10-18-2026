@@ -12,6 +12,28 @@ class CalendarService
 {
     public function __construct(private readonly WorkflowDefinitionResolver $definitions) {}
 
+    public function expectedTransactionProjectionStatus(WorkflowTransaction $transaction): string
+    {
+        if ($transaction->status === 'cancelled') {
+            return 'cancelled';
+        }
+
+        return $this->definitions->resolve($transaction)->isTerminal($transaction->status)
+            ? 'completed'
+            : 'scheduled';
+    }
+
+    /**
+     * Authoritative SQL expression deriving the expected Calendar deadline
+     * projection status for terminal Work Requests, matching
+     * expectedTransactionProjectionStatus() so batch drift selection and
+     * single-record verification cannot diverge.
+     */
+    public static function terminalTransactionProjectionStatusSql(): string
+    {
+        return "CASE WHEN transactions.status = 'cancelled' THEN 'cancelled' ELSE 'completed' END";
+    }
+
     public function syncTransactionDue(WorkflowTransaction $transaction): ?CalendarEvent
     {
         if (! $transaction->due_at) {
@@ -19,7 +41,6 @@ class CalendarService
         }
 
         $transaction->loadMissing('assignedEmployee');
-        $terminal = $this->definitions->resolve($transaction)->isTerminal($transaction->status);
 
         return CalendarEvent::query()->updateOrCreate(
             ['event_key' => 'transaction-due-'.$transaction->id],
@@ -37,9 +58,7 @@ class CalendarService
                 'starts_at' => $transaction->due_at,
                 'all_day' => false,
                 'action_url' => '/transactions/'.$transaction->id,
-                'status' => $transaction->status === 'cancelled'
-                    ? 'cancelled'
-                    : ($terminal ? 'completed' : 'scheduled'),
+                'status' => $this->expectedTransactionProjectionStatus($transaction),
                 'created_by_user_id' => $transaction->created_by_user_id,
             ],
         );

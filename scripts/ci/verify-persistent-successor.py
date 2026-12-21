@@ -281,6 +281,7 @@ OPERATIONAL_UX_SIMPLIFICATION_PATHS = frozenset({
     'app/Services/Reports/TransactionOperationalReportQuery.php',
     'app/Services/TransactionLiveQuery.php',
     'app/Services/TransactionWorkflowService.php',
+    'app/Services/WorkRequestCalendarProjectionReconciler.php',
     'app/Services/WorkRequestCreationOptions.php',
     'config/workflow.php',
     'database/deployment/security-contract.json',
