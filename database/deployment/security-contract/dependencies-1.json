@@ -286,16 +286,6 @@
   },
   {
     "object": "constraint calendar_authorities_type_scope_chk on table public.calendar_authorities",
-    "reference": "column authorization_reference of table public.calendar_authorities",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint calendar_authorities_type_scope_chk on table public.calendar_authorities",
-    "reference": "column authorization_reference of table public.calendar_authorities",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint calendar_authorities_type_scope_chk on table public.calendar_authorities",
     "reference": "column department_id of table public.calendar_authorities",
     "deptype": "a"
   },
@@ -497,6 +487,16 @@
   {
     "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
     "reference": "column document_id of table legacy_custody.bindings",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
+    "reference": "column document_id of table legacy_custody.classification_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
+    "reference": "index legacy_custody.bindings_pkey",
     "deptype": "n"
   }
 ]

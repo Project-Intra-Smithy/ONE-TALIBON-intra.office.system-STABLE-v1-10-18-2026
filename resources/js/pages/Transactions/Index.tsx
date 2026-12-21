@@ -107,8 +107,9 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
             <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 sm:px-6">
                 {/* Compact single-row PageHeader */}
                 <PageHeader
-                    title="Work Requests"
-                    subtitle={`${experience.department.shortName || experience.department.name} · ${experience.hasOfficeScope ? 'Office & personal queues' : 'Personal queues'}`}
+                    eyebrow="Work Requests"
+                    title={currentView === 'overview' ? 'Work Requests Overview' : currentTitle}
+                    subtitle={`${experience.department.shortName || experience.department.name} · ${experience.hasOfficeScope ? 'Manage incoming office work, personal assignments, outgoing requests, and completed records.' : 'Track requests assigned to you, sent by you, and completed work.'}`}
                     actions={
                         <div className="flex flex-wrap items-center gap-2">
                             {creationOptions ? <button type="button" onClick={() => setShowCreate(true)} className="municipal-primary-button">
@@ -154,7 +155,7 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                         const active = currentView === view.key;
                         const pillTone = view.key === 'overdue'
                             ? 'bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)]'
-                            : view.key === 'needs_action'
+                            : view.key === 'needs_my_action' || view.key === 'needs_action'
                                 ? 'bg-[var(--status-warn-bg)] text-[var(--status-warn-fg)]'
                                 : active
                                     ? 'bg-[var(--brand-primary)] text-white'
@@ -323,6 +324,11 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                                 <button type="button" onClick={clearFilters} className="municipal-secondary-button">
                                     Clear filters
                                 </button>
+                            ) : creationOptions ? (
+                                <button type="button" onClick={() => setShowCreate(true)} className="municipal-primary-button">
+                                    <Plus size={15} aria-hidden="true" />
+                                    <span>New Work Request</span>
+                                </button>
                             ) : undefined
                         }
                     />
@@ -337,6 +343,27 @@ export default function Index({ records, filters, scopeGroups, filterOptions, ex
                             </span>
                         </div>
                         <WorkRequestTable items={records.data} pageUrl={page.url} labelId="work-queue-caption" />
+                        {records.last_page > 1 && (
+                            <nav aria-label="Work Request pages" className="mt-3 flex items-center justify-between gap-3 text-sm">
+                                {records.prev_page_url ? (
+                                    <Link href={records.prev_page_url} preserveState preserveScroll className="municipal-secondary-button">
+                                        Previous
+                                    </Link>
+                                ) : (
+                                    <span />
+                                )}
+                                <span className="text-xs font-semibold text-[var(--ink-secondary)]">
+                                    Page {records.current_page} of {records.last_page}
+                                </span>
+                                {records.next_page_url ? (
+                                    <Link href={records.next_page_url} preserveState preserveScroll className="municipal-secondary-button">
+                                        Next
+                                    </Link>
+                                ) : (
+                                    <span />
+                                )}
+                            </nav>
+                        )}
                     </section>
                 )}
 

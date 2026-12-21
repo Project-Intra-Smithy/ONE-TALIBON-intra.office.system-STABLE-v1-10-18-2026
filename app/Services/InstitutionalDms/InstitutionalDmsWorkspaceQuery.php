@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\InstitutionalDms;
 
 use App\Models\AuditLog;
+use App\Models\Department;
 use App\Models\DmsCollection;
 use App\Models\DmsCustodian;
 use App\Models\DmsDocument;
@@ -37,14 +38,54 @@ final class InstitutionalDmsWorkspaceQuery
         $classification = trim((string) ($filters['managed_classification'] ?? ''));
 
         $collections = $this->visibleCollections($claimed, $actor, $includeArchived);
+        $requestedScope = isset($filters['managed_scope']) && in_array($filters['managed_scope'], [DmsCollection::SCOPE_DEPARTMENT, DmsCollection::SCOPE_MUNICIPAL], true)
+            ? (string) $filters['managed_scope']
+            : null;
         $selectedCollectionPublicId = isset($filters['collection']) && is_string($filters['collection'])
             ? $filters['collection']
             : null;
 
+        /** @var DmsCollection|null $defaultDepartmentCollection */
+        $defaultDepartmentCollection = $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_DEPARTMENT && $c->archived_at === null,
+        ) ?? $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_DEPARTMENT,
+        );
+
+        /** @var DmsCollection|null $defaultMunicipalCollection */
+        $defaultMunicipalCollection = $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_MUNICIPAL && $c->archived_at === null,
+        ) ?? $collections->first(
+            static fn (DmsCollection $c): bool => $c->scope_type === DmsCollection::SCOPE_MUNICIPAL,
+        );
+
         /** @var DmsCollection|null $selectedCollection */
-        $selectedCollection = $selectedCollectionPublicId !== null
-            ? $collections->firstWhere('public_id', $selectedCollectionPublicId)
-            : $collections->first();
+        if ($selectedCollectionPublicId !== null) {
+            $selectedCollection = $collections->firstWhere('public_id', $selectedCollectionPublicId);
+        } elseif ($requestedScope === DmsCollection::SCOPE_DEPARTMENT) {
+            $selectedCollection = $defaultDepartmentCollection;
+        } elseif ($requestedScope === DmsCollection::SCOPE_MUNICIPAL) {
+            $selectedCollection = $defaultMunicipalCollection;
+        } else {
+            $selectedCollection = $defaultDepartmentCollection ?? $defaultMunicipalCollection ?? $collections->first();
+        }
+
+        $activeScope = $selectedCollection?->scope_type
+            ?? $requestedScope
+            ?? ($actor !== null ? DmsCollection::SCOPE_DEPARTMENT : DmsCollection::SCOPE_MUNICIPAL);
+
+        $actorDepartment = null;
+        if ($actor !== null && isset($actor['office_id'])) {
+            $dept = Department::query()->find($actor['office_id'], ['id', 'code', 'name', 'short_name']);
+            if ($dept !== null) {
+                $actorDepartment = [
+                    'id' => (int) $dept->id,
+                    'code' => (string) $dept->code,
+                    'name' => (string) $dept->name,
+                    'shortName' => $dept->short_name,
+                ];
+            }
+        }
 
         $canManageSelected = $selectedCollection !== null
             && $this->access->canManageCollection($claimed, $selectedCollection);
@@ -150,10 +191,14 @@ final class InstitutionalDmsWorkspaceQuery
                 ->limit(100)
                 ->get();
 
+            $selectedScopeType = (string) $selectedCollection->scope_type;
+            $selectedOfficeLabel = $selectedCollection->department?->code ?: $selectedCollection->department?->name;
+
             $documents = $docModels->map(static fn (DmsDocument $doc): array => [
                 'id' => (int) $doc->id,
                 'publicId' => (string) $doc->public_id,
                 'collectionId' => (int) $doc->collection_id,
+                'collectionScopeType' => $selectedScopeType,
                 'folderId' => $doc->folder_id !== null ? (int) $doc->folder_id : null,
                 'folderName' => $doc->folder?->name,
                 'title' => (string) $doc->title,
@@ -161,6 +206,11 @@ final class InstitutionalDmsWorkspaceQuery
                 'documentTypeCode' => $doc->document_type_code,
                 'functionalClassificationCode' => $doc->functional_classification_code,
                 'confidentiality' => (string) $doc->confidentiality,
+                'effectiveAudience' => InstitutionalDmsAccess::describeEffectiveAudience(
+                    $selectedScopeType,
+                    (string) $doc->confidentiality,
+                    $doc->ownerDepartment?->code ?: $doc->ownerDepartment?->name ?: $selectedOfficeLabel,
+                ),
                 'externalReference' => $doc->external_reference,
                 'thematicTags' => is_array($doc->thematic_tags) ? $doc->thematic_tags : [],
                 'currentVersionNumber' => (int) $doc->current_version_number,
@@ -183,6 +233,9 @@ final class InstitutionalDmsWorkspaceQuery
                     'checksumSha256' => (string) $doc->currentVersion->checksum_sha256,
                     'createdAt' => $doc->currentVersion->created_at?->toIso8601String(),
                     'downloadUrl' => route('documents.managed.versions.download', ['version' => $doc->currentVersion->public_id]),
+                    'previewUrl' => InstitutionalDmsStorageService::isPreviewableMime($doc->currentVersion->mime_type)
+                        ? route('documents.managed.versions.preview', ['version' => $doc->currentVersion->public_id])
+                        : null,
                 ] : null,
             ])->values()->all();
 
@@ -191,7 +244,7 @@ final class InstitutionalDmsWorkspaceQuery
                 : null;
             if ($selectedDocPublicId !== null) {
                 $candidateDoc = DmsDocument::query()
-                    ->with(['collection', 'folder', 'ownerDepartment:id,code,name', 'createdBy:id,name', 'archivedBy:id,name', 'versions.uploadedBy:id,name'])
+                    ->with(['collection.department:id,code,name', 'folder', 'ownerDepartment:id,code,name', 'createdBy:id,name', 'archivedBy:id,name', 'versions.uploadedBy:id,name'])
                     ->where('public_id', $selectedDocPublicId)
                     ->where('collection_id', $selectedCollection->id)
                     ->first();
@@ -207,6 +260,12 @@ final class InstitutionalDmsWorkspaceQuery
         return [
             'enabled' => $abilities['enabled'],
             'abilities' => $abilities,
+            'actorDepartment' => $actorDepartment,
+            'activeScope' => $activeScope,
+            'defaultCollections' => [
+                'department' => $defaultDepartmentCollection?->public_id,
+                'municipal' => $defaultMunicipalCollection?->public_id,
+            ],
             'collections' => $collections->map(fn (DmsCollection $c): array => [
                 'id' => (int) $c->id,
                 'publicId' => (string) $c->public_id,
@@ -258,6 +317,7 @@ final class InstitutionalDmsWorkspaceQuery
             'custodians' => $custodiansPayload['records'],
             'custodianCandidates' => $custodiansPayload['candidates'],
             'filters' => [
+                'managed_scope' => $activeScope,
                 'collection' => $selectedCollection?->public_id,
                 'folder' => $selectedFolder?->public_id,
                 'managed_search' => $search,
@@ -295,6 +355,12 @@ final class InstitutionalDmsWorkspaceQuery
                 'can_designate_municipal_custodian' => false,
                 'office_id' => null,
                 'office_code' => null,
+            ],
+            'actorDepartment' => null,
+            'activeScope' => null,
+            'defaultCollections' => [
+                'department' => null,
+                'municipal' => null,
             ],
             'collections' => [],
             'selectedCollection' => null,
@@ -430,10 +496,17 @@ final class InstitutionalDmsWorkspaceQuery
             ->values()
             ->all();
 
+        $scopeType = (string) ($document->collection?->scope_type ?? DmsCollection::SCOPE_DEPARTMENT);
+        $officeLabel = $document->ownerDepartment?->code
+            ?: $document->ownerDepartment?->name
+            ?: $document->collection?->department?->code
+            ?: $document->collection?->department?->name;
+
         return [
             'id' => (int) $document->id,
             'publicId' => (string) $document->public_id,
             'collectionId' => (int) $document->collection_id,
+            'collectionScopeType' => $scopeType,
             'folderId' => $document->folder_id !== null ? (int) $document->folder_id : null,
             'folderName' => $document->folder?->name,
             'title' => (string) $document->title,
@@ -441,6 +514,11 @@ final class InstitutionalDmsWorkspaceQuery
             'documentTypeCode' => $document->document_type_code,
             'functionalClassificationCode' => $document->functional_classification_code,
             'confidentiality' => (string) $document->confidentiality,
+            'effectiveAudience' => InstitutionalDmsAccess::describeEffectiveAudience(
+                $scopeType,
+                (string) $document->confidentiality,
+                $officeLabel,
+            ),
             'externalReference' => $document->external_reference,
             'thematicTags' => is_array($document->thematic_tags) ? $document->thematic_tags : [],
             'currentVersionNumber' => (int) $document->current_version_number,
@@ -468,6 +546,9 @@ final class InstitutionalDmsWorkspaceQuery
                 'uploadedByName' => $v->uploadedBy?->name,
                 'createdAt' => $v->created_at?->toIso8601String(),
                 'downloadUrl' => route('documents.managed.versions.download', ['version' => $v->public_id]),
+                'previewUrl' => InstitutionalDmsStorageService::isPreviewableMime($v->mime_type)
+                    ? route('documents.managed.versions.preview', ['version' => $v->public_id])
+                    : null,
             ])->values()->all(),
             'auditHistory' => $auditHistory,
         ];

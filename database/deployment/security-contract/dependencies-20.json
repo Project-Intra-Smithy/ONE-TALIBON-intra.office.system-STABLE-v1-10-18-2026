@@ -1,25 +1,5 @@
 [
   {
-    "object": "index public.dms_collections_scope_dept_arch_idx",
-    "reference": "column scope_type of table public.dms_collections",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dms_collections_scope_type_index",
-    "reference": "column scope_type of table public.dms_collections",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dms_custodians_active_unique_idx",
-    "reference": "column collection_id of table public.dms_custodians",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.dms_custodians_active_unique_idx",
-    "reference": "column department_id of table public.dms_custodians",
-    "deptype": "a"
-  },
-  {
     "object": "index public.dms_custodians_active_unique_idx",
     "reference": "column revoked_at of table public.dms_custodians",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "index public.health_grant_lookup_idx",
     "reference": "column revoked_at of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.health_grant_lookup_idx",
+    "reference": "column user_id of table public.employee_health_access_grants",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.initial_admin_bootstraps_pkey",
+    "reference": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.integration_client_credentials_expires_at_index",
+    "reference": "column expires_at of table public.integration_client_credentials",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
+    "reference": "column integration_client_id of table public.integration_client_credentials",
     "deptype": "a"
   }
 ]

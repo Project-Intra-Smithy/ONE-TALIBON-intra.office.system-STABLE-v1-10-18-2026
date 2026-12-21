@@ -19,6 +19,7 @@ return [
             'approved',
             'disapproved',
             'closed',
+            'cancelled',
         ],
 
         'transitions' => [
@@ -31,11 +32,20 @@ return [
                 'allowed_from' => ['submitted', 'returned', 'information_requested'],
                 'destination' => 'current',
             ],
+            'record_note' => [
+                'destination' => 'current',
+            ],
             'close' => [
                 'status' => 'closed',
                 'allowed_from' => ['for_review'],
                 'destination' => 'current',
                 'completes' => true,
+            ],
+            'cancel' => [
+                'status' => 'cancelled',
+                'allowed_from' => ['submitted', 'for_review', 'returned', 'information_requested', 'for_acceptance'],
+                'destination' => 'origin',
+                'clear_assignment' => true,
             ],
             'forward' => [
                 'status' => 'submitted',
@@ -126,5 +136,31 @@ return [
 
     'executive_attention_office_codes' => [
         'MAYOR',
+    ],
+
+    // Routine inter-office operational action labels that can complete and close
+    // through the verified N03 custody path without requiring Mayor executive
+    // Approve/Disapprove. Executive-decision labels ('For Approval', 'For Signature')
+    // and malformed/empty labels remain strictly excluded.
+    'ordinary_closable_actions' => [
+        'For Information',
+        'For Review',
+        'For Comment',
+        'For Recommendation',
+        'For Compliance',
+        'For Appropriate Action',
+        'For Inspection',
+        'For Validation',
+        'For Certification',
+        'For Endorsement',
+        'For Processing',
+        'For Implementation',
+        'For Monitoring',
+        'For Filing / Record',
+    ],
+
+    'executive_decision_actions' => [
+        'For Approval',
+        'For Signature',
     ],
 ];

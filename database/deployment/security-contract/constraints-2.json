@@ -217,7 +217,7 @@
   {
     "name": "public.dms_custodians.dms_custodians_scope_chk",
     "convalidated": true,
-    "definition": "CHECK (scope_type::text = 'department'::text AND department_id IS NOT NULL OR scope_type::text = 'municipal'::text AND department_id IS NULL AND authorization_reference IS NOT NULL AND length(btrim(authorization_reference::text)) >= 3)"
+    "definition": "CHECK (scope_type::text = 'department'::text AND department_id IS NOT NULL OR scope_type::text = 'municipal'::text AND department_id IS NULL)"
   },
   {
     "name": "public.dms_custodians.dms_custodians_user_id_foreign",

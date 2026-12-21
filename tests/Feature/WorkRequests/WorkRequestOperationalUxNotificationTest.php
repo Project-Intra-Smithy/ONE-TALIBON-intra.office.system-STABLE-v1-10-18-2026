@@ -105,7 +105,7 @@ final class WorkRequestOperationalUxNotificationTest extends TestCase
             'action_required' => 'For Information',
         ], []);
 
-        $firstEventId = (int) $transaction->events()->latest('id')->value('id');
+        $firstEventId = (int) $transaction->events()->reorder('id', 'desc')->value('id');
         $pdf = UploadedFile::fake()->createWithContent('return-notes.pdf', "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF");
         $transaction = $evidenceService->transition(
             $receivingHead,
@@ -116,7 +116,7 @@ final class WorkRequestOperationalUxNotificationTest extends TestCase
             'Returning with PDF attachment.',
             [$pdf],
         );
-        $returnEventId = (int) $transaction->events()->latest('id')->value('id');
+        $returnEventId = (int) $transaction->events()->reorder('id', 'desc')->value('id');
 
         // /live returns new event IDs without bloating JSON with evidence metadata
         $this->actingAs($originHead)

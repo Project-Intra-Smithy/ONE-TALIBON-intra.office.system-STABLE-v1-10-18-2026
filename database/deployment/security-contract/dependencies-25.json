@@ -1,25 +1,5 @@
 [
   {
-    "object": "sequence public.staff_activation_invitations_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.task_events_id_seq",
-    "reference": "column id of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "sequence public.task_events_id_seq",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "sequence public.tasks_id_seq",
-    "reference": "column id of table public.tasks",
-    "deptype": "a"
-  },
-  {
     "object": "sequence public.tasks_id_seq",
     "reference": "schema public",
     "deptype": "n"
@@ -496,6 +476,26 @@
   },
   {
     "object": "table public.plan_document_bindings",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_document_origin_receipts",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_editions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_families",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.planning_attachment_reconciliations",
     "reference": "schema public",
     "deptype": "n"
   }

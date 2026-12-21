@@ -64,6 +64,16 @@ final readonly class TransactionPolicy
         return $this->allows($user, TransactionAccessDecider::MAYOR_DECISION, $transaction);
     }
 
+    public function recordNote(User $user, WorkflowTransaction $transaction): bool
+    {
+        return $this->allows($user, TransactionAccessDecider::RECORD_NOTE, $transaction);
+    }
+
+    public function cancel(User $user, WorkflowTransaction $transaction): bool
+    {
+        return $this->allows($user, TransactionAccessDecider::CANCEL, $transaction);
+    }
+
     private function allows(
         User $user,
         string $action,

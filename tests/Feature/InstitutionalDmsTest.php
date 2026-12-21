@@ -553,31 +553,35 @@ final class InstitutionalDmsTest extends TestCase
         $this->assertStringStartsWith('{t,t,t,f,', (string) ($appColumns['public.dms_storage_operations.status'] ?? ''));
     }
 
-    public function test_municipal_custodian_requires_documented_lgu_reference(): void
+    public function test_municipal_custodian_allows_direct_designation_and_preserves_optional_reference(): void
     {
         $dept = $this->createDepartment('MCR', 'Municipal Civil Registry');
         $admin = $this->createActor('system_admin', $dept, 'muni_admin');
         $employee = $this->createActor('employee', $dept, 'muni_cust');
+        $secondEmployee = $this->createActor('employee', $dept, 'muni_cust_two');
 
-        // Missing reference denied
+        // Direct municipal custodian designation works without mandatory external LGU paperwork.
         $this->actingAs($admin)
             ->post('/documents/managed/custodians', [
                 'scope_type' => 'municipal',
                 'user_id' => $employee->id,
-            ])
-            ->assertForbidden();
-
-        // Valid LGU reference accepted
-        $this->actingAs($admin)
-            ->post('/documents/managed/custodians', [
-                'scope_type' => 'municipal',
-                'user_id' => $employee->id,
-                'authorization_reference' => 'EO-2026-042',
             ])
             ->assertRedirect();
 
         $custodian = DmsCustodian::query()->where('user_id', $employee->id)->where('scope_type', 'municipal')->sole();
-        $this->assertSame('EO-2026-042', $custodian->authorization_reference);
+        $this->assertNull($custodian->authorization_reference);
+
+        // Optional / historical LGU reference remains preserved when supplied.
+        $this->actingAs($admin)
+            ->post('/documents/managed/custodians', [
+                'scope_type' => 'municipal',
+                'user_id' => $secondEmployee->id,
+                'authorization_reference' => 'EO-2026-042',
+            ])
+            ->assertRedirect();
+
+        $secondCustodian = DmsCustodian::query()->where('user_id', $secondEmployee->id)->where('scope_type', 'municipal')->sole();
+        $this->assertSame('EO-2026-042', $secondCustodian->authorization_reference);
 
         // Municipal custodian can now create a municipal collection
         $this->actingAs($employee)

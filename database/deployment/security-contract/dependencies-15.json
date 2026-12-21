@@ -1,25 +1,5 @@
 [
   {
-    "object": "default value for column current_version_number of table public.dms_documents",
-    "reference": "column current_version_number of table public.dms_documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "reference": "column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_mode of table public.documents",
-    "reference": "column custody_mode of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_state of table public.plan_custody_generations",
-    "reference": "column custody_state of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
     "object": "default value for column default_confidentiality of table public.dms_collections",
     "reference": "column default_confidentiality of table public.dms_collections",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "default value for column id of table public.legislative_agenda_items",
     "reference": "sequence public.legislative_agenda_items_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.legislative_records",
+    "reference": "column id of table public.legislative_records",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.legislative_records",
+    "reference": "sequence public.legislative_records_id_seq",
+    "deptype": "n"
+  },
+  {
+    "object": "default value for column id of table public.legislative_sessions",
+    "reference": "column id of table public.legislative_sessions",
+    "deptype": "a"
+  },
+  {
+    "object": "default value for column id of table public.legislative_sessions",
+    "reference": "sequence public.legislative_sessions_id_seq",
     "deptype": "n"
   }
 ]

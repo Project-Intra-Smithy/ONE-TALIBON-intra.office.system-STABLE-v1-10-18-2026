@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint dms_folders_restored_by_user_id_foreign on table public.dms_folders",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
-    "reference": "column updated_by_user_id of table public.dms_folders",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint dms_folders_updated_by_user_id_foreign on table public.dms_folders",
-    "reference": "index public.users_pkey",
-    "deptype": "n"
-  },
-  {
     "object": "constraint dms_folders_version_lock_chk on table public.dms_folders",
     "reference": "column version_lock of table public.dms_folders",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "constraint employee_movements_employee_id_foreign on table public.employee_movements",
     "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
+    "reference": "column from_department_id of table public.employee_movements",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
+    "reference": "column id of table public.departments",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
+    "reference": "index public.departments_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint employee_movements_initiated_by_user_id_foreign on table public.employee_movements",
+    "reference": "column id of table public.users",
     "deptype": "n"
   }
 ]

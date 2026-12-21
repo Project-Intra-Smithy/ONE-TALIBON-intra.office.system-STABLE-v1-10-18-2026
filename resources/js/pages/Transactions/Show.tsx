@@ -1,16 +1,21 @@
 import { Link, useForm } from '@inertiajs/react';
 import {
+    AlertTriangle,
     ArrowLeft,
     ArrowRight,
     CalendarClock,
     CheckCircle2,
+    ChevronRight,
     Clock3,
     FileText,
     HelpCircle,
+    Info,
+    MessageSquarePlus,
     Radio,
     RotateCcw,
     Send,
     UserRoundCheck,
+    XCircle,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import EvidenceFields from '../../components/documents/EvidenceFields';
@@ -40,6 +45,7 @@ type Tx = {
     title: string;
     description?: string;
     transaction_type: string;
+    action_required?: string | null;
     request_mode?: string;
     priority: string;
     status: string;
@@ -75,6 +81,29 @@ type Permissions = {
     canClose: boolean;
     canSubmitOutput?: boolean;
     canReturnForRevision?: boolean;
+    canRecordNote?: boolean;
+    canCancel?: boolean;
+};
+type ClosureStatus = {
+    state: string;
+    isOpen: boolean;
+    isClosed: boolean;
+    outputSubmitted: boolean;
+    outputSubmittedBy?: string | null;
+    validationPending: boolean;
+    canCloseNow: boolean;
+    headline: string;
+    reason: string;
+    nextActor: string;
+    recommendedAction: string;
+    blockCode?: string | null;
+    overdueNote?: string | null;
+    latestNote?: {
+        action: string;
+        remarks: string;
+        actorName: string;
+        createdAt?: string | null;
+    } | null;
 };
 type ActionCapability = {
     allowed: boolean;
@@ -101,6 +130,7 @@ type LivePayload = {
         completed_at?: string | null;
     };
     accountability: Accountability;
+    closureStatus?: ClosureStatus;
     permissions: Permissions;
     allowedActions?: AllowedActions;
     assignableEmployees: Employee[];
@@ -496,6 +526,7 @@ export default function Show({
     departments,
     assignableEmployees: initialAssignableEmployees,
     accountability: initialAccountability,
+    closureStatus: initialClosureStatus,
     transactionPermissions: initialPermissions,
     allowedActions: initialAllowedActions,
     evidence: initialEvidence,
@@ -505,6 +536,7 @@ export default function Show({
     departments: Dept[];
     assignableEmployees: Employee[];
     accountability: Accountability;
+    closureStatus?: ClosureStatus;
     transactionPermissions: Permissions;
     allowedActions?: AllowedActions;
     evidence: EvidencePayload;
@@ -513,9 +545,11 @@ export default function Show({
     const [tx, setTx] = useState(initialTx);
     const [assignableEmployees, setAssignableEmployees] = useState(initialAssignableEmployees);
     const [accountability, setAccountability] = useState(initialAccountability);
+    const [closureStatus, setClosureStatus] = useState<ClosureStatus | undefined>(initialClosureStatus);
     const [permissions, setPermissions] = useState(initialPermissions);
     const [allowedActions, setAllowedActions] = useState<AllowedActions | undefined>(initialAllowedActions);
     const [evidenceState, setEvidenceState] = useState<EvidencePayload>(initialEvidence);
+    const [confirmingCancel, setConfirmingCancel] = useState(false);
     const [liveState, setLiveState] = useState<LiveLifecycleState>('checking');
     const liveLifecycleRef = useRef<TransactionLiveLifecycle | null>(null);
     if (liveLifecycleRef.current === null) {
@@ -587,6 +621,9 @@ export default function Show({
                 });
                 setAssignableEmployees(payload.assignableEmployees);
                 setAccountability(payload.accountability);
+                if (payload.closureStatus) {
+                    setClosureStatus(payload.closureStatus);
+                }
                 setPermissions(payload.permissions);
                 if (payload.allowedActions) {
                     setAllowedActions(payload.allowedActions);
@@ -609,11 +646,13 @@ export default function Show({
         setTx(initialTx);
         setAssignableEmployees(initialAssignableEmployees);
         setAccountability(initialAccountability);
+        setClosureStatus(initialClosureStatus);
         setPermissions(initialPermissions);
         setAllowedActions(initialAllowedActions);
         setEvidenceState(initialEvidence);
+        setConfirmingCancel(false);
         liveLifecycleRef.current?.reset(initialTx.id, initialMaxEventId);
-    }, [initialTx, initialAssignableEmployees, initialAccountability, initialPermissions, initialAllowedActions, initialEvidence]);
+    }, [initialTx, initialAssignableEmployees, initialAccountability, initialClosureStatus, initialPermissions, initialAllowedActions, initialEvidence]);
 
     useEffect(() => {
         liveLifecycleRef.current?.activate();
@@ -687,6 +726,14 @@ export default function Show({
         ? allowedActions.return_for_revision.allowed
         : Boolean(permissions.canReturnForRevision) && tx.status === 'for_acceptance';
 
+    const canRecordNote = allowedActions?.record_note
+        ? allowedActions.record_note.allowed
+        : Boolean(permissions.canRecordNote);
+
+    const canCancel = allowedActions?.cancel
+        ? allowedActions.cancel.allowed
+        : Boolean(permissions.canCancel);
+
     const liveLifecycleActive: boolean = liveState !== 'expired';
     const hasWorkflowActions =
         permissions.canTransition
@@ -695,7 +742,9 @@ export default function Show({
         || canSubmitOutput
         || canReturnForRevision
         || permissions.canAssign
-        || canAcknowledge;
+        || canAcknowledge
+        || canRecordNote
+        || canCancel;
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
     const currentOfficeName = tx.current_department.short_name || tx.current_department.name;
@@ -716,13 +765,19 @@ export default function Show({
                 : 'Checking updates…';
 
     return (
-        <AppLayout title={tx.reference_no}>
+        <AppLayout title={`${tx.reference_no} — Work Request`}>
             <div className="civic-page mx-auto max-w-[1440px] space-y-4 px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Link href={returnTo} className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[var(--brand-ink)] hover:underline">
-                        <ArrowLeft size={15} aria-hidden="true" />
-                        <span>Back to Work Requests</span>
-                    </Link>
+                    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm">
+                        <Link href={returnTo} className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[var(--brand-ink)] hover:underline">
+                            <ArrowLeft size={15} aria-hidden="true" />
+                            <span>Back to Work Requests</span>
+                        </Link>
+                        <ChevronRight size={14} aria-hidden="true" className="text-[var(--ink-tertiary)]" />
+                        <span aria-current="page" className="font-mono text-xs font-bold text-[var(--ink-primary)]">
+                            {tx.reference_no}
+                        </span>
+                    </nav>
                     <div
                         role="status"
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
@@ -744,6 +799,11 @@ export default function Show({
                                     {tx.reference_no}
                                 </span>
                                 <span className="text-xs text-[var(--ink-secondary)]">· {humanizeSlug(tx.transaction_type)}</span>
+                                {tx.action_required && (
+                                    <span className="rounded-full border border-[var(--border-default)] bg-[var(--surface-recessed)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                                        {tx.action_required}
+                                    </span>
+                                )}
                                 {isIntraOfficeDirect && (
                                     <span className="rounded-full border border-[var(--border-default)] bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-ink)]">
                                         Same-Office Request
@@ -801,6 +861,74 @@ export default function Show({
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_290px] xl:grid-cols-[minmax(0,1.45fr)_320px] lg:items-start">
                     <div className="min-w-0 space-y-4">
+                        {closureStatus && (
+                            <section
+                                aria-label="Status and closure guidance"
+                                data-closure-status-panel="true"
+                                data-closure-state={closureStatus.state}
+                                className={`tcds-card border-l-4 p-4 sm:p-5 ${
+                                    closureStatus.isClosed
+                                        ? closureStatus.state === 'cancelled' || closureStatus.state === 'disapproved'
+                                            ? 'border-l-[var(--status-danger-border)]'
+                                            : 'border-l-[var(--status-ok-border)]'
+                                        : closureStatus.canCloseNow
+                                            ? 'border-l-[var(--status-ok-border)]'
+                                            : closureStatus.state === 'blocked'
+                                                ? 'border-l-[var(--status-warn-border)]'
+                                                : 'border-l-[var(--brand-primary)]'
+                                }`}
+                            >
+                                <div className="flex flex-wrap items-start justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                        {closureStatus.state === 'blocked' ? (
+                                            <AlertTriangle size={16} aria-hidden="true" className="shrink-0 text-[var(--status-warn-fg)]" />
+                                        ) : closureStatus.isClosed || closureStatus.canCloseNow ? (
+                                            <CheckCircle2 size={16} aria-hidden="true" className="shrink-0 text-[var(--status-ok-fg)]" />
+                                        ) : (
+                                            <Info size={16} aria-hidden="true" className="shrink-0 text-[var(--brand-ink)]" />
+                                        )}
+                                        <h2 className="text-sm font-bold text-[var(--ink-primary)]">{closureStatus.headline}</h2>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <StatusBadge tone={closureStatus.isClosed ? (closureStatus.state === 'cancelled' || closureStatus.state === 'disapproved' ? 'danger' : 'ok') : 'info'}>
+                                            {closureStatus.isClosed ? 'Finalized' : 'Open'}
+                                        </StatusBadge>
+                                        {closureStatus.outputSubmitted && !closureStatus.isClosed && (
+                                            <StatusBadge tone="ok">Output Submitted</StatusBadge>
+                                        )}
+                                        {closureStatus.validationPending && !closureStatus.isClosed && (
+                                            <StatusBadge tone="warn">Validation Pending</StatusBadge>
+                                        )}
+                                    </div>
+                                </div>
+                                <p className="mt-1.5 text-sm leading-6 text-[var(--ink-secondary)]">
+                                    {closureStatus.reason}
+                                </p>
+                                <dl className="mt-3 grid gap-2 rounded-lg bg-[var(--surface-recessed)] p-3 text-xs sm:grid-cols-2">
+                                    <div>
+                                        <dt className="font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Who acts next</dt>
+                                        <dd className="mt-0.5 font-semibold text-[var(--ink-primary)]">{closureStatus.nextActor}</dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Next step</dt>
+                                        <dd className="mt-0.5 text-[var(--ink-primary)]">{closureStatus.recommendedAction}</dd>
+                                    </div>
+                                </dl>
+                                {closureStatus.overdueNote && (
+                                    <p className="mt-2.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3 py-2 text-xs font-medium text-[var(--status-warn-fg)]">
+                                        {closureStatus.overdueNote}
+                                    </p>
+                                )}
+                                {closureStatus.latestNote && (
+                                    <div className="mt-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 text-xs">
+                                        <span className="font-bold text-[var(--ink-primary)]">
+                                            Latest note ({humanizeSlug(closureStatus.latestNote.action)} by {closureStatus.latestNote.actorName}):
+                                        </span>{' '}
+                                        <span className="text-[var(--ink-secondary)]">{closureStatus.latestNote.remarks}</span>
+                                    </div>
+                                )}
+                            </section>
+                        )}
                         {tx.status === 'for_acceptance' && tx.pending_alternate_validator && (
                             <section
                                 role="status"
@@ -863,6 +991,16 @@ export default function Show({
                                 {(form.errors.remarks || form.errors.action) && (
                                     <p role="alert" className="mt-2 text-sm font-semibold text-[var(--status-danger-fg)]">
                                         {form.errors.remarks || form.errors.action}
+                                    </p>
+                                )}
+
+                                {(permissions.canClose || canSubmitOutput || canRecordNote || canCancel) && !form.data.remarks.trim() && (
+                                    <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
+                                        {permissions.canClose
+                                            ? 'Enter a completion or closure outcome above to enable closing this Work Request.'
+                                            : canSubmitOutput
+                                                ? 'Enter a brief summary of your completed work above before submitting output.'
+                                                : 'Enter a status update, hold explanation, or cancellation reason above.'}
                                     </p>
                                 )}
 
@@ -1047,6 +1185,62 @@ export default function Show({
                                         <button type="button" disabled={form.processing} onClick={() => transition('request_information')} className="municipal-secondary-button">
                                             Request Information
                                         </button>
+                                    </div>
+                                )}
+
+                                {(canRecordNote || canCancel) && (
+                                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            {canRecordNote && (
+                                                <button
+                                                    type="button"
+                                                    disabled={form.processing || !form.data.remarks.trim()}
+                                                    onClick={() => transition('record_note')}
+                                                    className="municipal-secondary-button disabled:opacity-50"
+                                                >
+                                                    <MessageSquarePlus size={14} aria-hidden="true" />
+                                                    <span>Record Status / Hold Note</span>
+                                                </button>
+                                            )}
+                                        </div>
+                                        {canCancel && (
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                {!confirmingCancel ? (
+                                                    <button
+                                                        type="button"
+                                                        disabled={form.processing}
+                                                        onClick={() => setConfirmingCancel(true)}
+                                                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 text-xs font-semibold text-[var(--status-danger-fg)] hover:opacity-90 disabled:opacity-50"
+                                                    >
+                                                        <XCircle size={14} aria-hidden="true" />
+                                                        <span>Withdraw / Cancel Request</span>
+                                                    </button>
+                                                ) : (
+                                                    <>
+                                                        <button
+                                                            type="button"
+                                                            disabled={form.processing || !form.data.remarks.trim()}
+                                                            onClick={() => {
+                                                                setConfirmingCancel(false);
+                                                                transition('cancel');
+                                                            }}
+                                                            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--status-danger-bar)] px-3 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+                                                        >
+                                                            <XCircle size={14} aria-hidden="true" />
+                                                            <span>Confirm Cancellation</span>
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            disabled={form.processing}
+                                                            onClick={() => setConfirmingCancel(false)}
+                                                            className="municipal-secondary-button"
+                                                        >
+                                                            Keep Open
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </section>

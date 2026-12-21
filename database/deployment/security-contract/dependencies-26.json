@@ -1,25 +1,5 @@
 [
   {
-    "object": "table public.plan_document_origin_receipts",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.plan_editions",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.plan_families",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
-    "object": "table public.planning_attachment_reconciliations",
-    "reference": "schema public",
-    "deptype": "n"
-  },
-  {
     "object": "table public.planning_attachments",
     "reference": "schema public",
     "deptype": "n"
@@ -498,5 +478,25 @@
     "object": "trigger n03_public_complete on table public.audit_logs",
     "reference": "table public.audit_logs",
     "deptype": "a"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "column custody_operation_id of table public.documents",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "function legacy_custody.command_complete()",
+    "deptype": "n"
+  },
+  {
+    "object": "trigger n03_public_complete on table public.documents",
+    "reference": "table public.documents",
+    "deptype": "a"
+  },
+  {
+    "object": "trigger n03_public_link_complete on table public.document_links",
+    "reference": "function legacy_custody.command_complete()",
+    "deptype": "n"
   }
 ]

@@ -44,12 +44,26 @@ export type ManagedVersionItem = {
     uploadedByName?: string | null;
     createdAt: string | null;
     downloadUrl: string;
+    previewUrl?: string | null;
+};
+
+export type ManagedCollectionScope = 'department' | 'municipal';
+
+export type ManagedEffectiveAudience = {
+    scopeType: ManagedCollectionScope;
+    confidentiality: string;
+    badgeLabel: string;
+    label: string;
+    explanation: string;
+    managersOnly: boolean;
+    crossOfficeVisible: boolean;
 };
 
 export type ManagedDocumentItem = {
     id: number;
     publicId: string;
     collectionId: number;
+    collectionScopeType?: ManagedCollectionScope;
     folderId: number | null;
     folderName: string | null;
     title: string;
@@ -57,6 +71,7 @@ export type ManagedDocumentItem = {
     documentTypeCode: string | null;
     functionalClassificationCode: string | null;
     confidentiality: string;
+    effectiveAudience?: ManagedEffectiveAudience;
     externalReference: string | null;
     thematicTags: string[];
     currentVersionNumber: number;
@@ -116,6 +131,7 @@ export type ManagedFilesAbilities = {
 };
 
 export type ManagedFilesFilters = {
+    managed_scope?: 'department' | 'municipal' | null;
     collection: string | null;
     folder: string | null;
     managed_search: string;
@@ -130,6 +146,9 @@ export type ManagedFilesFilters = {
 export type ManagedFilesWorkspaceData = {
     enabled: boolean;
     abilities: ManagedFilesAbilities;
+    actorDepartment?: { id: number; code: string; name: string; shortName?: string | null } | null;
+    activeScope?: 'department' | 'municipal' | null;
+    defaultCollections?: { department: string | null; municipal: string | null };
     collections: ManagedCollectionItem[];
     selectedCollection: Omit<ManagedCollectionItem, 'departmentId' | 'archiveReason'> | null;
     selectedFolder: ManagedFolderItem | null;
@@ -166,8 +185,136 @@ export function formatByteSize(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export function describeEffectiveAudience(
+    scopeType: ManagedCollectionScope,
+    confidentiality: string,
+    officeName?: string | null,
+): ManagedEffectiveAudience {
+    const office = officeName?.trim() || 'This Office';
+
+    if (scopeType === 'municipal') {
+        switch (confidentiality) {
+            case 'public':
+                return {
+                    scopeType,
+                    confidentiality,
+                    badgeLabel: 'All Municipal Offices · Public',
+                    label: 'All Municipal Offices — Public Municipal Reference',
+                    explanation: 'Visible to all active employees across all municipal offices (list, preview, and download).',
+                    managersOnly: false,
+                    crossOfficeVisible: true,
+                };
+            case 'internal':
+                return {
+                    scopeType,
+                    confidentiality,
+                    badgeLabel: 'All Municipal Offices · Internal',
+                    label: 'All Municipal Offices — Municipal Internal (Cross-Office)',
+                    explanation:
+                        'Visible to all active LGU employees across all municipal offices, including offices other than your own. Choose Restricted or Confidential to limit access to municipal managers, or upload in My Office to limit to one office.',
+                    managersOnly: false,
+                    crossOfficeVisible: true,
+                };
+            case 'restricted':
+                return {
+                    scopeType,
+                    confidentiality,
+                    badgeLabel: 'Municipal Managers Only · Restricted',
+                    label: 'Municipal Document Managers Only — Restricted',
+                    explanation:
+                        'Visible only to designated municipal document managers. Regular employees and non-manager department heads cannot list, preview, or download this file.',
+                    managersOnly: true,
+                    crossOfficeVisible: false,
+                };
+            case 'confidential':
+                return {
+                    scopeType,
+                    confidentiality,
+                    badgeLabel: 'Municipal Managers Only · Confidential',
+                    label: 'Municipal Document Managers Only — Strictly Confidential',
+                    explanation:
+                        'Strictly confidential. Visible only to designated municipal document managers. Regular employees and non-manager department heads cannot list, preview, or download this file.',
+                    managersOnly: true,
+                    crossOfficeVisible: false,
+                };
+            default:
+                return {
+                    scopeType,
+                    confidentiality,
+                    badgeLabel: `Municipal · ${confidentiality}`,
+                    label: `Municipal — ${confidentiality}`,
+                    explanation: 'Access follows municipal collection authorization rules.',
+                    managersOnly: false,
+                    crossOfficeVisible: true,
+                };
+        }
+    }
+
+    switch (confidentiality) {
+        case 'public':
+            return {
+                scopeType,
+                confidentiality,
+                badgeLabel: `${office} Members · General`,
+                label: `${office} Members — General (Office-Only, Not Shared Across Offices)`,
+                explanation: `Visible to active employees of ${office} only. Employees from other offices cannot list, preview, or download files stored in a departmental drive.`,
+                managersOnly: false,
+                crossOfficeVisible: false,
+            };
+        case 'internal':
+            return {
+                scopeType,
+                confidentiality,
+                badgeLabel: `${office} Members · Internal`,
+                label: `${office} Members — Office Internal`,
+                explanation: `Visible to active employees of ${office} only. Employees from other offices cannot list, preview, or download this file.`,
+                managersOnly: false,
+                crossOfficeVisible: false,
+            };
+        case 'restricted':
+            return {
+                scopeType,
+                confidentiality,
+                badgeLabel: `${office} Managers Only · Restricted`,
+                label: `${office} Head & Managers Only — Restricted`,
+                explanation: `Visible only to the ${office} head and designated office document managers. Regular office staff and other offices cannot access this file.`,
+                managersOnly: true,
+                crossOfficeVisible: false,
+            };
+        case 'confidential':
+            return {
+                scopeType,
+                confidentiality,
+                badgeLabel: `${office} Managers Only · Confidential`,
+                label: `${office} Head & Managers Only — Strictly Confidential`,
+                explanation: `Strictly confidential. Visible only to the ${office} head and designated office document managers. Regular office staff and other offices cannot access this file.`,
+                managersOnly: true,
+                crossOfficeVisible: false,
+            };
+        default:
+            return {
+                scopeType,
+                confidentiality,
+                badgeLabel: `${office} · ${confidentiality}`,
+                label: `${office} — ${confidentiality}`,
+                explanation: `Access follows ${office} collection authorization rules.`,
+                managersOnly: false,
+                crossOfficeVisible: false,
+            };
+    }
+}
+
+export function formatConfidentialityLabel(
+    value: string,
+    scopeType: ManagedCollectionScope,
+    officeName?: string | null,
+): string {
+    return describeEffectiveAudience(scopeType, value, officeName).badgeLabel;
+}
+
 export function buildManagedQueryParams(filters: Partial<ManagedFilesFilters>): Record<string, string> {
     const params: Record<string, string> = { mode: 'managed' };
+    if (filters.managed_scope) params.managed_scope = filters.managed_scope;
     if (filters.collection) params.collection = filters.collection;
     if (filters.folder) params.folder = filters.folder;
     if (filters.managed_search) params.managed_search = filters.managed_search;

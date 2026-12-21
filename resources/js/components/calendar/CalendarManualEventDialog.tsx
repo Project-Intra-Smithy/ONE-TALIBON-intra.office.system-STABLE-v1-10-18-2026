@@ -90,8 +90,8 @@ function buildDraft(event: CalendarEvent | null, permissions: CalendarPermission
 
 const scopeLabels: Record<EventScope, string> = {
     personal: 'Personal (Private — only visible to you)',
-    office: 'My Office (Departmental)',
-    municipality: 'Municipality (Common)',
+    office: 'My Office (Shared with your office)',
+    municipality: 'Municipal (Shared across all offices)',
 };
 
 export default function CalendarManualEventDialog({

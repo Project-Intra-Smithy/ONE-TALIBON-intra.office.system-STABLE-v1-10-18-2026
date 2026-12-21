@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
-    "reference": "column from_department_id of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_movements_from_department_id_foreign on table public.employee_movements",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint employee_movements_initiated_by_user_id_foreign on table public.employee_movements",
-    "reference": "column id of table public.users",
-    "deptype": "n"
-  },
-  {
     "object": "constraint employee_movements_initiated_by_user_id_foreign on table public.employee_movements",
     "reference": "column initiated_by_user_id of table public.employee_movements",
     "deptype": "a"
@@ -497,6 +477,26 @@
   {
     "object": "constraint integration_idempotency_records_pkey on table public.integration_idempotency_records",
     "reference": "column id of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
+    "reference": "column idempotency_key_hash of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
+    "reference": "column integration_client_credential_id of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
+    "reference": "column integration_client_id of table public.integration_idempotency_records",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint integration_idempotency_scope_unique on table public.integration_idempotency_records",
+    "reference": "column operation of table public.integration_idempotency_records",
     "deptype": "a"
   }
 ]

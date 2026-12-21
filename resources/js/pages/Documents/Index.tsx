@@ -60,25 +60,33 @@ export default function DocumentCenter({ records, filters, filterOptions, mode, 
     const changeCollection = (record_type: string) => navigate({ ...draft, record_type, state: '' });
     const hasFilters = Boolean(draft.search || draft.state || draft.office_id || draft.date_from || draft.date_to || (draft.record_type && draft.record_type !== 'all'));
 
+    const modeSubtitle =
+        mode === 'managed'
+            ? 'Shared office and municipal files — upload, organize folders, preview, and manage document versions.'
+            : mode === 'files'
+                ? 'Files attached to Work Requests, correspondence, and travel orders you are authorized to view.'
+                : 'Search tracked official records across Work Requests, correspondence, and travel orders.';
+
     return (
         <AppLayout title="Document Center">
             <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 sm:px-6">
                 <PageHeader
-                    title="Document Center"
-                    subtitle="Browse authorized municipal records by category, office, and status."
+                    eyebrow="Document Center"
+                    title={mode === 'managed' ? 'Managed Files' : mode === 'files' ? 'Attached Files' : 'Records Register'}
+                    subtitle={modeSubtitle}
                     actions={
-                        <nav aria-label="Document Center mode" className="inline-flex rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-1">
+                        <nav aria-label="Document Center mode" className="inline-flex flex-wrap rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-1">
                             <Link
-                                href="/documents?mode=records"
-                                aria-current={mode === 'records' ? 'page' : undefined}
+                                href="/documents?mode=managed"
+                                aria-current={mode === 'managed' ? 'page' : undefined}
                                 className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors ${
-                                    mode === 'records'
+                                    mode === 'managed'
                                         ? 'bg-[var(--brand-primary)] text-white'
                                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                                 }`}
                             >
-                                <LibraryBig size={15} aria-hidden="true" />
-                                <span>Records Register</span>
+                                <FolderTree size={15} aria-hidden="true" />
+                                <span>Managed Files</span>
                             </Link>
                             <Link
                                 href="/documents?mode=files"
@@ -93,16 +101,16 @@ export default function DocumentCenter({ records, filters, filterOptions, mode, 
                                 <span>Attached Files</span>
                             </Link>
                             <Link
-                                href="/documents?mode=managed"
-                                aria-current={mode === 'managed' ? 'page' : undefined}
+                                href="/documents?mode=records"
+                                aria-current={mode === 'records' ? 'page' : undefined}
                                 className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors ${
-                                    mode === 'managed'
+                                    mode === 'records'
                                         ? 'bg-[var(--brand-primary)] text-white'
                                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                                 }`}
                             >
-                                <FolderTree size={15} aria-hidden="true" />
-                                <span>Managed Files</span>
+                                <LibraryBig size={15} aria-hidden="true" />
+                                <span>Records Register</span>
                             </Link>
                         </nav>
                     }

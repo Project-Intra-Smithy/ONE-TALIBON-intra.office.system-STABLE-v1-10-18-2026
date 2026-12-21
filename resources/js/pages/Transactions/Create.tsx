@@ -14,6 +14,8 @@ type Department = {
     short_name?: string | null;
     branch: string;
     office_type?: string;
+    active_user_count?: number;
+    active_head_count?: number;
 };
 
 type Employee = {
@@ -98,6 +100,12 @@ export function WorkRequestCreateForm({
         intraOfficeDirectEnabled
         && actorDepartmentId !== null
         && Number(data.target_department_id) === actorDepartmentId;
+    const selectedDepartment = departments.find((d) => d.id === Number(data.target_department_id)) ?? null;
+    const isUnstaffedOffice = selectedDepartment !== null && selectedDepartment.active_user_count === 0;
+    const isSystemAdminOffice =
+        selectedDepartment !== null
+        && selectedDepartment.code === 'ADMIN'
+        && (selectedDepartment.active_head_count ?? 0) === 0;
     const selectedEmployees = assignableEmployees.filter(
         (employee) =>
             employee.department_id === Number(data.target_department_id)
@@ -198,6 +206,24 @@ export function WorkRequestCreateForm({
                     </div>
                 )}
 
+                {isUnstaffedOffice && selectedDepartment && (
+                    <div
+                        role="status"
+                        className="rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3.5 py-2.5 text-xs leading-5 text-[var(--status-warn-fg)]"
+                    >
+                        <strong>Heads up — no active accounts in {selectedDepartment.short_name || selectedDepartment.name} yet:</strong> Nobody in this office can open or close requests until their portal accounts are activated. Consider choosing another active office if urgent.
+                    </div>
+                )}
+
+                {isSystemAdminOffice && (
+                    <div
+                        role="status"
+                        className="rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3.5 py-2.5 text-xs leading-5 text-[var(--status-warn-fg)]"
+                    >
+                        <strong>System Administration (Technical IT) selected:</strong> System Administration cannot process or close routine municipal Work Requests. If you meant the <strong>Municipal Administrator&apos;s Office</strong>, select <strong>MUNICIPAL_ADMIN</strong> instead.
+                    </div>
+                )}
+
                 <FormField
                     label="Assigned Person"
                     htmlFor="wr-assignee"
@@ -235,14 +261,19 @@ export function WorkRequestCreateForm({
                 error={errors.priority}
             />
 
-            <FormField label="Target Completion Date" htmlFor="wr-due" required error={errors.due_at}>
+            <FormField
+                label="Target Completion Date"
+                htmlFor="wr-due"
+                optional
+                hint="Leave blank to use the standard deadline for the selected priority."
+                error={errors.due_at}
+            >
                 <DateInput
                     id="wr-due"
                     name="due_at"
                     value={data.due_at}
                     onChange={(next) => setData('due_at', next)}
                     presets="deadline"
-                    required
                 />
             </FormField>
 

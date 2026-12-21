@@ -45,13 +45,13 @@ test('manual event dialog sends mandatory revision and renders actionable confli
     assert.match(dialogSource, /Reload Latest Event/);
 });
 
-test('office delegation dialog stays department-scoped and global assignment lives in System Administration with LGU reference', () => {
+test('calendar access dialog and admin panel support direct designation without mandatory external LGU authorization paperwork', () => {
     assert.match(authoritySource, /department_manager/);
-    assert.doesNotMatch(authoritySource, /municipality_publisher/);
-    assert.match(adminSource, /Calendar Management — Global Publishers/);
+    assert.match(authoritySource, /municipality_publisher/);
+    assert.match(adminSource, /Calendar Management — Municipal Publishers/);
     assert.match(adminSource, /municipality_publisher/);
-    assert.match(adminSource, /authorization_reference/);
-    assert.match(adminSource, /Documented LGU authorization reference/);
+    assert.doesNotMatch(adminSource, /Documented LGU authorization reference/);
+    assert.doesNotMatch(authoritySource, /Documented LGU authorization reference|Office Order|Executive Order/i);
 });
 
 test('cancel, archive, and restore actions surface actionable conflict banners and reload recovery', () => {

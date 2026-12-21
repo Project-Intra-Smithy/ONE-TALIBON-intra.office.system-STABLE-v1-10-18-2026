@@ -1,25 +1,5 @@
 [
   {
-    "object": "type public.development_plans",
-    "reference": "table public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.development_plans[]",
-    "reference": "type public.development_plans",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dms_collections",
-    "reference": "table public.dms_collections",
-    "deptype": "i"
-  },
-  {
-    "object": "type public.dms_collections[]",
-    "reference": "type public.dms_collections",
-    "deptype": "i"
-  },
-  {
     "object": "type public.dms_custodians",
     "reference": "table public.dms_custodians",
     "deptype": "i"
@@ -497,6 +477,26 @@
   {
     "object": "type public.plan_document_origin_receipts[]",
     "reference": "type public.plan_document_origin_receipts",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_editions",
+    "reference": "table public.plan_editions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_editions[]",
+    "reference": "type public.plan_editions",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_families",
+    "reference": "table public.plan_families",
+    "deptype": "i"
+  },
+  {
+    "object": "type public.plan_families[]",
+    "reference": "type public.plan_families",
     "deptype": "i"
   }
 ]

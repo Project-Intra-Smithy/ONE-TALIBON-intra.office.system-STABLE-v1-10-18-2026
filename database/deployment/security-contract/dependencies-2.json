@@ -1,15 +1,5 @@
 [
   {
-    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
-    "reference": "column document_id of table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint classification_events_document_id_fkey on table legacy_custody.classification_events",
-    "reference": "index legacy_custody.bindings_pkey",
-    "deptype": "n"
-  },
-  {
     "object": "constraint classification_events_new_classification_check on table legacy_custody.classification_events",
     "reference": "column new_classification of table legacy_custody.classification_events",
     "deptype": "a"
@@ -498,5 +488,15 @@
     "object": "constraint compensation_tombstones_operation_id_generation_id_namespa_fkey on table legacy_custody.compensation_tombstones",
     "reference": "index legacy_custody.n03_generation_compensation_tuple",
     "deptype": "n"
+  },
+  {
+    "object": "constraint compensation_tombstones_pkey on table legacy_custody.compensation_tombstones",
+    "reference": "column tombstone_id of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint compensation_tombstones_provider_object_identity_check on table legacy_custody.compensation_tombstones",
+    "reference": "column provider_object_identity of table legacy_custody.compensation_tombstones",
+    "deptype": "a"
   }
 ]

@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint n03_audit_marked on table public.audit_logs",
-    "reference": "column integration_client_id of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint n03_audit_marked on table public.audit_logs",
-    "reference": "column outcome of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint n03_audit_marked on table public.audit_logs",
-    "reference": "column outcome of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint n03_audit_tuple on table public.audit_logs",
-    "reference": "column custody_operation_id of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
     "object": "constraint n03_audit_tuple on table public.audit_logs",
     "reference": "column entity_id of table public.audit_logs",
     "deptype": "a"
@@ -498,5 +478,25 @@
     "object": "constraint namespaces_root_claim_check on table legacy_custody.namespaces",
     "reference": "column root_claim of table legacy_custody.namespaces",
     "deptype": "a"
+  },
+  {
+    "object": "constraint namespaces_root_claim_check on table legacy_custody.namespaces",
+    "reference": "column root_claim of table legacy_custody.namespaces",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
+    "reference": "column completed_by_user_id of table public.offboarding_cases",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint offboarding_cases_completed_by_user_id_foreign on table public.offboarding_cases",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
   }
 ]

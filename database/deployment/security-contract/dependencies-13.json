@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
-    "reference": "column id of table public.departments",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint staff_activation_invitations_department_id_foreign on table public.staff_activation_invitations",
-    "reference": "index public.departments_pkey",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint staff_activation_invitations_employee_id_foreign on table public.staff_activation_invitations",
-    "reference": "column employee_id of table public.staff_activation_invitations",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint staff_activation_invitations_employee_id_foreign on table public.staff_activation_invitations",
-    "reference": "column id of table public.employees",
-    "deptype": "n"
-  },
-  {
     "object": "constraint staff_activation_invitations_employee_id_foreign on table public.staff_activation_invitations",
     "reference": "index public.employees_pkey",
     "deptype": "n"
@@ -498,5 +478,25 @@
     "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
     "reference": "column travel_order_id of table public.travel_order_employee",
     "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
+    "reference": "index public.travel_orders_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "column actor_user_id of table public.travel_order_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
   }
 ]

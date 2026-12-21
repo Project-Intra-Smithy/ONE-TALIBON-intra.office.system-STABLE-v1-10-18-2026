@@ -1,25 +1,5 @@
 [
   {
-    "object": "constraint operation_items_sha256_check on table legacy_custody.operation_items",
-    "reference": "column sha256 of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint operation_items_size_bytes_check on table legacy_custody.operation_items",
-    "reference": "column size_bytes of table legacy_custody.operation_items",
-    "deptype": "a"
-  },
-  {
-    "object": "constraint operation_items_size_bytes_check on table legacy_custody.operation_items",
-    "reference": "column size_bytes of table legacy_custody.operation_items",
-    "deptype": "n"
-  },
-  {
-    "object": "constraint operational_items_department_id_foreign on table public.operational_items",
-    "reference": "column department_id of table public.operational_items",
-    "deptype": "a"
-  },
-  {
     "object": "constraint operational_items_department_id_foreign on table public.operational_items",
     "reference": "column id of table public.departments",
     "deptype": "n"
@@ -497,6 +477,26 @@
   {
     "object": "constraint ops009_origin_delivery_exceptions_transaction_id_fkey on table public.ops009_origin_delivery_exceptions",
     "reference": "column transaction_id of table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint ops009_origin_delivery_exceptions_transaction_id_fkey on table public.ops009_origin_delivery_exceptions",
+    "reference": "index public.transactions_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint ops009_origin_delivery_exceptions_transaction_id_key on table public.ops009_origin_delivery_exceptions",
+    "reference": "column transaction_id of table public.ops009_origin_delivery_exceptions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint outbox_messages_pkey on table public.outbox_messages",
+    "reference": "column id of table public.outbox_messages",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint outbox_messages_public_id_unique on table public.outbox_messages",
+    "reference": "column public_id of table public.outbox_messages",
     "deptype": "a"
   }
 ]

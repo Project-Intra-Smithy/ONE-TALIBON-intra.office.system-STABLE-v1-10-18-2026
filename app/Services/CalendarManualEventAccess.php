@@ -316,10 +316,7 @@ final class CalendarManualEventAccess
         } elseif ($authorityType === CalendarAuthority::TYPE_MUNICIPALITY_PUBLISHER) {
             $actor = $this->requireSystemAdminCustodian($claimed, $lock);
             $trimmedRef = is_string($authorizationReference) ? trim($authorizationReference) : '';
-            if (mb_strlen($trimmedRef) < 3) {
-                abort(422, 'A documented LGU authorization reference is required for global calendar assignment.');
-            }
-            $reference = $trimmedRef;
+            $reference = $trimmedRef !== '' ? $trimmedRef : null;
         } else {
             throw new AuthorizationException('Unsupported calendar authority type.');
         }
