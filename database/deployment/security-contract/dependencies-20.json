@@ -1,5 +1,190 @@
 [
   {
+    "object": "index public.correspondence_records_municipal_reference_no_unique",
+    "reference": "constraint correspondence_records_municipal_reference_no_unique on table public.correspondence_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.correspondence_records_originating_external_reference_index",
+    "reference": "column originating_external_reference of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_pkey",
+    "reference": "constraint correspondence_records_pkey on table public.correspondence_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.correspondence_records_public_id_unique",
+    "reference": "constraint correspondence_records_public_id_unique on table public.correspondence_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.correspondence_records_received_at_index",
+    "reference": "column received_at of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
+    "reference": "column lifecycle_state of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_receiving_department_id_lifecycle_state_",
+    "reference": "column receiving_department_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
+    "reference": "column lifecycle_state of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_receiving_integration_client_id_lifecycl",
+    "reference": "column receiving_integration_client_id of table public.correspondence_records",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.correspondence_records_workflow_transaction_id_unique",
+    "reference": "constraint correspondence_records_workflow_transaction_id_unique on table public.correspondence_records",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.correspondence_reference_counters_pkey",
+    "reference": "constraint correspondence_reference_counters_pkey on table public.correspondence_reference_counters",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.departments_branch_index",
+    "reference": "column branch of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.departments_code_unique",
+    "reference": "constraint departments_code_unique on table public.departments",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.departments_is_active_index",
+    "reference": "column is_active of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.departments_is_routable_index",
+    "reference": "column is_routable of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.departments_office_type_index",
+    "reference": "column office_type of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.departments_pkey",
+    "reference": "constraint departments_pkey on table public.departments",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.departments_sort_order_index",
+    "reference": "column sort_order of table public.departments",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.designated_planning_staff_pkey",
+    "reference": "constraint designated_planning_staff_pkey on table public.designated_planning_staff",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
+    "reference": "column revoked_at of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.designated_planning_staff_user_id_revoked_at_index",
+    "reference": "column user_id of table public.designated_planning_staff",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.development_plans_code_unique",
+    "reference": "constraint development_plans_code_unique on table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.development_plans_pkey",
+    "reference": "constraint development_plans_pkey on table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.development_plans_plan_key_unique",
+    "reference": "constraint development_plans_plan_key_unique on table public.development_plans",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dms_collections_active_name_unique_idx",
+    "reference": "column archived_at of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_active_name_unique_idx",
+    "reference": "column department_id of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_active_name_unique_idx",
+    "reference": "column normalized_name of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_active_name_unique_idx",
+    "reference": "column scope_type of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_archived_at_index",
+    "reference": "column archived_at of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_pkey",
+    "reference": "constraint dms_collections_pkey on table public.dms_collections",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dms_collections_public_id_unique",
+    "reference": "constraint dms_collections_public_id_unique on table public.dms_collections",
+    "deptype": "i"
+  },
+  {
+    "object": "index public.dms_collections_scope_dept_arch_idx",
+    "reference": "column archived_at of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_scope_dept_arch_idx",
+    "reference": "column department_id of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_scope_dept_arch_idx",
+    "reference": "column scope_type of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_collections_scope_type_index",
+    "reference": "column scope_type of table public.dms_collections",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_custodians_active_unique_idx",
+    "reference": "column collection_id of table public.dms_custodians",
+    "deptype": "a"
+  },
+  {
+    "object": "index public.dms_custodians_active_unique_idx",
+    "reference": "column department_id of table public.dms_custodians",
+    "deptype": "a"
+  },
+  {
     "object": "index public.dms_custodians_active_unique_idx",
     "reference": "column revoked_at of table public.dms_custodians",
     "deptype": "a"
@@ -312,191 +497,6 @@
   {
     "object": "index public.employee_development_records_employee_id_record_type_index",
     "reference": "column employee_id of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_development_records_employee_id_record_type_index",
-    "reference": "column record_type of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_development_records_expires_at_index",
-    "reference": "column expires_at of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_development_records_pkey",
-    "reference": "constraint employee_development_records_pkey on table public.employee_development_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_development_records_record_type_index",
-    "reference": "column record_type of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_development_records_status_index",
-    "reference": "column status of table public.employee_development_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_access_grants_expires_at_index",
-    "reference": "column expires_at of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_access_grants_pkey",
-    "reference": "constraint employee_health_access_grants_pkey on table public.employee_health_access_grants",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_health_access_grants_revoked_at_index",
-    "reference": "column revoked_at of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_records_employee_id_record_type_index",
-    "reference": "column employee_id of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_records_employee_id_record_type_index",
-    "reference": "column record_type of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_records_pkey",
-    "reference": "constraint employee_health_records_pkey on table public.employee_health_records",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_health_records_record_type_index",
-    "reference": "column record_type of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_records_status_index",
-    "reference": "column status of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_health_records_valid_until_index",
-    "reference": "column valid_until of table public.employee_health_records",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movement_tasks_due_at_index",
-    "reference": "column due_at of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movement_tasks_employee_movement_id_task_key_unique",
-    "reference": "constraint employee_movement_tasks_employee_movement_id_task_key_unique on table public.employee_movement_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_movement_tasks_is_required_index",
-    "reference": "column is_required of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movement_tasks_pkey",
-    "reference": "constraint employee_movement_tasks_pkey on table public.employee_movement_tasks",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_movement_tasks_status_index",
-    "reference": "column status of table public.employee_movement_tasks",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movements_effective_date_index",
-    "reference": "column effective_date of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movements_movement_type_index",
-    "reference": "column movement_type of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employee_movements_pkey",
-    "reference": "constraint employee_movements_pkey on table public.employee_movements",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employee_movements_status_index",
-    "reference": "column status of table public.employee_movements",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employees_biometric_external_id_index",
-    "reference": "column biometric_external_id of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employees_contract_end_date_index",
-    "reference": "column contract_end_date of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employees_employee_number_unique",
-    "reference": "constraint employees_employee_number_unique on table public.employees",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employees_employment_status_index",
-    "reference": "column employment_status of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employees_employment_type_index",
-    "reference": "column employment_type of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.employees_pkey",
-    "reference": "constraint employees_pkey on table public.employees",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employees_user_id_unique",
-    "reference": "constraint employees_user_id_unique on table public.employees",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.employees_work_email_index",
-    "reference": "column work_email of table public.employees",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.health_grant_lookup_idx",
-    "reference": "column employee_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.health_grant_lookup_idx",
-    "reference": "column revoked_at of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.health_grant_lookup_idx",
-    "reference": "column user_id of table public.employee_health_access_grants",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.initial_admin_bootstraps_pkey",
-    "reference": "constraint initial_admin_bootstraps_pkey on table public.initial_admin_bootstraps",
-    "deptype": "i"
-  },
-  {
-    "object": "index public.integration_client_credentials_expires_at_index",
-    "reference": "column expires_at of table public.integration_client_credentials",
-    "deptype": "a"
-  },
-  {
-    "object": "index public.integration_client_credentials_integration_client_id_revoked_at",
-    "reference": "column integration_client_id of table public.integration_client_credentials",
     "deptype": "a"
   }
 ]

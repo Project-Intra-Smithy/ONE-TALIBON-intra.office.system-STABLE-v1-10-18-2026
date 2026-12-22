@@ -80,6 +80,7 @@ final class WorkQueueQuery
             $like = '%'.$search.'%';
             $query->where(function (Builder $match) use ($like): void {
                 $match->whereRaw('LOWER(reference_no) LIKE ?', [$like])
+                    ->orWhereRaw("LOWER(COALESCE(source_document_no, '')) LIKE ?", [$like])
                     ->orWhereRaw('LOWER(title) LIKE ?', [$like])
                     ->orWhereRaw('LOWER(transaction_type) LIKE ?', [$like])
                     ->orWhereRaw("LOWER(COALESCE(description, '')) LIKE ?", [$like])
@@ -282,7 +283,8 @@ final class WorkQueueQuery
     {
         return $query
             ->select([
-                'id', 'reference_no', 'transaction_type', 'request_mode', 'title', 'priority',
+                'id', 'reference_no', 'source_document_no', 'routing_direction', 'deadline_mode',
+                'action_required', 'transaction_type', 'request_mode', 'title', 'priority',
                 'origin_department_id', 'current_department_id',
                 'assigned_employee_id', 'assignment_sequence', 'assignment_acknowledged_sequence',
                 'assignment_acknowledged_at', 'output_submitted_by_user_id',

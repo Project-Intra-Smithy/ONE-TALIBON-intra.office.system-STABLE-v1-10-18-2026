@@ -31,9 +31,9 @@ export function StatusBadge({
 
 export function toneForWorkState(state?: string | null): BadgeTone {
     const normalized = (state || '').toLowerCase();
-    if (['overdue', 'urgent', 'rejected', 'denied', 'disapproved', 'cancelled', 'returned'].includes(normalized)) return 'danger';
+    if (['overdue', 'urgent', 'immediate', 'rejected', 'denied', 'disapproved', 'cancelled', 'returned'].includes(normalized)) return 'danger';
     if (['high', 'priority', 'due_soon', 'for_review', 'for_acceptance', 'information_requested', 'needs_action', 'needs_my_action', 'pending'].includes(normalized)) return 'warn';
-    if (['completed', 'closed', 'approved', 'active', 'acknowledged', 'good'].includes(normalized)) return 'ok';
-    if (['in_progress', 'routed', 'submitted', 'for_approval'].includes(normalized)) return 'info';
+    if (['completed', 'closed', 'approved', 'active', 'acknowledged', 'good', 'noted'].includes(normalized)) return 'ok';
+    if (['in_progress', 'routed', 'submitted', 'for_approval', 'incoming', 'outgoing'].includes(normalized)) return 'info';
     return 'neutral';
 }

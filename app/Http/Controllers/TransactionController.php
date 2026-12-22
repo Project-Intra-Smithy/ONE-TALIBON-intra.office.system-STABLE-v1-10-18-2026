@@ -10,6 +10,7 @@ use App\Models\WorkflowTransaction;
 use App\Services\DocumentEvidenceQuery;
 use App\Services\TransactionEvidenceService;
 use App\Services\TransactionLiveQuery;
+use App\Services\TransactionSlipPresenter;
 use App\Services\TransactionVisibilityQuery;
 use App\Services\WorkQueueQuery;
 use App\Services\WorkRequestCreationOptions;
@@ -67,6 +68,7 @@ class TransactionController extends Controller
         TransactionLiveQuery $live,
         DocumentEvidenceQuery $evidence,
         TransactionVisibilityQuery $visibility,
+        TransactionSlipPresenter $slipPresenter,
     ): Response {
         $this->authorize('view', $transaction);
 
@@ -74,12 +76,21 @@ class TransactionController extends Controller
             'originDepartment:id,code,name,short_name',
             'currentDepartment:id,code,name,short_name',
             'creator:id,name,email',
+            'creator.employee:id,user_id,position_title,department_id',
             'assignedEmployee:id,employee_number,full_name,department_id,position_title',
             'assignmentAcknowledgedBy:id,name',
             'outputSubmittedBy:id,name',
+            'correspondenceRecord:id,public_id,external_reference_no,municipal_reference_no,sender_name,sender_organization,sender_contact,received_at,receiving_department_id,workflow_transaction_id',
+            'correspondenceRecord.receivingDepartment:id,code,name,short_name',
             'events.actor:id,name',
+            'events.actor.employee:id,user_id,position_title,department_id',
+            'events.actor.employee.department:id,code,name,short_name',
             'events.fromDepartment:id,code,name,short_name',
             'events.toDepartment:id,code,name,short_name',
+            'events.toAssignedEmployee:id,full_name,position_title',
+            'reviewEntries.actor:id,name',
+            'reviewEntries.department:id,code,name,short_name',
+            'reviewEntries.document:id,public_id,title,original_name',
         ]);
 
         $mutable = $live->snapshot(
@@ -94,6 +105,8 @@ class TransactionController extends Controller
             ? ValidatedListReturn::validate($candidate, '/transactions')
             : '/transactions';
 
+        $evidencePayload = $evidence->forTransaction($transaction);
+
         return Inertia::render('Transactions/Show', [
             'transaction' => array_merge($transaction->toArray(), [
                 'request_mode' => $mutable['transaction']['request_mode'],
@@ -105,6 +118,7 @@ class TransactionController extends Controller
                 'output_submitted_by' => $mutable['transaction']['output_submitted_by'],
                 'pending_alternate_validator' => $mutable['transaction']['pending_alternate_validator'],
             ]),
+            'drras' => $slipPresenter->present($request->user(), $transaction, $evidencePayload),
             'returnTo' => $returnTo,
             'departments' => Department::query()
                 ->activeRoutable()
@@ -117,7 +131,7 @@ class TransactionController extends Controller
             'closureStatus' => $mutable['closureStatus'],
             'transactionPermissions' => $mutable['permissions'],
             'allowedActions' => $mutable['allowedActions'],
-            'evidence' => $evidence->forTransaction($transaction),
+            'evidence' => $evidencePayload,
             'relatedWork' => $this->relatedWork($request, $transaction, $visibility),
         ]);
     }

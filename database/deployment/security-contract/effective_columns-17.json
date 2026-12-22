@@ -1,6 +1,116 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.dms_collections.updated_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.authorization_reference",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.collection_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.granted_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.granted_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.revocation_reason",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.revoked_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.revoked_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.scope_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_custodians.user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.change_summary",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.checksum_sha256",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.dms_document_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.extension",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dms_document_versions.mime_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.dms_document_versions.original_name",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
@@ -388,115 +498,5 @@
     "rolname": "kirion_g1b_custody",
     "name": "public.documents.original_name",
     "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.owner_department_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.public_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.retention_code",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.security_domain",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.size_bytes",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.storage_disk",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.storage_path",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.title",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.updated_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.documents.uploaded_by_user_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.dtr_period_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.first_in_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.generated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.last_out_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.leave_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.raw_event_count",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.source_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.dtr_daily_summaries.work_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

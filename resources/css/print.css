@@ -4,10 +4,15 @@
  * Ordinances print cleanly on A4 / Letter municipal bond paper.
  * ========================================================================== */
 
+/* Screen-only hiding of the dedicated DRRAS print layout */
+.drras-print-surface {
+  display: none;
+}
+
 @media print {
   @page {
     size: auto;
-    margin: 14mm 15mm;
+    margin: 12mm 13mm;
   }
 
   :root,
@@ -24,8 +29,8 @@
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 11pt !important;
-    line-height: 1.45 !important;
+    font-size: 10pt !important;
+    line-height: 1.38 !important;
   }
 
   /* Hide interactive shell chrome, isolation banner, and filter toolbars */
@@ -36,16 +41,27 @@
   .tcds-topbar,
   .tcds-mobile-nav,
   .no-print,
+  .drras-screen-only,
   [data-no-print="true"],
   nav[aria-label="Primary navigation"],
   nav[aria-label="Mobile workspace navigation"] {
     display: none !important;
   }
 
+  /* Collapse desktop sidebar grid so printed content spans 100% page width */
+  [data-presentation],
+  [data-workspace-shell] {
+    display: block !important;
+    grid-template-columns: none !important;
+    width: 100% !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+  }
+
   /* Expand main content full width */
   main,
   #portal-content,
-  .civic-page {
+  .civic-page:not(.drras-screen-only) {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -54,7 +70,19 @@
     box-shadow: none !important;
   }
 
-  /* Official LGU letterhead printed at top of authenticated records */
+  .civic-page.drras-screen-only,
+  .drras-screen-only {
+    display: none !important;
+  }
+
+  /* Suppress flash notices, live toasts, and AppLayout shell footer (NOT the DRRAS sign-off footer) */
+  body:has(.drras-print-surface) [data-workspace-shell] [role="status"],
+  body:has(.drras-print-surface) [data-workspace-shell] [role="alert"],
+  body:has(.drras-print-surface) [data-workspace-shell] > div > footer {
+    display: none !important;
+  }
+
+  /* Official LGU letterhead printed at top of authenticated records (suppressed when faithful DRRAS letterhead is active) */
   #portal-content::before {
     content: "REPUBLIC OF THE PHILIPPINES · PROVINCE OF BOHOL · MUNICIPALITY OF TALIBON — ONE TALIBON OFFICIAL RECORD";
     display: block;
@@ -65,6 +93,264 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     color: #000000;
+  }
+
+  body:has(.drras-print-surface) #portal-content::before {
+    display: none !important;
+  }
+
+  /* ========================================================================
+   * Faithful Municipal DRRAS Institutional Print Format
+   * ======================================================================== */
+  .drras-print-surface {
+    display: block !important;
+    width: 100%;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.32;
+  }
+
+  .drras-print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10pt;
+    margin-bottom: 8pt;
+  }
+
+  .drras-print-seal-slot {
+    width: 54pt;
+    flex: 0 0 54pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .drras-print-seal {
+    width: 50pt;
+    height: 50pt;
+    object-fit: contain;
+  }
+
+  .drras-print-seal-fallback {
+    width: 44pt;
+    height: 44pt;
+    border: 1pt solid #444444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #222222;
+  }
+
+  .drras-print-header-text {
+    flex: 1;
+    text-align: center;
+  }
+
+  .drras-print-republic {
+    font-size: 8.5pt;
+    font-weight: 400;
+  }
+
+  .drras-print-geo {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .drras-print-office {
+    margin-top: 1pt;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .drras-print-title {
+    margin: 3pt 0 0;
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .drras-print-section {
+    margin-top: 7pt;
+  }
+
+  .drras-print-section-heading {
+    margin: 0 0 3pt;
+    font-size: 8.5pt;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .drras-print-grid {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+  }
+
+  .drras-print-grid th,
+  .drras-print-grid td {
+    border: 0.75pt solid #222222;
+    padding: 3.5pt 5pt;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .drras-print-label {
+    width: 17%;
+    background: #eaeaea !important;
+    font-size: 7.8pt;
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .drras-print-value {
+    width: 33%;
+    font-size: 8.5pt;
+  }
+
+  .drras-print-banner {
+    border: 0.75pt solid #222222;
+    border-bottom: none;
+    background: #dcdcdc !important;
+    padding: 2.5pt 5pt;
+    text-align: center;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .drras-print-subbanner {
+    background: #eee7df !important;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .drras-print-purpose-box {
+    border: 0.75pt solid #222222;
+    padding: 4pt 6pt;
+    break-inside: avoid;
+  }
+
+  .drras-print-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5pt 8pt;
+    font-size: 8pt;
+  }
+
+  .drras-print-exec-action {
+    margin-top: 3pt;
+    padding-top: 2.5pt;
+    border-top: 0.5pt dashed #666666;
+  }
+
+  .drras-print-inline-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3pt 8pt;
+    font-size: 8pt;
+  }
+
+  .drras-print-checkbox {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3pt;
+  }
+
+  .drras-print-box {
+    font-size: 9.5pt;
+    line-height: 1;
+  }
+
+  .drras-print-routing-table thead th,
+  .drras-print-signoff-table thead th {
+    background: #dcdcdc !important;
+    text-align: center;
+    font-size: 7.5pt;
+    font-weight: 800;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .drras-print-blank-row td {
+    height: 20pt;
+  }
+
+  .drras-print-actor-cell {
+    text-align: center !important;
+    font-size: 8pt;
+  }
+
+  .drras-print-sub {
+    margin-top: 1.5pt;
+    font-size: 7.5pt;
+    color: #333333;
+  }
+
+  .drras-print-wrap {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .drras-print-muted {
+    font-size: 8pt;
+    color: #555555;
+    font-style: italic;
+  }
+
+  .drras-print-signoff {
+    margin-top: 8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .drras-print-sign-body {
+    text-align: center;
+  }
+
+  .drras-print-sign-space {
+    height: 18pt;
+  }
+
+  .drras-print-sign-name {
+    font-size: 8.5pt;
+    font-weight: 700;
+    border-top: 0.5pt solid #444444;
+    padding-top: 2pt;
+  }
+
+  .drras-print-sign-meta {
+    font-size: 7.2pt;
+    color: #333333;
+  }
+
+  .drras-print-disposition-checks {
+    justify-content: center;
+    margin-bottom: 3pt;
+  }
+
+  .drras-print-footnote {
+    margin-top: 4pt;
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+    font-size: 7pt;
+    color: #444444;
   }
 
   .tcds-card,

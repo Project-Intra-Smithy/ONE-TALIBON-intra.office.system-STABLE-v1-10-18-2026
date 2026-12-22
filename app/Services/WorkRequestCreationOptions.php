@@ -97,6 +97,21 @@ final class WorkRequestCreationOptions
             'intraOfficeDirectEnabled' => $intraOfficeEnabled,
             'requestCategories' => config('work_requests.categories', []),
             'actionOptions' => config('work_requests.actions', []),
+            'priorityLabels' => config('work_requests.priority_labels', [
+                'normal' => 'Routine',
+                'high' => 'Urgent',
+                'urgent' => 'Immediate',
+            ]),
+            'directionOptions' => config('work_requests.directions', [
+                'incoming' => 'Incoming',
+                'internal' => 'Internal',
+                'outgoing' => 'Outgoing',
+            ]),
+            'routingPurposeOptions' => config('work_requests.routing_purposes', []),
+            'informationalActions' => config('work_requests.informational_actions', [
+                'For Information',
+                'For Filing / Record',
+            ]),
         ];
     }
 }

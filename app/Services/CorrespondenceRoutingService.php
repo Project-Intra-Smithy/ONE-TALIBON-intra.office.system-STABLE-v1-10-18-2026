@@ -150,6 +150,7 @@ class CorrespondenceRoutingService
 
         $workflowProduced = $this->workflow->createWithEventOnConnection($connection, $actor, [
             'transaction_type' => self::WORKFLOW_TYPE,
+            'routing_direction' => WorkflowTransaction::DIRECTION_INCOMING,
             'title' => Str::limit($prefix.' — '.(string) $locked->subject, 255, ''),
             'description' => $locked->summary,
             'priority' => $data['priority'],
@@ -465,6 +466,7 @@ class CorrespondenceRoutingService
     ): WorkflowTransaction {
         $workflow = $this->workflow->createWithinExistingTransaction($actor, [
             'transaction_type' => self::WORKFLOW_TYPE,
+            'routing_direction' => WorkflowTransaction::DIRECTION_INCOMING,
             'title' => Str::limit(($record->municipal_reference_no ?? $record->external_reference_no).' — '.$record->subject, 255, ''),
             'description' => $record->summary,
             'priority' => $data['priority'],

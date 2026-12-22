@@ -1,6 +1,12 @@
 [
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.task_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.tasks",
     "usage": true,
     "grantable": false
@@ -8,6 +14,12 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -584,18 +596,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._payroll_entries",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._payroll_periods",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public._performance_records",
     "usage": true,
     "grantable": false
   }

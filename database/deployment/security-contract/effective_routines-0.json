@@ -181,6 +181,12 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -367,6 +373,12 @@
   },
   {
     "rolname": "kirion_g1b_custody",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -553,6 +565,12 @@
   },
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -578,24 +596,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "dms_documents_collection_folder_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "dms_folders_hierarchy_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "dms_storage_operations_terminal_guard()",
-    "execute": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "kirion_plan_custody_append_only_guard()",
     "execute": true,
     "grantable": true
   }

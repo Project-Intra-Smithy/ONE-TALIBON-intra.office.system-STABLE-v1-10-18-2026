@@ -1,6 +1,30 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public._offboarding_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._onboarding_cases",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._onboarding_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._operational_items",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public._ops009_close_audit_bindings",
     "usage": true,
     "grantable": false
@@ -170,6 +194,12 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public._transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -566,36 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.payroll_entries",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.payroll_periods",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.performance_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_custody_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_custody_generations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public.plan_custody_scan_evidence",
     "usage": true,
     "grantable": false
   }

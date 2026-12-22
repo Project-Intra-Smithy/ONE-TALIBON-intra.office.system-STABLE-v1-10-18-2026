@@ -1,5 +1,376 @@
 [
   {
+    "name": "public.transactions_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_priority_index.priority",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_received_at_index.received_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_reference_no_unique.reference_no",
+    "type": "character varying(40)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_request_category_index.request_category",
+    "type": "character varying(80)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_request_type_index.request_type",
+    "type": "character varying(120)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_routing_direction_index.routing_direction",
+    "type": "character varying(16)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_source_document_no_index.source_document_no",
+    "type": "character varying(80)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_status_index.status",
+    "type": "character varying(40)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.transactions_transaction_type_index.transaction_type",
+    "type": "character varying(80)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_employee.employee_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_employee.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.travel_order_employee_id_seq'::regclass)",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_employee.travel_order_id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_employee.updated_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_employee_employee_id_index.employee_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_id_seq.is_called",
+    "type": "boolean",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_id_seq.last_value",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_id_seq.log_cnt",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_pkey.id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_travel_order_id_employee_id_unique.employee_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_employee_travel_order_id_employee_id_unique.travel_order_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.travel_order_events.actor_user_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_events.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_events.event",
+    "type": "character varying(64)",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_events.from_status",
+    "type": "character varying(32)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_events.id",
+    "type": "bigint",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": "nextval('public.travel_order_events_id_seq'::regclass)",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.travel_order_events.occurred_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": true,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "INSERT",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "n03_command",
+        "SELECT",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.travel_order_events.remarks",
     "type": "text",
     "attnotnull": false,
@@ -515,6 +886,51 @@
     "acl": []
   },
   {
+    "name": "public.tx_review_entries_tx_created_idx.created_at",
+    "type": "timestamp(0) with time zone",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.tx_review_entries_tx_created_idx.transaction_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.tx_review_entries_tx_type_num_uidx.entry_number",
+    "type": "integer",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.tx_review_entries_tx_type_num_uidx.entry_type",
+    "type": "character varying(24)",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
+    "name": "public.tx_review_entries_tx_type_num_uidx.transaction_id",
+    "type": "bigint",
+    "attnotnull": false,
+    "attidentity": "",
+    "attgenerated": "",
+    "default_expression": null,
+    "acl": []
+  },
+  {
     "name": "public.users.account_status",
     "type": "character varying(32)",
     "attnotnull": true,
@@ -920,224 +1336,5 @@
         false
       ]
     ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.granted_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates.granted_by_user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates.id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": "nextval('public.work_request_validation_delegates_id_seq'::regclass)",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.notes",
-    "type": "character varying(500)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates.revocation_reason",
-    "type": "character varying(120)",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.revoked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.revoked_by_user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.updated_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_app",
-        "UPDATE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates.user_id",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "n03_command",
-        "SELECT",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.work_request_validation_delegates_id_seq.is_called",
-    "type": "boolean",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates_id_seq.last_value",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates_id_seq.log_cnt",
-    "type": "bigint",
-    "attnotnull": true,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.work_request_validation_delegates_pkey.id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_dept_active_idx.department_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_dept_active_idx.revoked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_dept_user_active_uidx.department_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_dept_user_active_uidx.user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_user_active_idx.revoked_at",
-    "type": "timestamp(0) with time zone",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
-  },
-  {
-    "name": "public.wr_val_delegates_user_active_idx.user_id",
-    "type": "bigint",
-    "attnotnull": false,
-    "attidentity": "",
-    "attgenerated": "",
-    "default_expression": null,
-    "acl": []
   }
 ]

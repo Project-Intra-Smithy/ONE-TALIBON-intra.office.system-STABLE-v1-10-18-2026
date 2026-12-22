@@ -1,6 +1,336 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "public.dms_document_versions.storage_path",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_document_versions.uploaded_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_document_versions.version_number",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.archive_reason",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.archived_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.archived_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.collection_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.confidentiality",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.created_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.current_version_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.current_version_number",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.description",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.document_type_code",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.external_reference",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.folder_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.functional_classification_code",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.owner_department_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.public_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.restored_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.restored_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.thematic_tags",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.title",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_documents.updated_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.archive_reason",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.archived_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.archived_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.collection_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.created_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.depth",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.name",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.normalized_name",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.parent_folder_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.public_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.restored_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.restored_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.updated_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_folders.version_lock",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.actor_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.checksum_sha256",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.dms_document_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.failure_reason",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.finalized_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.operation_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.size_bytes",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.status",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.storage_disk",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.storage_path",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.dms_storage_operations.target_version_number",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.created_by_user_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.document_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.linkable_id",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.linkable_type",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.relationship",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.document_links.updated_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.documents.checksum_sha256",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.documents.classification",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.documents.created_at",
+    "rights": "{t,t,t,t,t,t,t,t}"
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "public.documents.custody_mode",
     "rights": "{t,t,t,t,t,t,t,t}"
   },
@@ -167,336 +497,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public.dtr_periods.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.label",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.locked_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.locked_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.period_end",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.period_start",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.status",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.dtr_periods.updated_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.attained_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.created_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.created_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.employee_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.expires_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.notes",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.provider",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.record_type",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.reference_no",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.status",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.title",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_development_records.updated_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.can_manage",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.can_view",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.created_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.employee_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.expires_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.granted_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.granted_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.purpose",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.revoked_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.revoked_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.updated_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_access_grants.user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.created_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.created_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.employee_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.issued_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.record_type",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.restriction_notes",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.status",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.summary",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.title",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.updated_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_health_records.valid_until",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.completed_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.completed_by_user_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.created_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.due_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.employee_movement_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.is_required",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.notes",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.owner_department_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.status",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.task_key",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.title",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movement_tasks.updated_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.applied_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.created_at",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.effective_date",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.employee_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.from_department_id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.from_position_title",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.id",
-    "rights": "{t,t,t,t,t,t,t,t}"
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public.employee_movements.initiated_by_user_id",
     "rights": "{t,t,t,t,t,t,t,t}"
   }
 ]

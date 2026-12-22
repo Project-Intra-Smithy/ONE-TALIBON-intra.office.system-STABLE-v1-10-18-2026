@@ -1,6 +1,84 @@
 [
   {
     "rolname": "n03_reader",
+    "name": "public.dms_document_versions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dms_documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dms_folders",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dms_storage_operations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.document_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dtr_daily_summaries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.dtr_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_development_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_access_grants",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_health_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movement_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public.employee_movements",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "public.employees",
     "usage": true,
     "grantable": false
@@ -301,6 +379,12 @@
   },
   {
     "rolname": "n03_reader",
+    "name": "public.transaction_review_entries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "public.transactions",
     "usage": true,
     "grantable": false
@@ -512,90 +596,6 @@
   {
     "rolname": "n03_reconcile",
     "name": "legacy_custody.watermark_checkpoints",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_assignments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_disposals",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_inventory_scans",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_inventory_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_maintenance_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._asset_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._assets",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._attendance_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._audit_logs",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._calendar_authorities",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._calendar_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._correspondence_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reconcile",
-    "name": "public._correspondence_records",
     "usage": true,
     "grantable": false
   }

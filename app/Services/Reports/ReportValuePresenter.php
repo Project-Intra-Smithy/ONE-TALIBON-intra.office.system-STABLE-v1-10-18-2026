@@ -25,4 +25,19 @@ final class ReportValuePresenter
     {
         return $value === null ? null : Str::headline($value);
     }
+
+    public function priorityLabel(?string $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $labels = (array) config('work_requests.priority_labels', [
+            'normal' => 'Routine',
+            'high' => 'Urgent',
+            'urgent' => 'Immediate',
+        ]);
+
+        return $labels[strtolower($value)] ?? Str::headline($value);
+    }
 }

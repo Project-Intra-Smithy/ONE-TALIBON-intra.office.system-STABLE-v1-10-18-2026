@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import * as formatLib from '../../resources/js/lib/format.ts';
 
 // Execute the real list component with the JSX runtime reduced to data objects.
 // No browser, backend auth or application fetches are mocked as having passed.
@@ -32,6 +33,7 @@ function compileWorkList(pageUrl) {
             if (name === '@inertiajs/react') return { usePage: () => ({ url: pageUrl }), Link: 'Link' };
             if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
             if (name === 'lucide-react') return new Proxy({}, { get: (_target, key) => key });
+            if (name === '../../lib/format') return formatLib;
             throw new Error('Unexpected import: ' + name);
         },
     }, { filename: listPath });

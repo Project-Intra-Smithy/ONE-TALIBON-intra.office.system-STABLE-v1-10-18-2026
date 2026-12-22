@@ -1,5 +1,24 @@
 [
   {
+    "name": "public.task_events",
+    "typtype": "c",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.tasks",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
@@ -20,6 +39,25 @@
   },
   {
     "name": "public.transaction_events",
+    "typtype": "c",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "public.transaction_review_entries",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
     "acl": [

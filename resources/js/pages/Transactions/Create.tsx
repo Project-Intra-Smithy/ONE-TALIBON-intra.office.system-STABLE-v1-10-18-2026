@@ -28,6 +28,17 @@ type Employee = {
 
 type TransactionCreateForm = {
     transaction_type: string;
+    routing_direction: 'incoming' | 'internal' | 'outgoing';
+    source_document_no: string;
+    document_received_at: string;
+    received_date_note: string;
+    external_sender_name: string;
+    external_sender_organization: string;
+    external_sender_contact: string;
+    physical_attachments_note: string;
+    routing_purposes: string[];
+    routing_purpose_other: string;
+    no_deadline: boolean;
     request_category: string;
     request_type: string;
     action_required: string;
@@ -48,6 +59,10 @@ export type WorkRequestCreateProps = {
     intraOfficeDirectEnabled?: boolean;
     requestCategories: Record<string, string[]>;
     actionOptions: string[];
+    priorityLabels?: Record<string, string>;
+    directionOptions?: Record<string, string>;
+    routingPurposeOptions?: Record<string, string>;
+    informationalActions?: string[];
     onCancel?: () => void;
     compact?: boolean;
     formId?: string;
@@ -55,10 +70,28 @@ export type WorkRequestCreateProps = {
 };
 
 const PRIORITY_OPTIONS = [
-    { value: 'normal', label: 'Normal', description: 'Standard queue' },
-    { value: 'high', label: 'High', description: 'Priority review' },
-    { value: 'urgent', label: 'Urgent', description: 'Immediate action' },
+    { value: 'normal', label: 'Routine', description: '5-day standard SLA' },
+    { value: 'high', label: 'Urgent', description: '3-day priority SLA' },
+    { value: 'urgent', label: 'Immediate', description: '1-day immediate SLA' },
 ];
+
+const DIRECTION_OPTIONS = [
+    { value: 'internal', label: 'Internal', description: 'Between municipal offices' },
+    { value: 'incoming', label: 'Incoming', description: 'External filing / submission' },
+    { value: 'outgoing', label: 'Outgoing', description: 'Outbound letter / endorsement' },
+];
+
+const DEFAULT_PURPOSE_OPTIONS: Record<string, string> = {
+    for_information_file: 'For information / file',
+    for_review_evaluation: 'For review and evaluation',
+    for_comments_recommendation: 'For comments / recommendation',
+    for_appropriate_action: 'For appropriate action',
+    for_compliance: 'For compliance',
+    for_signature_approval: 'For signature / approval',
+    for_coordination: 'For coordination',
+    return_to_sender: 'Return to sender',
+    other: 'Other',
+};
 
 /** Reusable GOV.UK/TCDS accessible Work Request form used both on /transactions/create and in the slide-over drawer. */
 export function WorkRequestCreateForm({
@@ -69,6 +102,8 @@ export function WorkRequestCreateForm({
     intraOfficeDirectEnabled = true,
     requestCategories,
     actionOptions,
+    routingPurposeOptions = DEFAULT_PURPOSE_OPTIONS,
+    informationalActions = ['For Information', 'For Filing / Record'],
     onCancel,
     compact = false,
     formId,
@@ -83,6 +118,17 @@ export function WorkRequestCreateForm({
 
     const { data, setData, post, processing, errors } = useForm<TransactionCreateForm>({
         transaction_type: 'internal_request',
+        routing_direction: 'internal',
+        source_document_no: '',
+        document_received_at: '',
+        received_date_note: '',
+        external_sender_name: '',
+        external_sender_organization: '',
+        external_sender_contact: '',
+        physical_attachments_note: '',
+        routing_purposes: [],
+        routing_purpose_other: '',
+        no_deadline: false,
         request_category: initialCategory,
         request_type: requestCategories[initialCategory]?.[0] ?? '',
         action_required: actionOptions[0] ?? '',
@@ -96,6 +142,21 @@ export function WorkRequestCreateForm({
     });
 
     const requestTypes = requestCategories[data.request_category] ?? [];
+    const isExternalDirection = data.routing_direction === 'incoming' || data.routing_direction === 'outgoing';
+    const isNoDeadlineEligible =
+        data.routing_direction === 'incoming'
+        || informationalActions.includes(data.action_required);
+    const hasOtherPurpose = data.routing_purposes.includes('other');
+    const togglePurpose = (key: string) => {
+        const exists = data.routing_purposes.includes(key);
+        const next = exists
+            ? data.routing_purposes.filter((item) => item !== key)
+            : [...data.routing_purposes, key];
+        setData('routing_purposes', next);
+        if (key === 'other' && exists) {
+            setData('routing_purpose_other', '');
+        }
+    };
     const isSameOfficeRequest =
         intraOfficeDirectEnabled
         && actorDepartmentId !== null
@@ -126,6 +187,114 @@ export function WorkRequestCreateForm({
             aria-busy={processing}
         >
             <ErrorSummary errors={errors as Record<string, string | undefined>} title="The work request could not be routed" />
+
+            <RadioCardGroup
+                legend="Classification (Routing Direction)"
+                name="routing_direction"
+                value={data.routing_direction}
+                onChange={(next) => {
+                    const dir = next as 'incoming' | 'internal' | 'outgoing';
+                    setData('routing_direction', dir);
+                    if (dir === 'internal') {
+                        setData('external_sender_name', '');
+                        setData('external_sender_organization', '');
+                        setData('external_sender_contact', '');
+                    }
+                    if (dir !== 'incoming' && !informationalActions.includes(data.action_required)) {
+                        setData('no_deadline', false);
+                    }
+                }}
+                options={DIRECTION_OPTIONS}
+                error={errors.routing_direction}
+            />
+
+            {isExternalDirection && (
+                <div className="space-y-3 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] p-3.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
+                        {data.routing_direction === 'incoming'
+                            ? 'Incoming Document & External Sender Details'
+                            : 'Outgoing Document & External Recipient Details'}
+                    </div>
+                    <div className={compact ? 'space-y-3' : 'grid gap-3 sm:grid-cols-2'}>
+                        <FormField label="Original / Office Document No." htmlFor="wr-source-doc-no" optional error={errors.source_document_no}>
+                            <input
+                                id="wr-source-doc-no"
+                                name="source_document_no"
+                                type="text"
+                                value={data.source_document_no}
+                                onChange={(e) => setData('source_document_no', e.target.value)}
+                                placeholder="e.g., MPZCO-2026-0729-02"
+                                className="tcds-input"
+                            />
+                        </FormField>
+                        <FormField label="Date Received" htmlFor="wr-doc-received-at" optional error={errors.document_received_at}>
+                            <input
+                                id="wr-doc-received-at"
+                                name="document_received_at"
+                                type="date"
+                                value={data.document_received_at}
+                                onChange={(e) => setData('document_received_at', e.target.value)}
+                                className="tcds-input"
+                            />
+                        </FormField>
+                        <FormField label="External Sender / Party Name" htmlFor="wr-ext-sender-name" optional error={errors.external_sender_name}>
+                            <input
+                                id="wr-ext-sender-name"
+                                name="external_sender_name"
+                                type="text"
+                                value={data.external_sender_name}
+                                onChange={(e) => setData('external_sender_name', e.target.value)}
+                                placeholder="Contact person or representative"
+                                className="tcds-input"
+                            />
+                        </FormField>
+                        <FormField label="External Organization / Agency" htmlFor="wr-ext-sender-org" optional error={errors.external_sender_organization}>
+                            <input
+                                id="wr-ext-sender-org"
+                                name="external_sender_organization"
+                                type="text"
+                                value={data.external_sender_organization}
+                                onChange={(e) => setData('external_sender_organization', e.target.value)}
+                                placeholder="Company, NGA, Barangay, or institution"
+                                className="tcds-input"
+                            />
+                        </FormField>
+                        <FormField label="Contact No. / Email" htmlFor="wr-ext-sender-contact" optional error={errors.external_sender_contact}>
+                            <input
+                                id="wr-ext-sender-contact"
+                                name="external_sender_contact"
+                                type="text"
+                                value={data.external_sender_contact}
+                                onChange={(e) => setData('external_sender_contact', e.target.value)}
+                                placeholder="Phone number and/or email"
+                                className="tcds-input"
+                            />
+                        </FormField>
+                        <FormField label="Receipt Date Note" htmlFor="wr-received-note" optional error={errors.received_date_note}>
+                            <input
+                                id="wr-received-note"
+                                name="received_date_note"
+                                type="text"
+                                value={data.received_date_note}
+                                onChange={(e) => setData('received_date_note', e.target.value)}
+                                placeholder="e.g., per request letter"
+                                className="tcds-input"
+                            />
+                        </FormField>
+                    </div>
+                    <FormField label="Physical Attachments Note" htmlFor="wr-phys-attachments" optional error={errors.physical_attachments_note}>
+                        <input
+                            id="wr-phys-attachments"
+                            name="physical_attachments_note"
+                            type="text"
+                            value={data.physical_attachments_note}
+                            onChange={(e) => setData('physical_attachments_note', e.target.value)}
+                            placeholder="e.g., Various (application package)"
+                            className="tcds-input"
+                        />
+                    </FormField>
+                </div>
+            )}
 
             <div className={compact ? 'space-y-4' : 'grid gap-4 sm:grid-cols-2'}>
                 <FormField label="Request Category" htmlFor="wr-category" required error={errors.request_category}>
@@ -167,12 +336,18 @@ export function WorkRequestCreateForm({
                 </FormField>
             </div>
 
-            <FormField label="Action Required" htmlFor="wr-action" required error={errors.action_required}>
+            <FormField label="Action Required (Authoritative Workflow Action)" htmlFor="wr-action" required error={errors.action_required}>
                 <select
                     id="wr-action"
                     name="action_required"
                     value={data.action_required}
-                    onChange={(event) => setData('action_required', event.target.value)}
+                    onChange={(event) => {
+                        const nextAction = event.target.value;
+                        setData('action_required', nextAction);
+                        if (data.routing_direction !== 'incoming' && !informationalActions.includes(nextAction)) {
+                            setData('no_deadline', false);
+                        }
+                    }}
                     className="tcds-input"
                     required
                 >
@@ -183,6 +358,54 @@ export function WorkRequestCreateForm({
                     ))}
                 </select>
             </FormField>
+
+            <details
+                open={data.routing_purposes.length > 0 || Boolean(errors.routing_purposes || errors.routing_purpose_other) ? true : undefined}
+                className="group rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)]"
+            >
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] marker:hidden">
+                    <span>
+                        Purpose of Routing Checkboxes (DRRAS)
+                        <span className="ml-1.5 text-xs font-normal text-[var(--ink-secondary)]">
+                            {data.routing_purposes.length > 0 ? `(${data.routing_purposes.length} selected)` : '(optional)'}
+                        </span>
+                    </span>
+                    <span className="text-xs font-semibold text-[var(--brand-ink)] group-open:hidden">Select purposes</span>
+                    <span className="hidden text-xs font-semibold text-[var(--brand-ink)] group-open:inline">Hide</span>
+                </summary>
+                <div className="space-y-2.5 border-t border-[var(--border-default)] p-3.5">
+                    <p className="text-xs text-[var(--ink-secondary)]">
+                        Check all applicable descriptive DRRAS purposes. Workflow authorization and executive approval remain governed by Action Required above.
+                    </p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {Object.entries(routingPurposeOptions).map(([key, label]) => (
+                            <label key={key} className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--ink-primary)]">
+                                <input
+                                    type="checkbox"
+                                    checked={data.routing_purposes.includes(key)}
+                                    onChange={() => togglePurpose(key)}
+                                    className="h-4 w-4 rounded border-[var(--border-control)]"
+                                />
+                                <span>{label}</span>
+                            </label>
+                        ))}
+                    </div>
+                    {hasOtherPurpose && (
+                        <FormField label="Specify Other Purpose" htmlFor="wr-purpose-other" required error={errors.routing_purpose_other}>
+                            <input
+                                id="wr-purpose-other"
+                                name="routing_purpose_other"
+                                type="text"
+                                value={data.routing_purpose_other}
+                                onChange={(e) => setData('routing_purpose_other', e.target.value)}
+                                placeholder="Describe the other routing purpose"
+                                className="tcds-input"
+                                required
+                            />
+                        </FormField>
+                    )}
+                </div>
+            </details>
 
             <div className="space-y-4">
                 <OfficeCombobox
@@ -261,21 +484,54 @@ export function WorkRequestCreateForm({
                 error={errors.priority}
             />
 
-            <FormField
-                label="Target Completion Date"
-                htmlFor="wr-due"
-                optional
-                hint="Leave blank to use the standard deadline for the selected priority."
-                error={errors.due_at}
-            >
-                <DateInput
-                    id="wr-due"
-                    name="due_at"
-                    value={data.due_at}
-                    onChange={(next) => setData('due_at', next)}
-                    presets="deadline"
-                />
-            </FormField>
+            <div className="space-y-2">
+                {isNoDeadlineEligible && (
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-recessed)] px-3.5 py-2.5 text-xs text-[var(--ink-primary)]">
+                        <input
+                            type="checkbox"
+                            name="no_deadline"
+                            checked={data.no_deadline}
+                            onChange={(e) => {
+                                const checked = e.target.checked;
+                                setData('no_deadline', checked);
+                                if (checked) {
+                                    setData('due_at', '');
+                                }
+                            }}
+                            className="mt-0.5 h-4 w-4 rounded border-[var(--border-control)]"
+                        />
+                        <span>
+                            <strong>No deadline specified (Not indicated)</strong>
+                            <span className="mt-0.5 block text-[11px] text-[var(--ink-secondary)]">
+                                Explicitly records this {data.routing_direction === 'incoming' ? 'incoming' : 'informational'} transaction without a fixed deadline or Calendar due-date alert.
+                            </span>
+                        </span>
+                    </label>
+                )}
+                {errors.no_deadline && (
+                    <p role="alert" className="text-xs font-semibold text-[var(--status-danger-fg)]">
+                        {errors.no_deadline}
+                    </p>
+                )}
+
+                {!data.no_deadline && (
+                    <FormField
+                        label="Target Completion Date"
+                        htmlFor="wr-due"
+                        optional
+                        hint="Leave blank to use the standard deadline for the selected priority (5/3/1 days)."
+                        error={errors.due_at}
+                    >
+                        <DateInput
+                            id="wr-due"
+                            name="due_at"
+                            value={data.due_at}
+                            onChange={(next) => setData('due_at', next)}
+                            presets="deadline"
+                        />
+                    </FormField>
+                )}
+            </div>
 
             <FormField
                 label="Subject"

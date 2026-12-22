@@ -1,6 +1,24 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "dms_folders_hierarchy_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "dms_storage_operations_terminal_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "kirion_plan_custody_append_only_guard()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "kirion_plan_custody_generation_guard()",
     "execute": true,
     "grantable": true
@@ -134,6 +152,12 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "planning_reconciliation_immutable()",
+    "execute": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "transaction_review_entries_append_only_guard()",
     "execute": true,
     "grantable": true
   },
@@ -325,6 +349,12 @@
   },
   {
     "rolname": "kirion_g1b_repair",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -511,6 +541,12 @@
   },
   {
     "rolname": "n03_command",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_command",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -560,42 +596,6 @@
   {
     "rolname": "n03_reader",
     "name": "kirion_plan_custody_generation_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_custody_scan_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_document_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_generic_link_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_origin_receipt_guard()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_stamp_origin()",
-    "execute": false,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "kirion_plan_typed_binding_guard()",
     "execute": false,
     "grantable": false
   }

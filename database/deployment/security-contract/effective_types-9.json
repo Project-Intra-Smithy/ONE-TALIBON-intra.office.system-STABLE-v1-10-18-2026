@@ -1,6 +1,54 @@
 [
   {
     "rolname": "kirion_g1b_repair",
+    "name": "public._employee_health_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._employee_movement_tasks",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._employee_movements",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._employees",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._initial_admin_bootstraps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._integration_client_credentials",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._integration_clients",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._integration_idempotency_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
     "name": "public._integration_proof_writes",
     "usage": true,
     "grantable": false
@@ -266,6 +314,12 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public._transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_repair",
+    "name": "public._transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -542,60 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public.leave_credit_accounts",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.leave_credit_transactions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.leave_requests",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.leave_types",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.legislative_agenda_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.legislative_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.legislative_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.memo_recipients",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.memoranda",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public.migrations",
     "usage": true,
     "grantable": false
   }

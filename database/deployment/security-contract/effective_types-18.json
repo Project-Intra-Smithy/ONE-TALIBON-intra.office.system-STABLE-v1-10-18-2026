@@ -1,6 +1,108 @@
 [
   {
     "rolname": "n03_stage",
+    "name": "public.asset_assignments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_disposals",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_inventory_scans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_inventory_sessions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_maintenance_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.asset_reconciliations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.assets",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.attendance_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.audit_logs",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.calendar_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.correspondence_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.correspondence_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.correspondence_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.departments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.designated_planning_staff",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
     "name": "public.development_plans",
     "usage": true,
     "grantable": false
@@ -392,6 +494,12 @@
   {
     "rolname": "n03_stage",
     "name": "public.transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "public.transaction_review_entries",
     "usage": true,
     "grantable": false
   },

@@ -1,6 +1,42 @@
 [
   {
     "rolname": "n03_reader",
+    "name": "kirion_plan_custody_scan_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "kirion_plan_document_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "kirion_plan_generic_link_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "kirion_plan_origin_receipt_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "kirion_plan_stamp_origin()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "kirion_plan_typed_binding_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "legacy_custody.command_complete()",
     "execute": false,
     "grantable": false
@@ -92,6 +128,12 @@
   {
     "rolname": "n03_reader",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "transaction_review_entries_append_only_guard()",
     "execute": false,
     "grantable": false
   },
@@ -283,6 +325,12 @@
   },
   {
     "rolname": "n03_reconcile",
+    "name": "transaction_review_entries_append_only_guard()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
     "name": "wr_val_delegates_terminal_revocation_guard()",
     "execute": false,
     "grantable": false
@@ -464,6 +512,12 @@
   {
     "rolname": "n03_stage",
     "name": "planning_reconciliation_immutable()",
+    "execute": false,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_stage",
+    "name": "transaction_review_entries_append_only_guard()",
     "execute": false,
     "grantable": false
   },

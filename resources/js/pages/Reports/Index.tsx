@@ -5,7 +5,7 @@ import ProgressiveFilterBar from '../../components/filters/ProgressiveFilterBar'
 import PageHeader from '../../components/PageHeader';
 import { DateInput } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
-import { formatDateTimePH } from '../../lib/format';
+import { formatDateTimePH, humanizeSlug } from '../../lib/format';
 
 type Column = { key: string; label: string };
 type Report = {
@@ -98,7 +98,7 @@ export default function ReportsIndex({ catalog, activeReport, filters, filterOpt
         data.date_to ? `To: ${data.date_to}` : '',
         data.office ? `Office: ${selectedOffice?.label || data.office}` : '',
         data.status ? `Status: ${headline(data.status)}` : '',
-        data.priority ? `Priority: ${headline(data.priority)}` : '',
+        data.priority ? `Priority: ${humanizeSlug(data.priority)}` : '',
         data.transaction_type ? `Type: ${headline(data.transaction_type)}` : '',
         data.lifecycle ? `Lifecycle: ${headline(data.lifecycle)}` : '',
         data.classification ? `Class: ${headline(data.classification)}` : '',
@@ -156,7 +156,7 @@ export default function ReportsIndex({ catalog, activeReport, filters, filterOpt
                         <>
                             {supports('date_from') && <Field label="Date from" error={errors.date_from}><DateInput value={data.date_from} onChange={(next) => setData('date_from', next)} presets="range_start" className="mt-1.5" /></Field>}
                             {supports('date_to') && <Field label="Date to" error={errors.date_to}><DateInput value={data.date_to} onChange={(next) => setData('date_to', next)} className="mt-1.5" /></Field>}
-                            {supports('priority') && <Choice label="Priority" value={data.priority} values={filterOptions.priorities} onChange={(value) => setData('priority', value)} error={errors.priority} />}
+                            {supports('priority') && <Choice label="Priority" value={data.priority} values={filterOptions.priorities} onChange={(value) => setData('priority', value)} error={errors.priority} formatOption={humanizeSlug} />}
                             {supports('transaction_type') && <Choice label="Transaction type" value={data.transaction_type} values={filterOptions.transactionTypes} onChange={(value) => setData('transaction_type', value)} error={errors.transaction_type} />}
                             {supports('lifecycle') && <Choice label="Lifecycle" value={data.lifecycle} values={filterOptions.lifecycles} onChange={(value) => setData('lifecycle', value)} error={errors.lifecycle} />}
                             {supports('classification') && <Choice label="Classification" value={data.classification} values={filterOptions.classifications} onChange={(value) => setData('classification', value)} error={errors.classification} />}
@@ -307,6 +307,6 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     return <label className="block min-w-40 text-xs font-semibold text-[var(--ink-secondary)]">{label}{children}{error && <span className="mt-1 block text-xs text-rose-700">{error}</span>}</label>;
 }
 
-function Choice({ label, value, values, onChange, error }: { label: string; value: string; values: string[]; onChange: (value: string) => void; error?: string }) {
-    return <Field label={label} error={error}><select value={value} onChange={(event) => onChange(event.target.value)} className={fieldClass}><option value="">All authorized values</option>{values.map((option) => <option key={option} value={option}>{headline(option)}</option>)}</select></Field>;
+function Choice({ label, value, values, onChange, error, formatOption = headline }: { label: string; value: string; values: string[]; onChange: (value: string) => void; error?: string; formatOption?: (value: string) => string }) {
+    return <Field label={label} error={error}><select value={value} onChange={(event) => onChange(event.target.value)} className={fieldClass}><option value="">All authorized values</option>{values.map((option) => <option key={option} value={option}>{formatOption(option)}</option>)}</select></Field>;
 }

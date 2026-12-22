@@ -361,6 +361,16 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries",
+    "rights": "{t,t,f,f,f,f,f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries_id_seq",
+    "rights": "{t,t,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.transactions",
     "rights": "{t,t,t,t,f,f,f,f,f,f,f,f,f,f}"
   },
@@ -487,16 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "legacy_custody.terminal_receipts",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "legacy_custody.watermark_checkpoints",
-    "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.asset_assignments",
     "rights": "{f,f,f,f,f,f,f,f,f,f,f,f,f,f}"
   }
 ]

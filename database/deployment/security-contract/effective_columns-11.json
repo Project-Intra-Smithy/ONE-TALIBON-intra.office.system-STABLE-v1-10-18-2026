@@ -391,6 +391,61 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.actor_position_title",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.actor_user_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.content",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.created_at",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.department_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.document_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.entry_number",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.entry_type",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.proposed_next_target",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
+    "name": "public.transaction_review_entries.transaction_id",
+    "rights": "{t,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public.transactions.action_required",
     "rights": "{t,t,t,f,f,f,f,f}"
   },
@@ -442,61 +497,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.transactions.created_by_user_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.current_department_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.description",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.due_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.origin_department_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.output_submitted_by_user_id",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.priority",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.received_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.reference_no",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.request_category",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.transactions.request_mode",
     "rights": "{t,t,t,f,f,f,f,f}"
   }
 ]

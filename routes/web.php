@@ -51,6 +51,7 @@ use App\Http\Controllers\StaffActivationController;
 use App\Http\Controllers\Tasks\IndividualTaskController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TransactionLiveController;
+use App\Http\Controllers\TransactionReviewEntryController;
 use App\Http\Controllers\TravelOrderController;
 use App\Http\Controllers\WorkRequestValidationDelegateController;
 use App\Http\Middleware\DenyUnapprovedMessaging;
@@ -249,6 +250,7 @@ Route::middleware(['auth', 'active', 'mfa.assured'])->group(function (): void {
     Route::get('/transactions/{transaction}/evidence', [TransactionLiveController::class, 'evidence'])->name('transactions.evidence');
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
     Route::post('/transactions/{transaction}/transition', [TransactionController::class, 'transition'])->name('transactions.transition');
+    Route::post('/transactions/{transaction}/review-entries', [TransactionReviewEntryController::class, 'store'])->name('transactions.review-entries.store');
 
     Route::get('/mayor-office/live', MayorOfficeLiveController::class)->name('mayor-office.live');
     Route::get('/mayor-office', MayorOfficeController::class)->name('mayor-office');

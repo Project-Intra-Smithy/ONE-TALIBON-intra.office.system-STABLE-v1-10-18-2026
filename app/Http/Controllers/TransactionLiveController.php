@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\WorkflowTransaction;
 use App\Services\DocumentEvidenceQuery;
 use App\Services\TransactionLiveQuery;
+use App\Services\TransactionSlipPresenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,8 @@ final class TransactionLiveController extends Controller
         Request $request,
         WorkflowTransaction $transaction,
         TransactionLiveQuery $live,
+        DocumentEvidenceQuery $evidence,
+        TransactionSlipPresenter $slipPresenter,
     ): JsonResponse {
         $this->authorize('view', $transaction);
 
@@ -21,13 +24,18 @@ final class TransactionLiveController extends Controller
             'after_event_id' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        return response()->json(
-            $live->snapshot(
-                $request->user(),
-                $transaction,
-                isset($data['after_event_id']) ? (int) $data['after_event_id'] : null,
-            ),
+        $snapshot = $live->snapshot(
+            $request->user(),
+            $transaction,
+            isset($data['after_event_id']) ? (int) $data['after_event_id'] : null,
         );
+        $snapshot['drras'] = $slipPresenter->present(
+            $request->user(),
+            $transaction,
+            $evidence->forTransaction($transaction),
+        );
+
+        return response()->json($snapshot);
     }
 
     public function evidence(

@@ -39,9 +39,12 @@ GRANT SELECT,INSERT ON TABLE public.work_request_validation_delegates TO kirion_
 GRANT UPDATE (revoked_by_user_id,revoked_at,revocation_reason,updated_at) ON TABLE public.work_request_validation_delegates TO kirion_g1b_app;
 GRANT USAGE,SELECT ON SEQUENCE public.work_request_validation_delegates_id_seq TO kirion_g1b_app;
 GRANT SELECT (id,department_id,user_id,revoked_at) ON TABLE public.work_request_validation_delegates TO n03_command;
-GRANT SELECT (request_mode,assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id) ON TABLE public.transactions TO n03_command;
-GRANT INSERT (request_mode,assignment_sequence) ON TABLE public.transactions TO n03_command;
+GRANT SELECT (request_mode,assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id,routing_direction,deadline_mode) ON TABLE public.transactions TO n03_command;
+GRANT INSERT (request_mode,assignment_sequence,routing_direction,deadline_mode) ON TABLE public.transactions TO n03_command;
 GRANT UPDATE (assignment_sequence,assignment_acknowledged_at,assignment_acknowledged_by_user_id,assignment_acknowledged_sequence,output_submitted_by_user_id) ON TABLE public.transactions TO n03_command;
+REVOKE ALL ON TABLE public.transaction_review_entries FROM PUBLIC,kirion_g1b_app,kirion_g1b_custody,n03_stage,n03_command,n03_reconcile,n03_reader;
+GRANT SELECT,INSERT ON TABLE public.transaction_review_entries TO kirion_g1b_app;
+GRANT USAGE,SELECT ON SEQUENCE public.transaction_review_entries_id_seq TO kirion_g1b_app;
 CREATE OR REPLACE FUNCTION public.ops009_verify_close_audit() RETURNS trigger
 LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path=pg_catalog AS $guard$
 DECLARE matches integer;
@@ -175,6 +178,12 @@ BEGIN
  OR has_table_privilege('n03_command','public.work_request_validation_delegates','INSERT')
  OR has_table_privilege('n03_command','public.work_request_validation_delegates','UPDATE')
  OR has_table_privilege('n03_command','public.work_request_validation_delegates','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.transaction_review_entries','UPDATE')
+ OR has_table_privilege('kirion_g1b_app','public.transaction_review_entries','DELETE')
+ OR has_table_privilege('kirion_g1b_app','public.transaction_review_entries','TRUNCATE')
+ OR has_table_privilege('n03_command','public.transaction_review_entries','INSERT')
+ OR has_table_privilege('n03_command','public.transaction_review_entries','UPDATE')
+ OR has_table_privilege('n03_command','public.transaction_review_entries','DELETE')
  OR has_table_privilege('kirion_g1b_app','legacy_custody.operations','INSERT')
  OR has_table_privilege('n03_reader','public.users','UPDATE')
  OR has_table_privilege('n03_stage','public.audit_logs','UPDATE')

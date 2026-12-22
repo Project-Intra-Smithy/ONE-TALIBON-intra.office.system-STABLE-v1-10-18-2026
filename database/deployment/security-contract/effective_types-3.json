@@ -1,6 +1,18 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public._payroll_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._performance_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public._plan_custody_events",
     "usage": true,
     "grantable": false
@@ -122,6 +134,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public._transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public._transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -578,24 +596,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.planning_attachment_reconciliations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.planning_attachments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.planning_maps",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.planning_plan_map_links",
     "usage": true,
     "grantable": false
   }

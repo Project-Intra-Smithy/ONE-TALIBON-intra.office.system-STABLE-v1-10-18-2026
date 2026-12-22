@@ -79,6 +79,12 @@
   },
   {
     "rolname": "kirion_g1b_app",
+    "name": "public._transaction_review_entries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_app",
     "name": "public._transactions",
     "usage": true,
     "grantable": false
@@ -590,12 +596,6 @@
   {
     "rolname": "kirion_g1b_app",
     "name": "public.staff_activation_invitations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_app",
-    "name": "public.task_events",
     "usage": true,
     "grantable": false
   }

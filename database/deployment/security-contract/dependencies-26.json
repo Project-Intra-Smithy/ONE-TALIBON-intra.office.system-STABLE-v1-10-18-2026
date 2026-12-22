@@ -1,5 +1,230 @@
 [
   {
+    "object": "table public.documents",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.dtr_daily_summaries",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.dtr_periods",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employee_development_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employee_health_access_grants",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employee_health_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employee_movement_tasks",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employee_movements",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.employees",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.initial_admin_bootstraps",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.integration_client_credentials",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.integration_clients",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.integration_idempotency_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.integration_proof_writes",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.leave_credit_accounts",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.leave_credit_transactions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.leave_requests",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.leave_types",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.legislative_agenda_items",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.legislative_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.legislative_sessions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.memo_recipients",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.memoranda",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.migrations",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.offboarding_cases",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.offboarding_tasks",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.onboarding_cases",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.onboarding_tasks",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.operational_items",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.ops009_close_audit_bindings",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.ops009_origin_delivery_exception_actions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.ops009_origin_delivery_exceptions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.outbox_messages",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.password_reset_tokens",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.payroll_entries",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.payroll_periods",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.performance_records",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_custody_events",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_custody_generations",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_custody_scan_evidence",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_document_bindings",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_document_origin_receipts",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_editions",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.plan_families",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.planning_attachment_reconciliations",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
     "object": "table public.planning_attachments",
     "reference": "schema public",
     "deptype": "n"
@@ -61,6 +286,11 @@
   },
   {
     "object": "table public.transaction_events",
+    "reference": "schema public",
+    "deptype": "n"
+  },
+  {
+    "object": "table public.transaction_review_entries",
     "reference": "schema public",
     "deptype": "n"
   },
@@ -268,235 +498,5 @@
     "object": "trigger kirion_plan_stamp_origin_trigger on table public.documents",
     "reference": "table public.documents",
     "deptype": "a"
-  },
-  {
-    "object": "trigger kirion_plan_typed_binding_guard_trigger on table public.plan_document_bindings",
-    "reference": "function public.kirion_plan_typed_binding_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger kirion_plan_typed_binding_guard_trigger on table public.plan_document_bindings",
-    "reference": "table public.plan_document_bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.bindings",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.bindings",
-    "reference": "table legacy_custody.bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.command_results",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.command_results",
-    "reference": "table legacy_custody.command_results",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.ownership_links",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.ownership_links",
-    "reference": "table legacy_custody.ownership_links",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.terminal_receipts",
-    "reference": "column outcome of table legacy_custody.terminal_receipts",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.terminal_receipts",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_command_complete on table legacy_custody.terminal_receipts",
-    "reference": "table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_g3_immutable on table legacy_custody.classification_events",
-    "reference": "function legacy_custody.g3_extensions_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_g3_immutable on table legacy_custody.classification_events",
-    "reference": "table legacy_custody.classification_events",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_g3_immutable on table legacy_custody.watermark_checkpoints",
-    "reference": "function legacy_custody.g3_extensions_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_g3_immutable on table legacy_custody.watermark_checkpoints",
-    "reference": "table legacy_custody.watermark_checkpoints",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.bindings",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.bindings",
-    "reference": "table legacy_custody.bindings",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.command_results",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.command_results",
-    "reference": "table legacy_custody.command_results",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.generations",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.generations",
-    "reference": "table legacy_custody.generations",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.namespaces",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.namespaces",
-    "reference": "table legacy_custody.namespaces",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_events",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_events",
-    "reference": "table legacy_custody.operation_events",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_gates",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_gates",
-    "reference": "table legacy_custody.operation_gates",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_items",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operation_items",
-    "reference": "table legacy_custody.operation_items",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operations",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.operations",
-    "reference": "table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.ownership_links",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.ownership_links",
-    "reference": "table legacy_custody.ownership_links",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.terminal_receipts",
-    "reference": "function legacy_custody.private_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_immutable on table legacy_custody.terminal_receipts",
-    "reference": "table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_outcomes",
-    "reference": "function legacy_custody.k2_compensation_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_outcomes",
-    "reference": "table legacy_custody.compensation_outcomes",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
-    "reference": "function legacy_custody.k2_compensation_guard()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_k2_immutable on table legacy_custody.compensation_tombstones",
-    "reference": "table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "column custody_operation_id of table public.audit_logs",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.audit_logs",
-    "reference": "table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "column custody_operation_id of table public.documents",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
-  },
-  {
-    "object": "trigger n03_public_complete on table public.documents",
-    "reference": "table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "trigger n03_public_link_complete on table public.document_links",
-    "reference": "function legacy_custody.command_complete()",
-    "deptype": "n"
   }
 ]

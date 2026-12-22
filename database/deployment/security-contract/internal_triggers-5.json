@@ -1,6 +1,46 @@
 [
   {
     "relation": "public.employees",
+    "constraint_relation": "public.assets",
+    "conname": "assets_accountable_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
+    "constraint_relation": "public.assets",
+    "conname": "assets_accountable_employee_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_setnull_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
+    "constraint_relation": "public.attendance_logs",
+    "conname": "attendance_logs_employee_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
+    "constraint_relation": "public.attendance_logs",
+    "conname": "attendance_logs_employee_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.employees",
     "constraint_relation": "public.designated_planning_staff",
     "conname": "designated_planning_staff_employee_id_foreign",
     "tgtype": 17,
@@ -953,46 +993,6 @@
     "relation": "public.leave_requests",
     "constraint_relation": "public.leave_requests",
     "conname": "leave_requests_employee_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_requests",
-    "constraint_relation": "public.leave_requests",
-    "conname": "leave_requests_leave_type_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_requests",
-    "constraint_relation": "public.leave_requests",
-    "conname": "leave_requests_leave_type_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_requests",
-    "constraint_relation": "public.leave_requests",
-    "conname": "leave_requests_reviewed_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.leave_requests",
-    "constraint_relation": "public.leave_requests",
-    "conname": "leave_requests_reviewed_by_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

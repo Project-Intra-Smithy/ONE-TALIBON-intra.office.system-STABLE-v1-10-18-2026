@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.document_id",
+    "name": "public.offboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.id",
+    "name": "public.offboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.plan_edition_id",
+    "name": "public.offboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.revision_no",
+    "name": "public.offboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.role",
+    "name": "public.offboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_bindings.updated_at",
+    "name": "public.offboarding_tasks.offboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.document_id",
+    "name": "public.offboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.origin",
+    "name": "public.offboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_document_origin_receipts.sealed_at",
+    "name": "public.offboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.created_at",
+    "name": "public.offboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.edition_label",
+    "name": "public.offboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.id",
+    "name": "public.onboarding_cases.appointment_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.plan_family_id",
+    "name": "public.onboarding_cases.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.public_id",
+    "name": "public.onboarding_cases.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_editions.updated_at",
+    "name": "public.onboarding_cases.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.created_at",
+    "name": "public.onboarding_cases.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.id",
+    "name": "public.onboarding_cases.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.public_id",
+    "name": "public.onboarding_cases.planned_start_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.title",
+    "name": "public.onboarding_cases.started_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.plan_families.updated_at",
+    "name": "public.onboarding_cases.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.actor_user_id",
+    "name": "public.onboarding_cases.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.attachment_id",
+    "name": "public.onboarding_cases.supervisor_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.created_at",
+    "name": "public.onboarding_cases.target_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.evidence_reference",
+    "name": "public.onboarding_cases.target_position_title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.id",
+    "name": "public.onboarding_cases.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachment_reconciliations.parent_record_id",
+    "name": "public.onboarding_tasks.category",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.archived_at",
+    "name": "public.onboarding_tasks.completed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.category",
+    "name": "public.onboarding_tasks.completed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.checksum_sha256",
+    "name": "public.onboarding_tasks.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.created_at",
+    "name": "public.onboarding_tasks.due_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.file_name",
+    "name": "public.onboarding_tasks.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.id",
+    "name": "public.onboarding_tasks.is_required",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.mime_type",
+    "name": "public.onboarding_tasks.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.owner_department_id",
+    "name": "public.onboarding_tasks.onboarding_case_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_code",
+    "name": "public.onboarding_tasks.owner_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_record_id",
+    "name": "public.onboarding_tasks.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.parent_type",
+    "name": "public.onboarding_tasks.task_key",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.public_id",
+    "name": "public.onboarding_tasks.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.size_bytes",
+    "name": "public.onboarding_tasks.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.storage_disk",
+    "name": "public.operational_items.allocated_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.storage_path",
+    "name": "public.operational_items.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.title",
+    "name": "public.operational_items.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.updated_at",
+    "name": "public.operational_items.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.uploaded_by_user_id",
+    "name": "public.operational_items.item_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_attachments.visibility",
+    "name": "public.operational_items.priority",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.authority",
+    "name": "public.operational_items.progress_percent",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.barangays",
+    "name": "public.operational_items.reference_no",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.category",
+    "name": "public.operational_items.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.center_lat",
+    "name": "public.operational_items.responsible_employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.center_lng",
+    "name": "public.operational_items.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.coverage",
+    "name": "public.operational_items.target_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.created_at",
+    "name": "public.operational_items.title",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.created_by_user_id",
+    "name": "public.operational_items.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.crs",
+    "name": "public.operational_items.utilized_amount",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.default_zoom",
+    "name": "public.ops009_close_audit_bindings.audit_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.development_plan_id",
+    "name": "public.ops009_close_audit_bindings.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.effective_period",
+    "name": "public.ops009_close_audit_bindings.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.id",
+    "name": "public.ops009_close_audit_bindings.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.lead_department_id",
+    "name": "public.ops009_origin_delivery_exception_actions.action",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.legend_notes",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.map_code",
+    "name": "public.ops009_origin_delivery_exception_actions.actor_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.plan_code",
+    "name": "public.ops009_origin_delivery_exception_actions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.plate_attachment_id",
+    "name": "public.ops009_origin_delivery_exception_actions.exception_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.provenance_status",
+    "name": "public.ops009_origin_delivery_exception_actions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.related_plan_codes",
+    "name": "public.ops009_origin_delivery_exception_actions.note",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.related_ppa_codes",
+    "name": "public.ops009_origin_delivery_exceptions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.scale",
+    "name": "public.ops009_origin_delivery_exceptions.custodian_role",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.source_attribution",
+    "name": "public.ops009_origin_delivery_exceptions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.status",
+    "name": "public.ops009_origin_delivery_exceptions.operation_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.summary",
+    "name": "public.ops009_origin_delivery_exceptions.origin_department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.title",
+    "name": "public.ops009_origin_delivery_exceptions.reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_at",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_event_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_by_user_id",
+    "name": "public.ops009_origin_delivery_exceptions.transaction_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_maps.updated_year",
+    "name": "public.outbox_messages.aggregate_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_plan_map_links.development_plan_id",
+    "name": "public.outbox_messages.aggregate_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_plan_map_links.planning_map_id",
+    "name": "public.outbox_messages.attempt_count",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.code",
+    "name": "public.outbox_messages.available_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.observation_source",
+    "name": "public.outbox_messages.claimed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_ppa_identifiers.observed_at",
+    "name": "public.outbox_messages.claimed_by",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_reference_counters.last_number",
+    "name": "public.outbox_messages.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.planning_reference_counters.year",
+    "name": "public.outbox_messages.event_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.acknowledged_at",
+    "name": "public.outbox_messages.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.action_url",
+    "name": "public.outbox_messages.last_error",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.created_at",
+    "name": "public.outbox_messages.occurred_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.department_id",
+    "name": "public.outbox_messages.payload",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.event_key",
+    "name": "public.outbox_messages.public_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.expires_at",
+    "name": "public.outbox_messages.status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.id",
+    "name": "public.outbox_messages.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.message",
+    "name": "public.password_reset_tokens.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.priority",
+    "name": "public.password_reset_tokens.email",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.read_at",
+    "name": "public.password_reset_tokens.token",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.requires_acknowledgement",
+    "name": "public.payroll_entries.allowances",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_domain",
+    "name": "public.payroll_entries.approved_leave_units",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_id",
+    "name": "public.payroll_entries.basic_pay",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.source_type",
+    "name": "public.payroll_entries.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.title",
+    "name": "public.payroll_entries.dtr_complete_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.updated_at",
+    "name": "public.payroll_entries.dtr_days_with_logs",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.platform_notifications.user_id",
+    "name": "public.payroll_entries.dtr_partial_days",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.created_at",
+    "name": "public.payroll_entries.dtr_snapshot_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_stage",
-    "name": "public.portal_presence_sessions.id",
+    "name": "public.payroll_entries.employee_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

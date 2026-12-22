@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class WorkflowTransaction extends Model
 {
@@ -16,12 +17,35 @@ class WorkflowTransaction extends Model
 
     public const MODE_INTRA_OFFICE_DIRECT = 'intra_office_direct';
 
+    public const DIRECTION_INCOMING = 'incoming';
+
+    public const DIRECTION_INTERNAL = 'internal';
+
+    public const DIRECTION_OUTGOING = 'outgoing';
+
+    public const DEADLINE_SLA_DEFAULT = 'sla_default';
+
+    public const DEADLINE_EXPLICIT = 'explicit';
+
+    public const DEADLINE_NONE = 'none';
+
     protected $table = 'transactions';
 
     protected $fillable = [
         'reference_no',
         'transaction_type',
         'request_mode',
+        'routing_direction',
+        'deadline_mode',
+        'source_document_no',
+        'document_received_at',
+        'received_date_note',
+        'external_sender_name',
+        'external_sender_organization',
+        'external_sender_contact',
+        'physical_attachments_note',
+        'routing_purposes',
+        'routing_purpose_other',
         'request_category',
         'request_type',
         'action_required',
@@ -51,6 +75,8 @@ class WorkflowTransaction extends Model
             'assignment_sequence' => 'integer',
             'assignment_acknowledged_sequence' => 'integer',
             'assignment_acknowledged_at' => 'datetime',
+            'document_received_at' => 'datetime',
+            'routing_purposes' => 'array',
             'received_at' => 'datetime',
             'due_at' => 'datetime',
             'completed_at' => 'datetime',
@@ -144,6 +170,27 @@ class WorkflowTransaction extends Model
             'disapproved',
             'closed',
         ]));
+    }
+
+    public function isInformationalAction(): bool
+    {
+        return in_array(
+            $this->action_required,
+            (array) config('work_requests.informational_actions', ['For Information', 'For Filing / Record']),
+            true,
+        );
+    }
+
+    public function correspondenceRecord(): HasOne
+    {
+        return $this->hasOne(CorrespondenceRecord::class, 'workflow_transaction_id');
+    }
+
+    public function reviewEntries(): HasMany
+    {
+        return $this->hasMany(TransactionReviewEntry::class, 'transaction_id')
+            ->orderBy('entry_type')
+            ->orderBy('entry_number');
     }
 
     public function events(): HasMany

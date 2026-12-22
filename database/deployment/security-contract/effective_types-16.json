@@ -1,6 +1,96 @@
 [
   {
     "rolname": "n03_reconcile",
+    "name": "public.calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.calendar_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.correspondence_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.correspondence_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.correspondence_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.departments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.designated_planning_staff",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.development_plans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_collections",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_custodians",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_document_versions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_folders",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.dms_storage_operations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
+    "name": "public.document_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
     "name": "public.documents",
     "usage": true,
     "grantable": false
@@ -349,6 +439,12 @@
   },
   {
     "rolname": "n03_reconcile",
+    "name": "public.transaction_review_entries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reconcile",
     "name": "public.transactions",
     "usage": true,
     "grantable": false
@@ -500,102 +596,6 @@
   {
     "rolname": "n03_stage",
     "name": "legacy_custody.compensation_outcomes",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.compensation_tombstones",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.generations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.namespaces",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.operation_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.operation_gates",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.operation_items",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.operations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.ownership_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.terminal_receipts",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "legacy_custody.watermark_checkpoints",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_assignments",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_disposals",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_events",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_inventory_scans",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_inventory_sessions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_stage",
-    "name": "public._asset_maintenance_records",
     "usage": true,
     "grantable": false
   }

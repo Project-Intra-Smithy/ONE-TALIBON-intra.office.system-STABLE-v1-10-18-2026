@@ -1,6 +1,78 @@
 [
   {
     "rolname": "n03_reader",
+    "name": "public._calendar_authorities",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._calendar_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._correspondence_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._correspondence_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._correspondence_reference_counters",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._departments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._designated_planning_staff",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._development_plans",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._dms_collections",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._dms_custodians",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._dms_document_versions",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
+    "name": "public._dms_documents",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "public._dms_folders",
     "usage": true,
     "grantable": false
@@ -367,6 +439,12 @@
   },
   {
     "rolname": "n03_reader",
+    "name": "public._transaction_review_entries",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "n03_reader",
     "name": "public._transactions",
     "usage": true,
     "grantable": false
@@ -518,84 +596,6 @@
   {
     "rolname": "n03_reader",
     "name": "public.dms_custodians",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dms_document_versions",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dms_documents",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dms_folders",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dms_storage_operations",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.document_links",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.documents",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dtr_daily_summaries",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.dtr_periods",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.employee_development_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.employee_health_access_grants",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.employee_health_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.employee_movement_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "n03_reader",
-    "name": "public.employee_movements",
     "usage": true,
     "grantable": false
   }
