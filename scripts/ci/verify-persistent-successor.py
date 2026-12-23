@@ -365,6 +365,7 @@ DRRAS_CYCLE4_PATHS = frozenset({
     'routes/web.php',
     'scripts/ci/verify-persistent-successor.py',
     'tests/Feature/CorePortalReportsTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
     'tests/Feature/WorkRequests/TransactionDrrasStandardizationTest.php',
     'tests/Feature/WorkflowDefinitionNormalizationTest.php',
     'tests/Frontend/drras-transaction-standardization.test.mjs',
