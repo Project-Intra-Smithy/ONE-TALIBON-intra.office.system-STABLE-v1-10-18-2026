@@ -14,6 +14,7 @@ export type DrrasIdentification = {
     sourceDocumentNo?: string | null;
     hasDistinctSourceDocumentNo: boolean;
     dateReceived?: string | null;
+    dateReceivedHasTime?: boolean;
     dateReceivedNote?: string | null;
     senderLabel: string;
     senderIsExternal: boolean;
@@ -61,6 +62,7 @@ export type DrrasRoutingRow = {
     id: number;
     from: string;
     receivedAt?: string | null;
+    receivedAtHasTime?: boolean;
     to: string;
     releasedAt?: string | null;
     action: string;

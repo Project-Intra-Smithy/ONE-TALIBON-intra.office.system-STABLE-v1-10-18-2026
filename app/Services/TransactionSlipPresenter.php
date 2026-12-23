@@ -10,6 +10,7 @@ use App\Models\TransactionEvent;
 use App\Models\TransactionReviewEntry;
 use App\Models\User;
 use App\Models\WorkflowTransaction;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -40,6 +41,10 @@ final class TransactionSlipPresenter
         'cancel',
     ];
 
+    public function __construct(
+        private readonly CorrespondenceAccessDecider $correspondenceAccess,
+    ) {}
+
     /**
      * @param  array{record:array<int,array<string,mixed>>,events:array<string,array<int,array<string,mixed>>>}  $evidence
      * @return array<string, mixed>
@@ -52,8 +57,6 @@ final class TransactionSlipPresenter
             'creator:id,name',
             'creator.employee:id,user_id,position_title,department_id',
             'assignedEmployee:id,employee_number,full_name,department_id,position_title',
-            'correspondenceRecord:id,public_id,external_reference_no,municipal_reference_no,sender_name,sender_organization,sender_contact,received_at,receiving_department_id,workflow_transaction_id',
-            'correspondenceRecord.receivingDepartment:id,code,name,short_name',
             'events.actor:id,name',
             'events.actor.employee:id,user_id,position_title,department_id',
             'events.actor.employee.department:id,code,name,short_name',
@@ -65,7 +68,30 @@ final class TransactionSlipPresenter
             'reviewEntries.document:id,public_id,title,original_name',
         ]);
 
-        $correspondence = $transaction->correspondenceRecord;
+        // Query linked correspondence separately with full authorization metadata
+        // and gate strictly through CorrespondenceAccessDecider::canView() so
+        // confidential/restricted sender PII or references never leak to actors
+        // who only hold WorkflowTransaction visibility.
+        $rawCorrespondence = $transaction->correspondenceRecord()
+            ->with('receivingDepartment:id,code,name,short_name')
+            ->first([
+                'id',
+                'public_id',
+                'classification',
+                'lifecycle_state',
+                'external_reference_no',
+                'municipal_reference_no',
+                'sender_name',
+                'sender_organization',
+                'sender_contact',
+                'received_at',
+                'receiving_department_id',
+                'workflow_transaction_id',
+            ]);
+
+        $correspondence = ($rawCorrespondence !== null && $this->correspondenceAccess->canView($actor, $rawCorrespondence))
+            ? $rawCorrespondence
+            : null;
         $direction = $transaction->routing_direction;
         $responsibleOffice = $this->resolveHeaderOffice($transaction, $correspondence, $direction);
 
@@ -90,9 +116,16 @@ final class TransactionSlipPresenter
             ?: $correspondence?->external_reference_no;
         $documentNo = $sourceDocNo ?: $systemReference;
 
-        $dateReceived = $transaction->document_received_at
-            ?? $correspondence?->received_at
-            ?? $transaction->created_at;
+        if ($transaction->document_received_at !== null) {
+            $dateReceived = $transaction->document_received_at;
+            $dateReceivedHasTime = $this->hasExplicitTimeOfDay($dateReceived);
+        } elseif ($correspondence?->received_at !== null) {
+            $dateReceived = $correspondence->received_at;
+            $dateReceivedHasTime = $this->hasExplicitTimeOfDay($dateReceived);
+        } else {
+            $dateReceived = $transaction->created_at;
+            $dateReceivedHasTime = $dateReceived !== null;
+        }
         $dateReceivedNote = $transaction->received_date_note
             ?: ($correspondence !== null ? 'Recorded on linked incoming correspondence' : null);
 
@@ -136,6 +169,7 @@ final class TransactionSlipPresenter
                 'sourceDocumentNo' => $sourceDocNo,
                 'hasDistinctSourceDocumentNo' => $sourceDocNo !== null && $sourceDocNo !== $systemReference,
                 'dateReceived' => $dateReceived?->toIso8601String(),
+                'dateReceivedHasTime' => $dateReceivedHasTime,
                 'dateReceivedNote' => $dateReceivedNote,
                 'senderLabel' => $senderLabel,
                 'senderIsExternal' => $senderIsExternal,
@@ -316,14 +350,22 @@ final class TransactionSlipPresenter
                 $toAssignee = $event->toAssignedEmployee?->full_name;
                 $toLabel = $toAssignee ? "{$toOffice} ({$toAssignee})" : $toOffice;
 
-                $receivedAt = $isInitialIncoming
-                    ? ($transaction->document_received_at ?? $correspondence?->received_at ?? $event->created_at)
-                    : $event->created_at;
+                if ($isInitialIncoming && $transaction->document_received_at !== null) {
+                    $receivedAt = $transaction->document_received_at;
+                    $receivedAtHasTime = $this->hasExplicitTimeOfDay($receivedAt);
+                } elseif ($isInitialIncoming && $correspondence?->received_at !== null) {
+                    $receivedAt = $correspondence->received_at;
+                    $receivedAtHasTime = $this->hasExplicitTimeOfDay($receivedAt);
+                } else {
+                    $receivedAt = $event->created_at;
+                    $receivedAtHasTime = $receivedAt !== null;
+                }
 
                 $rows[] = [
                     'id' => (int) $event->id,
                     'from' => $fromLabel,
                     'receivedAt' => $receivedAt?->toIso8601String(),
+                    'receivedAtHasTime' => $receivedAtHasTime,
                     'to' => $toLabel,
                     'releasedAt' => $isTerminal ? $event->created_at?->toIso8601String() : null,
                     'action' => $action,
@@ -386,7 +428,10 @@ final class TransactionSlipPresenter
         $latestReviewEvent = $events
             ->filter(static fn (TransactionEvent $e): bool => in_array($e->action, ['mark_review', 'submit_output'], true))
             ->last();
-        $latestReviewEntry = $reviewEntries->sortBy('created_at')->last();
+        $latestReviewEntry = $reviewEntries->sortBy([
+            ['created_at', 'asc'],
+            ['id', 'asc'],
+        ])->last();
 
         $reviewed = null;
         if ($latestReviewEntry instanceof TransactionReviewEntry
@@ -538,6 +583,15 @@ final class TransactionSlipPresenter
         }
 
         return $list;
+    }
+
+    private function hasExplicitTimeOfDay(?Carbon $timestamp): bool
+    {
+        if ($timestamp === null) {
+            return false;
+        }
+
+        return $timestamp->copy()->timezone('Asia/Manila')->format('H:i:s') !== '00:00:00';
     }
 
     private function initials(string $name): string

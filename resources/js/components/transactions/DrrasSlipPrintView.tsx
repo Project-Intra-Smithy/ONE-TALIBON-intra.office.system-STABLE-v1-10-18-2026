@@ -78,7 +78,7 @@ export default function DrrasSlipPrintView({
         .filter(Boolean)
         .join(' · ');
 
-    const blankReserveRows = isTerminal ? 0 : Math.max(0, 3 - routingRows.length);
+    const blankReserveRows = isTerminal ? 0 : Math.max(0, (technicalReview.hasEntries ? 2 : 3) - routingRows.length);
     const printedAt = formatDateTimePH(new Date().toISOString());
 
     return (
@@ -119,7 +119,11 @@ export default function DrrasSlipPrintView({
                         </td>
                         <th scope="row" className="drras-print-label">DATE RECEIVED</th>
                         <td className="drras-print-value">
-                            {id.dateReceived ? formatDatePH(id.dateReceived) : 'Not recorded'}
+                            {id.dateReceived
+                                ? id.dateReceivedHasTime === false
+                                    ? formatDatePH(id.dateReceived)
+                                    : formatDateTimePH(id.dateReceived)
+                                : 'Not recorded'}
                             {id.dateReceivedNote && <div className="drras-print-sub">({id.dateReceivedNote})</div>}
                         </td>
                     </tr>
@@ -209,19 +213,25 @@ export default function DrrasSlipPrintView({
                 <table className="drras-print-grid drras-print-routing-table">
                     <thead>
                         <tr>
-                            <th scope="col" style={{ width: '14%' }}>FROM</th>
-                            <th scope="col" style={{ width: '13%' }}>DATE / TIME RECEIVED</th>
-                            <th scope="col" style={{ width: '15%' }}>TO</th>
-                            <th scope="col" style={{ width: '13%' }}>DATE / TIME RELEASED</th>
+                            <th scope="col" style={{ width: '17%' }}>FROM</th>
+                            <th scope="col" style={{ width: '12%' }}>DATE / TIME RECEIVED</th>
+                            <th scope="col" style={{ width: '13%' }}>TO</th>
+                            <th scope="col" style={{ width: '12%' }}>DATE / TIME RELEASED</th>
                             <th scope="col" style={{ width: '32%' }}>ACTION REQUIRED / TAKEN<br />REMARKS / STATUS</th>
-                            <th scope="col" style={{ width: '13%' }}>INITIAL / ATTRIBUTION</th>
+                            <th scope="col" style={{ width: '14%' }}>INITIAL / ACTOR</th>
                         </tr>
                     </thead>
                     <tbody>
                         {routingRows.map((row) => (
                             <tr key={row.id}>
                                 <td>{row.from}</td>
-                                <td>{row.receivedAt ? formatDateTimePH(row.receivedAt) : ''}</td>
+                                <td>
+                                    {row.receivedAt
+                                        ? row.receivedAtHasTime === false
+                                            ? formatDatePH(row.receivedAt)
+                                            : formatDateTimePH(row.receivedAt)
+                                        : ''}
+                                </td>
                                 <td>{row.to}</td>
                                 <td>{row.releasedAt ? formatDateTimePH(row.releasedAt) : ''}</td>
                                 <td>

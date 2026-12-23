@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -80,8 +81,6 @@ class TransactionController extends Controller
             'assignedEmployee:id,employee_number,full_name,department_id,position_title',
             'assignmentAcknowledgedBy:id,name',
             'outputSubmittedBy:id,name',
-            'correspondenceRecord:id,public_id,external_reference_no,municipal_reference_no,sender_name,sender_organization,sender_contact,received_at,receiving_department_id,workflow_transaction_id',
-            'correspondenceRecord.receivingDepartment:id,code,name,short_name',
             'events.actor:id,name',
             'events.actor.employee:id,user_id,position_title,department_id',
             'events.actor.employee.department:id,code,name,short_name',
@@ -108,7 +107,7 @@ class TransactionController extends Controller
         $evidencePayload = $evidence->forTransaction($transaction);
 
         return Inertia::render('Transactions/Show', [
-            'transaction' => array_merge($transaction->toArray(), [
+            'transaction' => array_merge(Arr::except($transaction->toArray(), ['correspondence_record']), [
                 'request_mode' => $mutable['transaction']['request_mode'],
                 'assignment_sequence' => $mutable['transaction']['assignment_sequence'],
                 'assignment_acknowledged_at' => $mutable['transaction']['assignment_acknowledged_at'],

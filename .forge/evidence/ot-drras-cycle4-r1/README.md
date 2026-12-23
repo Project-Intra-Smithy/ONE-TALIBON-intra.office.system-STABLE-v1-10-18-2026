@@ -20,10 +20,10 @@
 
 ## Local Verification Artifacts (Synthetic Isolated PG16.15 Cluster)
 
-- `drras-detail-desktop-1440.png` — Authenticated Planning Head desktop view (`1440×900`) showing dynamic MPDO + Municipal seals, incoming DRRAS identification grid, 4 routing purpose checkboxes, executed routing ledger, append-only Technical Review (2 findings + 2 recommendations), explicit non-terminal Recommendation / Endorsement, and non-PKI disposition footer.
-- `drras-detail-mobile-390.png` — Authenticated Engineering Head mobile view (`390×844`) confirming zero horizontal overflow and responsive orientation.
-- `drras-print-mpdo-technical-review.png` & `drras-print-mpdo-technical-review.pdf` — Faithful A4 `@media print` & PDF output for incoming technical review with verified MPDO seal, all 6 DRRAS sections, hidden interactive chrome, and non-PKI sign-off footer.
-- `drras-print-eng-routine-fallback.png` & `drras-print-eng-routine-fallback.pdf` — Faithful A4 `@media print` & PDF output for routine internal Engineering request confirming clean `ENG` monogram fallback emblem and routine 5-day SLA.
+- `drras-detail-desktop-1440.png` — Authenticated Planning Head desktop view (`1440×900`) showing dynamic MPDO + Municipal seals, incoming DRRAS identification grid (date-only `Jul 27, 2026` without fabricated `12:00 AM`), 4 routing purpose checkboxes, executed routing ledger, append-only Technical Review (2 findings + 2 recommendations), explicit non-terminal Recommendation / Endorsement, and non-PKI disposition footer.
+- `drras-detail-mobile-390.png` — Authenticated Engineering Head mobile view (`390×844`) confirming loaded Municipal + MPDO seals, truthful date-only receipt rendering, zero horizontal overflow, and responsive orientation.
+- `drras-print-mpdo-technical-review.png` & `drras-print-mpdo-technical-review.pdf` — Faithful single-page A4 `@media print` & PDF output for incoming technical review with verified MPDO seal, all 6 DRRAS sections, clean word-boundary wrapping, hidden interactive chrome, and non-PKI sign-off footer.
+- `drras-print-eng-routine-fallback.png` & `drras-print-eng-routine-fallback.pdf` — Faithful single-page A4 `@media print` & PDF output for routine internal Engineering request confirming clean `ENG` monogram fallback emblem and routine 5-day SLA.
 
 ## Automated Local Qualification Results
 
@@ -31,10 +31,9 @@
 - `npm run build`: **PASS** (clean production Vite bundle)
 - `npm run test:contracts`: **PASS** (`165/165` tests, including `tests/Frontend/drras-transaction-standardization.test.mjs`)
 - `npm run test:ux`: **PASS** (`9/9` Playwright UX refinement tests)
-- `TransactionDrrasStandardizationTest` (PG16.15): **PASS** (`7/7` tests)
-- Targeted Work Requests / Workflow / Operational UX / Reports PG16.15 regression (`48` tests, `910` assertions): **PASS**
+- `TransactionDrrasStandardizationTest` + `OperationalUxSimplificationTest` (PG16.15): **PASS** (`16/16` tests, `418` assertions — including linked `Confidential`/`Restricted` correspondence confidentiality gating across `/transactions/{id}` and `/transactions/{id}/live` and date-only receipt rendering flags)
 - `persistent-install-rehearsal.py --record-contract` + exact `72 -> 73` predecessor contract equivalence check (`160015` & `160016` profiles preserved, zero CRLF drift): **PASS**
 - `php vendor/bin/pint --test` (all changed PHP files): **PASS**
 - `composer validate --strict --no-check-publish`, `composer audit --locked`, `composer audit --locked --no-dev`, `php scripts/ci/dependency-security-regressions.php` (`league/commonmark` `2.10.12 -> 2.11.1` security lockfile refresh): **PASS**
-- `python scripts/ci/verify-persistent-successor.py --self-test`: **PASS**
-- Authenticated multi-role Playwright browser & Print/PDF qualification (`10/10` checks): **PASS**
+- `python scripts/ci/verify-persistent-successor.py --self-test` & `python scripts/ci/verify-persistent-successor.py`: **PASS**
+- Authenticated multi-role Playwright browser & Print/PDF qualification (`11/11` checks): **PASS**

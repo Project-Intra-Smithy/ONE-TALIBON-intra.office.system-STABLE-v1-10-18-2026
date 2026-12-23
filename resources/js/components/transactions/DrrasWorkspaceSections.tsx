@@ -155,7 +155,13 @@ export function DrrasIdentificationCard({
                 />
                 <IdentificationCell
                     label="Date Received"
-                    value={id.dateReceived ? formatDateTimePH(id.dateReceived) : 'Not recorded'}
+                    value={
+                        id.dateReceived
+                            ? id.dateReceivedHasTime === false
+                                ? formatDatePH(id.dateReceived)
+                                : formatDateTimePH(id.dateReceived)
+                            : 'Not recorded'
+                    }
                     subValue={id.dateReceivedNote ?? `Time in current office: ${timeInCurrentOffice}`}
                 />
                 <IdentificationCell
@@ -323,7 +329,11 @@ export function DrrasRoutingTable({ drras }: { drras: DrrasPayload }) {
                                         {row.from}
                                     </td>
                                     <td data-label="Received" className="text-xs text-[var(--ink-secondary)]">
-                                        {row.receivedAt ? formatDateTimePH(row.receivedAt) : '—'}
+                                        {row.receivedAt
+                                            ? row.receivedAtHasTime === false
+                                                ? formatDatePH(row.receivedAt)
+                                                : formatDateTimePH(row.receivedAt)
+                                            : '—'}
                                     </td>
                                     <td data-label="To" className="text-xs font-semibold text-[var(--brand-ink)]">
                                         {row.to}

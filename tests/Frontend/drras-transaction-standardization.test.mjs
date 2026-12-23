@@ -99,4 +99,8 @@ test('Package 4: Print DRRAS view reproduces the institutional 6-section slip an
     assert.match(printCssSource, /\.drras-screen-only/);
     assert.match(printCssSource, /\.drras-print-signoff/);
     assert.match(printCssSource, /break-inside:\s*avoid/);
+    assert.match(printCssSource, /word-break:\s*normal/);
+    assert.match(sectionsSource, /dateReceivedHasTime === false/);
+    assert.match(sectionsSource, /receivedAtHasTime === false/);
+    assert.match(printViewSource, /receivedAtHasTime === false/);
 });

@@ -194,15 +194,24 @@ export function WorkRequestCreateForm({
                 value={data.routing_direction}
                 onChange={(next) => {
                     const dir = next as 'incoming' | 'internal' | 'outgoing';
-                    setData('routing_direction', dir);
-                    if (dir === 'internal') {
-                        setData('external_sender_name', '');
-                        setData('external_sender_organization', '');
-                        setData('external_sender_contact', '');
-                    }
-                    if (dir !== 'incoming' && !informationalActions.includes(data.action_required)) {
-                        setData('no_deadline', false);
-                    }
+                    setData((prev) => ({
+                        ...prev,
+                        routing_direction: dir,
+                        ...(dir === 'internal'
+                            ? {
+                                  source_document_no: '',
+                                  document_received_at: '',
+                                  received_date_note: '',
+                                  external_sender_name: '',
+                                  external_sender_organization: '',
+                                  external_sender_contact: '',
+                                  physical_attachments_note: '',
+                              }
+                            : {}),
+                        ...(dir !== 'incoming' && !informationalActions.includes(prev.action_required)
+                            ? { no_deadline: false }
+                            : {}),
+                    }));
                 }}
                 options={DIRECTION_OPTIONS}
                 error={errors.routing_direction}

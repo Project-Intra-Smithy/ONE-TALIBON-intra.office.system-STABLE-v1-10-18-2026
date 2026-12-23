@@ -24,7 +24,20 @@ type Props = {
     staffWorkload: StaffWorkload[];
     overview?: WorkOverview;
     originDeliveryQueueAvailable?: boolean;
-    creationOptions?: Pick<WorkRequestCreateProps, 'departments' | 'assignableEmployees' | 'actorDepartmentId' | 'actorEmployeeId' | 'intraOfficeDirectEnabled' | 'requestCategories' | 'actionOptions'> | null;
+    creationOptions?: Pick<
+        WorkRequestCreateProps,
+        | 'departments'
+        | 'assignableEmployees'
+        | 'actorDepartmentId'
+        | 'actorEmployeeId'
+        | 'intraOfficeDirectEnabled'
+        | 'requestCategories'
+        | 'actionOptions'
+        | 'priorityLabels'
+        | 'directionOptions'
+        | 'routingPurposeOptions'
+        | 'informationalActions'
+    > | null;
     validationDelegates?: ValidationDelegatesWorkspace | null;
 };
 

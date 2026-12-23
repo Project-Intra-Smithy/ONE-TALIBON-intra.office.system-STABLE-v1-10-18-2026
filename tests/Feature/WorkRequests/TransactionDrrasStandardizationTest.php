@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\WorkRequests;
 
+use App\Domain\Correspondence\CorrespondenceClassification;
+use App\Domain\Correspondence\CorrespondenceLifecycleState;
 use App\Models\CalendarEvent;
+use App\Models\CorrespondenceRecord;
 use App\Models\Department;
 use App\Models\Document;
 use App\Models\DocumentLink;
@@ -622,6 +625,182 @@ final class TransactionDrrasStandardizationTest extends TestCase
         $this->actingAs($unrelated)->getJson("/transactions/{$legacy->id}/live")->assertForbidden();
     }
 
+    public function test_linked_correspondence_confidentiality_boundary_gates_drras_and_show_payloads(): void
+    {
+        $this->seed();
+        $originHead = User::query()->where('email', 'engineering@talibon.demo')->firstOrFail();
+        $planningHead = User::query()->where('email', 'planning@talibon.demo')->firstOrFail();
+        $planningDeptId = (int) $planningHead->employee->department_id;
+
+        $planningStaff = $this->createOfficeUserWithRole($planningDeptId, 'department_staff', 'Planning Aide');
+        $planningHr = $this->createOfficeUserWithRole($planningDeptId, 'hr_officer', 'Planning HR Liaison');
+        $systemAdmin = User::query()->where('role', 'system_admin')->first()
+            ?? $this->createOfficeUserWithRole($planningDeptId, 'system_admin', 'System Administrator');
+
+        $workflow = app(TransactionWorkflowService::class);
+
+        // 1. Confidential correspondence linked to a routed transaction (origin ENG -> current MPDO)
+        $confTx = $workflow->create($originHead, [
+            'transaction_type' => 'document_review',
+            'title' => 'Confidential linked matter for planning review',
+            'priority' => 'high',
+            'target_department_id' => $planningDeptId,
+            'action_required' => 'For Review',
+            'routing_direction' => WorkflowTransaction::DIRECTION_INCOMING,
+        ]);
+
+        CorrespondenceRecord::query()->create([
+            'public_id' => (string) Str::uuid(),
+            'external_reference_no' => 'CONF-EXT-2026-001',
+            'municipal_reference_no' => 'CONF-MUN-2026-001',
+            'source' => 'walk_in',
+            'channel' => 'counter',
+            'sender_name' => 'Protected Informant Alpha',
+            'sender_organization' => 'Confidential Legal Counsel LLP',
+            'sender_contact' => ['phone' => '0999-888-7777', 'email' => 'secret@counsel.test'],
+            'subject' => 'Confidential linked matter for planning review',
+            'received_at' => now()->subHours(2),
+            'receiving_department_id' => $planningDeptId,
+            'classification' => CorrespondenceClassification::Confidential,
+            'lifecycle_state' => CorrespondenceLifecycleState::Routed,
+            'workflow_transaction_id' => $confTx->id,
+        ]);
+
+        $confSecrets = [
+            'Protected Informant Alpha',
+            'Confidential Legal Counsel LLP',
+            'secret@counsel.test',
+            '0999-888-7777',
+            'CONF-MUN-2026-001',
+            'CONF-EXT-2026-001',
+            'Recorded on linked incoming correspondence',
+        ];
+
+        // Authorized current-office department_head receives gated DRRAS correspondence metadata
+        // while raw transaction.correspondence_record is never serialized in Inertia props.
+        $headLive = $this->actingAs($planningHead)
+            ->getJson("/transactions/{$confTx->id}/live")
+            ->assertOk();
+        $headLive->assertJsonPath('drras.identification.sourceDocumentNo', 'CONF-MUN-2026-001');
+        $this->assertStringContainsString('Protected Informant Alpha', (string) $headLive->json('drras.identification.senderLabel'));
+        $this->assertStringContainsString('secret@counsel.test', (string) $headLive->json('drras.identification.contactInfo'));
+
+        $headShow = $this->actingAs($planningHead)->get("/transactions/{$confTx->id}")->assertOk();
+        $headPage = $headShow->viewData('page');
+        $this->assertArrayNotHasKey('correspondence_record', $headPage['props']['transaction']);
+        $this->assertSame('CONF-MUN-2026-001', $headPage['props']['drras']['identification']['sourceDocumentNo']);
+
+        // Unauthorized actors who CAN view the WorkflowTransaction MUST NOT see confidential correspondence metadata:
+        // - same-office department_staff
+        // - former-office department_head (origin ENG, no longer current office)
+        foreach ([$planningStaff, $originHead] as $deniedActor) {
+            $showResp = $this->actingAs($deniedActor)->get("/transactions/{$confTx->id}")->assertOk();
+            $showPage = $showResp->viewData('page');
+            $this->assertArrayNotHasKey('correspondence_record', $showPage['props']['transaction']);
+            $showJson = json_encode($showPage['props'], JSON_THROW_ON_ERROR);
+            foreach ($confSecrets as $secret) {
+                $this->assertStringNotContainsString($secret, $showJson);
+            }
+
+            $liveResp = $this->actingAs($deniedActor)->getJson("/transactions/{$confTx->id}/live")->assertOk();
+            $liveJson = (string) $liveResp->getContent();
+            foreach ($confSecrets as $secret) {
+                $this->assertStringNotContainsString($secret, $liveJson);
+            }
+        }
+
+        // system_admin must also never receive correspondence metadata via presenter or endpoints
+        $adminDrrasJson = json_encode($this->presentDrras($systemAdmin, $confTx->fresh()), JSON_THROW_ON_ERROR);
+        foreach ($confSecrets as $secret) {
+            $this->assertStringNotContainsString($secret, $adminDrrasJson);
+        }
+
+        // 2. Restricted correspondence: hr_officer (who has Confidential access) is DENIED; department_head is ALLOWED.
+        $restTx = $workflow->create($originHead, [
+            'transaction_type' => 'document_review',
+            'title' => 'Restricted executive docket',
+            'priority' => 'urgent',
+            'target_department_id' => $planningDeptId,
+            'action_required' => 'For Review',
+            'routing_direction' => WorkflowTransaction::DIRECTION_INCOMING,
+        ]);
+
+        CorrespondenceRecord::query()->create([
+            'public_id' => (string) Str::uuid(),
+            'external_reference_no' => 'REST-EXT-2026-009',
+            'municipal_reference_no' => 'REST-MUN-2026-009',
+            'source' => 'walk_in',
+            'channel' => 'counter',
+            'sender_name' => 'Restricted Executive Counterparty',
+            'sender_organization' => 'Restricted Oversight Bureau',
+            'sender_contact' => ['email' => 'restricted@oversight.test'],
+            'subject' => 'Restricted executive docket',
+            'received_at' => now()->subHour(),
+            'receiving_department_id' => $planningDeptId,
+            'classification' => CorrespondenceClassification::Restricted,
+            'lifecycle_state' => CorrespondenceLifecycleState::Routed,
+            'workflow_transaction_id' => $restTx->id,
+        ]);
+
+        $restSecrets = [
+            'Restricted Executive Counterparty',
+            'Restricted Oversight Bureau',
+            'restricted@oversight.test',
+            'REST-MUN-2026-009',
+            'REST-EXT-2026-009',
+        ];
+
+        $this->actingAs($planningHead)
+            ->getJson("/transactions/{$restTx->id}/live")
+            ->assertOk()
+            ->assertJsonPath('drras.identification.sourceDocumentNo', 'REST-MUN-2026-009');
+
+        $hrShow = $this->actingAs($planningHr)->get("/transactions/{$restTx->id}")->assertOk();
+        $hrShowJson = json_encode($hrShow->viewData('page')['props'], JSON_THROW_ON_ERROR);
+        $hrLiveJson = (string) $this->actingAs($planningHr)->getJson("/transactions/{$restTx->id}/live")->assertOk()->getContent();
+        foreach ($restSecrets as $secret) {
+            $this->assertStringNotContainsString($secret, $hrShowJson);
+            $this->assertStringNotContainsString($secret, $hrLiveJson);
+        }
+    }
+
+    public function test_date_only_document_received_at_omits_fabricated_midnight_time_flag(): void
+    {
+        $this->seed();
+        $origin = User::query()->where('email', 'engineering@talibon.demo')->firstOrFail();
+        $planningHead = User::query()->where('email', 'planning@talibon.demo')->firstOrFail();
+        $workflow = app(TransactionWorkflowService::class);
+
+        $dateOnlyTx = $workflow->create($origin, [
+            'transaction_type' => 'document_review',
+            'title' => 'Incoming filing with date-only receipt date',
+            'priority' => 'normal',
+            'target_department_id' => $planningHead->employee->department_id,
+            'action_required' => 'For Review',
+            'routing_direction' => WorkflowTransaction::DIRECTION_INCOMING,
+            'document_received_at' => '2026-07-27',
+            'external_sender_name' => 'Synthetic Applicant',
+            'no_deadline' => true,
+        ]);
+
+        $dateOnlyDrras = $this->presentDrras($planningHead, $dateOnlyTx->fresh());
+        $this->assertFalse($dateOnlyDrras['identification']['dateReceivedHasTime']);
+        $this->assertFalse($dateOnlyDrras['routingRows'][0]['receivedAtHasTime']);
+
+        $timedTx = $workflow->create($origin, [
+            'transaction_type' => 'internal_request',
+            'title' => 'Internal request with real creation timestamp',
+            'priority' => 'normal',
+            'target_department_id' => $planningHead->employee->department_id,
+            'action_required' => 'For Appropriate Action',
+            'routing_direction' => WorkflowTransaction::DIRECTION_INTERNAL,
+        ]);
+
+        $timedDrras = $this->presentDrras($planningHead, $timedTx->fresh());
+        $this->assertTrue($timedDrras['identification']['dateReceivedHasTime']);
+        $this->assertTrue($timedDrras['routingRows'][0]['receivedAtHasTime']);
+    }
+
     private function createUnrelatedOfficeUser(string $deptCode): User
     {
         $dept = Department::query()->where('code', $deptCode)->first()
@@ -639,13 +818,18 @@ final class TransactionDrrasStandardizationTest extends TestCase
 
     private function createOfficeStaff(int $departmentId, string $positionTitle): User
     {
+        return $this->createOfficeUserWithRole($departmentId, 'employee', $positionTitle);
+    }
+
+    private function createOfficeUserWithRole(int $departmentId, string $role, string $positionTitle): User
+    {
         $suffix = Str::lower(Str::random(6));
         $user = User::query()->create([
             'name' => "Synthetic Staff {$suffix}",
             'email' => "staff.{$suffix}@talibon.demo",
             'username' => "staff.{$suffix}",
             'password' => 'Password123!',
-            'role' => 'employee',
+            'role' => $role,
             'is_active' => true,
             'account_status' => 'active',
         ]);
