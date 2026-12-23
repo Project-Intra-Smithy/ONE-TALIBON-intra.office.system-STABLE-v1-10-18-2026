@@ -1,8 +1,8 @@
 import { Link, usePage } from '@inertiajs/react';
 import { AlertTriangle, ArrowRight, Building2, Clock3, UserRound } from 'lucide-react';
+import { humanizeSlug } from '../../lib/format';
 import type { Paginator } from './types';
 
-const humanize = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 const formatDate = (value?: string | null) => {
     if (!value) return 'Not set';
     const date = new Date(value);
@@ -15,6 +15,7 @@ const dueTone = {
     due_soon: 'border-amber-200 bg-amber-50 text-amber-800',
     overdue: 'border-rose-200 bg-rose-50 text-rose-800',
     completed: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    no_deadline: 'border-slate-200 bg-slate-50 text-slate-600 dark:bg-slate-900/40 dark:text-slate-300 dark:border-slate-700',
 } as const;
 
 const priorityTone: Record<string, string> = {
@@ -28,6 +29,7 @@ const dueLabel = {
     due_soon: 'Due soon',
     overdue: 'Overdue',
     completed: 'Completed',
+    no_deadline: 'No deadline',
 } as const;
 
 export default function WorkItemList({ records, title }: { records: Paginator; title: string }) {
@@ -54,15 +56,15 @@ export default function WorkItemList({ records, title }: { records: Paginator; t
                             <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                                     <span className="text-xs font-bold text-blue-700 sm:text-xs">{item.reference}</span>
-                                    <span className="text-xs text-slate-500 dark:text-slate-400">{humanize(item.transactionType)}</span>
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">{humanizeSlug(item.transactionType)}</span>
                                 </div>
                                 <h2 className="mt-1 text-[13px] font-semibold leading-5 text-slate-950 sm:text-sm dark:text-slate-100">{item.title}</h2>
                                 <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Work item state">
                                     <span className={`border px-2 py-1 text-xs font-bold uppercase sm:text-xs ${priorityTone[item.priority] || priorityTone.normal}`}>
-                                        {humanize(item.priority)} priority
+                                        {humanizeSlug(item.priority)} priority
                                     </span>
                                     <span className="border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-bold uppercase text-slate-700 sm:text-xs dark:bg-slate-900/40 dark:text-slate-300 dark:border-slate-700">
-                                        {humanize(item.status)}
+                                        {humanizeSlug(item.status)}
                                     </span>
                                     <span className={`border px-2 py-1 text-xs font-bold uppercase sm:text-xs ${dueTone[item.dueState]}`}>
                                         {item.dueState === 'overdue' && <AlertTriangle size={10} className="mr-1 inline" aria-hidden="true" />}
@@ -96,7 +98,11 @@ export default function WorkItemList({ records, title }: { records: Paginator; t
                                     <div className="text-xs font-bold uppercase tracking-wide text-slate-400 xl:hidden dark:text-slate-400">Due</div>
                                     <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700 sm:text-xs dark:text-slate-300">
                                         <Clock3 size={12} className="shrink-0 text-slate-400 dark:text-slate-400" aria-hidden="true" />
-                                        {item.dueState === 'completed' ? formatDate(item.completedAt) : formatDate(item.dueAt)}
+                                        {item.dueState === 'completed'
+                                            ? formatDate(item.completedAt)
+                                            : item.dueState === 'no_deadline'
+                                              ? 'No deadline'
+                                              : formatDate(item.dueAt)}
                                     </div>
                                     <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Updated {formatDate(item.updatedAt)}</div>
                                 </div>

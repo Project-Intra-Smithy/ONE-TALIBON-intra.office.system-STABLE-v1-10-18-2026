@@ -24,7 +24,20 @@ type Props = {
     staffWorkload: StaffWorkload[];
     overview?: WorkOverview;
     originDeliveryQueueAvailable?: boolean;
-    creationOptions?: Pick<WorkRequestCreateProps, 'departments' | 'assignableEmployees' | 'actorDepartmentId' | 'actorEmployeeId' | 'intraOfficeDirectEnabled' | 'requestCategories' | 'actionOptions'> | null;
+    creationOptions?: Pick<
+        WorkRequestCreateProps,
+        | 'departments'
+        | 'assignableEmployees'
+        | 'actorDepartmentId'
+        | 'actorEmployeeId'
+        | 'intraOfficeDirectEnabled'
+        | 'requestCategories'
+        | 'actionOptions'
+        | 'priorityLabels'
+        | 'directionOptions'
+        | 'routingPurposeOptions'
+        | 'informationalActions'
+    > | null;
     validationDelegates?: ValidationDelegatesWorkspace | null;
 };
 
@@ -406,7 +419,15 @@ function WorkRequestTable({ items, pageUrl, labelId }: { items: WorkItem[]; page
                             <tr key={item.reference}>
                                 <th scope="row" className="max-w-xs font-normal xl:max-w-md">
                                     <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold text-[var(--brand-ink)]">
-                                        <span>{item.reference}</span>
+                                        <span>{item.sourceDocumentNo || item.reference}</span>
+                                        {item.sourceDocumentNo && item.sourceDocumentNo !== item.reference && (
+                                            <span className="font-normal text-[var(--ink-secondary)]">({item.reference})</span>
+                                        )}
+                                        {item.routingDirection && item.routingDirection !== 'internal' && (
+                                            <span className="rounded bg-[var(--status-info-bg)] px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wide text-[var(--status-info-fg)]">
+                                                {humanizeSlug(item.routingDirection)}
+                                            </span>
+                                        )}
                                         {item.requestMode === 'intra_office_direct' && (
                                             <span className="rounded bg-[var(--brand-soft)] px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wide text-[var(--brand-ink)]">
                                                 Same-office
@@ -432,11 +453,13 @@ function WorkRequestTable({ items, pageUrl, labelId }: { items: WorkItem[]; page
                                 </td>
                                 <td data-label="Priority" className="whitespace-nowrap">
                                     <StatusBadge tone={toneForWorkState(item.priority)}>
-                                        {humanizeSlug(item.priority)}
+                                        {item.priorityLabel || humanizeSlug(item.priority)}
                                     </StatusBadge>
                                 </td>
                                 <td data-label="Due" className={`whitespace-nowrap text-xs font-medium xl:text-sm ${isOverdue ? 'font-bold text-[var(--status-danger-fg)]' : 'text-[var(--ink-secondary)]'}`}>
-                                    {isOverdue ? `Overdue · ${formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}` : formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}
+                                    {item.dueAt
+                                        ? (isOverdue ? `Overdue · ${formatDatePH(item.dueAt, { month: 'short', day: 'numeric' })}` : formatDatePH(item.dueAt, { month: 'short', day: 'numeric' }))
+                                        : (item.deadlineMode === 'none' ? 'Not indicated' : 'Not recorded')}
                                 </td>
                                 <td data-label="Status" className="whitespace-nowrap">
                                     <StatusBadge tone={toneForWorkState(item.status)}>

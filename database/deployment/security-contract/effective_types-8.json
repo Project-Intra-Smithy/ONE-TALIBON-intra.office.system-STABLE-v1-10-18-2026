@@ -1,6 +1,48 @@
 [
   {
     "rolname": "kirion_g1b_owner",
+    "name": "public.offboarding_tasks",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.onboarding_cases",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.onboarding_tasks",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.operational_items",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.ops009_close_audit_bindings",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.ops009_origin_delivery_exception_actions",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.ops009_origin_delivery_exceptions",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
     "name": "public.outbox_messages",
     "usage": true,
     "grantable": true
@@ -152,6 +194,12 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public.transaction_events",
+    "usage": true,
+    "grantable": true
+  },
+  {
+    "rolname": "kirion_g1b_owner",
+    "name": "public.transaction_review_entries",
     "usage": true,
     "grantable": true
   },
@@ -548,54 +596,6 @@
   {
     "rolname": "kirion_g1b_repair",
     "name": "public._employee_health_access_grants",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._employee_health_records",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._employee_movement_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._employee_movements",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._employees",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._initial_admin_bootstraps",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._integration_client_credentials",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._integration_clients",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_repair",
-    "name": "public._integration_idempotency_records",
     "usage": true,
     "grantable": false
   }

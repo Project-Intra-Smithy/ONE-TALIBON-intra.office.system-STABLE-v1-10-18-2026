@@ -26,6 +26,7 @@ use App\Models\WorkflowTransaction;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -229,7 +230,7 @@ class TransactionWorkflowService
         $initialStatus = $definition->initialStatus();
         $now = now();
         $timestamp = $now->format('Y-m-d H:i:sP');
-        $dueAt = $this->sla->resolve((string) $data['priority'], $data['due_at'] ?? null);
+        [$dueAt, $deadlineMode] = $this->resolveDeadline($data);
 
         $insertPayload = [
             'transaction_type' => (string) $data['transaction_type'],
@@ -245,7 +246,7 @@ class TransactionWorkflowService
             'assigned_employee_id' => $assignedEmployeeId,
             'status' => $initialStatus,
             'received_at' => $timestamp,
-            'due_at' => $dueAt->format('Y-m-d H:i:sP'),
+            'due_at' => $dueAt?->format('Y-m-d H:i:sP'),
             'created_at' => $timestamp,
             'updated_at' => $timestamp,
         ];
@@ -254,6 +255,13 @@ class TransactionWorkflowService
         }
         if ($assignedEmployeeId !== null) {
             $insertPayload['assignment_sequence'] = 1;
+        }
+        $hasDrrasInsert = (bool) ($connection->selectOne(
+            "SELECT has_column_privilege(current_user, 'public.transactions', 'routing_direction', 'INSERT') AS ok",
+        )?->ok ?? false);
+        if ($hasDrrasInsert) {
+            $insertPayload['routing_direction'] = $this->resolveRoutingDirection($data);
+            $insertPayload['deadline_mode'] = $deadlineMode;
         }
 
         $transactionId = (int) $connection->table('transactions')->insertGetId($insertPayload);
@@ -558,8 +566,11 @@ class TransactionWorkflowService
         $access = $this->access ?? app(TransactionAccessDecider::class);
 
         $actorIsValidationDelegate = false;
-        if (in_array($action, ['close', 'return_for_revision', 'cancel'], true)
-            && (int) $lockedTransaction->origin_department_id === $actor->officeId) {
+        $delegateForOrigin = in_array($action, ['close', 'return_for_revision', 'cancel'], true)
+            && (int) $lockedTransaction->origin_department_id === $actor->officeId;
+        $delegateForCurrent = $action === 'recommend'
+            && (int) $lockedTransaction->current_department_id === $actor->officeId;
+        if ($delegateForOrigin || $delegateForCurrent) {
             $canReadDelegates = (bool) ($connection->selectOne(
                 "SELECT has_table_privilege(current_user, 'public.work_request_validation_delegates', 'SELECT') AS ok",
             )?->ok ?? false);
@@ -623,6 +634,7 @@ class TransactionWorkflowService
             'assign' => $access->allows($buildContext(TransactionAccessDecider::ASSIGN)),
             'acknowledge' => $access->allows($buildContext(TransactionAccessDecider::ACKNOWLEDGE)),
             'record_note' => $access->allows($buildContext(TransactionAccessDecider::RECORD_NOTE)),
+            'recommend' => $access->allows($buildContext(TransactionAccessDecider::RECOMMEND)),
             'cancel' => $access->allows($buildContext(TransactionAccessDecider::CANCEL)),
             'approve', 'disapprove' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION)),
             'request_information' => $access->allows($buildContext(TransactionAccessDecider::MAYOR_DECISION))
@@ -800,7 +812,7 @@ class TransactionWorkflowService
 
     private function validateCompletionRemarks(string $action, ?string $remarks): ?string
     {
-        if (! in_array($action, ['close', 'submit_output', 'return_for_revision', 'cancel', 'record_note'], true)) {
+        if (! in_array($action, ['close', 'submit_output', 'return_for_revision', 'cancel', 'record_note', 'recommend'], true)) {
             return $remarks;
         }
 
@@ -811,6 +823,7 @@ class TransactionWorkflowService
                 'return_for_revision' => 'Enter a revision reason of 1 to 2000 characters.',
                 'cancel' => 'Enter a cancellation reason of 1 to 2000 characters.',
                 'record_note' => 'Enter an operational status or hold note of 1 to 2000 characters.',
+                'recommend' => 'Enter a recommendation or endorsement remark of 1 to 2000 characters.',
                 default => 'Enter a completion outcome of 1 to 2000 characters.',
             };
 
@@ -834,6 +847,7 @@ class TransactionWorkflowService
             'assign' => 'assign',
             'acknowledge' => 'acknowledge',
             'record_note' => 'recordNote',
+            'recommend' => 'recommend',
             'cancel' => 'cancel',
             'approve', 'disapprove' => 'mayorDecision',
             'request_information' => Gate::forUser($actor)->allows('mayorDecision', $transaction)
@@ -977,9 +991,29 @@ class TransactionWorkflowService
             $actor->employee?->id ? (int) $actor->employee->id : null,
         );
 
+        [$dueAt, $deadlineMode] = $this->resolveDeadline($data);
+        $routingDirection = $this->resolveRoutingDirection($data);
+        $routingPurposes = isset($data['routing_purposes']) && is_array($data['routing_purposes']) && $data['routing_purposes'] !== []
+            ? array_values(array_unique($data['routing_purposes']))
+            : null;
+        $documentReceivedAt = ! empty($data['document_received_at'])
+            ? Carbon::parse($data['document_received_at'])
+            : null;
+
         $transaction = WorkflowTransaction::query()->create([
             'transaction_type' => $data['transaction_type'],
             'request_mode' => $requestMode,
+            'routing_direction' => $routingDirection,
+            'deadline_mode' => $deadlineMode,
+            'source_document_no' => $data['source_document_no'] ?? null,
+            'document_received_at' => $documentReceivedAt,
+            'received_date_note' => $data['received_date_note'] ?? null,
+            'external_sender_name' => $data['external_sender_name'] ?? null,
+            'external_sender_organization' => $data['external_sender_organization'] ?? null,
+            'external_sender_contact' => $data['external_sender_contact'] ?? null,
+            'physical_attachments_note' => $data['physical_attachments_note'] ?? null,
+            'routing_purposes' => $routingPurposes,
+            'routing_purpose_other' => $data['routing_purpose_other'] ?? null,
             'request_category' => $data['request_category'] ?? null,
             'request_type' => $data['request_type'] ?? null,
             'action_required' => $data['action_required'] ?? null,
@@ -993,7 +1027,7 @@ class TransactionWorkflowService
             'assignment_sequence' => $assignedEmployeeId !== null ? 1 : 0,
             'status' => $definition->initialStatus(),
             'received_at' => now(),
-            'due_at' => $this->sla->resolve($data['priority'], $data['due_at'] ?? null),
+            'due_at' => $dueAt,
         ]);
 
         $transaction->update([
@@ -1001,6 +1035,54 @@ class TransactionWorkflowService
         ]);
 
         return $transaction;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array{0: ?Carbon, 1: string}
+     */
+    private function resolveDeadline(array $data): array
+    {
+        $noDeadline = filter_var($data['no_deadline'] ?? false, FILTER_VALIDATE_BOOL);
+        if ($noDeadline) {
+            $direction = $this->resolveRoutingDirection($data);
+            $actionRequired = isset($data['action_required']) ? (string) $data['action_required'] : null;
+            $informationalActions = (array) config('work_requests.informational_actions', ['For Information', 'For Filing / Record']);
+            $eligible = $direction === WorkflowTransaction::DIRECTION_INCOMING
+                || ($actionRequired !== null && in_array($actionRequired, $informationalActions, true));
+
+            if (! $eligible) {
+                throw ValidationException::withMessages([
+                    'no_deadline' => 'No deadline specified is only available for incoming or informational transactions.',
+                ]);
+            }
+
+            if (! empty($data['due_at'])) {
+                throw ValidationException::withMessages([
+                    'due_at' => 'Clear the target completion date when selecting No deadline specified.',
+                ]);
+            }
+
+            return [null, WorkflowTransaction::DEADLINE_NONE];
+        }
+
+        if (! empty($data['due_at'])) {
+            return [$this->sla->resolve((string) $data['priority'], $data['due_at']), WorkflowTransaction::DEADLINE_EXPLICIT];
+        }
+
+        return [$this->sla->resolve((string) $data['priority'], null), WorkflowTransaction::DEADLINE_SLA_DEFAULT];
+    }
+
+    /** @param array<string, mixed> $data */
+    private function resolveRoutingDirection(array $data): ?string
+    {
+        if (isset($data['routing_direction']) && is_string($data['routing_direction']) && trim($data['routing_direction']) !== '') {
+            return strtolower(trim($data['routing_direction']));
+        }
+
+        return (string) ($data['transaction_type'] ?? '') === 'internal_request'
+            ? WorkflowTransaction::DIRECTION_INTERNAL
+            : null;
     }
 
     private function initialAssignmentId(

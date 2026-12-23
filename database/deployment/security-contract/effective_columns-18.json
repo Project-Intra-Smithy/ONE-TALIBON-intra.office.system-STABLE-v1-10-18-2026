@@ -1,6 +1,116 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.documents.owner_department_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.public_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.retention_code",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.security_domain",
+    "rights": "{t,f,t,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.size_bytes",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.storage_disk",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.storage_path",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.title",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.updated_at",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.documents.uploaded_by_user_id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.dtr_period_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.first_in_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.generated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.last_out_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.leave_status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.raw_event_count",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.source_status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.dtr_daily_summaries.work_date",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.dtr_periods.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
@@ -387,116 +497,6 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.employee_movements.to_position_title",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employee_movements.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.appointment_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.biometric_external_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.contract_end_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.date_of_birth",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.emergency_contact_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.emergency_contact_phone",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.emergency_contact_relationship",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.employee_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.employment_start_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.employment_status",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.employment_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.full_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.gsis_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.home_address",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.mobile_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.pagibig_number",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.personal_email",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "kirion_g1b_custody",
-    "name": "public.employees.philhealth_number",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

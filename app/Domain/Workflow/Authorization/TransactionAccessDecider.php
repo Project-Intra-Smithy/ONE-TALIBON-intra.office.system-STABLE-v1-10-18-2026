@@ -28,6 +28,10 @@ final class TransactionAccessDecider
 
     public const RECORD_NOTE = 'record_note';
 
+    public const RECOMMEND = 'recommend';
+
+    public const RECORD_REVIEW_ENTRY = 'record_review_entry';
+
     public const CANCEL = 'cancel';
 
     public function allows(AuthorizationContext $context): bool
@@ -50,6 +54,8 @@ final class TransactionAccessDecider
             self::ACKNOWLEDGE => $this->canAcknowledge($context),
             self::MAYOR_DECISION => $this->canMayorDecision($context),
             self::RECORD_NOTE => $this->canRecordNote($context),
+            self::RECOMMEND => $this->canRecommend($context),
+            self::RECORD_REVIEW_ENTRY => $this->canRecordReviewEntry($context),
             self::CANCEL => $this->canCancel($context),
             default => false,
         };
@@ -222,6 +228,45 @@ final class TransactionAccessDecider
         }
 
         return $context->hasResourceOfficeAuthority() || $context->isActorOriginOffice();
+    }
+
+    private function canRecommend(AuthorizationContext $context): bool
+    {
+        if (in_array($context->workflowState, config('workflow.default.terminal_statuses', ['approved', 'disapproved', 'closed', 'cancelled']), true)
+            || in_array($context->workflowState, ['for_acceptance', 'for_approval'], true)) {
+            return false;
+        }
+
+        if ($context->hasRole('system_admin') || ! $context->isActorResourceOffice()) {
+            return false;
+        }
+
+        return $this->hasOriginValidationAuthority($context);
+    }
+
+    private function canRecordReviewEntry(AuthorizationContext $context): bool
+    {
+        if (in_array($context->workflowState, config('workflow.default.terminal_statuses', ['approved', 'disapproved', 'closed', 'cancelled']), true)) {
+            return false;
+        }
+
+        if ($context->hasRole('system_admin')) {
+            return false;
+        }
+
+        $isOperationalParticipant = $context->can(TransactionCapabilities::TRANSITION)
+            || ($context->can(TransactionCapabilities::MAYOR_DECISION) && $context->resourceOfficeCode === 'MAYOR');
+
+        if (! $isOperationalParticipant) {
+            return false;
+        }
+
+        if ($context->isIntraOfficeDirect()) {
+            return $context->isActorResourceOffice()
+                && ($context->isActorAssigned() || $context->hasRole('department_head'));
+        }
+
+        return $context->hasResourceOfficeAuthority();
     }
 
     private function canCancel(AuthorizationContext $context): bool

@@ -2,7 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import {
     AlertTriangle,
     ArrowLeft,
-    ArrowRight,
+    Award,
     CalendarClock,
     CheckCircle2,
     ChevronRight,
@@ -11,6 +11,7 @@ import {
     HelpCircle,
     Info,
     MessageSquarePlus,
+    Printer,
     Radio,
     RotateCcw,
     Send,
@@ -20,6 +21,14 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import EvidenceFields from '../../components/documents/EvidenceFields';
 import EvidenceList, { type EvidencePayload } from '../../components/documents/EvidenceList';
+import DrrasSlipPrintView from '../../components/transactions/DrrasSlipPrintView';
+import {
+    DrrasDispositionCard,
+    DrrasIdentificationCard,
+    DrrasRoutingTable,
+    DrrasTechnicalReviewPanel,
+} from '../../components/transactions/DrrasWorkspaceSections';
+import type { DrrasPayload } from '../../components/transactions/drrasTypes';
 import { StatusBadge, toneForWorkState } from '../../components/ui';
 import RelatedWorkPanel from '../../components/workflow/RelatedWorkPanel';
 import { useVisiblePolling } from '../../hooks/useVisiblePolling';
@@ -67,7 +76,7 @@ type Tx = {
     events: Event[];
 };
 type Accountability = {
-    dueState: 'on_track' | 'due_soon' | 'overdue' | 'completed';
+    dueState: 'on_track' | 'due_soon' | 'overdue' | 'completed' | 'no_deadline';
     timeInCurrentOffice: string;
     receivedAt?: string | null;
     dueAt?: string | null;
@@ -82,6 +91,8 @@ type Permissions = {
     canSubmitOutput?: boolean;
     canReturnForRevision?: boolean;
     canRecordNote?: boolean;
+    canRecommend?: boolean;
+    canRecordReviewEntry?: boolean;
     canCancel?: boolean;
 };
 type ClosureStatus = {
@@ -135,6 +146,7 @@ type LivePayload = {
     allowedActions?: AllowedActions;
     assignableEmployees: Employee[];
     events: Event[];
+    drras?: DrrasPayload;
 };
 type WorkflowForm = {
     action: string;
@@ -523,6 +535,7 @@ function isValidEvidencePayload(value: unknown): value is EvidencePayload {
 
 export default function Show({
     transaction: initialTx,
+    drras: initialDrras,
     departments,
     assignableEmployees: initialAssignableEmployees,
     accountability: initialAccountability,
@@ -533,6 +546,7 @@ export default function Show({
     returnTo,
 }: {
     transaction: Tx;
+    drras?: DrrasPayload;
     departments: Dept[];
     assignableEmployees: Employee[];
     accountability: Accountability;
@@ -543,6 +557,7 @@ export default function Show({
     returnTo: string;
 }) {
     const [tx, setTx] = useState(initialTx);
+    const [drrasState, setDrrasState] = useState<DrrasPayload | undefined>(initialDrras);
     const [assignableEmployees, setAssignableEmployees] = useState(initialAssignableEmployees);
     const [accountability, setAccountability] = useState(initialAccountability);
     const [closureStatus, setClosureStatus] = useState<ClosureStatus | undefined>(initialClosureStatus);
@@ -628,6 +643,9 @@ export default function Show({
                 if (payload.allowedActions) {
                     setAllowedActions(payload.allowedActions);
                 }
+                if (payload.drras) {
+                    setDrrasState(payload.drras);
+                }
             },
             onApplyEvidence: (nextEvidence) => setEvidenceState(nextEvidence),
             onLiveStateChange: (nextState) => setLiveState(nextState),
@@ -644,6 +662,7 @@ export default function Show({
     useEffect(() => {
         const initialMaxEventId = initialTx.events.reduce((latest, event) => Math.max(latest, event.id), 0);
         setTx(initialTx);
+        setDrrasState(initialDrras);
         setAssignableEmployees(initialAssignableEmployees);
         setAccountability(initialAccountability);
         setClosureStatus(initialClosureStatus);
@@ -652,7 +671,7 @@ export default function Show({
         setEvidenceState(initialEvidence);
         setConfirmingCancel(false);
         liveLifecycleRef.current?.reset(initialTx.id, initialMaxEventId);
-    }, [initialTx, initialAssignableEmployees, initialAccountability, initialClosureStatus, initialPermissions, initialAllowedActions, initialEvidence]);
+    }, [initialTx, initialDrras, initialAssignableEmployees, initialAccountability, initialClosureStatus, initialPermissions, initialAllowedActions, initialEvidence]);
 
     useEffect(() => {
         liveLifecycleRef.current?.activate();
@@ -730,6 +749,12 @@ export default function Show({
         ? allowedActions.record_note.allowed
         : Boolean(permissions.canRecordNote);
 
+    const canRecommend = allowedActions?.recommend
+        ? allowedActions.recommend.allowed
+        : Boolean(permissions.canRecommend);
+
+    const canRecordReviewEntry = Boolean(permissions.canRecordReviewEntry);
+
     const canCancel = allowedActions?.cancel
         ? allowedActions.cancel.allowed
         : Boolean(permissions.canCancel);
@@ -744,6 +769,7 @@ export default function Show({
         || permissions.canAssign
         || canAcknowledge
         || canRecordNote
+        || canRecommend
         || canCancel;
 
     const originName = tx.origin_department.short_name || tx.origin_department.name;
@@ -766,7 +792,13 @@ export default function Show({
 
     return (
         <AppLayout title={`${tx.reference_no} — Work Request`}>
-            <div className="civic-page mx-auto max-w-[1440px] space-y-4 px-4 py-4 sm:px-6">
+            {drrasState && (
+                <DrrasSlipPrintView
+                    drras={drrasState}
+                    isTerminal={Boolean(closureStatus?.isClosed)}
+                />
+            )}
+            <div className="drras-screen-only civic-page mx-auto max-w-[1440px] space-y-4 px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm">
                         <Link href={returnTo} className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[var(--brand-ink)] hover:underline">
@@ -778,19 +810,42 @@ export default function Show({
                             {tx.reference_no}
                         </span>
                     </nav>
-                    <div
-                        role="status"
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-                            liveState === 'current'
-                                ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-fg)]'
-                                : 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-fg)]'
-                        }`}
-                    >
-                        <Radio size={13} aria-hidden="true" />
-                        <span>{liveStatusLabel}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                        {drrasState && (
+                            <button
+                                type="button"
+                                onClick={() => window.print()}
+                                className="municipal-secondary-button"
+                            >
+                                <Printer size={14} aria-hidden="true" />
+                                <span>Print DRRAS / Save PDF</span>
+                            </button>
+                        )}
+                        <div
+                            role="status"
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                                liveState === 'current'
+                                    ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-fg)]'
+                                    : 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-fg)]'
+                            }`}
+                        >
+                            <Radio size={13} aria-hidden="true" />
+                            <span>{liveStatusLabel}</span>
+                        </div>
                     </div>
                 </div>
 
+                {drrasState ? (
+                    <DrrasIdentificationCard
+                        drras={drrasState}
+                        status={tx.status}
+                        dueState={accountability.dueState}
+                        requestMode={tx.request_mode}
+                        timeInCurrentOffice={accountability.timeInCurrentOffice}
+                        isAssignmentAcknowledged={tx.is_assignment_acknowledged}
+                        assignmentAcknowledgedAt={tx.assignment_acknowledged_at}
+                    />
+                ) : (
                 <section className="tcds-card p-4 sm:p-5">
                     <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div className="min-w-0">
@@ -849,7 +904,7 @@ export default function Show({
                         <div className="min-w-0">
                             <dt className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">Due</dt>
                             <dd className="mt-0.5 whitespace-nowrap font-semibold text-[var(--ink-primary)]">
-                                {accountability.dueAt ? formatDatePH(accountability.dueAt) : 'Not set'}
+                                {accountability.dueAt ? formatDatePH(accountability.dueAt) : 'Not indicated'}
                             </dd>
                         </div>
                         <div className="min-w-0">
@@ -858,6 +913,7 @@ export default function Show({
                         </div>
                     </dl>
                 </section>
+                )}
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_290px] xl:grid-cols-[minmax(0,1.45fr)_320px] lg:items-start">
                     <div className="min-w-0 space-y-4">
@@ -1188,9 +1244,20 @@ export default function Show({
                                     </div>
                                 )}
 
-                                {(canRecordNote || canCancel) && (
+                                {(canRecordNote || canRecommend || canCancel) && (
                                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3">
                                         <div className="flex flex-wrap items-center gap-2">
+                                            {canRecommend && (
+                                                <button
+                                                    type="button"
+                                                    disabled={form.processing || !form.data.remarks.trim()}
+                                                    onClick={() => transition('recommend')}
+                                                    className="municipal-secondary-button disabled:opacity-50"
+                                                >
+                                                    <Award size={14} aria-hidden="true" />
+                                                    <span>Record Recommendation / Endorsement</span>
+                                                </button>
+                                            )}
                                             {canRecordNote && (
                                                 <button
                                                     type="button"
@@ -1246,6 +1313,18 @@ export default function Show({
                             </section>
                         )}
 
+                        {drrasState ? (
+                            <>
+                                <DrrasRoutingTable drras={drrasState} />
+                                <DrrasTechnicalReviewPanel
+                                    transactionId={tx.id}
+                                    drras={drrasState}
+                                    canRecordReviewEntry={canRecordReviewEntry && liveLifecycleActive}
+                                    returnTo={returnTo}
+                                />
+                                <DrrasDispositionCard drras={drrasState} />
+                            </>
+                        ) : (
                         <section className="tcds-card overflow-hidden" aria-labelledby="routing-history-heading">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] bg-[var(--surface-recessed)] px-4 py-3 sm:px-5">
                                 <div>
@@ -1265,7 +1344,7 @@ export default function Show({
                                 {tx.events.map((event) => (
                                     <div key={event.id} className="grid gap-2.5 px-4 py-3.5 sm:px-5 md:grid-cols-[28px_minmax(0,1fr)_auto]">
                                         <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                                            <ArrowRight size={14} aria-hidden="true" />
+                                            <Clock3 size={14} aria-hidden="true" />
                                         </div>
                                         <div className="min-w-0">
                                             <div className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -1293,6 +1372,7 @@ export default function Show({
                                 ))}
                             </div>
                         </section>
+                        )}
                     </div>
 
                     <aside className="space-y-4">

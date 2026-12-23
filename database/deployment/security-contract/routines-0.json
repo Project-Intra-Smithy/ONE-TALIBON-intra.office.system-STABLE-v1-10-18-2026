@@ -570,6 +570,24 @@
     ]
   },
   {
+    "name": "public.transaction_review_entries_append_only_guard()",
+    "owner": "kirion_g1b_owner",
+    "prosecdef": false,
+    "proleakproof": false,
+    "proconfig": "{search_path=pg_catalog}",
+    "provolatile": "v",
+    "proparallel": "u",
+    "definition": "CREATE OR REPLACE FUNCTION public.transaction_review_entries_append_only_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nBEGIN\n    RAISE EXCEPTION 'Transaction technical review entries are append-only and immutable'\n        USING ERRCODE = '23514';\nEND;\n$function$\n",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "EXECUTE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public.wr_val_delegates_terminal_revocation_guard()",
     "owner": "kirion_g1b_owner",
     "prosecdef": false,

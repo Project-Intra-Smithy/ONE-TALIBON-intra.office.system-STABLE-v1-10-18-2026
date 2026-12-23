@@ -32,18 +32,24 @@ final readonly class TransactionAuthorizationContextFactory
 
         if ($actor !== null
             && $transaction !== null
-            && $actorOfficeId !== null
-            && (int) $transaction->origin_department_id === $actorOfficeId
-            && in_array($requestedAction, [
-                TransactionAccessDecider::CLOSE,
-                TransactionAccessDecider::RETURN_FOR_REVISION,
-                TransactionAccessDecider::CANCEL,
-            ], true)) {
-            $actorIsValidationDelegate = WorkRequestValidationDelegate::query()
-                ->active()
-                ->where('department_id', $actorOfficeId)
-                ->where('user_id', $actorUserId)
-                ->exists();
+            && $actorOfficeId !== null) {
+            $delegateForOrigin = (int) $transaction->origin_department_id === $actorOfficeId
+                && in_array($requestedAction, [
+                    TransactionAccessDecider::CLOSE,
+                    TransactionAccessDecider::RETURN_FOR_REVISION,
+                    TransactionAccessDecider::CANCEL,
+                ], true);
+
+            $delegateForCurrent = (int) $transaction->current_department_id === $actorOfficeId
+                && $requestedAction === TransactionAccessDecider::RECOMMEND;
+
+            if ($delegateForOrigin || $delegateForCurrent) {
+                $actorIsValidationDelegate = WorkRequestValidationDelegate::query()
+                    ->active()
+                    ->where('department_id', $actorOfficeId)
+                    ->where('user_id', $actorUserId)
+                    ->exists();
+            }
         }
 
         $outputSubmittedByUserId = $transaction?->output_submitted_by_user_id !== null

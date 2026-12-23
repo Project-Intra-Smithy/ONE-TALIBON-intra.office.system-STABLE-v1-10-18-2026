@@ -247,6 +247,25 @@
     ]
   },
   {
+    "name": "public._transaction_review_entries",
+    "typtype": "b",
+    "owner": "kirion_g1b_owner",
+    "acl": [
+      [
+        "kirion_g1b_owner",
+        "PUBLIC",
+        "USAGE",
+        false
+      ],
+      [
+        "kirion_g1b_owner",
+        "kirion_g1b_owner",
+        "USAGE",
+        false
+      ]
+    ]
+  },
+  {
     "name": "public._transactions",
     "typtype": "b",
     "owner": "kirion_g1b_owner",
@@ -1863,25 +1882,6 @@
   },
   {
     "name": "public.staff_activation_invitations",
-    "typtype": "c",
-    "owner": "kirion_g1b_owner",
-    "acl": [
-      [
-        "kirion_g1b_owner",
-        "PUBLIC",
-        "USAGE",
-        false
-      ],
-      [
-        "kirion_g1b_owner",
-        "kirion_g1b_owner",
-        "USAGE",
-        false
-      ]
-    ]
-  },
-  {
-    "name": "public.task_events",
     "typtype": "c",
     "owner": "kirion_g1b_owner",
     "acl": [

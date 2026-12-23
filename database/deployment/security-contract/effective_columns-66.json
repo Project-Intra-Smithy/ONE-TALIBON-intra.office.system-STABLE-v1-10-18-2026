@@ -1,502 +1,502 @@
 [
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.created_at",
+    "name": "public.asset_inventory_scans.asset_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.created_by_user_id",
+    "name": "public.asset_inventory_scans.asset_inventory_session_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.department_id",
+    "name": "public.asset_inventory_scans.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.description",
+    "name": "public.asset_inventory_scans.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.ends_at",
+    "name": "public.asset_inventory_scans.observed_condition",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.event_key",
+    "name": "public.asset_inventory_scans.observed_location",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.event_type",
+    "name": "public.asset_inventory_scans.remarks",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.id",
+    "name": "public.asset_inventory_scans.scan_value",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.location",
+    "name": "public.asset_inventory_scans.scanned_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.priority",
+    "name": "public.asset_inventory_scans.scanned_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.revision",
+    "name": "public.asset_inventory_scans.updated_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.scope",
+    "name": "public.asset_inventory_scans.verification_status",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.source_domain",
+    "name": "public.asset_inventory_sessions.closed_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.source_id",
+    "name": "public.asset_inventory_sessions.closed_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.source_type",
+    "name": "public.asset_inventory_sessions.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.starts_at",
+    "name": "public.asset_inventory_sessions.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.status",
+    "name": "public.asset_inventory_sessions.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.title",
+    "name": "public.asset_inventory_sessions.inventory_date",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.updated_at",
+    "name": "public.asset_inventory_sessions.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.updated_by_user_id",
+    "name": "public.asset_inventory_sessions.session_code",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.calendar_events.user_id",
+    "name": "public.asset_inventory_sessions.started_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.actor_user_id",
+    "name": "public.asset_inventory_sessions.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_inventory_sessions.title",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_inventory_sessions.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.actual_cost",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.asset_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.completed_on",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.condition_after",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.condition_before",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.created_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.estimated_cost",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.issue_description",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.maintenance_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.service_provider",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.started_on",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_maintenance_records.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.accounting_reference",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.asset_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.book_value",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.notes",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.reconciled_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.reconciled_by_user_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.asset_reconciliations.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.accountable_employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.acquisition_cost",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.acquisition_date",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.category",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.condition",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.current_department_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.description",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.funding_source",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.ics_reference",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.par_reference",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.physical_location",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.property_number",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.qr_value",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.reconciliation_status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.serial_number",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.status",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.supplier",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.updated_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.assets.warranty_until",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.created_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.employee_id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.event_type",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.external_reference",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.id",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.occurred_at",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.attendance_logs.source",
+    "rights": "{f,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.audit_logs.action",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.correlation_id",
+    "name": "public.audit_logs.actor_department_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.correspondence_record_id",
+    "name": "public.audit_logs.actor_user_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.event",
+    "name": "public.audit_logs.correlation_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
+    "name": "public.audit_logs.created_at",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.integration_client_actor_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.metadata",
+    "name": "public.audit_logs.custody_operation_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.n03_municipal_actor",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_events.new_lifecycle_state",
+    "name": "public.audit_logs.entity_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.occurred_at",
+    "name": "public.audit_logs.entity_type",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.office_department_id",
+    "name": "public.audit_logs.id",
+    "rights": "{t,f,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.audit_logs.integration_client_id",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.previous_lifecycle_state",
+    "name": "public.audit_logs.ip_address",
+    "rights": "{f,t,f,f,f,f,f,f}"
+  },
+  {
+    "rolname": "n03_command",
+    "name": "public.audit_logs.outcome",
     "rights": "{t,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_events.remarks",
-    "rights": "{t,t,f,f,f,f,f,f}"
+    "name": "public.audit_logs.summary",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.action_started_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
+    "name": "public.audit_logs.user_agent",
+    "rights": "{f,t,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.action_started_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.channel",
+    "name": "public.calendar_authorities.authority_type",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.classification",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.classified_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.classified_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.created_at",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.external_reference_no",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.lifecycle_state",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.municipal_reference_no",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.originating_external_reference",
+    "name": "public.calendar_authorities.authorization_reference",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.public_id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.received_at",
+    "name": "public.calendar_authorities.created_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.received_source_identity",
+    "name": "public.calendar_authorities.department_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_department_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_integration_client_credential_id",
+    "name": "public.calendar_authorities.granted_at",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.receiving_integration_client_id",
+    "name": "public.calendar_authorities.granted_by_user_id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.registered_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.registered_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.routed_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.routed_by_user_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_contact",
+    "name": "public.calendar_authorities.id",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_name",
+    "name": "public.calendar_authorities.notes",
     "rights": "{f,f,f,f,f,f,f,f}"
   },
   {
     "rolname": "n03_command",
-    "name": "public.correspondence_records.sender_organization",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.source",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.subject",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.summary",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.updated_at",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_records.workflow_transaction_id",
-    "rights": "{t,f,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.created_at",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.last_value",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.updated_at",
-    "rights": "{t,t,t,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.correspondence_reference_counters.year",
-    "rights": "{t,t,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.branch",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.code",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.id",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.is_active",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.is_routable",
-    "rights": "{t,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.name",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.office_type",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.parent_department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.short_name",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.sort_order",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.departments.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_maps",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_plans",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.can_manage_ppas",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.created_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.department_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.designated_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.employee_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.revoked_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.revoked_by_user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.updated_at",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.designated_planning_staff.user_id",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.adoption_date",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.adoption_reference",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.authority",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.chapters",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.code",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.coordinating_offices",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.coverage_end",
-    "rights": "{f,f,f,f,f,f,f,f}"
-  },
-  {
-    "rolname": "n03_command",
-    "name": "public.development_plans.coverage_start",
+    "name": "public.calendar_authorities.revocation_reason",
     "rights": "{f,f,f,f,f,f,f,f}"
   }
 ]

@@ -49,6 +49,8 @@ final class TransactionLiveQuery
         $canAssign = ! $terminal && $actor->can('assign', $transaction);
         $canAcknowledge = ! $terminal && $actor->can('acknowledge', $transaction);
         $canRecordNote = ! $terminal && $actor->can('recordNote', $transaction);
+        $canRecommend = ! $terminal && $actor->can('recommend', $transaction);
+        $canRecordReviewEntry = ! $terminal && $actor->can('recordReviewEntry', $transaction);
         $canCancel = ! $terminal && $actor->can('cancel', $transaction);
 
         $permissions = [
@@ -60,6 +62,8 @@ final class TransactionLiveQuery
             'canAssign' => $canAssign,
             'canAcknowledge' => $canAcknowledge,
             'canRecordNote' => $canRecordNote,
+            'canRecommend' => $canRecommend,
+            'canRecordReviewEntry' => $canRecordReviewEntry,
             'canCancel' => $canCancel,
         ];
 
@@ -74,6 +78,7 @@ final class TransactionLiveQuery
                 'assign' => $canAssign,
                 'acknowledge' => $canAcknowledge,
                 'record_note' => $canRecordNote,
+                'recommend' => $canRecommend,
                 'cancel' => $canCancel,
                 'approve', 'disapprove' => $canMayorDecision,
                 'request_information' => $canMayorDecision || $canTransition,
@@ -81,7 +86,7 @@ final class TransactionLiveQuery
             };
             $allowedActions[$action] = [
                 'allowed' => $validFromState && $authorized,
-                'requiresRemarks' => in_array($action, ['close', 'submit_output', 'return_for_revision', 'request_information', 'record_note', 'cancel'], true),
+                'requiresRemarks' => in_array($action, ['close', 'submit_output', 'return_for_revision', 'request_information', 'record_note', 'recommend', 'cancel'], true),
                 'requiresTargetDepartment' => $action === 'forward',
                 'requiresAssignedEmployee' => $action === 'assign',
             ];
@@ -190,7 +195,7 @@ final class TransactionLiveQuery
         $latestNoteModel = TransactionEvent::query()
             ->with('actor:id,name')
             ->where('transaction_id', $transaction->id)
-            ->whereIn('action', ['record_note', 'return_for_revision', 'request_information', 'submit_output', 'close', 'cancel'])
+            ->whereIn('action', ['record_note', 'recommend', 'return_for_revision', 'request_information', 'submit_output', 'close', 'cancel'])
             ->whereNotNull('remarks')
             ->where('remarks', '!=', '')
             ->latest('id')
@@ -208,10 +213,12 @@ final class TransactionLiveQuery
             : null;
 
         if ($terminal) {
-            [$headline, $reason] = match ($status) {
-                'approved' => ['Approved and completed', "Final executive approval was recorded by the Mayor's Office."],
-                'disapproved' => ['Disapproved (terminal)', "The Mayor's Office disapproved this request. No further workflow actions are required."],
-                'cancelled' => ['Cancelled / Withdrawn', "This request was cancelled by {$originOffice} and is no longer active."],
+            $isNotedClosure = $status === 'closed' && $transaction->isInformationalAction();
+            [$headline, $reason] = match (true) {
+                $status === 'approved' => ['Approved and completed', "Final executive approval was recorded by the Mayor's Office."],
+                $status === 'disapproved' => ['Disapproved (terminal)', "The Mayor's Office disapproved this request. No further workflow actions are required."],
+                $status === 'cancelled' => ['Cancelled / Withdrawn', "This request was cancelled by {$originOffice} and is no longer active."],
+                $isNotedClosure => ['Noted and closed', 'This informational transaction has been noted and closed with an immutable completion record.'],
                 default => ['Completed and closed', 'This Work Request has been verified and closed with an immutable completion record.'],
             };
 
@@ -625,6 +632,7 @@ final class TransactionLiveQuery
                 'actor:id,name',
                 'fromDepartment:id,code,name,short_name',
                 'toDepartment:id,code,name,short_name',
+                'toAssignedEmployee:id,full_name,position_title',
             ])
             ->orderBy('created_at')
             ->orderBy('id')
@@ -642,6 +650,10 @@ final class TransactionLiveQuery
                 ],
                 'from_department' => $this->office($event->fromDepartment),
                 'to_department' => $this->office($event->toDepartment),
+                'to_assigned_employee' => $event->toAssignedEmployee ? [
+                    'full_name' => $event->toAssignedEmployee->full_name,
+                    'position_title' => $event->toAssignedEmployee->position_title,
+                ] : null,
             ])
             ->all();
     }
@@ -655,9 +667,11 @@ final class TransactionLiveQuery
 
         if ($definition->isTerminal($transaction->status)) {
             $dueState = 'completed';
-        } elseif ($transaction->due_at?->isPast()) {
+        } elseif ($transaction->due_at === null) {
+            $dueState = 'no_deadline';
+        } elseif ($transaction->due_at->isPast()) {
             $dueState = 'overdue';
-        } elseif ($transaction->due_at && $transaction->due_at->lessThanOrEqualTo(now()->addDay())) {
+        } elseif ($transaction->due_at->lessThanOrEqualTo(now()->addDay())) {
             $dueState = 'due_soon';
         }
 

@@ -1,5 +1,45 @@
 [
   {
+    "relation": "public.leave_requests",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_leave_type_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_requests",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_leave_type_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_requests",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_reviewed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_check_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.leave_requests",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_reviewed_by_user_id_foreign",
+    "tgtype": 5,
+    "function": "\"RI_FKey_check_ins\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
     "relation": "public.leave_types",
     "constraint_relation": "public.leave_credit_accounts",
     "conname": "leave_credit_accounts_leave_type_id_foreign",
@@ -953,46 +993,6 @@
     "relation": "public.payroll_periods",
     "constraint_relation": "public.payroll_periods",
     "conname": "payroll_periods_dtr_period_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_created_by_user_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_created_by_user_id_foreign",
-    "tgtype": 5,
-    "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_employee_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_check_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.performance_records",
-    "constraint_relation": "public.performance_records",
-    "conname": "performance_records_employee_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
     "tgenabled": "O",

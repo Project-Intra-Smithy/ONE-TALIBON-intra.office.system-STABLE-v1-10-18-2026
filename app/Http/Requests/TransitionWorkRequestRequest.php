@@ -30,6 +30,7 @@ class TransitionWorkRequestRequest extends FormRequest
             'assign' => $user->can('assign', $transaction),
             'acknowledge' => $user->can('acknowledge', $transaction),
             'record_note' => $user->can('recordNote', $transaction),
+            'recommend' => $user->can('recommend', $transaction),
             'cancel' => $user->can('cancel', $transaction),
             'approve', 'disapprove' => $user->can('mayorDecision', $transaction),
             'request_information' => $user->can('mayorDecision', $transaction)
@@ -64,7 +65,7 @@ class TransitionWorkRequestRequest extends FormRequest
             ],
             'assigned_employee_id' => ['nullable', 'integer', 'exists:employees,id'],
             'expected_assignment_sequence' => ['nullable', 'integer', 'min:0'],
-            'remarks' => ['required_if:action,close,submit_output,return_for_revision,cancel,record_note', 'nullable', 'string', 'max:2000'],
+            'remarks' => ['required_if:action,close,submit_output,return_for_revision,cancel,record_note,recommend', 'nullable', 'string', 'max:2000'],
             ...CoreEvidenceRules::rules(),
         ];
     }

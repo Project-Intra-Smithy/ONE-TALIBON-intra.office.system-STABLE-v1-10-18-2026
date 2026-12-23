@@ -1,6 +1,36 @@
 [
   {
     "rolname": "kirion_g1b_migrator",
+    "name": "public.payroll_periods",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.performance_records",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_custody_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_custody_generations",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.plan_custody_scan_evidence",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
     "name": "public.plan_document_bindings",
     "usage": true,
     "grantable": false
@@ -104,6 +134,12 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public.transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_migrator",
+    "name": "public.transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -560,42 +596,6 @@
   {
     "rolname": "kirion_g1b_owner",
     "name": "public._leave_credit_accounts",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._leave_credit_transactions",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._leave_requests",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._leave_types",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._legislative_agenda_items",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._legislative_records",
-    "usage": true,
-    "grantable": true
-  },
-  {
-    "rolname": "kirion_g1b_owner",
-    "name": "public._legislative_sessions",
     "usage": true,
     "grantable": true
   }

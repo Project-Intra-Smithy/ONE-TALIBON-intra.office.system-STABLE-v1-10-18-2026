@@ -221,6 +221,26 @@
   },
   {
     "relation": "public.departments",
+    "constraint_relation": "public.transaction_review_entries",
+    "conname": "transaction_review_entries_department_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
+    "constraint_relation": "public.transaction_review_entries",
+    "conname": "transaction_review_entries_department_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.departments",
     "constraint_relation": "public.transactions",
     "conname": "transactions_current_department_id_foreign",
     "tgtype": 17,
@@ -975,26 +995,6 @@
     "conname": "dms_documents_updated_by_user_id_foreign",
     "tgtype": 5,
     "function": "\"RI_FKey_check_ins\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.dms_documents",
-    "constraint_relation": "public.dms_storage_operations",
-    "conname": "dms_storage_operations_dms_document_id_foreign",
-    "tgtype": 17,
-    "function": "\"RI_FKey_noaction_upd\"()",
-    "tgenabled": "O",
-    "tgdeferrable": false,
-    "tginitdeferred": false
-  },
-  {
-    "relation": "public.dms_documents",
-    "constraint_relation": "public.dms_storage_operations",
-    "conname": "dms_storage_operations_dms_document_id_foreign",
-    "tgtype": 9,
-    "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",
     "tgdeferrable": false,
     "tginitdeferred": false

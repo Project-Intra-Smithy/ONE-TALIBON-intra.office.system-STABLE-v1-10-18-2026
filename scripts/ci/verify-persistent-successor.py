@@ -21,6 +21,7 @@ MAIN_PR98 = '3596c720a41a45755daf29d55edb00ff95f92489'
 MAIN_PR102 = '6029583459fa7e2e39dc454321e49b6d1b489683'
 MAIN_PR100 = '5b43db63ba766f36c4fc6344daf00d5b82a55e61'
 MAIN_PR99 = 'ae1e4a642c8e63726392c0652f37642fe1b65ebc'
+MAIN_PR103 = '4cd0dde74c2c74d9da8feebe17ff977148046bbc'
 
 PLANNING_MAPS_PATHS = frozenset({
     '.forge/memory/OT-PLANNING-MAPS-FIX-R1.md',
@@ -114,6 +115,7 @@ AUTHORIZED_ADDITIVE_MIGRATIONS = frozenset({
     'database/migrations/2026_12_15_010001_add_work_request_assignment_and_validation_fields.php',
     'database/migrations/2026_12_15_020001_create_institutional_dms_tables.php',
     'database/migrations/2026_12_19_000001_simplify_operational_delegations_and_work_request_closure.php',
+    'database/migrations/2026_12_23_000001_add_drras_transaction_standardization.php',
 })
 
 CALENDAR_MANAGEMENT_PATHS = frozenset({
@@ -317,6 +319,61 @@ OPERATIONAL_UX_SIMPLIFICATION_PATHS = frozenset({
 
 UX_SIMPLIFICATION_EVIDENCE_PATH_RE = re.compile(r'^\.forge/evidence/ot-operational-ux-simplification-r1/[A-Za-z0-9._/-]+$')
 
+DRRAS_CYCLE4_PATHS = frozenset({
+    'app/Deployment/PersistentInstaller.php',
+    'app/Deployment/SecurityCatalog.php',
+    'app/Domain/Workflow/Authorization/TransactionAccessDecider.php',
+    'app/Domain/Workflow/Authorization/TransactionAuthorizationContextFactory.php',
+    'app/Domain/Workflow/WorkflowDefinitionResolver.php',
+    'app/Http/Controllers/TransactionController.php',
+    'app/Http/Controllers/TransactionLiveController.php',
+    'app/Http/Controllers/TransactionReviewEntryController.php',
+    'app/Http/Requests/StoreTransactionReviewEntryRequest.php',
+    'app/Http/Requests/StoreWorkRequestRequest.php',
+    'app/Http/Requests/TransitionWorkRequestRequest.php',
+    'app/Models/TransactionReviewEntry.php',
+    'app/Models/WorkflowTransaction.php',
+    'app/Policies/TransactionPolicy.php',
+    'app/Services/CorrespondenceRoutingService.php',
+    'app/Services/Reports/ReportValuePresenter.php',
+    'app/Services/Reports/TransactionOperationalReportQuery.php',
+    'app/Services/TransactionLiveQuery.php',
+    'app/Services/TransactionReviewEntryService.php',
+    'app/Services/TransactionSlipPresenter.php',
+    'app/Services/TransactionWorkflowService.php',
+    'app/Services/WorkQueueItemPresenter.php',
+    'app/Services/WorkQueueQuery.php',
+    'app/Services/WorkRequestCreationOptions.php',
+    'config/work_requests.php',
+    'config/workflow.php',
+    'database/deployment/finalize.sql',
+    'database/deployment/security-contract.json',
+    'database/migrations/2026_12_23_000001_add_drras_transaction_standardization.php',
+    'resources/css/print.css',
+    'resources/js/components/correspondence/CorrespondenceActionPanel.tsx',
+    'resources/js/components/transactions/DrrasSlipPrintView.tsx',
+    'resources/js/components/transactions/DrrasWorkspaceSections.tsx',
+    'resources/js/components/transactions/drrasTypes.ts',
+    'resources/js/components/ui/StatusBadge.tsx',
+    'resources/js/components/work-queue/WorkItemList.tsx',
+    'resources/js/components/work-queue/types.ts',
+    'resources/js/lib/format.ts',
+    'resources/js/pages/Reports/Index.tsx',
+    'resources/js/pages/Transactions/Create.tsx',
+    'resources/js/pages/Transactions/Index.tsx',
+    'resources/js/pages/Transactions/Show.tsx',
+    'routes/web.php',
+    'scripts/ci/verify-persistent-successor.py',
+    'tests/Feature/CorePortalReportsTest.php',
+    'tests/Feature/LegacyCustodyFoundationTest.php',
+    'tests/Feature/WorkRequests/TransactionDrrasStandardizationTest.php',
+    'tests/Feature/WorkflowDefinitionNormalizationTest.php',
+    'tests/Frontend/drras-transaction-standardization.test.mjs',
+    'tests/Frontend/work-request-return-context.test.mjs',
+})
+
+DRRAS_CYCLE4_EVIDENCE_PATH_RE = re.compile(r'^\.forge/evidence/ot-drras-cycle4-r1/[A-Za-z0-9._/-]+$')
+
 SECURITY_CONTRACT_SHARD_RE = re.compile(r'^database/deployment/security-contract/[a-z_]+-\d+\.json$')
 
 
@@ -403,6 +460,17 @@ def assert_post_pr99_bounded(paths: set[str]) -> None:
     assert not unexpected, unexpected
 
 
+def assert_post_pr103_bounded(paths: set[str]) -> None:
+    unexpected = {
+        p for p in paths
+        if p not in DRRAS_CYCLE4_PATHS
+        and p != 'composer.lock'
+        and not SECURITY_CONTRACT_SHARD_RE.match(p)
+        and not DRRAS_CYCLE4_EVIDENCE_PATH_RE.match(p)
+    }
+    assert not unexpected, unexpected
+
+
 def run_self_test() -> None:
     assert_post_pr84_bounded(set(PLANNING_MAPS_PATHS))
     assert_post_pr85_bounded(set(PARITY_PATHS))
@@ -427,6 +495,10 @@ def run_self_test() -> None:
     assert_post_pr99_bounded(
         set(OPERATIONAL_UX_SIMPLIFICATION_PATHS)
         | {'database/deployment/security-contract/constraints-1.json', '.forge/evidence/ot-operational-ux-simplification-r1/README.md'}
+    )
+    assert_post_pr103_bounded(
+        set(DRRAS_CYCLE4_PATHS)
+        | {'composer.lock', 'database/deployment/security-contract/columns-21.json', '.forge/evidence/ot-drras-cycle4-r1/README.md'}
     )
     try:
         assert_post_pr92_bounded(set(CALENDAR_CLOSE_SYNC_PATHS) | {'config/office_directory.php'})
@@ -491,6 +563,19 @@ def run_self_test() -> None:
             continue
         raise SystemExit(f'Self-test failed: post-PR99 verifier did not reject {rejected}')
     for rejected in (
+        {'app/Services/Custody/WorkRequestN03CloseService.php'},
+        {'app/Http/Controllers/CalendarController.php'},
+        {'app/Http/Controllers/DocumentCenterController.php'},
+        {'database/deployment/g2b.sql'},
+        {'database/migrations/2026_12_19_000001_simplify_operational_delegations_and_work_request_closure.php'},
+        {'.forge/memory/WORK-PACKAGE-REGISTER.md'},
+    ):
+        try:
+            assert_post_pr103_bounded(set(DRRAS_CYCLE4_PATHS) | rejected)
+        except AssertionError:
+            continue
+        raise SystemExit(f'Self-test failed: post-PR103 verifier did not reject {rejected}')
+    for rejected in (
         {'app/Models/User.php'},
         {'.forge/memory/UNRELATED-MISSION.md'},
         {'database/migrations/2026_11_19_200000_create_legacy_custody_foundation.php'},
@@ -514,6 +599,7 @@ def run_self_test() -> None:
             (assert_post_pr102_bounded, WORK_REQUESTS_CYCLE2_PATHS),
             (assert_post_pr100_bounded, INSTITUTIONAL_DMS_PATHS),
             (assert_post_pr99_bounded, OPERATIONAL_UX_SIMPLIFICATION_PATHS),
+            (assert_post_pr103_bounded, DRRAS_CYCLE4_PATHS),
         ):
             try:
                 check(set(base_set) | rejected)
@@ -528,8 +614,8 @@ if '--self-test' in sys.argv[1:]:
     raise SystemExit(0)
 
 
-# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR94 -> MAIN_PR95 -> MAIN_PR98 -> MAIN_PR102 -> MAIN_PR100 -> MAIN_PR99 -> Operational UX Simplification R1
-for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR94, MAIN_PR95, MAIN_PR98, MAIN_PR102, MAIN_PR100, MAIN_PR99):
+# Anchor exact accepted lineage: BASE -> PR83 -> HOTFIX -> MAIN_PR84 -> MAIN_PR85 -> MAIN_PR86 -> MAIN_PR89 -> MAIN_PR90 -> MAIN_PR91 -> MAIN_PR92 -> MAIN_PR94 -> MAIN_PR95 -> MAIN_PR98 -> MAIN_PR102 -> MAIN_PR100 -> MAIN_PR99 -> MAIN_PR103 -> DRRAS Cycle 4
+for ancestor in (BASE, PR83, HOTFIX, MAIN_PR84, MAIN_PR85, MAIN_PR86, MAIN_PR89, MAIN_PR90, MAIN_PR91, MAIN_PR92, MAIN_PR94, MAIN_PR95, MAIN_PR98, MAIN_PR102, MAIN_PR100, MAIN_PR99, MAIN_PR103):
     subprocess.run(['git', 'merge-base', '--is-ancestor', ancestor, 'HEAD'], check=True)
 
 hotfix_paths = {
@@ -582,8 +668,11 @@ assert_post_pr102_bounded(pr100_changed)
 pr99_changed = set(git('diff', '--name-only', MAIN_PR100, MAIN_PR99).decode().splitlines())
 assert_post_pr100_bounded(pr99_changed)
 
-post_pr99_changed = set(git('diff', '--name-only', MAIN_PR99, 'HEAD').decode().splitlines())
-assert_post_pr99_bounded(post_pr99_changed)
+pr103_changed = set(git('diff', '--name-only', MAIN_PR99, MAIN_PR103).decode().splitlines())
+assert_post_pr99_bounded(pr103_changed)
+
+post_pr103_changed = set(git('diff', '--name-only', MAIN_PR103, 'HEAD').decode().splitlines())
+assert_post_pr103_bounded(post_pr103_changed)
 
 
 allowed = {
@@ -645,7 +734,7 @@ for name, stage in policies.items():
 allowed.update('database/deployment/'+stage+'.sql' for stage in [*policies.values(), 'finalize', 'registry'])
 allowed.add('database/deployment/security-contract.json')
 allowed.update(p.as_posix() for p in Path('database/deployment/security-contract').glob('*.json'))
-allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | DUAL_START_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS | WORK_REQUESTS_CYCLE2_PATHS | INSTITUTIONAL_DMS_PATHS | OPERATIONAL_UX_SIMPLIFICATION_PATHS)
+allowed.update(hotfix_paths | ci_successor_paths | PLANNING_MAPS_PATHS | PARITY_PATHS | PILOT_READINESS_PATHS | OPERATIONAL_UX_PATHS | CALENDAR_START_SYNC_PATHS | CALENDAR_MANAGEMENT_PATHS | CALENDAR_CLOSE_SYNC_PATHS | DUAL_START_SYNC_PATHS | OFFICE_ENROLLMENT_PATHS | MAYOR_LIFECYCLE_PATHS | WORK_REQUESTS_CYCLE2_PATHS | INSTITUTIONAL_DMS_PATHS | OPERATIONAL_UX_SIMPLIFICATION_PATHS | DRRAS_CYCLE4_PATHS)
 assert changed <= allowed | guarded | {p for p in changed if p.startswith('.forge/')}, changed-allowed-guarded
 for path in ['composer.json', 'package.json', 'package-lock.json']:
     assert git('show', BASE+':'+path) == Path(path).read_bytes(), path

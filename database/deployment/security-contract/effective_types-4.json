@@ -1,6 +1,24 @@
 [
   {
     "rolname": "kirion_g1b_custody",
+    "name": "public.planning_attachments",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.planning_maps",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.planning_plan_map_links",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
     "name": "public.planning_ppa_identifiers",
     "usage": true,
     "grantable": false
@@ -56,6 +74,12 @@
   {
     "rolname": "kirion_g1b_custody",
     "name": "public.transaction_events",
+    "usage": true,
+    "grantable": false
+  },
+  {
+    "rolname": "kirion_g1b_custody",
+    "name": "public.transaction_review_entries",
     "usage": true,
     "grantable": false
   },
@@ -572,30 +596,6 @@
   {
     "rolname": "kirion_g1b_migrator",
     "name": "public._offboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._offboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._onboarding_cases",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._onboarding_tasks",
-    "usage": true,
-    "grantable": false
-  },
-  {
-    "rolname": "kirion_g1b_migrator",
-    "name": "public._operational_items",
     "usage": true,
     "grantable": false
   }

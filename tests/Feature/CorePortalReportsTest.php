@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\WorkflowTransaction;
 use App\Services\CorrespondenceTraceQuery;
 use App\Services\Reports\CorePortalReportService;
+use App\Services\Reports\DocumentMovementReportQuery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -102,7 +103,7 @@ class CorePortalReportsTest extends TestCase
         $props = $this->props($this->actingAs($head)->get('/reports?report=transaction-aging')->assertOk());
         $row = collect($props['result']['data'])->firstWhere('id', $visible->id);
         $this->assertSame('Visible aging row', $row['title']);
-        $this->assertSame('Urgent', $row['priority']);
+        $this->assertSame('Immediate', $row['priority']);
         $this->assertSame('Overdue', $row['dueState']);
         $this->assertSame('1 day', $row['overdueBy']);
         $this->assertSame('3 days', $row['age']);
@@ -216,7 +217,7 @@ class CorePortalReportsTest extends TestCase
         $this->assertSame('Later forward.', $forwardRow['remarks']);
         $this->assertSame($head->name, $forwardRow['actor']);
         // Internal predicate proof only, not an independently granted HTTP field.
-        $movement = app(\App\Services\Reports\DocumentMovementReportQuery::class);
+        $movement = app(DocumentMovementReportQuery::class);
         $this->assertTrue($movement->eligibleEventEvidence($head, 'correspondence', $route->id));
         $this->assertFalse($movement->eligibleEventEvidence($head, 'workflow', $forward->id));
         $document->links()->delete();

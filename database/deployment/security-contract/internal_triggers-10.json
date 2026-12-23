@@ -1,6 +1,146 @@
 [
   {
     "relation": "public.users",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_reviewed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.leave_requests",
+    "conname": "leave_requests_reviewed_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_setnull_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.legislative_records",
+    "conname": "legislative_records_created_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.legislative_records",
+    "conname": "legislative_records_created_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.legislative_sessions",
+    "conname": "legislative_sessions_created_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.legislative_sessions",
+    "conname": "legislative_sessions_created_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.memo_recipients",
+    "conname": "memo_recipients_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_cascade_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.memoranda",
+    "conname": "memoranda_issued_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_completed_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_setnull_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_initiated_by_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.offboarding_cases",
+    "conname": "offboarding_cases_initiated_by_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_noaction_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
     "constraint_relation": "public.offboarding_tasks",
     "conname": "offboarding_tasks_completed_by_user_id_foreign",
     "tgtype": 17,
@@ -433,6 +573,26 @@
     "relation": "public.users",
     "constraint_relation": "public.transaction_events",
     "conname": "transaction_events_actor_user_id_foreign",
+    "tgtype": 9,
+    "function": "\"RI_FKey_restrict_del\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.transaction_review_entries",
+    "conname": "transaction_review_entries_actor_user_id_foreign",
+    "tgtype": 17,
+    "function": "\"RI_FKey_noaction_upd\"()",
+    "tgenabled": "O",
+    "tgdeferrable": false,
+    "tginitdeferred": false
+  },
+  {
+    "relation": "public.users",
+    "constraint_relation": "public.transaction_review_entries",
+    "conname": "transaction_review_entries_actor_user_id_foreign",
     "tgtype": 9,
     "function": "\"RI_FKey_restrict_del\"()",
     "tgenabled": "O",

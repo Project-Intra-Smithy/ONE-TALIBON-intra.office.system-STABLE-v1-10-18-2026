@@ -1,5 +1,120 @@
 [
   {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "column output_submitted_by_user_id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_output_submitted_by_user_id_foreign on table public.transactions",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_pkey on table public.transactions",
+    "reference": "column id of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_purpose_other_chk on table public.transactions",
+    "reference": "column routing_purpose_other of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_purpose_other_chk on table public.transactions",
+    "reference": "column routing_purpose_other of table public.transactions",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_reference_no_unique on table public.transactions",
+    "reference": "column reference_no of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_request_mode_chk on table public.transactions",
+    "reference": "column request_mode of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_request_mode_chk on table public.transactions",
+    "reference": "column request_mode of table public.transactions",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint transactions_routing_direction_chk on table public.transactions",
+    "reference": "column routing_direction of table public.transactions",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint transactions_routing_direction_chk on table public.transactions",
+    "reference": "column routing_direction of table public.transactions",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
+    "reference": "column employee_id of table public.travel_order_employee",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
+    "reference": "column id of table public.employees",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_employee_employee_id_foreign on table public.travel_order_employee",
+    "reference": "index public.employees_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_employee_pkey on table public.travel_order_employee",
+    "reference": "column id of table public.travel_order_employee",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
+    "reference": "column employee_id of table public.travel_order_employee",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_employee_id_unique on table public.travel_order_employee",
+    "reference": "column travel_order_id of table public.travel_order_employee",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
+    "reference": "column id of table public.travel_orders",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
+    "reference": "column travel_order_id of table public.travel_order_employee",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_employee_travel_order_id_foreign on table public.travel_order_employee",
+    "reference": "index public.travel_orders_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "column actor_user_id of table public.travel_order_events",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "column id of table public.users",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint travel_order_events_actor_user_id_foreign on table public.travel_order_events",
+    "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
     "object": "constraint travel_order_events_pkey on table public.travel_order_events",
     "reference": "column id of table public.travel_order_events",
     "deptype": "a"
@@ -77,6 +192,51 @@
   {
     "object": "constraint travel_orders_status_updated_by_user_id_foreign on table public.travel_orders",
     "reference": "index public.users_pkey",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint tx_review_entries_content_nonempty_chk on table public.transaction_review_entries",
+    "reference": "column content of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_content_nonempty_chk on table public.transaction_review_entries",
+    "reference": "column content of table public.transaction_review_entries",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint tx_review_entries_num_pos_chk on table public.transaction_review_entries",
+    "reference": "column entry_number of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_num_pos_chk on table public.transaction_review_entries",
+    "reference": "column entry_number of table public.transaction_review_entries",
+    "deptype": "n"
+  },
+  {
+    "object": "constraint tx_review_entries_tx_type_num_uidx on table public.transaction_review_entries",
+    "reference": "column entry_number of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_tx_type_num_uidx on table public.transaction_review_entries",
+    "reference": "column entry_type of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_tx_type_num_uidx on table public.transaction_review_entries",
+    "reference": "column transaction_id of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_type_chk on table public.transaction_review_entries",
+    "reference": "column entry_type of table public.transaction_review_entries",
+    "deptype": "a"
+  },
+  {
+    "object": "constraint tx_review_entries_type_chk on table public.transaction_review_entries",
+    "reference": "column entry_type of table public.transaction_review_entries",
     "deptype": "n"
   },
   {
@@ -337,166 +497,6 @@
   {
     "object": "default value for column category of table public.planning_attachments",
     "reference": "column category of table public.planning_attachments",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column classification of table public.documents",
-    "reference": "column classification of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column classification of table public.memoranda",
-    "reference": "column classification of table public.memoranda",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column condition of table public.assets",
-    "reference": "column condition of table public.assets",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column confidentiality of table public.dms_documents",
-    "reference": "column confidentiality of table public.dms_documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column coordinating_offices of table public.development_plans",
-    "reference": "column coordinating_offices of table public.development_plans",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column correspondence_event_id of table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column event_id of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_event_id of table legacy_custody.command_results",
-    "reference": "column source_kind of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column correspondence_id of table legacy_custody.command_results",
-    "deptype": "i"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column source_id of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column correspondence_id of table legacy_custody.command_results",
-    "reference": "column source_kind of table legacy_custody.command_results",
-    "deptype": "n"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.command_results",
-    "reference": "column created_at of table legacy_custody.command_results",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.compensation_tombstones",
-    "reference": "column created_at of table legacy_custody.compensation_tombstones",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.namespaces",
-    "reference": "column created_at of table legacy_custody.namespaces",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.operations",
-    "reference": "column created_at of table legacy_custody.operations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table legacy_custody.terminal_receipts",
-    "reference": "column created_at of table legacy_custody.terminal_receipts",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.asset_events",
-    "reference": "column created_at of table public.asset_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.attendance_logs",
-    "reference": "column created_at of table public.attendance_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.audit_logs",
-    "reference": "column created_at of table public.audit_logs",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.dms_document_versions",
-    "reference": "column created_at of table public.dms_document_versions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.dms_storage_operations",
-    "reference": "column created_at of table public.dms_storage_operations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.initial_admin_bootstraps",
-    "reference": "column created_at of table public.initial_admin_bootstraps",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.leave_credit_transactions",
-    "reference": "column created_at of table public.leave_credit_transactions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.ops009_origin_delivery_exception_actions",
-    "reference": "column created_at of table public.ops009_origin_delivery_exception_actions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.ops009_origin_delivery_exceptions",
-    "reference": "column created_at of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.plan_custody_generations",
-    "reference": "column created_at of table public.plan_custody_generations",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.task_events",
-    "reference": "column created_at of table public.task_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column created_at of table public.transaction_events",
-    "reference": "column created_at of table public.transaction_events",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column current_version_number of table public.dms_documents",
-    "reference": "column current_version_number of table public.dms_documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "reference": "column custodian_role of table public.ops009_origin_delivery_exceptions",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_mode of table public.documents",
-    "reference": "column custody_mode of table public.documents",
-    "deptype": "a"
-  },
-  {
-    "object": "default value for column custody_state of table public.plan_custody_generations",
-    "reference": "column custody_state of table public.plan_custody_generations",
     "deptype": "a"
   }
 ]

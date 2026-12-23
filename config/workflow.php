@@ -35,6 +35,10 @@ return [
             'record_note' => [
                 'destination' => 'current',
             ],
+            'recommend' => [
+                'allowed_from' => ['submitted', 'for_review', 'returned', 'information_requested'],
+                'destination' => 'current',
+            ],
             'close' => [
                 'status' => 'closed',
                 'allowed_from' => ['for_review'],

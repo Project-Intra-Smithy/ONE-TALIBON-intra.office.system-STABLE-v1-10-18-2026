@@ -52,6 +52,10 @@ class WorkflowDefinitionResolver
                 'record_note' => [
                     'destination' => 'current',
                 ],
+                'recommend' => [
+                    'allowed_from' => ['submitted', 'for_review', 'returned'],
+                    'destination' => 'current',
+                ],
                 'submit_output' => [
                     'status' => 'for_acceptance',
                     'allowed_from' => ['for_review'],

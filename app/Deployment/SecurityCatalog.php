@@ -200,6 +200,32 @@ final class SecurityCatalog
         'dms_storage_operations_terminal_guard()',
     ];
 
+    private const DRRAS_ADDED_COLUMNS = [
+        'routing_direction',
+        'deadline_mode',
+        'source_document_no',
+        'document_received_at',
+        'received_date_note',
+        'external_sender_name',
+        'external_sender_organization',
+        'external_sender_contact',
+        'physical_attachments_note',
+        'routing_purposes',
+        'routing_purpose_other',
+    ];
+
+    private const DRRAS_ADDED_INDEXES = [
+        'transactions_routing_direction_index',
+        'transactions_source_document_no_index',
+    ];
+
+    private const DRRAS_ADDED_CONSTRAINTS = [
+        'transactions_routing_direction_chk',
+        'transactions_deadline_mode_chk',
+        'transactions_deadline_none_due_chk',
+        'transactions_purpose_other_chk',
+    ];
+
     private const PREDECESSOR_OPS009_CLOSE_AUDIT_DEF = <<<'SQL'
 CREATE OR REPLACE FUNCTION public.ops009_verify_close_audit()
  RETURNS trigger
@@ -278,18 +304,19 @@ SQL;
     private const PREDECESSOR_DMS_CUSTODIAN_SCOPE_CHK_DEF = "CHECK (scope_type::text = 'department'::text AND department_id IS NOT NULL OR scope_type::text = 'municipal'::text AND department_id IS NULL AND authorization_reference IS NOT NULL AND length(btrim(authorization_reference::text)) >= 3)";
 
     /** @param array<int, string> $pendingMigrations */
-    public static function predecessorContract(array $pendingMigrations = ['2026_12_19_000001_simplify_operational_delegations_and_work_request_closure']): array
+    public static function predecessorContract(array $pendingMigrations = ['2026_12_23_000001_add_drras_transaction_standardization']): array
     {
         $stripCalendar = in_array('2026_12_15_000001_create_calendar_authorities_table', $pendingMigrations, true);
         $stripWorkRequests = in_array('2026_12_15_010001_add_work_request_assignment_and_validation_fields', $pendingMigrations, true);
         $stripDms = in_array('2026_12_15_020001_create_institutional_dms_tables', $pendingMigrations, true);
         $stripDelegationSimplification = in_array('2026_12_19_000001_simplify_operational_delegations_and_work_request_closure', $pendingMigrations, true);
+        $stripDrras = in_array('2026_12_23_000001_add_drras_transaction_standardization', $pendingMigrations, true);
 
         $contract = self::contract();
         foreach ($contract as $section => $rows) {
             $filtered = array_values(array_filter(
                 $rows,
-                static function (array $row) use ($section, $stripCalendar, $stripWorkRequests, $stripDms): bool {
+                static function (array $row) use ($section, $stripCalendar, $stripWorkRequests, $stripDms, $stripDrras): bool {
                     if ($stripCalendar && self::isCalendarAdditiveRow($section, $row)) {
                         return false;
                     }
@@ -297,6 +324,9 @@ SQL;
                         return false;
                     }
                     if ($stripDms && self::isInstitutionalDmsAdditiveRow($section, $row)) {
+                        return false;
+                    }
+                    if ($stripDrras && self::isDrrasAdditiveRow($section, $row)) {
                         return false;
                     }
 
@@ -603,13 +633,117 @@ SQL;
         return false;
     }
 
+    private static function isDrrasAdditiveRow(string $section, array $row): bool
+    {
+        if ($section === 'relations' || $section === 'effective_relations') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.transaction_review_entries')
+                || str_starts_with($name, 'public.tx_review_entries_')) {
+                return true;
+            }
+            foreach (self::DRRAS_ADDED_INDEXES as $index) {
+                if ($name === 'public.'.$index) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'columns' || $section === 'effective_columns') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.transaction_review_entries')
+                || str_starts_with($name, 'public.tx_review_entries_')) {
+                return true;
+            }
+            foreach (self::DRRAS_ADDED_INDEXES as $index) {
+                if (str_starts_with($name, 'public.'.$index.'.')) {
+                    return true;
+                }
+            }
+            foreach (self::DRRAS_ADDED_COLUMNS as $column) {
+                if ($name === 'public.transactions.'.$column) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'types' || $section === 'effective_types') {
+            return in_array((string) ($row['name'] ?? ''), [
+                'public.transaction_review_entries',
+                'public._transaction_review_entries',
+            ], true);
+        }
+
+        if ($section === 'constraints') {
+            $name = (string) ($row['name'] ?? '');
+            if (str_starts_with($name, 'public.transaction_review_entries.')) {
+                return true;
+            }
+            foreach (self::DRRAS_ADDED_CONSTRAINTS as $constraint) {
+                if ($name === 'public.transactions.'.$constraint) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if ($section === 'routines' || $section === 'effective_routines') {
+            $name = (string) ($row['name'] ?? '');
+
+            return $name === 'public.transaction_review_entries_append_only_guard()'
+                || $name === 'transaction_review_entries_append_only_guard()';
+        }
+
+        if ($section === 'triggers') {
+            return (string) ($row['name'] ?? '') === 'public.transaction_review_entries.transaction_review_entries_append_only_trigger';
+        }
+
+        if ($section === 'internal_triggers') {
+            return (string) ($row['constraint_relation'] ?? '') === 'public.transaction_review_entries'
+                || in_array((string) ($row['conname'] ?? ''), self::DRRAS_ADDED_CONSTRAINTS, true);
+        }
+
+        if ($section === 'dependencies') {
+            $object = (string) ($row['object'] ?? '');
+            $reference = (string) ($row['reference'] ?? '');
+            if (str_contains($object, 'transaction_review_entries')
+                || str_contains($reference, 'transaction_review_entries')
+                || str_contains($object, 'tx_review_entries_')
+                || str_contains($reference, 'tx_review_entries_')) {
+                return true;
+            }
+            foreach (self::DRRAS_ADDED_INDEXES as $index) {
+                if (str_contains($object, $index) || str_contains($reference, $index)) {
+                    return true;
+                }
+            }
+            foreach (self::DRRAS_ADDED_CONSTRAINTS as $constraint) {
+                if (str_contains($object, $constraint) || str_contains($reference, $constraint)) {
+                    return true;
+                }
+            }
+            foreach (self::DRRAS_ADDED_COLUMNS as $column) {
+                $marker = 'column '.$column.' of table public.transactions';
+                if (str_contains($object, $marker) || str_contains($reference, $marker)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public function verify(string $bootstrap, array $additionalRestrictiveDefaults = []): void
     {
         $this->verifyAgainstContract(self::contract(), $bootstrap, $additionalRestrictiveDefaults);
     }
 
     /** @param array<int, string> $pendingMigrations */
-    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_19_000001_simplify_operational_delegations_and_work_request_closure']): void
+    public function verifyPredecessor(string $bootstrap, array $additionalRestrictiveDefaults = [], array $pendingMigrations = ['2026_12_23_000001_add_drras_transaction_standardization']): void
     {
         $this->verifyAgainstContract(self::predecessorContract($pendingMigrations), $bootstrap, $additionalRestrictiveDefaults);
     }

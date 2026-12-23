@@ -18,6 +18,7 @@ class WorkflowDefinitionNormalizationTest extends TestCase
             'assign',
             'mark_review',
             'record_note',
+            'recommend',
             'close',
             'cancel',
             'forward',

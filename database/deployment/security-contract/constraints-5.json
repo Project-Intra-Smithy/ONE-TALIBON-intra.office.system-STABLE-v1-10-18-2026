@@ -220,6 +220,51 @@
     "definition": "FOREIGN KEY (transaction_id) REFERENCES public.transactions(id) ON DELETE CASCADE"
   },
   {
+    "name": "public.transaction_review_entries.transaction_review_entries_actor_user_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (actor_user_id) REFERENCES public.users(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.transaction_review_entries.transaction_review_entries_department_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.transaction_review_entries.transaction_review_entries_document_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (document_id) REFERENCES public.documents(id) ON DELETE RESTRICT"
+  },
+  {
+    "name": "public.transaction_review_entries.transaction_review_entries_pkey",
+    "convalidated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "name": "public.transaction_review_entries.transaction_review_entries_transaction_id_foreign",
+    "convalidated": true,
+    "definition": "FOREIGN KEY (transaction_id) REFERENCES public.transactions(id) ON DELETE CASCADE"
+  },
+  {
+    "name": "public.transaction_review_entries.tx_review_entries_content_nonempty_chk",
+    "convalidated": true,
+    "definition": "CHECK (btrim(content) <> ''::text)"
+  },
+  {
+    "name": "public.transaction_review_entries.tx_review_entries_num_pos_chk",
+    "convalidated": true,
+    "definition": "CHECK (entry_number >= 1)"
+  },
+  {
+    "name": "public.transaction_review_entries.tx_review_entries_tx_type_num_uidx",
+    "convalidated": true,
+    "definition": "UNIQUE (transaction_id, entry_type, entry_number)"
+  },
+  {
+    "name": "public.transaction_review_entries.tx_review_entries_type_chk",
+    "convalidated": true,
+    "definition": "CHECK (entry_type::text = ANY (ARRAY['finding'::character varying, 'recommendation'::character varying]::text[]))"
+  },
+  {
     "name": "public.transactions.transactions_ack_sequence_nonneg_chk",
     "convalidated": true,
     "definition": "CHECK (assignment_acknowledged_sequence IS NULL OR assignment_acknowledged_sequence >= 1)"
@@ -255,6 +300,16 @@
     "definition": "FOREIGN KEY (current_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
   },
   {
+    "name": "public.transactions.transactions_deadline_mode_chk",
+    "convalidated": true,
+    "definition": "CHECK (deadline_mode IS NULL OR (deadline_mode::text = ANY (ARRAY['sla_default'::character varying, 'explicit'::character varying, 'none'::character varying]::text[])))"
+  },
+  {
+    "name": "public.transactions.transactions_deadline_none_due_chk",
+    "convalidated": true,
+    "definition": "CHECK (deadline_mode::text IS DISTINCT FROM 'none'::text OR due_at IS NULL)"
+  },
+  {
     "name": "public.transactions.transactions_origin_department_id_foreign",
     "convalidated": true,
     "definition": "FOREIGN KEY (origin_department_id) REFERENCES public.departments(id) ON DELETE RESTRICT"
@@ -270,6 +325,11 @@
     "definition": "PRIMARY KEY (id)"
   },
   {
+    "name": "public.transactions.transactions_purpose_other_chk",
+    "convalidated": true,
+    "definition": "CHECK (routing_purpose_other IS NULL OR btrim(routing_purpose_other::text) <> ''::text)"
+  },
+  {
     "name": "public.transactions.transactions_reference_no_unique",
     "convalidated": true,
     "definition": "UNIQUE (reference_no)"
@@ -278,6 +338,11 @@
     "name": "public.transactions.transactions_request_mode_chk",
     "convalidated": true,
     "definition": "CHECK (request_mode::text = ANY (ARRAY['inter_office'::character varying, 'intra_office_direct'::character varying]::text[]))"
+  },
+  {
+    "name": "public.transactions.transactions_routing_direction_chk",
+    "convalidated": true,
+    "definition": "CHECK (routing_direction IS NULL OR (routing_direction::text = ANY (ARRAY['incoming'::character varying, 'internal'::character varying, 'outgoing'::character varying]::text[])))"
   },
   {
     "name": "public.travel_order_employee.travel_order_employee_employee_id_foreign",

@@ -4,11 +4,16 @@ export type Employee = { name: string; position?: string | null };
 export type WorkItem = {
     id: number;
     reference: string;
+    sourceDocumentNo?: string | null;
+    routingDirection?: 'incoming' | 'internal' | 'outgoing' | null;
+    deadlineMode?: 'sla_default' | 'explicit' | 'none' | null;
+    actionRequired?: string | null;
     title: string;
     transactionType: string;
     requestMode?: string;
     isAssignmentAcknowledged?: boolean;
     priority: string;
+    priorityLabel?: string;
     status: string;
     originOffice?: Office | null;
     currentOffice?: Office | null;
@@ -18,7 +23,7 @@ export type WorkItem = {
     completedAt?: string | null;
     updatedAt?: string | null;
     ageInOffice?: string | null;
-    dueState: 'on_track' | 'due_soon' | 'overdue' | 'completed';
+    dueState: 'on_track' | 'due_soon' | 'overdue' | 'completed' | 'no_deadline';
     requiresAction: boolean;
     expectedAction: string;
 };

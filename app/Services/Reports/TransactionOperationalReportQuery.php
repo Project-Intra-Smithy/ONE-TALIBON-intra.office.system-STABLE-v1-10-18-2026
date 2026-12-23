@@ -166,7 +166,7 @@ final class TransactionOperationalReportQuery
                 'assignee' => $transaction->assignedEmployee?->full_name ?? 'Unassigned',
                 'dueAt' => $this->presenter->timestamp($transaction->due_at),
                 'overdueBy' => $this->presenter->duration($transaction->due_at, $now),
-                'priority' => $this->presenter->label($transaction->priority),
+                'priority' => $this->presenter->priorityLabel($transaction->priority),
             ];
         }
 
@@ -176,7 +176,7 @@ final class TransactionOperationalReportQuery
             'type' => $this->presenter->label($transaction->transaction_type),
             'currentOffice' => $transaction->currentDepartment?->short_name ?? $transaction->currentDepartment?->name,
             'assignee' => $transaction->assignedEmployee?->full_name ?? 'Unassigned',
-            'priority' => $this->presenter->label($transaction->priority),
+            'priority' => $this->presenter->priorityLabel($transaction->priority),
             'receivedAt' => $this->presenter->timestamp($received),
             'dueAt' => $this->presenter->timestamp($transaction->due_at),
             'age' => $this->presenter->duration($received, $now),

@@ -21,14 +21,25 @@ final class WorkQueueItemPresenter
                 && $employeeId
                 && (int) $transaction->assigned_employee_id === (int) $employeeId);
 
+        $priorityLabels = (array) config('work_requests.priority_labels', [
+            'normal' => 'Routine',
+            'high' => 'Urgent',
+            'urgent' => 'Immediate',
+        ]);
+
         return [
             'id' => $transaction->id,
             'reference' => $transaction->reference_no,
+            'sourceDocumentNo' => $transaction->source_document_no,
+            'routingDirection' => $transaction->routing_direction,
+            'deadlineMode' => $transaction->deadline_mode,
+            'actionRequired' => $transaction->action_required,
             'title' => $transaction->title,
             'transactionType' => $transaction->transaction_type,
             'requestMode' => (string) ($transaction->request_mode ?: WorkflowTransaction::MODE_INTER_OFFICE),
             'isAssignmentAcknowledged' => $transaction->isCurrentAssignmentAcknowledged(),
             'priority' => $transaction->priority,
+            'priorityLabel' => $priorityLabels[$transaction->priority] ?? ucfirst((string) $transaction->priority),
             'status' => $transaction->status,
             'originOffice' => $this->office($transaction->originDepartment),
             'currentOffice' => $this->office($transaction->currentDepartment),
@@ -53,11 +64,15 @@ final class WorkQueueItemPresenter
             return 'completed';
         }
 
-        if ($transaction->due_at?->isPast()) {
+        if ($transaction->due_at === null) {
+            return 'no_deadline';
+        }
+
+        if ($transaction->due_at->isPast()) {
             return 'overdue';
         }
 
-        return $transaction->due_at?->lessThanOrEqualTo(now()->addDay())
+        return $transaction->due_at->lessThanOrEqualTo(now()->addDay())
             ? 'due_soon'
             : 'on_track';
     }
